@@ -1,0 +1,544 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        18
+      ]
+    ],
+    "date-time": "2026-09-18T09:28:28Z",
+    "timestamp": 1789723708202,
+    "version": "4.0.1"
+  },
+  "reference-count": 49,
+  "publisher": "Wiley",
+  "issue": "7",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2024,
+            4,
+            19
+          ]
+        ],
+        "date-time": "2024-04-19T00:00:00Z",
+        "timestamp": 1713484800000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/100009110",
+      "name": "Natural Science Foundation of Xinjiang Uygur Autonomous Region",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "2023D14014"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "2023D14014"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100009110",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12361077"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12361077"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "onlinelibrary.wiley.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Z Angew Math Mech"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2024,
+        7
+      ]
+    ]
+  },
+  "abstract": "<jats:title>Abstract</jats:title><jats:p>In this paper, we design a decoupled, linear, unconditionally stable and fully discrete numerical scheme for a ferrohydrodynamics system with second‐order temporal accuracy. This scheme is based on a second‐order backward difference formula for time derivative terms and linearization extrapolation for nonlinear terms, which produces a series of decoupled linear equations and solves effectively this nonlinear and multiphysical coupled system. Meanwhile, we show that the scheme is unconditionally stable. Finally, some numerical experiments are provided to verify the theoretical finding and illustrate the accuracy and efficiency of the proposed scheme.</jats:p>",
+  "DOI": "10.1002/zamm.202400025",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        19
+      ]
+    ],
+    "date-time": "2024-04-19T20:24:48Z",
+    "timestamp": 1713558288000
+  },
+  "update-policy": "https://doi.org/10.1002/crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 6,
+  "title": [
+    "Numerical simulation of the ferrohydrodynamics flow using an unconditionally stable second‐order scheme"
+  ],
+  "prefix": "10.1002",
+  "volume": "104",
+  "author": [
+    {
+      "given": "Aytura",
+      "family": "Keram",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "College of Mathematics and System Sciences Xinjiang University Urumqi P. R. China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-2228-9111",
+      "authenticated-orcid": false,
+      "given": "Pengzhan",
+      "family": "Huang",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "College of Mathematics and System Sciences Xinjiang University Urumqi P. R. China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "311",
+  "published-online": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        19
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "e_1_2_7_2_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1166/jon.2023.2020"
+    },
+    {
+      "key": "e_1_2_7_3_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.jksus.2023.102618"
+    },
+    {
+      "key": "e_1_2_7_4_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1515/ntrev-2022-0533"
+    },
+    {
+      "key": "e_1_2_7_5_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.arabjc.2023.104698"
+    },
+    {
+      "key": "e_1_2_7_6_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/zamm.202300459"
+    },
+    {
+      "key": "e_1_2_7_7_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1711103"
+    },
+    {
+      "key": "e_1_2_7_8_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1126/science.1233775"
+    },
+    {
+      "key": "e_1_2_7_9_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.jmmm.2005.02.040"
+    },
+    {
+      "key": "e_1_2_7_10_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s10483-008-1009-y"
+    },
+    {
+      "key": "e_1_2_7_11_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1080/10618560802452009"
+    },
+    {
+      "key": "e_1_2_7_12_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/zamm.201900278"
+    },
+    {
+      "key": "e_1_2_7_13_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.jmmm.2006.10.1174"
+    },
+    {
+      "key": "e_1_2_7_14_1",
+      "first-page": "227",
+      "article-title": "Applications of magnetic nanoparticles in medicine: Magnetic fluid hyperthermia",
+      "volume": "28",
+      "author": "Latorre M.",
+      "year": "2009",
+      "journal-title": "P. R. Health Sci. J."
+    },
+    {
+      "key": "e_1_2_7_15_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s10444-023-10073-9"
+    },
+    {
+      "key": "e_1_2_7_16_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.camwa.2023.03.027"
+    },
+    {
+      "key": "e_1_2_7_17_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/zamm.202200362"
+    },
+    {
+      "key": "e_1_2_7_18_1",
+      "volume-title": "Ferrohydrodynamics",
+      "author": "Rosensweig R.E.",
+      "year": "1985"
+    },
+    {
+      "key": "e_1_2_7_19_1",
+      "first-page": "1291",
+      "article-title": "Effective viscosity of magnetic suspensions (Translated by J. G. Adashko)",
+      "volume": "34",
+      "author": "Shliomis M.I.",
+      "year": "1972",
+      "journal-title": "Sov. Phys. JETP"
+    },
+    {
+      "key": "e_1_2_7_20_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/3-540-45646-5_5"
+    },
+    {
+      "key": "e_1_2_7_21_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.nonrwa.2010.05.012"
+    },
+    {
+      "key": "e_1_2_7_22_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRev.104.563"
+    },
+    {
+      "key": "e_1_2_7_23_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.na.2010.03.042"
+    },
+    {
+      "key": "e_1_2_7_24_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1137/18M1224957"
+    },
+    {
+      "key": "e_1_2_7_25_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.nonrwa.2018.12.004"
+    },
+    {
+      "key": "e_1_2_7_26_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1098/rspa.2001.0911"
+    },
+    {
+      "key": "e_1_2_7_27_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s00021-006-0234-6"
+    },
+    {
+      "key": "e_1_2_7_28_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.4171/rmi/1153"
+    },
+    {
+      "key": "e_1_2_7_29_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.jde.2018.08.043"
+    },
+    {
+      "key": "e_1_2_7_30_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.jmaa.2008.11.084"
+    },
+    {
+      "key": "e_1_2_7_31_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.jmaa.2009.10.032"
+    },
+    {
+      "key": "e_1_2_7_32_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s10440-017-0152-z"
+    },
+    {
+      "key": "e_1_2_7_33_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/mma.5695"
+    },
+    {
+      "key": "e_1_2_7_34_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/mma.896"
+    },
+    {
+      "key": "e_1_2_7_35_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.jmaa.2021.125213"
+    },
+    {
+      "key": "e_1_2_7_36_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1142/S0218202516500573"
+    },
+    {
+      "key": "e_1_2_7_37_1",
+      "first-page": "127",
+      "article-title": "A finite volume method for ferrohydrodynamic problems coupled with microscopic magnetization dynamics",
+      "volume": "441",
+      "author": "Yang W.M.",
+      "year": "2023",
+      "journal-title": "Appl. Math. Comput."
+    },
+    {
+      "key": "e_1_2_7_38_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cnsns.2023.107330"
+    },
+    {
+      "key": "e_1_2_7_39_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.4208/nmtma.OA-2022-0163"
+    },
+    {
+      "key": "e_1_2_7_40_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cnsns.2020.105213"
+    },
+    {
+      "key": "e_1_2_7_41_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cma.2016.06.011"
+    },
+    {
+      "key": "e_1_2_7_42_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1137/19M1288280"
+    },
+    {
+      "key": "e_1_2_7_43_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1137/22M1499376"
+    },
+    {
+      "key": "e_1_2_7_44_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1515/jnum-2012-0009"
+    },
+    {
+      "key": "e_1_2_7_45_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/BF02576171"
+    },
+    {
+      "key": "e_1_2_7_46_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1142/S0218348X2240151X"
+    },
+    {
+      "key": "e_1_2_7_47_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1142/S0218348X22401673"
+    },
+    {
+      "key": "e_1_2_7_48_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/5.0085960"
+    },
+    {
+      "key": "e_1_2_7_49_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1155/2022/3877475"
+    },
+    {
+      "key": "e_1_2_7_50_1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1038/s41598-023-32099-1"
+    }
+  ],
+  "container-title": [
+    "ZAMM - Journal of Applied Mathematics and Mechanics / Zeitschrift für Angewandte Mathematik und Mechanik"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/zamm.202400025",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2024,
+        7,
+        8
+      ]
+    ],
+    "date-time": "2024-07-08T19:53:31Z",
+    "timestamp": 1720468411000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://onlinelibrary.wiley.com/doi/10.1002/zamm.202400025"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        19
+      ]
+    ]
+  },
+  "references-count": 49,
+  "journal-issue": {
+    "issue": "7",
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          7
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "10.1002/zamm.202400025"
+  ],
+  "URL": "https://doi.org/10.1002/zamm.202400025",
+  "archive": [
+    "Portico"
+  ],
+  "relation": {},
+  "ISSN": [
+    "0044-2267",
+    "1521-4001"
+  ],
+  "issn-type": [
+    {
+      "value": "0044-2267",
+      "type": "print"
+    },
+    {
+      "value": "1521-4001",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        19
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "2024-01-09",
+      "order": 0,
+      "name": "received",
+      "label": "Received",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    },
+    {
+      "value": "2024-04-04",
+      "order": 1,
+      "name": "accepted",
+      "label": "Accepted",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    },
+    {
+      "value": "2024-04-19",
+      "order": 2,
+      "name": "published",
+      "label": "Published",
+      "group": {
+        "name": "publication_history",
+        "label": "Publication History"
+      }
+    }
+  ],
+  "article-number": "e202400025"
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "Linear local-response systems, including variable coupling and relaxation. Not the full ferrofluid model.",
+  "variable_coefficients": [
+    {
+      "tau": 0.01,
+      "difference_from_coupled_CN": 2.236127867651641e-15,
+      "energy_increment": -1.0014233815508327,
+      "energy_balance_residual": 2.220446049250313e-16,
+      "velocity_matrix_symmetry_residual": 0.0,
+      "velocity_matrix_smallest_eigenvalue": 200.00000000000003
+    },
+    {
+      "tau": 0.3,
+      "difference_from_coupled_CN": 2.420300761148642e-15,
+      "energy_increment": -11.36299694334765,
+      "energy_balance_residual": 5.329070518200751e-15,
+      "velocity_matrix_symmetry_residual": 0.0,
+      "velocity_matrix_smallest_eigenvalue": 6.666666666666668
+    },
+    {
+      "tau": 1.0,
+      "difference_from_coupled_CN": 2.951184261064796e-15,
+      "energy_increment": -11.990817601600305,
+      "energy_balance_residual": 1.7763568394002505e-15,
+      "velocity_matrix_symmetry_residual": 0.0,
+      "velocity_matrix_smallest_eigenvalue": 2.0000000000000053
+    },
+    {
+      "tau": 10.0,
+      "difference_from_coupled_CN": 6.4677564286147696e-15,
+      "energy_increment": -3.18406780396986,
+      "energy_balance_residual": 1.7763568394002505e-15,
+      "velocity_matrix_symmetry_residual": 0.0,
+      "velocity_matrix_smallest_eigenvalue": 0.2000000000000256
+    }
+  ],
+  "temporal_accuracy": [
+    {
+      "steps": 16,
+      "error_against_exact_mode": 0.0032047829473331965
+    },
+    {
+      "steps": 32,
+      "error_against_exact_mode": 0.000802425293961052,
+      "observed_order": 1.9977876614433858
+    },
+    {
+      "steps": 64,
+      "error_against_exact_mode": 0.00020068321759648467,
+      "observed_order": 1.9994471087047176
+    },
+    {
+      "steps": 128,
+      "error_against_exact_mode": 5.01756110006252e-05,
+      "observed_order": 1.9998617895790083
+    }
+  ]
+}

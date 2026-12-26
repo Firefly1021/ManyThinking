@@ -1,0 +1,631 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2025,
+        12,
+        22
+      ]
+    ],
+    "date-time": "2025-12-22T11:34:22Z",
+    "timestamp": 1766403262301,
+    "version": "3.48.0"
+  },
+  "reference-count": 34,
+  "publisher": "Springer Science and Business Media LLC",
+  "issue": "2",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            22
+          ]
+        ],
+        "date-time": "2025-12-22T00:00:00Z",
+        "timestamp": 1766361600000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            22
+          ]
+        ],
+        "date-time": "2025-12-22T00:00:00Z",
+        "timestamp": 1766361600000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "link.springer.com"
+    ],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Acta Math Sci"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2026,
+        3
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10473-026-0223-1",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        12,
+        22
+      ]
+    ],
+    "date-time": "2025-12-22T11:31:10Z",
+    "timestamp": 1766403070000
+  },
+  "page": "971-992",
+  "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 0,
+  "title": [
+    "On the stability of a variable time step scheme for the ferrohydrodynamics flow"
+  ],
+  "prefix": "10.1007",
+  "volume": "46",
+  "author": [
+    {
+      "given": "Aytura",
+      "family": "Keram",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Pengzhan",
+      "family": "Huang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Yinnian",
+      "family": "He",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    }
+  ],
+  "member": "297",
+  "published-online": {
+    "date-parts": [
+      [
+        2025,
+        12,
+        22
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "223_CR1",
+      "doi-asserted-by": "publisher",
+      "first-page": "123",
+      "DOI": "10.1002/mma.896",
+      "volume": "31",
+      "author": "Y Amirat",
+      "year": "2008",
+      "unstructured": "Amirat Y, Hamdache K. Global weak solutions to a ferrofluid flow model. Mathematical Methods in the Applied Sciences, 2008, 31: 123–151",
+      "journal-title": "Mathematical Methods in the Applied Sciences"
+    },
+    {
+      "key": "223_CR2",
+      "doi-asserted-by": "publisher",
+      "first-page": "271",
+      "DOI": "10.1016/j.jmaa.2008.11.084",
+      "volume": "353",
+      "author": "Y Amirat",
+      "year": "2009",
+      "unstructured": "Amirat Y, Hamdache K. Strong solutions to the equations of a ferrofluid flow model. Journal of Mathematical Analysis and Applications, 2009, 353: 271–294",
+      "journal-title": "Journal of Mathematical Analysis and Applications"
+    },
+    {
+      "key": "223_CR3",
+      "doi-asserted-by": "publisher",
+      "first-page": "105213",
+      "DOI": "10.1016/j.cnsns.2020.105213",
+      "volume": "85",
+      "author": "F Bai",
+      "year": "2020",
+      "unstructured": "Bai F, Han D Z, He X M, Yang X F. Deformation and coalescence of ferrodroplets in Rosensweig model using the phase field and modified level set approaches under uniform magnetic fields. Communications in Nonlinear Science and Numerical Simulation, 2020, 85: 105213",
+      "journal-title": "Communications in Nonlinear Science and Numerical Simulation"
+    },
+    {
+      "key": "223_CR4",
+      "doi-asserted-by": "publisher",
+      "first-page": "1139",
+      "DOI": "10.1002/fld.2735",
+      "volume": "70",
+      "author": "M Besier",
+      "year": "2012",
+      "unstructured": "Besier M, Rannacher R. Goal-oriented space-time adaptivity in the finite element Galerkin method for the computation of nonstationary incompressible flow. International Journal for Numerical Methods in Fluids, 2012, 70: 1139–1166",
+      "journal-title": "International Journal for Numerical Methods in Fluids"
+    },
+    {
+      "key": "223_CR5",
+      "first-page": "254",
+      "volume": "17",
+      "author": "V DeCaria",
+      "year": "2020",
+      "unstructured": "DeCaria V, Layton W, Zhao H Y. A time-accurate, adaptive discretization for fluid flow problems. International Journal of Numerical Analysis and Modeling, 2020, 17: 254–280",
+      "journal-title": "International Journal of Numerical Analysis and Modeling"
+    },
+    {
+      "key": "223_CR6",
+      "doi-asserted-by": "publisher",
+      "first-page": "113661",
+      "DOI": "10.1016/j.cma.2020.113661",
+      "volume": "376",
+      "author": "V DeCaria",
+      "year": "2021",
+      "unstructured": "DeCaria V, Schneier M. An embedded variable step IMEX scheme for the incompressible Navier-Stokes equations. Computer Methods in Applied Mechanics and Engineering, 2021, 376: 113661",
+      "journal-title": "Computer Methods in Applied Mechanics and Engineering"
+    },
+    {
+      "key": "223_CR7",
+      "doi-asserted-by": "publisher",
+      "first-page": "e201900278",
+      "DOI": "10.1002/zamm.201900278",
+      "volume": "100",
+      "author": "M Ferdows",
+      "year": "2020",
+      "unstructured": "Ferdows M, Murtaza M G, Tzirtzilakis E E, Alzahrani F. Numerical study of blood flow and heat transfer through stretching cylinder in the presence of a magnetic dipole. Zeitschrift für Angewandte Mathematik und Mechanik, 2020, 100: e201900278",
+      "journal-title": "Zeitschrift für Angewandte Mathematik und Mechanik"
+    },
+    {
+      "key": "223_CR8",
+      "doi-asserted-by": "publisher",
+      "first-page": "514",
+      "DOI": "10.1016/j.cma.2009.10.005",
+      "volume": "199",
+      "author": "V John",
+      "year": "2010",
+      "unstructured": "John V, Rang J. Adaptive time step control for the incompressible Navier-Stokes equations. Computer Methods in Applied Mechanics and Engineering, 2010, 199: 514–524",
+      "journal-title": "Computer Methods in Applied Mechanics and Engineering"
+    },
+    {
+      "key": "223_CR9",
+      "doi-asserted-by": "publisher",
+      "first-page": "111",
+      "DOI": "10.1137/080728032",
+      "volume": "32",
+      "author": "D A Kay",
+      "year": "2010",
+      "unstructured": "Kay D A, Gresho P M, Griffiths D F, Silvester D J. Adaptive time-stepping for incompressible flow Part II: Navier-Stokes equations. SIAM Journal on Scientific Computing, 2010, 32: 111–128",
+      "journal-title": "SIAM Journal on Scientific Computing"
+    },
+    {
+      "key": "223_CR10",
+      "doi-asserted-by": "publisher",
+      "first-page": "e202400025",
+      "DOI": "10.1002/zamm.202400025",
+      "volume": "104",
+      "author": "A Keram",
+      "year": "2024",
+      "unstructured": "Keram A, Huang P. Numerical simulation of the ferrohydrodynamics flow using an unconditionally stable second-order scheme. Zeitschrift für Angewandte Mathematik und Mechanik, 2024, 104: e202400025",
+      "journal-title": "Zeitschrift für Angewandte Mathematik und Mechanik"
+    },
+    {
+      "key": "223_CR11",
+      "doi-asserted-by": "publisher",
+      "first-page": "118018",
+      "DOI": "10.1016/j.cma.2025.118018",
+      "volume": "442",
+      "author": "A Keram",
+      "year": "2025",
+      "unstructured": "Keram A, Huang P, He Y N. An unconditionally stable variable time step scheme for two-phaseferrofluid flows. Computer Methods in Applied Mechanics and Engineering, 2025, 442: 118018",
+      "journal-title": "Computer Methods in Applied Mechanics and Engineering"
+    },
+    {
+      "key": "223_CR12",
+      "doi-asserted-by": "publisher",
+      "first-page": "112923",
+      "DOI": "10.1016/j.cma.2020.112923",
+      "volume": "364",
+      "author": "Y Li",
+      "year": "2020",
+      "unstructured": "Li Y, Hou Y R, Layton W, Zhao H. Adaptive partitioned methods for the time accurate approximation of the evolutionary Stokes-Darcy system. Computer Methods in Applied Mechanics and Engineering, 2020, 364: 112923",
+      "journal-title": "Computer Methods in Applied Mechanics and Engineering"
+    },
+    {
+      "key": "223_CR13",
+      "first-page": "227",
+      "volume": "28",
+      "author": "M Latorre",
+      "year": "2009",
+      "unstructured": "Latorre M, Rinaldi C. Applications of magnetic nanoparticles in medicine: Magnetic fluid hyperthermia. Puerto Rico Health Sciences Journal, 2009, 28: 227–238",
+      "journal-title": "Puerto Rico Health Sciences Journal"
+    },
+    {
+      "key": "223_CR14",
+      "doi-asserted-by": "publisher",
+      "first-page": "1341",
+      "DOI": "10.1007/s10483-008-1009-y",
+      "volume": "29",
+      "author": "H D Liu",
+      "year": "2008",
+      "unstructured": "Liu H D, Xu W, Wang S G, Ke Z J. Hydrodynamic modeling of ferrofluid flow in magnetic targeting drug delivery. Applied Mathematics and Mechanics, 2008, 29: 1341–1349",
+      "journal-title": "Applied Mathematics and Mechanics"
+    },
+    {
+      "key": "223_CR15",
+      "doi-asserted-by": "publisher",
+      "first-page": "347",
+      "DOI": "10.1016/j.jmmm.2006.10.1174",
+      "volume": "311",
+      "author": "O T Mefford",
+      "year": "2007",
+      "unstructured": "Mefford O T, Woodward R C, Goff J D, et al. Field-induced motion of ferrofluids through immiscible viscous media: Testbed for restorative treatment of retinal detachment. Journal of Magnetism and Magnetic Materials, 2007, 311: 347–353",
+      "journal-title": "Journal of Magnetism and Magnetic Materials"
+    },
+    {
+      "key": "223_CR16",
+      "doi-asserted-by": "publisher",
+      "first-page": "1927",
+      "DOI": "10.1063/1.1711103",
+      "volume": "7",
+      "author": "J L Neuringer",
+      "year": "1964",
+      "unstructured": "Neuringer J L, Rosensweig R E. Ferrohydrodynamics. Physics of Fluids, 1964, 7: 1927–1937",
+      "journal-title": "Physics of Fluids"
+    },
+    {
+      "key": "223_CR17",
+      "doi-asserted-by": "publisher",
+      "first-page": "497",
+      "DOI": "10.1016/j.cma.2016.06.011",
+      "volume": "309",
+      "author": "R H Nochetto",
+      "year": "2016",
+      "unstructured": "Nochetto R H, Salgado A J, Tomas I. A diffuse interface model for two-phase ferrofluid flows. Computer Methods in Applied Mechanics and Engineering, 2016, 309: 497–531",
+      "journal-title": "Computer Methods in Applied Mechanics and Engineering"
+    },
+    {
+      "key": "223_CR18",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1007/s10440-017-0152-z",
+      "volume": "156",
+      "author": "J C Oliveira",
+      "year": "2018",
+      "unstructured": "Oliveira J C. Strong solutions for ferrofluid equations in exterior domains. Acta Applicandae Mathematicae, 2018, 156: 1–14",
+      "journal-title": "Acta Applicandae Mathematicae"
+    },
+    {
+      "key": "223_CR19",
+      "volume-title": "Ferrohydrodynamics",
+      "author": "R E Rosensweig",
+      "year": "1985",
+      "unstructured": "Rosensweig R E. Ferrohydrodynamics. Cambridge: Cambridge University Press, 1985"
+    },
+    {
+      "key": "223_CR20",
+      "doi-asserted-by": "publisher",
+      "first-page": "125",
+      "DOI": "10.1016/j.jmaa.2021.125213",
+      "volume": "501",
+      "author": "S Scrobogna",
+      "year": "2021",
+      "unstructured": "Scrobogna S. Zero limit of entropic relaxation time for the Shliomis model of ferrofluids. Journal of Mathematical Analysis and Applications, 2021, 501: 125–213",
+      "journal-title": "Journal of Mathematical Analysis and Applications"
+    },
+    {
+      "key": "223_CR21",
+      "first-page": "1291",
+      "volume": "34",
+      "author": "M I Shliomis",
+      "year": "1972",
+      "unstructured": "Shliomis M I. Effective viscosity of magnetic suspensions (Translated by J. G. Adashko). Soviet Physics JETP, 1972, 34: 1291–1294",
+      "journal-title": "Soviet Physics JETP"
+    },
+    {
+      "key": "223_CR22",
+      "volume-title": "Ferrofluids: Magnetically Controllable Fluids and Their Applications",
+      "author": "M I Shliomis",
+      "year": "2002",
+      "unstructured": "Shliomis M I. Ferrofluids: Magnetically Controllable Fluids and Their Applications. Berlin: Springer Verlag, 2002"
+    },
+    {
+      "key": "223_CR23",
+      "doi-asserted-by": "publisher",
+      "first-page": "424",
+      "DOI": "10.1016/j.jmaa.2009.10.032",
+      "volume": "364",
+      "author": "Z Tan",
+      "year": "2010",
+      "unstructured": "Tan Z, Wang Y J. Global analysis for strong solutions to the equations of a ferrofluid flow model. Journal of Mathematical Analysis and Applications, 2010, 364: 424–436",
+      "journal-title": "Journal of Mathematical Analysis and Applications"
+    },
+    {
+      "key": "223_CR24",
+      "doi-asserted-by": "publisher",
+      "first-page": "659",
+      "DOI": "10.1080/10618560802452009",
+      "volume": "22",
+      "author": "S Wang",
+      "year": "2008",
+      "unstructured": "Wang S, Liu H, Xu W. Hydrodynamic modelling and CFD simulation of ferrofluids flow in magnetic targeting drug delivery. International Journal of Computational Fluid Dynamics, 2008, 22: 659–667",
+      "journal-title": "International Journal of Computational Fluid Dynamics"
+    },
+    {
+      "key": "223_CR25",
+      "first-page": "4254",
+      "volume": "11",
+      "author": "Y J Wang",
+      "year": "2010",
+      "unstructured": "Wang Y J, Tan Z. Global existence and asymptotic analysis of weak solutions to the equations of ferrohydrodynamics. Nonlinear Analysis: Real World Applications, 2010, 11: 4254–4268",
+      "journal-title": "Nonlinear Analysis: Real World Applications"
+    },
+    {
+      "key": "223_CR26",
+      "first-page": "489",
+      "volume": "16",
+      "author": "Y K Wu",
+      "year": "2023",
+      "unstructured": "Wu Y K, Xie X P. Mixed finite element methods for the ferrofluid model with magnetization paralleled to the magnetic field. Numerical Mathematics: Theory, Methods and Applications, 2023, 16: 489–510",
+      "journal-title": "Numerical Mathematics: Theory, Methods and Applications"
+    },
+    {
+      "key": "223_CR27",
+      "doi-asserted-by": "publisher",
+      "first-page": "107330",
+      "DOI": "10.1016/j.cnsns.2023.107330",
+      "volume": "125",
+      "author": "Y K Wu",
+      "year": "2023",
+      "unstructured": "Wu Y K, Xie X P. Energy-stable mixed finite element methods for a ferrofluid flow model. Communications in Nonlinear Science and Numerical Simulation, 2023, 125: 107330",
+      "journal-title": "Communications in Nonlinear Science and Numerical Simulation"
+    },
+    {
+      "key": "223_CR28",
+      "doi-asserted-by": "publisher",
+      "first-page": "6021",
+      "DOI": "10.1002/mma.5695",
+      "volume": "42",
+      "author": "C G Xie",
+      "year": "2019",
+      "unstructured": "Xie C G. Global strong solutions to the Shliomis system for ferrofluids in a bounded domain. Mathematical Methods in the Applied Sciences, 2019, 42: 6021–6028",
+      "journal-title": "Mathematical Methods in the Applied Sciences"
+    },
+    {
+      "key": "223_CR29",
+      "doi-asserted-by": "publisher",
+      "first-page": "110015",
+      "DOI": "10.1016/j.jcp.2020.110015",
+      "volume": "432",
+      "author": "X Yang",
+      "year": "2021",
+      "unstructured": "Yang X. A novel fully-decoupled, second-order time-accurate, unconditionally energy stable scheme for a flow-coupled volume-conserved phase-field elastic bending energy model. Journal of Computational Physics, 2021, 432: 110015",
+      "journal-title": "Journal of Computational Physics"
+    },
+    {
+      "key": "223_CR30",
+      "doi-asserted-by": "publisher",
+      "first-page": "B479",
+      "DOI": "10.1137/20M1336734",
+      "volume": "43",
+      "author": "X Yang",
+      "year": "2021",
+      "unstructured": "Yang X. On a novel fully decoupled, second-order accurate energy stable numerical scheme for a binary fluid-surfactant phase-field model. SIAM Journal on Scientific Computing, 2021, 43: B479–B507",
+      "journal-title": "SIAM Journal on Scientific Computing"
+    },
+    {
+      "key": "223_CR31",
+      "doi-asserted-by": "publisher",
+      "first-page": "127",
+      "DOI": "10.1016/j.amc.2022.127704",
+      "volume": "441",
+      "author": "W M Yang",
+      "year": "2023",
+      "unstructured": "Yang W M. A finite volume method for ferrohydrodynamic problems coupled with microscopic magnetization dynamics. Applied Mathematics and Computation, 2023, 441: 127–704",
+      "journal-title": "Applied Mathematics and Computation"
+    },
+    {
+      "key": "223_CR32",
+      "doi-asserted-by": "publisher",
+      "first-page": "B167",
+      "DOI": "10.1137/19M1288280",
+      "volume": "43",
+      "author": "G Zhang",
+      "year": "2021",
+      "unstructured": "Zhang G, He X, Yang X. Decoupled, linear, and unconditionally energy stable fully discrete finite element numerical scheme for a two-phase ferrohydrodynamics model. SIAM Journal on Scientific Computing, 2021, 43: B167–B193",
+      "journal-title": "SIAM Journal on Scientific Computing"
+    },
+    {
+      "key": "223_CR33",
+      "doi-asserted-by": "publisher",
+      "first-page": "B253",
+      "DOI": "10.1137/22M1499376",
+      "volume": "45",
+      "author": "G Zhang",
+      "year": "2023",
+      "unstructured": "Zhang G, He X, Yang X. Reformulated weak formulation and efficient fully discrete finite element method for a two-phase ferrohydrodynamics shliomis model. SIAM Journal on Scientific Computing, 2023, 45: B253–B282",
+      "journal-title": "SIAM Journal on Scientific Computing"
+    },
+    {
+      "key": "223_CR34",
+      "doi-asserted-by": "publisher",
+      "first-page": "B77",
+      "DOI": "10.1137/23M1569125",
+      "volume": "46",
+      "author": "G Zhang",
+      "year": "2024",
+      "unstructured": "Zhang G, He X, Yang X. A unified framework of the SAV-ZEC method for a mass-conserved Allen-Cahn type two-phase ferrofluid flow model. SIAM Journal on Scientific Computing, 2024, 46: B77–B106",
+      "journal-title": "SIAM Journal on Scientific Computing"
+    }
+  ],
+  "container-title": [
+    "Acta Mathematica Scientia"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://link.springer.com/content/pdf/10.1007/s10473-026-0223-1.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://link.springer.com/article/10.1007/s10473-026-0223-1",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://link.springer.com/content/pdf/10.1007/s10473-026-0223-1.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        12,
+        22
+      ]
+    ],
+    "date-time": "2025-12-22T11:31:12Z",
+    "timestamp": 1766403072000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://link.springer.com/10.1007/s10473-026-0223-1"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        12,
+        22
+      ]
+    ]
+  },
+  "references-count": 34,
+  "journal-issue": {
+    "issue": "2",
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "223"
+  ],
+  "URL": "https://doi.org/10.1007/s10473-026-0223-1",
+  "relation": {},
+  "ISSN": [
+    "0252-9602",
+    "1572-9087"
+  ],
+  "issn-type": [
+    {
+      "value": "0252-9602",
+      "type": "print"
+    },
+    {
+      "value": "1572-9087",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        12,
+        22
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "29 March 2024",
+      "order": 1,
+      "name": "received",
+      "label": "Received",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "18 October 2024",
+      "order": 2,
+      "name": "revised",
+      "label": "Revised",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "22 December 2025",
+      "order": 3,
+      "name": "first_online",
+      "label": "First Online",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "Conflict of Interest\n                      The authors declare no conflict of interest.",
+      "order": 1,
+      "name": "Ethics",
+      "group": {
+        "name": "EthicsHeading",
+        "label": "Ethics"
+      }
+    }
+  ]
+}

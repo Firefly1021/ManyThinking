@@ -1,0 +1,109 @@
+{
+  "equilibrium_coefficient_identity": {
+    "cases": 1000,
+    "maximum_identity_residual": 7.105427357601002e-15,
+    "maximum_lower_bound_excess": -0.0006739273212666985
+  },
+  "negative_kappa_full_model": [
+    {
+      "dt": 0.01,
+      "minimum_kappa": -2.757011732053077,
+      "gamma": 2.757011732053077,
+      "step_growth_parameter": 0.036070117320530774,
+      "minimum_guaranteed_magnetic_coercivity": 0.9862149413397346,
+      "old_energy": 0.020000000000000167,
+      "new_energy": 0.011839255170855541,
+      "energy_bound": 0.10085941321391666,
+      "energy_balance_residual": 1.0234868508263162e-16,
+      "magnetic_constraint_residual": 1.8017950955072438e-15
+    },
+    {
+      "dt": 0.05,
+      "minimum_kappa": -2.757011732053077,
+      "gamma": 2.757011732053077,
+      "step_growth_parameter": 0.18035058660265388,
+      "minimum_guaranteed_magnetic_coercivity": 0.9310747066986731,
+      "old_energy": 0.020000000000000167,
+      "new_energy": 0.00097973882521943,
+      "energy_bound": 0.4954642864304503,
+      "energy_balance_residual": 3.469446951953614e-18,
+      "magnetic_constraint_residual": 3.4290006085829723e-16
+    },
+    {
+      "dt": 0.1,
+      "minimum_kappa": -2.757011732053077,
+      "gamma": 2.757011732053077,
+      "step_growth_parameter": 0.36070117320530776,
+      "minimum_guaranteed_magnetic_coercivity": 0.8621494133973462,
+      "old_energy": 0.020000000000000167,
+      "new_energy": 0.05365697951382747,
+      "energy_bound": 1.2391920495710878,
+      "energy_balance_residual": 3.469446951953614e-17,
+      "magnetic_constraint_residual": 9.417874482180318e-16
+    }
+  ],
+  "conservative_coefficient_checks": [
+    {
+      "dt": 0.01,
+      "original_stabilizer": 0.0004934388859589936,
+      "conservative_stabilizer": 0.0005303503303849742,
+      "energy_balance_residual": 2.835697757806142e-17,
+      "mass_residual": 1.882742483509496e-18,
+      "magnetic_constraint_residual": 1.6905370781036633e-16
+    },
+    {
+      "dt": 0.2,
+      "original_stabilizer": 0.010532306221082257,
+      "conservative_stabilizer": 0.011283814565481795,
+      "energy_balance_residual": 1.1944768459493375e-17,
+      "mass_residual": 4.296151108473811e-18,
+      "magnetic_constraint_residual": 9.930547666714708e-17
+    },
+    {
+      "dt": 1.0,
+      "original_stabilizer": 0.0707748972251004,
+      "conservative_stabilizer": 0.098071765639936,
+      "energy_balance_residual": 1.0753295023630156e-17,
+      "mass_residual": 6.640738306473715e-18,
+      "magnetic_constraint_residual": 1.4782233846859547e-16
+    },
+    {
+      "dt": 3.0,
+      "original_stabilizer": 0.41128508646850714,
+      "conservative_stabilizer": 0.847194494622079,
+      "energy_balance_residual": 3.7269449679189215e-18,
+      "mass_residual": 1.7889335846010823e-18,
+      "magnetic_constraint_residual": 6.525665528227181e-17
+    }
+  ],
+  "mixed_operator_checks": [
+    {
+      "cells": 16,
+      "magnetic_unknowns": 15,
+      "velocity_response_unknowns": 24,
+      "pressure_response_unknowns": 15,
+      "magnetic_schur_vs_mixed_difference": 1.303017859656216e-14,
+      "constrained_velocity_divergence": 2.025276308774576e-16,
+      "phase_pair_vs_mixed_difference": 7.108647259058069e-16,
+      "projected_vs_unprojected_solution_difference": 0.08974540976497183,
+      "explicit_scalar_schur_nnz": 201,
+      "mixed_magnetic_nnz": 389,
+      "mixed_magnetic_dimension": 54,
+      "note": "Local incidence-pattern algebra only; not a full ferrofluid FE implementation or timing comparison."
+    },
+    {
+      "cells": 64,
+      "magnetic_unknowns": 63,
+      "velocity_response_unknowns": 112,
+      "pressure_response_unknowns": 63,
+      "magnetic_schur_vs_mixed_difference": 1.3251208286243487e-13,
+      "constrained_velocity_divergence": 4.7763801639297395e-15,
+      "phase_pair_vs_mixed_difference": 2.252256615207847e-15,
+      "projected_vs_unprojected_solution_difference": 1.172791345718512,
+      "explicit_scalar_schur_nnz": 3849,
+      "mixed_magnetic_nnz": 1917,
+      "mixed_magnetic_dimension": 238,
+      "note": "Local incidence-pattern algebra only; not a full ferrofluid FE implementation or timing comparison."
+    }
+  ]
+}

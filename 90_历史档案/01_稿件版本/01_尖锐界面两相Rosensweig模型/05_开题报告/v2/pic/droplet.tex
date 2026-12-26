@@ -1,0 +1,15 @@
+% !TEX root = ../研究生开题报告.tex
+% 封闭界面的几何示意，椭圆仅表示两种液体的分界。
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,line width=.65pt,
+    phase/.style={fill=njupt!11},
+    interface/.style={draw=njupt,line width=.95pt}]
+  \draw[black!75] (0,0) rectangle (5.6,3.22);
+  \draw[phase,interface] (2.8,1.5) ellipse [x radius=1.5,y radius=.9];
+  \node at (2.8,1.5) {磁性液滴};
+  \node[anchor=west] at (.10,2.78) {非磁性液体};
+  \node[text=njupt] (Ga) at (4.83,.46) {界面};
+  \draw[thin,njupt] (Ga) -- (4.0,.96);
+\end{tikzpicture}%
+}

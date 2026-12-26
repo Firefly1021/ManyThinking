@@ -1,0 +1,437 @@
+% !TEX program = xelatex
+% 在本目录下用 XeLaTeX 编译两遍。投影稿含封面共 14 页。
+% 每页的 \note 为讲述提示和文献出处，放映时隐藏。
+\documentclass{beamer}
+\usepackage[UTF8]{ctex}
+\usefonttheme{professionalfonts}
+\usepackage{graphicx,amsmath,amssymb,tikz}
+\usepackage{NJUPT}
+\AtBeginSection[]{}
+\AtBeginSubsection[]{}
+\setbeamertemplate{navigation symbols}{}
+\setbeameroption{hide notes}
+\setbeamertemplate{author}[default][sep=6pt]
+\setbeamertemplate{institute}[default][sep=6pt]
+\setbeamertemplate{date}[default][sep=6pt]
+
+\newcommand{\reporter}{孙贺龙}
+\newcommand{\reportdate}{2026 年 12 月}
+\newcommand{\projecttitle}{尖锐界面两相 Rosensweig 模型及其数值方法研究}
+\title[\projecttitle]{尖锐界面两相 Rosensweig 模型\\及其数值方法研究}
+\subtitle{研究生学位论文开题报告}
+\author{\reporter}
+\institute{湘潭大学}
+\date{\reportdate}
+\titlegraphic{\includegraphics[width=.2\linewidth]{pic/XTU.png}}
+\hypersetup{unicode=true,pdftitle={\projecttitle},
+  pdfsubject={研究生学位论文开题报告（14 页版）},pdfauthor={\reporter}}
+% 依次采用王冀鲁会议报告第 1、2、4、5、7--14 页的编排。
+% 第 13 页展示局部 ALE 方法，第 14 页列出有限元方法与数值模拟的研究计划。
+\definecolor{keyblue}{RGB}{5,18,210}
+\definecolor{keyred}{RGB}{207,0,36}
+\newcommand{\blue}[1]{\textcolor{keyblue}{#1}}
+\newcommand{\redterm}[1]{\textcolor{keyred}{#1}}
+\newcommand{\citedwork}[2]{\href{https://doi.org/#1}{\blue{#2}}}
+\newcommand{\nochetto}{\href{https://arxiv.org/abs/1601.06824}{\blue{R. H. Nochetto, A. J. Salgado, I. Tomas（2016）}}}
+\newcommand{\zhangA}{\citedwork{10.1137/19M1288280}{G.-D. Zhang, X. He, X. Yang（2021）}}
+\newcommand{\zhangB}{\citedwork{10.1137/22M1499376}{G.-D. Zhang, X. He, X. Yang（2023）}}
+\newcommand{\chen}{\citedwork{10.1016/j.jcp.2025.114209}{X. Chen, R. Li, J. Li, X. He（2025）}}
+\newcommand{\keram}{\citedwork{10.1016/j.camwa.2025.10.005}{A. Keram, P. Huang, Y. He（2025）}}
+\newcommand{\dong}{\blue{X. Dong, H. Huang, X. Yang（论文稿）}}
+\newcommand{\zhangref}{\href{https://doi.org/10.1137/22M1499376}%
+  {G.-D. Zhang, X. He, X. Yang. Reformulated Weak Formulation and Efficient Fully Discrete Finite Element Method for a Two-Phase Ferrohydrodynamics Shliomis Model. SIAM J. Sci. Comput. 45 (2023), B253--B282.}}
+\newcommand{\wangref}{\href{https://doi.org/10.1016/j.jcp.2025.114542}%
+  {J. Wang, Z. Xia, L. Xu, Z. Yang. Sharp interface modeling and simulations of two-phase ferrofluid flows. J. Comput. Phys. 547 (2026), 114542.}}
+
+\newcommand{\phasepaper}{X. Dong, H. Huang, X. Yang. On the Two-Phase Ferrohydrodynamics Flows: Modeling and a Structure-Preserving Scheme. 论文稿，第 2.2 节，式 (2.13)--(2.19)。}
+\newcommand{\chenref}{\href{https://doi.org/10.1016/j.jcp.2025.114209}%
+  {X. Chen, R. Li, J. Li, X. He. A decoupled, linear, unconditionally stable, and fully discrete finite element scheme for two-phase ferrofluid flows with different densities and viscosities. J. Comput. Phys. 539 (2025), 114209.}}
+\newcommand{\keramref}{\href{https://doi.org/10.1016/j.camwa.2025.10.005}%
+  {A. Keram, P. Huang, Y. He. Comput. Math. Appl. 199 (2025), 343--377.}}
+\newcommand{\talkref}{王冀鲁. \emph{Sharp interface modeling and simulations of two-phase ferrofluid flows}. 2025（厦门）微分方程数值计算及其应用研讨会，2025 年 5 月。}
+
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bmagn}{\mathbf{m}}
+\newcommand{\bh}{\mathbf{h}}
+\newcommand{\bnu}{\boldsymbol{\nu}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\om}{\boldsymbol\omega}
+\newcommand{\bta}{\boldsymbol\tau}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bI}{\mathbf I}
+\newcommand{\bF}{\mathbf F}
+\newcommand{\dif}{\partial_t}
+\newcommand{\altitem}{\setbeamertemplate{itemize item}{\blue{\small$\blacktriangleright$}}}
+\setbeamertemplate{itemize item}{\blue{\small$\bullet$}}
+\newcommand{\eqspacing}{%
+  \setlength{\jot}{1.8pt}%
+  \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}%
+  \setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\chapterline}[1]{%
+  \vspace*{.245\textheight}\par
+  \centering
+  {\color{keyblue}\rule{\linewidth}{1.05pt}}\par
+  \nointerlineskip\vspace{4.5pt}
+  {\large\heiti\color{red}#1\par}
+  \nointerlineskip\vspace{4.3pt}
+  {\color{keyblue}\rule{\linewidth}{1.05pt}}\par}
+
+% 相场模型取 Dong, Huang, Yang 式 (2.13)--(2.19)，F 的定义见式 (2.7)。
+% 两页调用同一组方程，第二次隐藏编号。相变量为 \phi，磁势为 \varphi。
+\newif\ifwithtags
+\newcommand{\phasetag}[1]{\ifwithtags\tag{#1}\fi}
+\newcommand{\diffusemodel}{%
+  \begingroup
+  \thinmuskip=2.5mu \medmuskip=3mu \thickmuskip=4mu
+  \begin{gather*}
+    \phi_t+\nabla\cdot(\phi\bu)=M\Delta\theta,\qquad
+       \theta=-\varepsilon\Delta\phi+f(\phi),\phasetag{1}\\
+    \begin{aligned}
+    \bu_t+(\bu\cdot\nabla)\bu-\nabla\cdot(2\nu_\phi D(\bu))+\nabla p
+       +\tfrac{\lambda}{\varepsilon}\phi\nabla\theta
+       &\\[-1pt]
+       =\nabla\times\big(2\nu_{r\phi}(\bw-\om)\big)+\mu(\bmagn\cdot\nabla)\bh,
+       \qquad\nabla\cdot\bu&=0,
+    \end{aligned}\phasetag{2}\\
+    \bw_t+(\bu\cdot\nabla)\bw-\nabla\cdot(2\eta_{s\phi}D(\bw))
+       -\nabla(\eta_\phi\nabla\cdot\bw)
+       =\mu\bmagn\times\bh-4\nu_{r\phi}(\bw-\om),\phasetag{3}\\
+    \bmagn_t+(\bu\cdot\nabla)\bmagn
+       +\tfrac1{\varsigma}(\bmagn-\chi_\phi\bh)=\bw\times\bmagn,\phasetag{4}\\
+    \bh=\nabla\varphi,\qquad
+       -\Delta\dif\varphi-\tfrac{1+\chi_\phi}{\varsigma}\Delta\varphi
+       =\nabla\cdot\bF,\phasetag{5}\\
+    \bF=\bw\times\bmagn-(\bu\cdot\nabla)\bmagn
+       -(\nabla\cdot\bu)\bmagn-\tfrac1{\varsigma}\bh_a-\dif\bh_a .
+  \end{gather*}\endgroup%
+}
+
+% 课题主稿第 1 节。下标 1、2 对应磁相、非磁相。
+% 第 8 页与第 11 页共用同一组体方程。两相均满足动量、不可压和磁静力方程。
+\newcommand{\bulkmodel}{%
+  \blue{在区域 $\Omega_i(t)\times(0,T]$ 中，$i=1,2$}
+  \[
+    \begin{aligned}
+      \rho D_t\bu-\nabla\cdot(2\nu D(\bu)-p\bI)
+        &=\nabla\times\big(2\nu_r(\bw-\om)\big)+\mu(\bmagn\cdot\nabla)\bh,\\
+      \zeta D_t\bw-\nabla\cdot(2\eta_sD(\bw))-\eta\nabla(\nabla\cdot\bw)
+        &=\mu\bmagn\times\bh-4\nu_r(\bw-\om),\\
+      D_t\bmagn+\tfrac1{\varsigma}(\bmagn-\chi\bh)&=\bw\times\bmagn,\\
+      \nabla\cdot\bu&=0,\\
+      \bh&=\nabla\varphi,\\
+      -\Delta\varphi&=\nabla\cdot(\bmagn-\bh_a).
+    \end{aligned}
+  \]
+  角动量和磁化方程仅在 $\Omega_1(t)$ 中求解。在 $\Omega_2(t)$ 中取 $\bw=\bmagn=\mathbf 0$，$\nu_r=0$。\par}
+% 保持主稿原有的应力跳跃和磁相一侧的零偶力条件。
+\newcommand{\continuity}{%
+  \lbrack\bu\rbrack=\mathbf 0,\qquad [\varphi]=0,\qquad [(\bh+\bmagn)\cdot\bnu]=0}
+\newcommand{\stressjump}{%
+  \begin{aligned}
+    &\big[2\nu D(\bu)\bnu-p\bnu+2\bnu\times\big(\nu_r(\bw-\om)\big)\\[-1pt]
+    &\qquad+\mu\big((\bh+\bmagn)\cdot\bnu\big)\bh-\tfrac{\mu}{2}|\bh|^2\bnu\big]=\gamma\kappa\bnu,
+  \end{aligned}}
+\newcommand{\couplejump}{%
+   \big(2\eta_s D(\bw_1)+\eta(\nabla\cdot\bw_1)\bI\big)\bnu=\mathbf 0}
+
+\input{pic/ale-mesh.tex}
+\begin{document}
+\kaishu
+% Wang 第 1 页
+\begin{frame}
+  \titlepage
+  \note{各位老师好。我的开题题目是《尖锐界面两相 Rosensweig 模型及其数值方法研究》。}
+\end{frame}
+
+% Wang 第 2 页
+\section{铁磁流体简介}
+\begin{frame}[t]
+  \chapterline{铁磁流体简介}
+  \note{先介绍两相 Rosensweig 扩散界面模型。}
+\end{frame}
+
+% Wang 第 4 页。模型名称、方程、未知量与物理参数。
+\begin{frame}{两相 Rosensweig 扩散界面模型}
+  \footnotesize\eqspacing
+  \blue{Cahn--Hilliard--Rosensweig 模型（Dong 等）}\par
+  \setlength{\jot}{1.4pt}\renewcommand{\arraystretch}{.92}
+  \withtagstrue\diffusemodel
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.417\textwidth}
+      \centering
+      \begin{tabular}{@{}l@{\enspace}l@{}}
+        \multicolumn{2}{c}{\heiti 未知量}\\ \hline
+        $\phi,\ \theta$ & 相变量、化学势\\
+        $\bu,\ p$ & 速度、压力\\
+        $\bw$ & 角速度\\
+        $\bmagn$ & 磁化强度\\
+        $\bh,\ \varphi$ & 磁场、磁势\\ \hline
+      \end{tabular}
+    \end{column}
+    \begin{column}{.583\textwidth}
+      \centering
+      \begin{tabular}{@{}l@{\enspace}l@{}}
+        \multicolumn{2}{c}{\heiti 物理参数与源项}\\ \hline
+        $M,\ \varepsilon,\ \lambda$ & 迁移率、厚度参数、混合能系数\\
+        $\nu_\phi,\ \nu_{r\phi}$ & 黏度、转动黏度\\
+        $\eta_{s\phi},\ \eta_\phi$ & 角动量方程的黏性系数\\
+        $\mu,\ \chi_\phi,\ \varsigma$ & 磁导率、磁化率、弛豫时间\\
+        $\bh_a$ & 外加磁场\\ \hline
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \note{相场变量为 $\phi$，磁势为 $\varphi$。磁相中 $\phi\approx 1$，非磁相中 $\phi\approx-1$。
+    $D(\bu)=(\nabla\bu+\nabla\bu^\top)/2$，$\om=\frac12\nabla\times\bu$，
+    $f(\phi)=F'(\phi)$，$F(\phi)=(\phi^2-1)^2/(4\varepsilon)$。
+    \par\medskip \phasepaper\ 向量 $\bF$ 的定义见该稿式 (2.7) 下方。}
+\end{frame}
+
+% Wang 第 5 页。方程不再编号，下面按存在性、数值方法两组列文献。
+\begin{frame}{已有工作}
+  \footnotesize\eqspacing
+  \withtagsfalse\diffusemodel
+  \par\smallskip
+  \underline{两相扩散界面模型的适定性}\par
+  \begin{itemize}
+    \item \nochetto\quad 简化模型解的存在性
+  \end{itemize}
+  \par\medskip
+  \underline{数值方法}\par
+  \begin{itemize}
+    \setlength{\itemsep}{.28em}
+    \item \dong\quad 两相 Rosensweig 相场模型
+    \item \citedwork{10.1016/j.jcp.2025.114542}{J. Wang, Z. Xia, L. Xu, Z. Yang（2026）}\quad 两相 Shliomis 尖锐界面模型
+  \end{itemize}
+  \note{上半页仍是两相 Rosensweig 相场模型。Nochetto 等的存在性结论针对其简化的两相模型。
+    \par\medskip R. H. Nochetto, A. J. Salgado, I. Tomas. \href{https://arxiv.org/abs/1601.06824}{A diffuse interface model for two-phase ferrofluid flows}. Comput. Methods Appl. Mech. Engrg. 309 (2016), 497--531.
+    \par \phasepaper \par \wangref}
+\end{frame}
+
+% Wang 第 7 页。两个定义、扩散界面数值文献、平滑界面跳跃的局限。
+\begin{frame}{两相铁磁流体流动}
+  \small\altitem
+  两相流常用的两种界面描述方法\par\smallskip
+  \begin{itemize}
+    \setlength{\itemsep}{.4em}
+    \item \redterm{扩散界面模型}将界面视为具有一定厚度的过渡层，密度、黏度等物性在过渡层内光滑变化。
+    \item \redterm{尖锐界面模型}用零厚度界面分隔两相，允许物性在界面处跳跃。
+  \end{itemize}
+  \par\medskip
+  \underline{扩散界面模型的数值方法}\par\smallskip
+  \begin{itemize}
+    \setlength{\itemsep}{.22em}
+    \item \nochetto
+    \item \zhangA
+    \item \zhangB
+    \item \chen
+    \item \keram
+  \end{itemize}
+  \par\medskip
+  扩散界面模型对界面处的物性跳跃作光滑处理，可能影响计算精度。
+  \note{相场模型用有限厚度的过渡层描述界面，界面两侧的物性差异通过相变量连续过渡。下面把界面作为两相的公共边界，直接给出两侧物理量满足的跳跃条件。
+    \par\medskip \nochetto\par G.-D. Zhang, X. He, X. Yang, SIAM J. Sci. Comput. (2021), \href{https://doi.org/10.1137/19M1288280}{10.1137/19M1288280}.
+    \par \zhangref\par \chenref\par \keramref}
+\end{frame}
+
+% Wang 第 8 页
+\section{尖锐界面模型}
+\begin{frame}[t]
+  \chapterline{尖锐界面模型}
+  \note{下面介绍两相 Rosensweig 尖锐界面模型。}
+\end{frame}
+
+% Wang 第 9 页。只引入区域、两相、界面、法向量。
+\begin{frame}{记号}
+  \small\eqspacing
+  设\blue{有界区域 $\Omega$} 中充满两种互不相溶的不可压缩流体，
+  \blue{开子区域 $\Omega_1(t)$ 和 $\Omega_2(t)$} 分别为磁相和非磁相，
+  两相之间的\redterm{尖锐界面}记为\redterm{$\Gamma(t)$}。
+  \[
+    \Gamma(t)=\overline{\Omega_1(t)}\cap\overline{\Omega_2(t)}\cap\Omega,
+    \qquad \Omega=\Omega_1(t)\cup\Omega_2(t)\cup\Gamma(t).
+  \]
+  \par\bigskip
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.39\textwidth}
+      \centering
+      \renewcommand{\arraystretch}{1.28}
+      \begin{tabular}{@{}l@{\quad}l@{}}
+        \multicolumn{2}{c}{\heiti 记号}\\[3pt] \hline
+        $\partial\Omega$ & 外边界\\
+        $\Gamma(t)$ & 两相界面\\
+        $\bn$ & 外边界单位外法向\\
+        $\bnu$ & 界面单位法向\\ \hline
+      \end{tabular}
+    \end{column}
+    \begin{column}{.575\textwidth}
+      \centering
+      \includegraphics[trim=12bp 182bp 13bp 217bp,clip,width=\linewidth]{pic/domain-evolution.jpg}\par\smallskip
+      {\footnotesize 二维区域的演化\par}
+      {\scriptsize\color{black!65}图引自王冀鲁（2025），第 9 页。\par}
+    \end{column}
+  \end{columns}
+  \note{左图给出初始区域，右图给出时刻 $t$ 的区域。图中 $\Omega_1,\Omega_2$ 分别对应主稿的 $\Omega_f,\Omega_n$。$\bnu$ 从磁相指向非磁相。\par\medskip \talkref\ 第 9 页。}
+\end{frame}
+
+% Wang 第 10 页。一个区域标题、体方程、符号说明和两张表。
+\begin{frame}{两相 Rosensweig 尖锐界面模型}
+  \footnotesize\eqspacing
+  \thinmuskip=2.5mu \medmuskip=3mu \thickmuskip=4mu
+  \setlength{\jot}{1.1pt}
+  \bulkmodel
+  \par\smallskip
+  其中 $D_t=\dif+\bu\cdot\nabla$，$D(\bu)=\tfrac12(\nabla\bu+(\nabla\bu)^\top)$，
+  $\om=\tfrac12\nabla\times\bu$，$\bI$ 为单位矩阵。给定的外磁场 $\bh_a$ 满足
+  $\nabla\times\bh_a=\mathbf 0$，$\nabla\cdot\bh_a=0$。
+  \par\medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.42\textwidth}
+      \renewcommand{\arraystretch}{.945}
+      \centering
+      \begin{tabular}{@{}l@{\quad}l@{}}
+        \multicolumn{2}{c}{\heiti 未知量}\\ \hline
+        $\bu$ & 速度\\
+        $p$ & 压力\\
+        $\bw$ & 角速度\\
+        $\bmagn$ & 磁化强度\\
+        $\bh,\ \varphi$ & 磁场、磁势\\ \hline
+      \end{tabular}
+    \end{column}
+    \begin{column}{.54\textwidth}
+      \renewcommand{\arraystretch}{.945}
+      \centering
+      \begin{tabular}{@{}l@{\quad}l@{}}
+        \multicolumn{2}{c}{\heiti 物理参数}\\ \hline
+        $\rho,\ \nu$ & 密度、黏度\\
+        $\zeta,\ \nu_r$ & 转动惯量系数、转动黏度\\
+        $\eta_s,\ \eta$ & 角动量方程的黏性系数\\
+        $\mu,\ \chi$ & 磁导率、磁化率\\
+        $\varsigma$ & 磁化弛豫时间\\ \hline
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \note{动量方程、不可压缩条件和磁势方程在两相中逐相成立。角动量方程与磁化方程仅在磁相求解。非磁相取 $\zeta=\nu_r=\chi=0$，并将 $\bw$ 和 $\bmagn$ 零延拓。二维情形下 $\bw$ 只取第三分量。}
+\end{frame}
+
+% Wang 第 11 页。初边值条件、法向与切向、界面传输条件、跳跃记号。
+\begin{frame}{界面条件}
+  \footnotesize\eqspacing
+  \blue{初始条件与自由滑移边界条件}
+  \begin{gather*}
+    \bu|_{t=0}=\bu_0\quad\text{在 }\Omega,\qquad
+       (\bw,\bmagn)|_{t=0}=(\bw_0,\bmagn_0)\quad\text{在 }\Omega_1(0),\tag{6}\\
+    \begin{aligned}
+      &\bu\cdot\bn=0\quad\text{在 }\partial\Omega,\qquad
+        \bw_1=\mathbf 0\quad\text{在 }\partial\Omega_1(t)\cap\partial\Omega,\\
+      &\big((2\nu D(\bu)-p\bI)\bn+2\bn\times(\nu_r(\bw-\om))\big)
+           \cdot\bta=0\quad\text{在 }\partial\Omega,
+    \end{aligned}\tag{7}\\
+    \frac{\partial\varphi}{\partial\bn}=(\bh_a-\bmagn)\cdot\bn
+       \qquad\text{在 }\partial\Omega\times(0,T].\tag{8}
+  \end{gather*}
+  其中 $\nabla\cdot\bu_0=0$，$\bn$ 和 $\bta$ 分别为外边界上的单位外法向量和任意切向量。
+  \par\medskip
+  \blue{在界面 $\Gamma(t)\times(0,T]$ 上}\par
+  速度、磁场及界面应力满足
+  \begin{gather*}
+    \continuity,\tag{9}\\
+    \begin{gathered}
+      \stressjump\\
+      \couplejump .
+    \end{gathered}\tag{10}
+  \end{gather*}
+  其中 \redterm{$[v]=v_1-v_2$ 表示 $v$ 在界面上的跳跃}，$\bnu$ 从 $\Omega_1(t)$ 指向 $\Omega_2(t)$，
+  $\kappa$ 为平均曲率，$\gamma>0$ 为表面张力系数。
+  \note{下标 $1,2$ 分别表示从磁相、非磁相取迹。假设界面无自由面电流和表面偶力。速度、磁势和磁通量的法向分量在界面上连续。界面总应力包含转动黏度项和磁应力。最后一式是角动量方程在磁相一侧的界面条件。}
+\end{frame}
+
+% Wang 第 12 页。图、参数化、切向运动、曲率方程与法向速度。
+\begin{frame}{界面条件}
+  \small\eqspacing
+  {\centering\includegraphics[height=2.37cm]{pic/interface-motion.png}\par}
+  \par\medskip
+  设 $\blue{\Psi(\cdot,t)\colon\Omega\to\Omega}$ 将 $\Omega_i(0)$ 映到 $\Omega_i(t)$，$i=1,2$。
+  它在 $\Gamma(0)$ 上的限制 $\blue{\bX(\cdot,t)\colon\Gamma(0)\to\Gamma(t)}$ 给出\blue{界面的参数化}。在 $\Gamma(t)\times(0,T]$ 上，
+  \par\medskip
+  \begin{itemize}
+    \item 由于\redterm{界面的切向运动不改变区域的几何形状}，在无质量传输时，
+    界面的运动由\redterm{流体速度的法向分量}决定。
+  \end{itemize}
+  \begin{align*}
+    \Delta_s\bX&=\kappa\bnu,\tag{11}\\
+    \redterm{\dif\bX\cdot\bnu}&\redterm{{}=\bu\cdot\bnu}.\tag{12}
+  \end{align*}
+  其中 $\Delta_s$ 为曲面 Laplace 算子，$\blue{\kappa}$ 为界面 $\Gamma(t)$ 的\blue{平均曲率}。
+  \par\smallskip
+  {\scriptsize\color{black!65}图引自王冀鲁（2025），第 12 页。\par}
+  \note{主稿用 $\bX$ 表示界面参数化，完整的区域映射另记为 $\Psi$。在界面上将 $(\dif\bX)\circ\bX^{-1}$ 简记为 $\dif\bX$。\par\medskip \talkref\ 第 12 页。}
+\end{frame}
+
+% Wang 第 13 页。原样复用体方程，后接界面条件与运动规律。
+\begin{frame}{两相 Rosensweig 尖锐界面模型}
+  \footnotesize\eqspacing
+  \thinmuskip=2.5mu \medmuskip=3mu \thickmuskip=4mu
+  \setlength{\jot}{1.1pt}
+  \bulkmodel
+  \par\medskip
+  \blue{在界面 $\Gamma(t)\times(0,T]$ 上}
+  \[
+    \begin{gathered}
+      \continuity,\\
+      \stressjump\\
+      \couplejump,\\
+      \dif\bX\cdot\bnu=\bu\cdot\bnu,\\
+      \Delta_s\bX=\kappa\bnu .
+    \end{gathered}
+  \]
+  \note{上半页给出各相的方程，下半页给出界面的传输条件、运动方程和曲率方程。表面张力通过应力跳跃中的 $\gamma\kappa\bnu$ 表示。}
+\end{frame}
+
+% Wang 第 14 页
+\section{数值方法}
+\begin{frame}[t]
+  \chapterline{数值方法}
+  \note{下面介绍数值方法方面的研究计划，重点是局部 ALE 方法。}
+\end{frame}
+
+\begin{frame}{局部 ALE 方法}
+  \centering
+  界面附近的网格随界面运动，远离界面的网格保持不动。
+  \par\vspace{1.05em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.475\textwidth}
+      \centering\fittedmesh{0}\par\smallskip
+      \small 初始界面（$t=0$）
+    \end{column}
+    \begin{column}{.475\textwidth}
+      \centering\fittedmesh{1}\par\smallskip
+      \small 失稳后的界面（$t=1.2$）
+    \end{column}
+  \end{columns}
+  \par\vspace{1.25em}
+  {\scriptsize\color{black!65}网格运动示意图。界面轮廓据 \href{https://doi.org/10.1016/j.jcp.2025.114542}{Wang 等（2026）图 9(a)、(f)} 绘制。\par}
+  \note{我们拟研究局部任意拉格朗日--欧拉（ALE）方法。两幅图的界面轮廓取自 Wang 等的 Rosensweig 不稳定性算例，网格用于说明局部 ALE 的想法。左图的界面是水平直线，右图的界面已经形成尖峰。对照上下边界附近的网格可以看到，远处的网格保持不动，只有界面附近的网格随之变形。我们希望在保持网格质量的同时减少网格更新的计算量。
+    \par\medskip\wangref\ 图 9(a)、(f)。}
+\end{frame}
+
+\begin{frame}{研究计划}
+  \altitem
+  {\large\heiti\blue{有限元方法}\par}
+  \medskip
+  \begin{itemize}
+    \setlength{\itemsep}{.55em}
+    \item 拟结合局部 ALE 方法，构造贴体有限元格式。
+    \item 研究离散问题的可解性与能量稳定性。
+  \end{itemize}
+  \par\vspace{1.45em}
+  {\large\heiti\blue{数值模拟}\par}
+  \medskip
+  \begin{itemize}
+    \setlength{\itemsep}{.55em}
+    \item 无外磁场时，模拟表面张力驱动的界面松弛过程。
+    \item 比较均匀和非均匀外磁场下界面尖峰的形成与演化。
+  \end{itemize}
+  \note{在局部 ALE 方法的基础上，我们拟研究两相 Rosensweig 尖锐界面模型的贴体有限元方法，重点关注离散问题的可解性和能量稳定性。数值模拟方面，先考察无外磁场时界面在表面张力作用下如何逐渐恢复平衡，随后模拟 Rosensweig 不稳定性，比较均匀和非均匀外磁场下尖峰的形成位置和演化过程。谢谢各位老师。}
+\end{frame}
+\end{document}

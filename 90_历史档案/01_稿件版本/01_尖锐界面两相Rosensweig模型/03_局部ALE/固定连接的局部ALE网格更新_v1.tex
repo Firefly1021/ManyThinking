@@ -1,0 +1,279 @@
+% !TeX encoding = UTF-8
+% 可用 \input 纳入中文主稿。需要 amsmath、amssymb。标签统一以 fcALE: 开头。
+\section{固定连接的局部 ALE 网格更新与历史相容传递}
+\label{fcALE:section}
+
+设 $d=2$ 或 $3$，$\Omega$ 为具有固定多面体外壁的计算域。$\Gamma_h^n$
+是时刻 $t_n$ 的拟合界面，将网格分为铁磁相 $\Omega_{+,h}^n$ 与非磁相
+$\Omega_{-,h}^n$。给定界面运动方程确定的本步界面顶点位置，本节构造
+$\mathcal T_h^{n+1}$ 及体域历史量所需的逐相映射。各层沿用同一组顶点编号、
+单元连接和单元相标签。界面顶点的位置是网格更新的输入；若界面与物理场耦合
+求解，以下构造对给定的界面构形使用，能量估计取最终接受的构形。
+
+\subsection{控制图、位移约束与节点更新}
+\label{fcALE:graph}
+
+取拟合界面的形状正则参考控制网格 $\mathcal T_H$，以其顶点、边组成图
+$G=(V,E)$，参考顶点坐标为 $\xi_i$。所有独立运动的物理界面顶点均为控制点。
+细网格取控制网格的相容单纯形细分；两者相同时取 $H=h$。
+预存细节点在父单元内的重心坐标 $P_{ji}$。记控制点、细节点的坐标矩阵
+分别为 $Y$ 和 $X$，则
+\begin{equation}\label{fcALE:P}
+            X^{n+1}=P Y^{n+1},\qquad
+            P_{ji}\ge0,\quad \sum_iP_{ji}=1 .
+\end{equation}
+每行至多有 $d+1$ 个非零元，界面独立控制点处为单位行。$P$ 用于几何坐标，
+物理场的历史传递见式 \eqref{fcALE:transfer}。
+
+以下暂略时间上标。在同一参考坐标系中写控制点位置为
+$y_i=o+R(\xi_i+u_i)$，其中 $R\in SO(d)$、$o\in\mathbb R^d$ 给定；
+固定参考系时取 $R=I$、$o=0$。$u_i$ 是几何偏移，流体速度另记为
+$\boldsymbol u_h$。$\mathcal A$ 为位置已给定的节点集合，
+包括物理界面节点以及本次延拓中位置已定的外壁或接缝节点。
+给定量为 $g_a=R^T(y_a-o)-\xi_a$，$a\in\mathcal A$。外壁数据取满足
+外壁几何约束的节点位置。$g_a$ 衡量当前构形相对规则模板的偏移。
+
+给每条边 $ij$ 赋正权 $b_{ij}$，约束 $\|u_i-u_j\|_\infty\le b_{ij}$。
+以 $D_G(i,j)$ 表示沿图路径累加边权所得的最短距离。本步输入须满足
+\begin{equation}\label{fcALE:compat}
+       \|g_a-g_b\|_\infty\le D_G(a,b),\qquad a,b\in\mathcal A .
+\end{equation}
+对每个坐标分量 $\ell$，令
+\begin{equation}\label{fcALE:extension}
+\begin{aligned}
+  L_i^\ell&=\max_{a\in\mathcal A}\{g_a^\ell-D_G(a,i)\},&
+  U_i^\ell&=\min_{a\in\mathcal A}\{g_a^\ell+D_G(a,i)\},\\
+  u_i^\ell&=\max\{L_i^\ell,\min\{0,U_i^\ell\}\},&
+  y_i&=o+R(\xi_i+u_i).
+\end{aligned}
+\end{equation}
+即在每个允许区间内取离零最近的值。由 \eqref{fcALE:compat} 和三角不等式，
+$L_i^\ell\le U_i^\ell$，且在给定点 $a$ 两端均等于 $g_a^\ell$。
+上下包络均为关于 $D_G$ 的 $1$-Lipschitz 函数，式 \eqref{fcALE:extension}
+中的最大、最小运算保留此性质。因此全部控制边同时满足约束。反之，沿路径
+累加任何可行位移的边约束即得 \eqref{fcALE:compat}。这给出了逐坐标的
+McShane--Whitney 图延拓及其显式取值。
+\footnote{E. J. McShane, \textit{Extension of range of functions},
+Bull. Amer. Math. Soc. 40 (1934), 837--842.}
+特别地，$\|g_a\|_\infty\le D_G(a,i)$ 对所有 $a$ 成立时，节点 $i$
+的零偏移与给定数据相容，式 \eqref{fcALE:extension} 自动给出 $u_i=0$。
+
+\subsection{给定块的成组恢复与多块协调}
+\label{fcALE:blocks}
+
+\paragraph{单块公共区间。}
+设 $S\subset V$ 为一个连通控制块，其模板朝向 $R$ 已定。
+整块恢复规则要求每条内部边满足 $y_j-y_i=R(\xi_j-\xi_i)$。
+由连通性，这等价于 $u_i=t$ 对全部 $i\in S$ 成立，其中平移 $t$ 可以自由选取。
+记 $D_G(a,S)=\min_{i\in S}D_G(a,i)$。在 \eqref{fcALE:compat} 下，
+块 $S$ 可成组恢复的充要条件为
+\begin{equation}\label{fcALE:interval}
+ \max_{a\in\mathcal A}\{g_a^\ell-D_G(a,S)\}
+ \ \le\
+ \min_{a\in\mathcal A}\{g_a^\ell+D_G(a,S)\},
+ \qquad 1\le\ell\le d .
+\end{equation}
+事实上，$\|t-g_a\|_\infty\le D_G(a,i)$ 须对每个 $i\in S$ 成立，正好给出
+上述各区间。反之，从各公共区间取 $t^\ell$，把 $S$ 上的位移全部指定为 $t$，
+新指定数据两两相容。按式 \eqref{fcALE:extension} 延拓到其余节点即可。
+平移取值有余量时，可以取使块重心移动最小的可行平移。若已取得逐点的
+$[L_i^\ell,U_i^\ell]$，每个分量只需比较 $\max_{i\in S}L_i^\ell$ 与
+$\min_{i\in S}U_i^\ell$，成本为 $O(d|S|)$。此判据针对给定朝向及边约束；
+恢复成功时，块内单元与规则模板全等，允许整块停在新的空间位置。
+
+\paragraph{多块零边权收缩。}
+在共同参考朝向下预存互不重叠的连通体控制块，每块至多含 $q$ 个控制点；
+界面控制点保留为独立点。设 $\mathcal C$ 是本步选出的整批候选块。
+在判定用的图中把各 $S\in\mathcal C$ 的内部边权置零，原有跨块边保持正权。
+记新的最短距离为 $D_Q$。也可将每个零距离块视为一个顶点，得到商图 $Q$。
+两种计算给出相同的距离。各块允许有各自的平移。整批可同时恢复的充要条件为
+\begin{equation}\label{fcALE:quot}
+             \|g_a-g_b\|_\infty\le D_Q(a,b),
+             \qquad a,b\in\mathcal A .
+\end{equation}
+若全部块已恢复，其内部位移差为零，沿任意收缩图路径累加即得必要性。
+充分性由式 \eqref{fcALE:extension} 中以 $D_Q$ 代替 $D_G$ 得到：
+同一块各点取得同一位移，跨块边仍满足原预算。公共接缝因而在同一次延拓中协调。
+
+若式 \eqref{fcALE:quot} 通过，就采用商图延拓；若整批未通过，本步回到
+原图 $G$ 按式 \eqref{fcALE:extension} 延拓。\eqref{fcALE:compat} 保证
+这一取值可行。回退时，某些本可单独恢复的块可能延后恢复。整个算法只做
+一次整批判定。有限元连接表、界面面片和相标签在两种情形下均相同。
+
+\subsection{单元质量、逐相映射与节点速度}
+\label{fcALE:geom}
+
+边预算可直接与网格质量关联。记 $\ell_K$ 为参考控制单元 $K$ 的最小高，
+取 $0<\theta<1$，例如令
+\begin{equation}\label{fcALE:quality}
+               b_{ij}=\frac{\theta}{d\sqrt d}\min_{K\supset ij}\ell_K .
+\end{equation}
+在参考单元上对 $u_i$ 作分片仿射插值 $u_H$。以一个顶点为基点展开
+$\nabla u_H$，共有 $d$ 项；各项的位移差二范数至多为 $\sqrt d\, b_{ij}$，
+重心基函数梯度的模至多为 $1/\ell_K$。故 $\|\nabla u_H\|_2\le\theta$。
+相对参考构形的各向伸缩介于 $1-\theta$ 与 $1+\theta$，各单元保持正定向。
+相容细分继承父单元的仿射变形，由 \eqref{fcALE:P} 得到同一质量界。
+使用非嵌套细网格时须另验受影响细单元的实际变形矩阵。
+
+令 $x_i^n$ 表示第 $n$ 层细网格顶点，$\phi_i^n$ 为该顶点的连续分片线性
+帽函数。记本步实际移动的细顶点集为 $\mathcal V_{\rm mov}^n$，则
+\begin{equation}\label{fcALE:map}
+ \Psi_h^{n,n+1}(x)=x+
+   \sum_{i\in\mathcal V_{\rm mov}^n}(x_i^{n+1}-x_i^n)\phi_i^n(x),
+ \qquad B_h^{n+1,n}=(\Psi_h^{n,n+1})^{-1}.
+\end{equation}
+前向映射在每个单元上保持重心坐标。设 $F_K^n$ 为从同一参考单元到
+第 $n$ 层的变形矩阵。由上述质量界，
+\begin{equation}\label{fcALE:jac}
+ J_h^{n,n+1}|_{K^n}=\frac{\det F_K^{n+1}}{\det F_K^n}
+ \ \ge\ \left(\frac{1-\theta}{1+\theta}\right)^d>0 .
+\end{equation}
+在各层外壁映射为与定向相容的边界同胚时，正定向的分片仿射映射
+给出区域上的双射。\footnote{Y. Lipman, \textit{Bijective mappings of meshes with boundary
+and the degree in mesh processing}, SIAM J. Imaging Sci. 7 (2014), 1263--1283.}
+界面顶点精确取给定位置，界面面片和单元相标签固定，因此
+$\Psi_h^{n,n+1}(\Omega_{\pm,h}^n)=\Omega_{\pm,h}^{n+1}$。
+外壁上允许的滑动须保持上述边界对应，特别是接触点须留在相应壁面。
+
+设时间步长恒为 $\tau$。一步几何速度在旧顶点上等于
+$(x_i^{n+1}-x_i^n)/\tau$。DG 相对输运使用当前网格上的坐标 BDF2 速度
+\begin{equation}\label{fcALE:vel}
+ a_{h,2}^{n+1}(x_i^{n+1})
+       =\frac{3x_i^{n+1}-4x_i^n+x_i^{n-1}}{2\tau}.
+\end{equation}
+对顶点值作连续分片线性插值，将 $\boldsymbol u_h^{*,n+1}-a_{h,2}^{n+1}$
+送入原 DG 法向通量构造。单元本步固定、上步移动时，
+其一步几何速度为零，而式 \eqref{fcALE:vel} 在其顶点仍给出
+$-(x_i^n-x_i^{n-1})/(2\tau)$。动区与静区之间的内部面使用同一个数值法向通量。
+
+\subsection{候选识别、接缝协调及两层历史的总工作量}
+\label{fcALE:cost}
+
+\paragraph{工作量命题。}
+设参考控制网格形状正则、准均匀，且 $cH\le b_{ij}\le CH$。在考察的
+所有时间层，以同一固定参考构形计算已知偏移，要求
+\begin{equation}\label{fcALE:amp}
+       \max_{a\in\mathcal A}\|g_a^n\|_\infty\le AH,\qquad
+       \|g_a^n-g_b^n\|_\infty\le D_G(a,b)\quad(a,b\in\mathcal A).
+\end{equation}
+常数 $A,c,C$ 与时间步数及网格尺度无关。设控制点度数、块大小 $q$、
+每个控制单元所含细单元数及有限元次数都有统一上界。记 $N$ 为全网格规模，
+$M_\Gamma$ 为任一步界面控制点及需更新的外壁或其他独立指定位移节点数的上界。
+齐次固定点预先标记，初始网格取规则参考构形，或由同一相容构造初始化。
+在固定远场参考坐标中，$m$ 步的 ALE 几何更新和历史
+传递的附加工作量满足
+\begin{equation}\label{fcALE:cost-bound}
+                 W_{\rm ALE}(1{:}m)=O(N)+O(mM_\Gamma).
+\end{equation}
+
+\paragraph{证明。}
+初始化时建立控制图邻接表、控制点所属块、式 \eqref{fcALE:P} 的反向索引及
+细顶点到相邻单元的索引，成本 $O(N)$。每步由已知界面和边界数据出发，
+正、负偏移按各分量分别沿边传播。经过 $k$ 条正权边后，非零余量至多为
+$(AH-kcH)_+$。原图上从每个非零源访问 $\lceil A/c\rceil$ 圈就能计算
+延拓的非零部分。读出这些节点所属的预存块，并读出上一步的活动名单，
+即得到本步候选；上一步有偏移而本步已无影响的节点也会在更新时恢复。
+节点和块按编号去重。尚未预先圈定任何物理活动区。
+
+对整批判据 \eqref{fcALE:quot}，只须查从非零给定点出发、
+$D_Q$ 不超过 $2AH$ 的给定点对，距离更大的点对自动相容。
+原图的相容性亦可如此检查。商图中的一条此类最短路径至多经过
+$\lceil2A/c\rceil$ 条正权边；零边权的连通分量各含至多 $q$ 个原节点。
+故在原图中访问的层数至多为 $q(\lceil2A/c\rceil+1)$ 加一个单元邻接层。
+按给定点做截断最短路搜索，每个源的邻域工作量因度数和层数有界而有统一上界。
+同一次局部搜索可形成上下包络。整批采用商图或回退到原图，至多增加
+固定次数的局部访问。于是候选识别及协调共需 $O(M_\Gamma)$。
+
+实际改变的控制点通过反向索引定位细顶点和邻接单元。记第 $n\to n+1$ 步
+至少一个顶点改变的细单元编号集为 $\mathcal M_n$。更新当步几何及 BDF2
+历史几何只须访问 $\mathcal M_n\cup\mathcal M_{n-1}$，其中单元数为
+$O(M_\Gamma)$。名单随步轮换，远场恒等映射隐式保存。三项工作相加并对
+时间求和即得 \eqref{fcALE:cost-bound}。全域物理方程的组装与求解另计。
+若控制网格与细网格的尺度比随加密而增大，须按实际受影响的细单元数计入最后一项。
+
+\paragraph{适用范围。}
+在随动坐标系中分析局部块时，可先扣除给定的共同刚体运动；
+若该运动使远场物理坐标也改变，显式更新这些坐标的工作须另计。
+条件 \eqref{fcALE:amp} 允许任意多次往返，单步位移小本身不足以推出该条件。
+例如从液滴后方一个始终固定的节点到初始最后端界面点有 $k$ 条边，
+各边长度始终至多为 $C_1H$。固定连接使这条链始终连到液滴界面，
+其端点距离至多为 $kC_1H$。液滴单向平移 $L$ 后，其最后端也已前进 $L$，
+故须有 $L\le kC_1H$。当 $k$ 固定而 $L/H$ 持续增长时，
+固定宽度邻域的工作量结论已超出上述几何范围。
+
+\subsection{历史相容 BDF2 及离散能量估计}
+\label{fcALE:bdf}
+
+令 $D_h^n$ 为全域或相应单侧场的相域，$\|\cdot\|_n$ 为其 $L^2$ 范数。
+采用原有的雅可比半密度传递
+\begin{equation}\label{fcALE:transfer}
+ P_n v=\big[(J_h^{n,n+1})^{-1/2}v\big]\circ B_h^{n+1,n},\qquad
+ \mathcal P_h^{n-1\to n+1}=P_nP_{n-1}.
+\end{equation}
+此处 $P_n=\mathcal P_h^{n\to n+1}$ 为场历史算子，$P$ 在式 \eqref{fcALE:P}
+中是固定的坐标插值矩阵。逐相换元给出 $\|P_n v\|_{n+1}=\|v\|_n$。
+固定单元上 $\Psi_h^{n,n+1}=\mathrm{Id}$ 且 $J_h^{n,n+1}=1$；若它上步
+移动而本步固定，较近一层直接读取 $v_h^n$，较老一层读取
+$P_{n-1}v_h^{n-1}$。该处理与式 \eqref{fcALE:vel} 中保留上一步坐标历史一致。
+
+令
+\begin{align}
+ \mathcal D_\tau v_h^{n+1}
+ &=\frac{3v_h^{n+1}-4P_n v_h^n+P_nP_{n-1}v_h^{n-1}}{2\tau},
+ \label{fcALE:D2}\\
+ G_v^n&=\tfrac14\big(\|v_h^n\|_n^2+
+                \|2v_h^n-P_{n-1}v_h^{n-1}\|_n^2\big).
+ \label{fcALE:G}
+\end{align}
+将当前值和两个传递后的历史值置于同一 $L^2(D_h^{n+1})$，作 BDF2
+内积展开，并利用 $P_n$ 的线性及等距性，得到
+\begin{equation}\label{fcALE:energyid}
+ \tau(\mathcal D_\tau v_h^{n+1},v_h^{n+1})_{n+1}
+ =G_v^{n+1}-G_v^n+
+ \tfrac14\|v_h^{n+1}-2P_n v_h^n+P_nP_{n-1}v_h^{n-1}\|_{n+1}^2 .
+\end{equation}
+其中旧层能量准确出现，是因为
+$2P_nv_h^n-P_nP_{n-1}v_h^{n-1}=P_n(2v_h^n-P_{n-1}v_h^{n-1})$。
+启动步可沿用原格式的一步历史传递，从第二个时间步使用上式。
+
+分别取 $v_h=\sqrt{\rho_h}\boldsymbol u_h$、
+$\sqrt{\mathcal J_h}\boldsymbol w_h$、$\boldsymbol m_h$ 和
+$\boldsymbol h_h=\nabla\varphi_h$，并按原能量权重相加。
+其中 $\mathcal J_h$ 为转动惯量密度，自旋和磁化的内积取在铁磁相。
+磁场传递作用于已知梯度的 $L^2$ 历史函数。对磁化 DG 项自测试，
+原反对称体积分与中心面项相消；内部面采用单值法向数值通量 $b_{h,F}$
+时，上风部分为
+\begin{equation}\label{fcALE:dg}
+ \tfrac12\sum_{F\in\mathcal F_{+,h}^{\rm int}}
+       \int_F |b_{h,F}|\,|[\boldsymbol m_h^{n+1}]|^2\,\mathrm ds\ \ge 0 .
+\end{equation}
+沿用原格式在物理界面和外壁的零法向输运通量，以及磁力、磁矩和自旋
+耦合的一致测试配对。记 $\mu$ 为磁导常数，$\chi_f$ 为铁磁相的磁化率。
+沿用原体域能量的权重，式 \eqref{fcALE:G} 给出
+\begin{equation}\label{fcALE:bulkG}
+ \mathcal E_{\mathrm b,h}^n
+ =G_{\sqrt{\rho_h}\boldsymbol u_h}^{\,n}
+ +G_{\sqrt{\mathcal J_h}\boldsymbol w_h}^{\,n}
+ +\frac{\mu}{\chi_f}G_{\boldsymbol m_h}^{\,n}
+ +\mu G_{\boldsymbol h_h}^{\,n}.
+\end{equation}
+记 $\mathcal N_{\mathrm b,h}^{n+1}$ 为式 \eqref{fcALE:energyid} 的加权非负
+二阶差分平方除以 $\tau$ 的和，$\mathcal D_h^{n+1}$ 为原自测试所得耗散
+（含上风项），$\mathcal F_a^{n+1}$ 为外加磁场输入。以原稿符号表示曲率
+向量 $\boldsymbol\kappa_h$ 及界面功中所取的速度迹
+$\Pi_{\Gamma,h}^{V}\overline{\boldsymbol u}_h$，则仍得
+\begin{equation}\label{fcALE:bulkenergy}
+\begin{aligned}
+ \frac{\mathcal E_{\mathrm b,h}^{n+1}-\mathcal E_{\mathrm b,h}^n}{\tau}
+ +\mathcal N_{\mathrm b,h}^{n+1}+\mathcal D_h^{n+1}
+ -\gamma\big\langle\boldsymbol\kappa_h^{n+1},
+      \Pi_{\Gamma,h}^{V}\overline{\boldsymbol u}_h^{n+1}
+    \big\rangle_{\Gamma_h^{n+1}}
+ \ \le\ \mathcal F_a^{n+1}.
+\end{aligned}
+\end{equation}
+在同一已接受的界面上，再与原界面运动、曲率及界面能估计配对，即在
+原定理的界面功条件和相同积分规则下承接其总能量不等式。式
+\eqref{fcALE:energyid} 单独给出的是体域二次历史能量的恒等式；
+把曲率功与界面面积变化联系起来仍使用原界面论证。局部块激活、恢复或回退
+只改变本步的合法几何映射，能量收支中不产生额外的活动区交界项。

@@ -1,0 +1,67 @@
+\chapter{质量守恒 Allen--Cahn--Shliomis 两相模型}
+
+\section{Zhang--He--Yang（2024）：非局部质量守恒 AC--FHD 模型}
+文献\cite{zhang2024}将 CH 相场动力学换成去平均化学势驱动的守恒 Allen--Cahn 方程，流动与磁化仍采用完整 Shliomis 型耦合。该模型不是局部压缩通量形式的 conservative Allen--Cahn。依据 PDF 第 4--6 页、原文式（2.3）--（2.10）。
+
+\subsection{完整控制方程}
+未知量为 $\Phi,W,\uu,p,\mm,\varphi$，$\Phi=1$ 为磁性相、$\Phi=0$ 为非磁性相。令
+\begin{equation}
+ \overline W(t)=\frac1{|\Omega|}\int_\Omega W(x,t)\dd x.
+\end{equation}
+\begin{subequations}\label{eq:zhang24-model}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)+M(W-\overline W)=0,\\
+ &W=-\lambda\epsilon\Delta\Phi+\lambda f(\Phi),\\
+ &\uu_t-\Div\bigl(\nu(\Phi)\D(\uu)\bigr)
+ +(\uu\cdot\nabla)\uu+\nabla p+\Phi\nabla W\notag\\[-1mm]
+ &\hspace{18mm}=\mu(\mm\cdot\nabla)\hh+\tfrac\mu2\Curl(\mm\times\hh),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\tfrac12(\Curl\uu)\times\mm
+ +\beta\mm\times(\mm\times\hh)
+ =-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+相场材料函数为
+\begin{subequations}
+\begin{align}
+ &F(\Phi)=\frac{\Phi^2(\Phi-1)^2}{4\epsilon},\qquad f=F',\\
+ &\nu(\Phi)=\nu_w+(\nu_f-\nu_w)
+ \frac1{1+e^{-(2\Phi-1)/\epsilon}},\\
+ &\chi(\Phi)=\chi_0\frac1{1+e^{-(2\Phi-1)/\epsilon}}.
+\end{align}
+\end{subequations}
+原文提及 $\chi_0\Phi^2$ 的替代。两相密度匹配，黏性应力系数保留作者 $\nu\D$ 的写法。$M,\lambda,\epsilon,\tau,\beta,\mu$ 的角色与相应 Shliomis 相场模型一致。
+
+\subsection{初边值、质量守恒与能量}
+\begin{subequations}\label{eq:zhang24-data}
+\begin{align}
+ &\partial_n\Phi=0,\quad\uu=0,\quad
+ \partial_n\varphi=(\ha-\mm)\cdot\nn\quad\text{于 }\partial\Omega,\\
+ &(\Phi,\uu,\mm)|_{t=0}=(\Phi_0,\uu_0,\mm_0),\qquad
+ \int_\Omega\varphi\dd x=0,\\
+ &\Curl\ha=0,\quad\Div\ha=0.
+\end{align}
+\end{subequations}
+该二阶相场模型没有 CH 中的 $\partial_nW=0$ 条件；去平均项满足
+\begin{equation}
+ \frac{\mathrm d}{\mathrm dt}\int_\Omega\Phi\dd x=0.
+\end{equation}
+其能量与耗散按文中定义为
+\begin{align}
+ E={}&\frac{\lambda\epsilon}{2}\norm{\nabla\Phi}^2
+ +\lambda(F(\Phi),1)+\tfrac12\norm{\uu}^2
+ +\tfrac\mu2\norm{\hh}^2+\frac\mu{2\chi_0}\norm{\mm}^2,\\
+ D={}&M\norm{W-\overline W}^2
+ +\int_\Omega\nu(\Phi)|\D(\uu)|^2\dd x
+ +\frac\mu{2\tau}\norm{\hh}^2\notag\\
+ &+\mu\beta\norm{\mm\times\hh}^2
+ +\frac{3\mu}{4\chi_0\tau}\norm{\mm}^2.
+\end{align}
+在相应磁化率范围下，
+\begin{equation}
+ \frac{\mathrm dE}{\mathrm dt}+D
+ \le\frac\mu\tau\norm{\ha}^2+\tau\mu\norm{\partial_t\ha}^2.
+\end{equation}
+非局部 $\overline W$ 是连续模型的一部分；SAV--ZEC 的辅助标量是离散处理的一部分。二者均含全域积分，但物理/算法角色不同。
+

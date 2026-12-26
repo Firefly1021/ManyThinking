@@ -1,0 +1,53 @@
+\chapter{文献版本、模型索引与转写说明}
+
+\section{15 项核心工作与本地阅读位置}
+下表的 R 编号仅对应本地原文清单，正文正式引用采用文末参考文献编号。页数表示阅读副本总页数；定位为本地 PDF 页序。表中没有将预印本年替代期刊出版年。
+
+\small
+\begin{longtable}{p{0.08\textwidth}p{0.31\textwidth}p{0.48\textwidth}}
+\toprule
+索引 & 期刊文献 & 实际阅读副本与重点位置\\
+\midrule\endhead
+R09 & Rosensweig\cite{rosensweig1985} & 期刊 PDF，7 页；第 2--3 页，一般平衡、准平衡和界面应力。\\
+R07 & Nochetto 等\cite{nochetto2016} & 2015 arXiv v1，38 页；第 2--6 页，模型和磁边界；期刊发表于 2016。\\
+R08 & Nochetto 等\cite{nochetto2019} & 2019 arXiv v2，33 页；第 1--5 页，模型、能量和松弛极限。\\
+R16 & Wu--Xie\cite{wuxie2025} & 2024 arXiv v1，47 页；第 3--4 页，有量纲模型及混合磁场。期刊卷页由文献\cite{dong2026}参考文献 [33] 核实。\\
+R17 & Zhang 等\cite{zhang2025} & 期刊 PDF，31 页；第 4--6 页，保留独立自旋的系统及能量配对。\\
+R03 & Dong 等\cite{dong2026} & 期刊 PDF，19 页；第 2--5 页，模型、磁势重构与 BDF2 方程。\\
+R10 & Zhang 等\cite{zhang2021} & 期刊 PDF，27 页；第 3--6 页，匹配密度 CH--Shliomis。\\
+R14 & Zhang 等\cite{zhang2023} & 期刊 PDF，30 页；第 4--6 页，CH 模型及磁势弱式重构。\\
+R06 & Keram 等\cite{keram2025} & 期刊 PDF，35 页；第 3--4 页，磁化扩散强式、弱式与边界。\\
+R19 & Chen 等\cite{chen2025} & 期刊 PDF，24 页；第 3--6 页，变密度原系统与平方根密度改写。\\
+R15 & Zhang 等\cite{zhang2024} & 期刊 PDF，30 页；第 4--6 页，非局部守恒 AC 模型。\\
+R37 & Hu 等\cite{hu2018} & 期刊 PDF，12 页；第 2--5、8--10 页，局部守恒 AC、磁化与边界。\\
+R36 & Yuan 等\cite{yuan2024} & 期刊 PDF，18 页；第 4--5 页，CH、平衡磁化、扩散质量通量和边界。\\
+R02 & Wang 等\cite{wang2026} & 期刊 PDF，19 页；第 3--7 页，体方程、界面、ALE 与求解块。\\
+R28 & Lebedev 等\cite{lebedev2003} & 期刊 PDF，21 页；第 7--19 页，椭球形状、旋转与非线性/椭圆偏振分支。\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{转写的具体约定}
+\begin{enumerate}
+ \item 各篇采用的磁势正负号分别保留：动力学势表述常用 $\hh=\nabla\varphi$，平衡磁化文章常用 $\vct H=-\nabla\psi$。两者边界数据的符号也随之不同。
+ \item 各篇黏性系数、应变率及密度归一化不强行统一。特别是 $\nu\D$、$2\nu\D$、$\eta\Div\D$ 及 $(\nu+\nu_r)\Delta$ 不视为相同系数写法。
+ \item 相变量 $[0,1]$ 与 $[-1,1]$ 的范围、磁化率和势函数分别列出；没有通过换符号掩盖尺度差别。
+ \item 除作者特别给出的本构外，$\nu(\Phi),\sigma(\Phi),\chi(\Phi)$ 等函数记为材料输入。原文只列为给定函数时，本汇编不补造唯一插值律。
+ \item 纯磁静力场由约束确定，通常不另有自由初值；动态重构若使用磁势时间导数，则需与原约束兼容的初始磁势。
+ \item 前章旋转液滴几何量的球面积分/退磁积分是将原文的椭圆积分几何量显式化，不改变其椭球假设；原文含 $4\pi$ 的磁单位单独保留。
+\end{enumerate}
+
+\section{原模型与核对意见的边界}
+本文在正文分别标注以下几项，不用修改方程的方式悄悄消除差异：
+\begin{enumerate}
+ \item Chen 等文献\cite{chen2025}的平方根密度惯性改写使用了无扩散连续式，而其 CH 方程与仿射密度一般产生扩散质量通量。原始式、最终式及其残差分开列出。
+ \item Keram 等文献\cite{keram2025}的变系数磁化扩散强式与 curl--div 弱式需要另核对系数梯度和边界项，不能只引用常系数向量 Laplace 恒等式。
+ \item Yuan 等文献\cite{yuan2024}同时列出 Langevin 磁化、相间磁导率插值、非保守与含扩散通量的动量形式；本汇编保留这些层次，不宣称它们在任意参数更新规则下自动逐项等价。
+ \item Wang 等文献\cite{wang2026}显式写出的界面应力仅含黏性和压力，磁作用另以 Kelvin 体力给出。总磁牵引形式需另说明压力和界面分布项，不直接补写进原式。
+ \item Rosensweig 经典文章\cite{rosensweig1985}是综述而非固定初边值问题；一般平衡框架与完整准平衡子模型已区分，未替其指定不存在的统一瞬态边界。
+\end{enumerate}
+上述说明只限定相关方程的解释和转写范围，不代替对整篇论文的完整正确性审计。本文的目标是让每套方程可辨认、可引用、可与原文逐页对照。
+
+\section{本次排除的资料}
+不纳入正文的书籍文件包括 ferrofluid 编著及其重复副本、Navier--Stokes 有限元专著、液态金属 MHD 专著。另排除会议报告、工作笔记和未核实出版身份的两相 Rosensweig 稿件。MHD、一般相场、ALE、FEEC 和曲面 PDE 文献属于方法或邻近主题背景，本汇编没有以其代替上述 FHD 期刊模型。
+

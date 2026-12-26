@@ -1,0 +1,169 @@
+% !TEX program = xelatex
+% 在本目录下用 XeLaTeX 编译两遍。投影稿含封面共五页。
+% 各页的 \note 保存口头讲述提示和文献出处，放映时隐藏。
+\documentclass{beamer}
+\usepackage[UTF8]{ctex}
+\usefonttheme{professionalfonts}
+\usepackage{graphicx,booktabs,tikz}
+\usepackage{NJUPT}
+\AtBeginSection[]{}
+\AtBeginSubsection[]{}
+\setbeamertemplate{navigation symbols}{}
+\setbeameroption{hide notes}
+
+\newcommand{\reporter}{孙贺龙}
+\newcommand{\reportdate}{2026 年 12 月}
+\newcommand{\projecttitle}{两相磁流体的尖锐界面建模与数值模拟}
+\title{\projecttitle}
+\subtitle{研究生学位论文开题报告}
+\author{\reporter}
+\institute{湘潭大学}
+\date{\reportdate}
+\titlegraphic{\includegraphics[width=.2\linewidth]{pic/XTU.png}}
+\hypersetup{unicode=true,pdftitle={\projecttitle},
+  pdfsubject={研究生学位论文开题报告},pdfauthor={\reporter}}
+\newcommand{\topic}[1]{{\color{njupt}\heiti #1}}
+\newcommand{\citedwork}[2]{\href{https://doi.org/#1}{\textcolor{njupt}{#2}}}
+\definecolor{sourcegrey}{RGB}{74,83,103}
+
+\begin{document}
+\kaishu
+
+\begin{frame}
+  \titlepage
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 各位老师好。我想从一滴磁流体在另一种液体中如何变形这个问题出发，研究两相磁流体的数学建模和数值模拟。
+      \item 液滴中的磁性颗粒可以转动。要计算整个液滴的形状，有没有必要把颗粒的转动单独写进模型？这是我想通过这个课题弄清楚的问题。
+    \end{itemize}
+  }
+\end{frame}
+
+\section{选题背景}
+\begin{frame}{旋转磁场中的液滴形变}
+  \small
+  在 Lebedev 等人的实验中，磁性液滴悬浮在非磁性液体中。磁场以相同的频率旋转，场强不同，液滴的形状也不同。
+  \par\medskip
+  \begin{center}
+    \includegraphics[width=.675\linewidth]{pic/lebedev-2003-fig1.jpg}\par
+    \vspace{.2em}
+    {\scriptsize\color{sourcegrey}
+    实验照片引自 \href{https://doi.org/10.1088/1367-2630/5/1/357}%
+    {Lebedev 等，\textit{New J. Phys.} 5 (2003)，图 1}。}
+  \end{center}
+  {\centering
+    磁性颗粒在外场作用下转动，通过黏性作用带动周围液体。\par\smallskip
+    \topic{预测液滴形变时，是否需要单独描述颗粒的转动？}\par}
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 这两张照片来自 Lebedev 等人的实验。左图中，液滴呈细长形。右图的磁场更强，液滴边缘出现了许多尖峰。
+      \item 旋转磁场可以带动磁性颗粒转动，颗粒又会和周围液体交换角动量。从这两张照片能看出液滴形状有差别，但仅凭照片无法判断颗粒自旋对形变的贡献有多大。
+      \item 要把这个物理问题转化为可以研究的数学问题，首先需要弄清文献如何处理液滴表面和颗粒转动。
+    \end{itemize}
+    \bigskip
+    \textbf{文献与图片}
+    \begin{itemize}
+      \item \href{https://doi.org/10.1088/1367-2630/5/1/357}{A. V. Lebedev, A. Engel, K. I. Morozov, H. Bauke. Ferrofluid drops in rotating magnetic fields. New Journal of Physics 5 (2003), 57.} 第 1、2 节及图 1，原文第 57.5 页。
+    \end{itemize}
+  }
+\end{frame}
+
+\section{研究现状}
+\begin{frame}{两相界面与颗粒自旋的研究现状}
+  \small
+  \topic{两相之间的界面}
+  \begin{itemize}
+    \setlength{\itemsep}{.55em}
+    \item \citedwork{10.1016/j.cma.2016.06.011}{Nochetto 等（2016）}采用相场模型，用一个连续变化的变量描述两种液体之间的过渡区域。
+    \item \citedwork{10.1016/j.jcp.2025.114542}{Wang 等（2026）}采用尖锐界面模型，用移动网格直接追踪两种液体的分界面。模型中没有独立的颗粒角速度方程。
+  \end{itemize}
+  \bigskip
+  \topic{磁性颗粒自身的转动}
+  \begin{itemize}
+    \item \citedwork{10.1016/j.jcp.2025.114617}{Dong 等（2026）}研究单相 Rosensweig 模型，通过角动量方程求解颗粒角速度。该问题不涉及两种液体之间的移动界面。
+  \end{itemize}
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 本课题关心液滴轮廓随时间的变化。直接追踪界面便于讨论界面上的受力，因此我想优先考察尖锐界面的描述。
+      \item Wang 等使用 Shliomis 模型。Dong 等考虑的 Rosensweig 模型还将颗粒角速度作为独立未知量。颗粒自身的转动、流体的局部转动和整个液滴的转动需要区分。
+      \item 如果在磁性液滴中引入独立的角速度方程，它的求解区域会随液滴变形。接下来要考虑这个方程在液滴表面需要什么条件。
+    \end{itemize}
+    \bigskip
+    \textbf{文献}
+    \begin{itemize}
+      \item \href{https://doi.org/10.1016/j.cma.2016.06.011}{R. H. Nochetto, A. J. Salgado, I. Tomas. A diffuse interface model for two-phase ferrofluid flows. Comput. Methods Appl. Mech. Engrg. 309 (2016), 497--531.}
+      \item \href{https://doi.org/10.1016/j.jcp.2025.114542}{J. Wang, Z. Xia, L. Xu, Z. Yang. Sharp interface modeling and simulations of two-phase ferrofluid flows. J. Comput. Phys. 547 (2026), 114542.} 第 1、2 节。
+      \item \href{https://doi.org/10.1016/j.jcp.2025.114617}{X. Dong, H. Huang, Y. Huang, X. Yang. A fully discrete finite element method with second-order temporal accuracy for the Rosensweig model. J. Comput. Phys. 549 (2026), 114617.} 连续模型部分。
+    \end{itemize}
+  }
+\end{frame}
+
+\section{拟研究问题}
+\begin{frame}{引入颗粒自旋后，界面条件如何确定？}
+  \small
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.465\textwidth}
+      \centering
+      \input{pic/droplet.tex}
+      \par\smallskip
+      {\footnotesize\color{sourcegrey}两相区域示意图}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      磁性颗粒只存在于液滴内，液滴表面又随流体运动。\par
+      \medskip
+      在液滴表面，颗粒角速度能否沿用固壁上的边界条件？
+    \end{column}
+  \end{columns}
+  \par\bigskip
+  \topic{建模依据}\quad 拟从角动量平衡出发，讨论界面能否传递力矩，再考察不同的界面假设对系统能量收支的影响。
+  \par\medskip
+  \topic{数值分析}\quad 拟考察贴体有限元法能否用于这一问题。在没有外场、外壁不做功时，移动网格会不会引起非物理的能量增长？
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 先考虑一滴不接触容器壁的磁流体。液滴内部的颗粒转动与流动相互影响，外部液体中没有对应的颗粒角速度。单相模型的固壁条件能否用于液液界面，需要从物理假设出发讨论。
+      \item 我想先分清界面上的力和力矩分别如何做功。可以从没有外场、外壁也不做功的情形入手，考察备选条件是否会导致无法解释的能量增加。有外场时还要计入外场输入的能量。
+      \item 若采用贴体网格，网格边会随液滴轮廓移动。如何在网格变形的过程中比较不同时间的能量，是选择数值方法时需要考虑的问题。
+    \end{itemize}
+    \bigskip
+    \textbf{参考文献}
+    \begin{itemize}
+      \item \href{https://doi.org/10.1137/18M1224957}{R. H. Nochetto, K. Trivisa, F. Weber. On the Dynamics of Ferrofluids: Global Weak Solutions to the Rosensweig System and Rigorous Convergence to Equilibrium. SIAM J. Math. Anal. 51 (2019), 4245--4286.}
+      \item \href{https://doi.org/10.1016/j.jcp.2023.112276}{H. Garcke, R. Nürnberg, Q. Zhao. Structure-preserving discretizations of two-phase Navier--Stokes flow using fitted and unfitted approaches. J. Comput. Phys. 489 (2023), 112276.}
+    \end{itemize}
+  }
+\end{frame}
+
+\section{研究计划}
+\begin{frame}{研究进度与对照试验设计}
+  \small
+  \renewcommand{\arraystretch}{1.52}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+    \toprule
+    \topic{开题后} & \topic{研究安排} \\
+    \midrule
+    第 1 至 3 个月   & 梳理文献中的模型假设，尝试复现液滴算例。\\
+    第 4 至 6 个月   & 比较可能的界面条件，分析系统的能量收支。\\
+    第 7 至 9 个月   & 尝试有限元离散，研究数值方法的稳定性。\\
+    第 10 至 12 个月 & 开展对照计算，分析误差，撰写学位论文。\\
+    \bottomrule
+  \end{tabular*}
+  \par\bigskip
+  \topic{如何判断颗粒自旋对形变预测的影响？}\par\smallskip
+  拟选取轮廓接近椭圆的液滴。在相同初始条件和外场下，分别用含颗粒角速度方程的模型和简化模型预测液滴的长短轴比。
+  \par\medskip
+  逐步加密网格并减小时间步长。若预测差异与离散误差相当，就不能据此判断颗粒自旋的影响。
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 第一阶段拟复现文献中的简单算例，熟悉模型假设和界面处理方法，再选择适合比较的情形。
+      \item 对照计算将尽量统一两种模型的材料参数、初始状态和外场条件。先考虑变形较小的单液滴，此时长短轴比有明确的几何意义。
+      \item 如果两种预测的差别与离散误差相当，就需要进一步提高分辨率，或说明在当前参数范围内还无法区分。若差异在加密后依然存在，还要排查其他建模假设的影响。
+      \item 希望通过这项研究，说明在什么条件下值得单独描述颗粒自旋，以及怎样评价相应计算的可靠性。请各位老师批评指正。
+    \end{itemize}
+  }
+\end{frame}
+\end{document}

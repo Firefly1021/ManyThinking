@@ -1,0 +1,942 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        14
+      ]
+    ],
+    "date-time": "2026-10-14T23:22:47Z",
+    "timestamp": 1792020167653,
+    "version": "4.4.0"
+  },
+  "reference-count": 61,
+  "publisher": "AIP Publishing",
+  "issue": "2",
+  "funder": [
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12172039"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12172039"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12102228"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12102228"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "11802159"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "11802159"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "pubs.aip.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [],
+  "published-print": {
+    "date-parts": [
+      [
+        2025,
+        2,
+        1
+      ]
+    ]
+  },
+  "abstract": "<jats:p>In this paper, we propose a phase-field model that integrates the lattice Boltzmann method with an adaptive mesh refinement technique to study the interfacial dynamics of ferrofluids. In this model, we employ the second-order conservative Allen–Cahn equation to accurately capture the ferrofluid interface. The velocity-based hydrodynamic equations and a magnetic scalar potential equation with a pseudo-time term are utilized to describe the flow and magnetic fields. All governing equations are solved using a finite difference lattice Boltzmann scheme. To effectively resolve the interfacial dynamics of ferrofluids while reducing computational overhead, the numerical scheme is implemented on a block-structured adaptive mesh. To evaluate the accuracy and efficiency of the proposed model, we conduct simulations on several benchmark problems, including a circular cylinder in a uniform magnetic field, the deformation of a ferrofluid droplet, and the rising of a bubble in ferrofluid. The results obtained show good agreement with exact solutions and well-validated results in the existing literature. Furthermore, three types of ferrofluid instabilities under a uniform magnetic field—namely, the Rosensweig instability, the Rayleigh–Taylor instability, and the Kelvin–Helmholtz instability—are also investigated. Numerical results demonstrate that the magnetic field can significantly promote or suppress the occurrence of flow instabilities.</jats:p>",
+  "DOI": "10.1063/5.0256574",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        2,
+        25
+      ]
+    ],
+    "date-time": "2025-02-25T15:04:23Z",
+    "timestamp": 1740495863000
+  },
+  "update-policy": "https://doi.org/10.1063/aip-crossmark-policy-page",
+  "source": "Crossref",
+  "is-referenced-by-count": 5,
+  "title": [
+    "Phase-field lattice Boltzmann model with adaptive mesh refinement for ferrofluid interfacial dynamics"
+  ],
+  "prefix": "10.1063",
+  "volume": "37",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0009-0003-9980-4147",
+      "authenticated-orcid": false,
+      "given": "Zhenchao",
+      "family": "Guo",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-0256-6342",
+      "authenticated-orcid": false,
+      "given": "Shiting",
+      "family": "Zhang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0003-5458-4099",
+      "authenticated-orcid": false,
+      "given": "Yuqi",
+      "family": "Zhu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-5947-2577",
+      "authenticated-orcid": false,
+      "given": "Yang",
+      "family": "Hu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-6053-9636",
+      "authenticated-orcid": false,
+      "given": "Qiang",
+      "family": "He",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-4309-2059",
+      "authenticated-orcid": false,
+      "given": "Xiaolong",
+      "family": "Yang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Decai",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "317",
+  "published-online": {
+    "date-parts": [
+      [
+        2025,
+        2,
+        25
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "2025022515041318900_c1",
+      "doi-asserted-by": "publisher",
+      "first-page": "016302",
+      "DOI": "10.1103/PhysRevE.82.016302",
+      "article-title": "Numerical, experimental and theoretical investigation of bubble aggregation and deformation in magnetic fluids",
+      "volume": "82",
+      "year": "2010",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "issue": "19",
+      "key": "2025022515041318900_c2",
+      "doi-asserted-by": "publisher",
+      "first-page": "6113",
+      "DOI": "10.1021/ie060657e",
+      "article-title": "Stress boundary-conditions in ferrohydrodynamics",
+      "volume": "46",
+      "year": "2007",
+      "journal-title": "Ind. Eng. Chem. Res."
+    },
+    {
+      "key": "2025022515041318900_c3",
+      "doi-asserted-by": "publisher",
+      "first-page": "513",
+      "DOI": "10.1016/S0304-8853(00)00205-5",
+      "article-title": "Experimental study of magnetic colloidal fluids behavior in power transformers",
+      "volume": "215–216",
+      "year": "2000",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "2025022515041318900_c4",
+      "volume-title": "Numerical Computation 1: Methods, Software, and Analysis",
+      "year": "1997"
+    },
+    {
+      "issue": "15",
+      "key": "2025022515041318900_c5",
+      "doi-asserted-by": "publisher",
+      "first-page": "127704",
+      "DOI": "10.1016/j.amc.2022.127704",
+      "article-title": "A finite volume method for ferrohydrodynamic problems coupled with microscopic magnetization dynamics",
+      "volume": "441",
+      "year": "2023",
+      "journal-title": "Appl. Math. Comput."
+    },
+    {
+      "issue": "1",
+      "key": "2025022515041318900_c6",
+      "doi-asserted-by": "publisher",
+      "first-page": "165869",
+      "DOI": "10.1016/j.jmmm.2019.165869",
+      "article-title": "Dynamic study of ferrodroplet and bubbles merging in ferrofluid by a simplified multiphase lattice Boltzmann method",
+      "volume": "495",
+      "year": "2020",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "2025022515041318900_c7",
+      "doi-asserted-by": "publisher",
+      "first-page": "693531",
+      "DOI": "10.3389/feart.2021.693531",
+      "article-title": "Numerical simulation of ferrofluid flow in heterogeneous and fractured porous media based on finite element method",
+      "volume": "9",
+      "year": "2021",
+      "journal-title": "Front. Earth Sci."
+    },
+    {
+      "key": "2025022515041318900_c8",
+      "doi-asserted-by": "publisher",
+      "first-page": "103432",
+      "DOI": "10.1016/j.ijmultiphaseflow.2020.103432",
+      "article-title": "Generalized conservative phase field model and its lattice Boltzmann scheme for multicomponent multiphase flows",
+      "volume": "132",
+      "year": "2020",
+      "journal-title": "Int. J. Multiphase Flow"
+    },
+    {
+      "key": "2025022515041318900_c9",
+      "doi-asserted-by": "publisher",
+      "first-page": "62",
+      "DOI": "10.1016/j.pecs.2015.10.001",
+      "article-title": "Lattice Boltzmann methods for multiphase flow and phase-change heat transfer",
+      "volume": "52",
+      "year": "2016",
+      "journal-title": "Prog. Energy Combust. Sci."
+    },
+    {
+      "key": "2025022515041318900_c10",
+      "doi-asserted-by": "publisher",
+      "first-page": "022104",
+      "DOI": "10.1063/5.0191792",
+      "article-title": "A second-order phase field-lattice Boltzmann model with equation of state inputting for two-phase flow containing soluble surfactants",
+      "volume": "36",
+      "year": "2024",
+      "journal-title": "Phys. Fluids."
+    },
+    {
+      "issue": "4",
+      "key": "2025022515041318900_c11",
+      "doi-asserted-by": "publisher",
+      "first-page": "043309",
+      "DOI": "10.1103/PhysRevE.92.043309",
+      "article-title": "Entropic multirelaxation lattice Boltzmann models for turbulent flows",
+      "volume": "92",
+      "year": "2015",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "issue": "2",
+      "key": "2025022515041318900_c12",
+      "doi-asserted-by": "publisher",
+      "first-page": "599",
+      "DOI": "10.1016/j.jcp.2005.03.022",
+      "article-title": "DNS and LES of decaying isotropic turbulence with and without frame rotation using lattice Boltzmann method",
+      "volume": "209",
+      "year": "2005",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "issue": "7",
+      "key": "2025022515041318900_c13",
+      "doi-asserted-by": "publisher",
+      "first-page": "2299",
+      "DOI": "10.1063/1.1483841",
+      "article-title": "Application of lattice Boltzmann method to simulate microchannel flows",
+      "volume": "14",
+      "year": "2002",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2025022515041318900_c14",
+      "doi-asserted-by": "publisher",
+      "first-page": "289",
+      "DOI": "10.1016/j.physa.2005.04.039",
+      "article-title": "Entropic lattice Boltzmann method for microflows",
+      "volume": "359",
+      "year": "2006",
+      "journal-title": "Physica A."
+    },
+    {
+      "issue": "3",
+      "key": "2025022515041318900_c15",
+      "doi-asserted-by": "publisher",
+      "first-page": "033301",
+      "DOI": "10.1103/PhysRevE.91.033301",
+      "article-title": "Modified momentum exchange method for fluid-particle interactions in the lattice Boltzmann method",
+      "volume": "91",
+      "year": "2015",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "issue": "3",
+      "key": "2025022515041318900_c16",
+      "doi-asserted-by": "publisher",
+      "first-page": "140",
+      "DOI": "10.1016/j.camwa.2014.05.013",
+      "article-title": "An improved momentum exchanged-based immersed boundary–lattice Boltzmann method by using an iterative technique",
+      "volume": "68",
+      "year": "2014",
+      "journal-title": "Comput. Math. Appl."
+    },
+    {
+      "issue": "2",
+      "key": "2025022515041318900_c17",
+      "doi-asserted-by": "publisher",
+      "first-page": "023308",
+      "DOI": "10.1103/PhysRevE.93.023308",
+      "article-title": "Finite-volume method with lattice Boltzmann flux scheme for incompressible porous media flow at the representative-elementary-volume scale",
+      "volume": "93",
+      "year": "2016",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2025022515041318900_c18",
+      "doi-asserted-by": "publisher",
+      "first-page": "544",
+      "DOI": "10.1016/j.ijheatmasstransfer.2016.08.008",
+      "article-title": "A multiple-relaxation-time lattice Boltzmann model for the flow and heat transfer in a hydrodynamically and thermally anisotropic porous medium",
+      "volume": "104",
+      "year": "2017",
+      "journal-title": "Int. J. Heat Mass Transfer"
+    },
+    {
+      "issue": "1",
+      "key": "2025022515041318900_c19",
+      "doi-asserted-by": "publisher",
+      "first-page": "016702",
+      "DOI": "10.1103/PhysRevE.76.016702",
+      "article-title": "Lattice Boltzmann method for thermal flow simulation on standard lattices",
+      "volume": "76",
+      "year": "2007",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2025022515041318900_c20",
+      "doi-asserted-by": "publisher",
+      "first-page": "591",
+      "DOI": "10.1016/j.ijheatmasstransfer.2014.10.050",
+      "article-title": "Study of multiple steady solutions for the 2D natural convection in a concentric horizontal annulus with a constant heat flux wall using immersed boundary-lattice Boltzmann method",
+      "volume": "81",
+      "year": "2015",
+      "journal-title": "Int. J. Heat Mass Transfer"
+    },
+    {
+      "issue": "6",
+      "key": "2025022515041318900_c21",
+      "doi-asserted-by": "publisher",
+      "first-page": "063305",
+      "DOI": "10.1103/PhysRevE.92.063305",
+      "article-title": "Full Eulerian lattice Boltzmann model for conjugate heat transfer",
+      "volume": "92",
+      "year": "2015",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "issue": "5",
+      "key": "2025022515041318900_c22",
+      "doi-asserted-by": "publisher",
+      "first-page": "699",
+      "DOI": "10.6052/0459-1879-12-333",
+      "article-title": "The numerical study of lattice Boltzmann method based on different grid structure",
+      "volume": "45",
+      "year": "2013",
+      "journal-title": "Chin. J. Theor. Appl. Mech."
+    },
+    {
+      "issue": "3",
+      "key": "2025022515041318900_c23",
+      "doi-asserted-by": "publisher",
+      "first-page": "033301",
+      "DOI": "10.1103/PhysRevE.98.033301",
+      "article-title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows",
+      "volume": "98",
+      "year": "2018",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2025022515041318900_c24",
+      "doi-asserted-by": "publisher",
+      "first-page": "125769",
+      "DOI": "10.1016/j.amc.2020.125769",
+      "article-title": "A magnetic field coupling lattice Boltzmann model and its application on the merging process of multiple-ferrofluid-droplet system",
+      "volume": "393",
+      "year": "2021",
+      "journal-title": "J. Appl. Math. Comput."
+    },
+    {
+      "issue": "8",
+      "key": "2025022515041318900_c25",
+      "doi-asserted-by": "publisher",
+      "first-page": "082107",
+      "DOI": "10.1063/1.5110689",
+      "article-title": "A numerical investigation of dynamics of bubbly flow in a ferrofluid by a self-correcting procedure-based lattice Boltzmann flux solver",
+      "volume": "31",
+      "year": "2019",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "issue": "4",
+      "key": "2025022515041318900_c26",
+      "doi-asserted-by": "publisher",
+      "first-page": "042115",
+      "DOI": "10.1063/5.0047553",
+      "article-title": "Wetting dynamics of a sessile ferrofluid droplet on solid substrates with different wettabilities",
+      "volume": "33",
+      "year": "2021",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "issue": "1",
+      "key": "2025022515041318900_c27",
+      "doi-asserted-by": "publisher",
+      "first-page": "012102",
+      "DOI": "10.1063/5.0131884",
+      "article-title": "A numerical investigation on the deformation of ferrofluid droplets",
+      "volume": "35",
+      "year": "2023",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2025022515041318900_c28",
+      "doi-asserted-by": "publisher",
+      "first-page": "73",
+      "DOI": "10.1016/j.camwa.2023.04.036",
+      "article-title": "A non-uniform magnetic field coupled lattice Boltzmann model and its application on the wetting dynamics of a ferrofluid droplet under gravity effects",
+      "volume": "143",
+      "year": "2023",
+      "journal-title": "Comput. Math. Appl."
+    },
+    {
+      "key": "2025022515041318900_c29",
+      "doi-asserted-by": "publisher",
+      "first-page": "105821",
+      "DOI": "10.1016/j.compfluid.2023.105821",
+      "article-title": "A hybrid immersed interface and phase-field-based lattice Boltzmann method for multiphase ferrofluid flow",
+      "volume": "255",
+      "year": "2023",
+      "journal-title": "Comput. Fluids"
+    },
+    {
+      "key": "2025022515041318900_c30",
+      "doi-asserted-by": "publisher",
+      "first-page": "820",
+      "DOI": "10.1016/j.compfluid.2005.08.010",
+      "article-title": "An adaptive scheme using hierarchical grids for lattice Boltzmann multi-phase flow simulations",
+      "volume": "35",
+      "year": "2006",
+      "journal-title": "Comput. Fluids"
+    },
+    {
+      "key": "2025022515041318900_c31",
+      "volume-title": "Multiphase Lattice Boltzmann Methods: Theory and Application",
+      "year": "2015"
+    },
+    {
+      "issue": "17",
+      "key": "2025022515041318900_c32",
+      "doi-asserted-by": "publisher",
+      "first-page": "6456",
+      "DOI": "10.1016/j.jcp.2009.05.034",
+      "article-title": "An interaction potential based lattice Boltzmann method with adaptive mesh refinement (AMR) for two-phase flow simulation",
+      "volume": "228",
+      "year": "2009",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "issue": "2",
+      "key": "2025022515041318900_c33",
+      "doi-asserted-by": "publisher",
+      "first-page": "026707",
+      "DOI": "10.1103/PhysRevE.83.026707",
+      "article-title": "Lattice Boltzmann method on quadtree grids",
+      "volume": "83",
+      "year": "2011",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2025022515041318900_c34",
+      "doi-asserted-by": "publisher",
+      "first-page": "114662",
+      "DOI": "10.1016/j.cma.2022.114662",
+      "article-title": "An efficient geometry-adaptive mesh refinement framework and its application in the immersed boundary lattice Boltzmann method",
+      "volume": "392",
+      "year": "2022",
+      "journal-title": "Comput. Methods Appl. Mech. Eng."
+    },
+    {
+      "key": "2025022515041318900_c35",
+      "doi-asserted-by": "publisher",
+      "first-page": "102851",
+      "DOI": "10.1016/j.parco.2021.102851",
+      "article-title": "Tree cutting approach for domain partitioning on forest-of-octrees-based block-structured static adaptive mesh refinement with lattice Boltzmann method",
+      "volume": "108",
+      "year": "2021",
+      "journal-title": "Parallel Comput."
+    },
+    {
+      "key": "2025022515041318900_c36",
+      "doi-asserted-by": "publisher",
+      "first-page": "082005",
+      "DOI": "10.1088/1742-6596/753/8/082005",
+      "article-title": "Predictive wind turbine simulation with an adaptive lattice Boltzmann method for moving boundaries",
+      "volume": "753",
+      "year": "2016",
+      "journal-title": "J. Phys.: Conf. Ser."
+    },
+    {
+      "key": "2025022515041318900_c37",
+      "doi-asserted-by": "publisher",
+      "first-page": "434",
+      "DOI": "10.1016/j.jcp.2016.03.058",
+      "article-title": "A mass-conserving lattice Boltzmann method with dynamic grid refinement for immiscible two-phase flows",
+      "volume": "315",
+      "year": "2016",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "issue": "3",
+      "key": "2025022515041318900_c38",
+      "doi-asserted-by": "publisher",
+      "first-page": "033310",
+      "DOI": "10.1103/PhysRevE.89.033310",
+      "article-title": "Finite-difference lattice Boltzmann method with a block-structured adaptive-mesh-refinement technique",
+      "volume": "89",
+      "year": "2014",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2025022515041318900_c39",
+      "doi-asserted-by": "publisher",
+      "first-page": "093321",
+      "DOI": "10.1063/5.0104362",
+      "article-title": "A mass-conserving and volume-preserving lattice Boltzmann method with dynamic grid refinement for immiscible ternary flows",
+      "volume": "34",
+      "year": "2022",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2025022515041318900_c40",
+      "doi-asserted-by": "publisher",
+      "first-page": "103323",
+      "DOI": "10.1063/5.0167199",
+      "article-title": "A three-dimensional fully threaded tree adaptive mesh phase-field lattice Boltzmann method for gas–liquid phase change problems",
+      "volume": "35",
+      "year": "2023",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2025022515041318900_c41",
+      "volume-title": "Ferrohydrodynamics",
+      "year": "1985"
+    },
+    {
+      "key": "2025022515041318900_c42",
+      "doi-asserted-by": "publisher",
+      "first-page": "185",
+      "DOI": "10.1016/j.jcp.2010.09.021",
+      "article-title": "A conservative phase field method for solving incompressible two-phase flows",
+      "volume": "230",
+      "year": "2011",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "2025022515041318900_c43",
+      "doi-asserted-by": "publisher",
+      "first-page": "41",
+      "DOI": "10.1016/j.ijheatmasstransfer.2016.11.092",
+      "article-title": "Lattice Boltzmann models for the convection-diffusion equation: D2Q5 vs D2Q9",
+      "volume": "108",
+      "year": "2017",
+      "journal-title": "Int. J. Heat Mass Transfer"
+    },
+    {
+      "key": "2025022515041318900_c44",
+      "doi-asserted-by": "publisher",
+      "first-page": "22",
+      "DOI": "10.1016/j.jcp.2017.03.062",
+      "article-title": "A weighted multiple-relaxation-time lattice Boltzmann method for multiphase flows and its application to partial coalescence cascades",
+      "volume": "341",
+      "year": "2017",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "2025022515041318900_c45",
+      "doi-asserted-by": "publisher",
+      "first-page": "3900",
+      "DOI": "10.1002/anie.200705016",
+      "article-title": "Clockwork pcr including sample preparation",
+      "volume": "47",
+      "year": "2008",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "2025022515041318900_c46",
+      "doi-asserted-by": "publisher",
+      "first-page": "9",
+      "DOI": "10.1016/j.trac.2014.02.017",
+      "article-title": "Circulating tumor-cell detection and capture using microfluidic devices",
+      "volume": "59",
+      "year": "2014",
+      "journal-title": "Trends Analyt. Chem."
+    },
+    {
+      "issue": "3",
+      "key": "2025022515041318900_c47",
+      "doi-asserted-by": "publisher",
+      "first-page": "405",
+      "DOI": "10.1101/gr.155301",
+      "article-title": "Microchip module for blood sample preparation and nucleic acid amplification reactions",
+      "volume": "11",
+      "year": "2001",
+      "journal-title": "Genome Res."
+    },
+    {
+      "issue": "5",
+      "key": "2025022515041318900_c48",
+      "doi-asserted-by": "publisher",
+      "first-page": "4801",
+      "DOI": "10.1103/PhysRevE.53.4801",
+      "article-title": "Measurements of ferrofluid surface tension in confined geometry",
+      "volume": "53",
+      "year": "1996",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2025022515041318900_c49",
+      "doi-asserted-by": "publisher",
+      "first-page": "023302",
+      "DOI": "10.1103/PhysRevE.99.023302",
+      "article-title": "Hybrid Allen-Cahn-based lattice Boltzmann model for incompressible two-phase flow: The reduction of numerical dispersion",
+      "volume": "99",
+      "year": "2019",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2025022515041318900_c50",
+      "doi-asserted-by": "publisher",
+      "first-page": "103982",
+      "DOI": "10.1016/j.ijmultiphaseflow.2022.103982",
+      "article-title": "A fractional-step lattice Boltzmann method for multiphase flows with complex interfacial behavior and large density contrast",
+      "volume": "149",
+      "year": "2022",
+      "journal-title": "Int. J. Multiphase Flow"
+    },
+    {
+      "key": "2025022515041318900_c51",
+      "doi-asserted-by": "publisher",
+      "first-page": "747",
+      "DOI": "10.1002/fld.2611",
+      "article-title": "Benchmark computations of diffuse interface models fortwo-dimensional bubble dynamics",
+      "volume": "69",
+      "year": "2012",
+      "journal-title": "Int. J. Numer. Methods Fluids"
+    },
+    {
+      "key": "2025022515041318900_c52",
+      "doi-asserted-by": "publisher",
+      "first-page": "127503",
+      "DOI": "10.1016/j.amc.2022.127503",
+      "article-title": "A simplified phase-field lattice Boltzmann method with a self-corrected magnetic field for the evolution of spike structures in ferrofluids",
+      "volume": "436",
+      "year": "2023",
+      "journal-title": "Appl. Math. Comput."
+    },
+    {
+      "key": "2025022515041318900_c53",
+      "doi-asserted-by": "publisher",
+      "first-page": "022016",
+      "DOI": "10.1063/5.0185949",
+      "article-title": "Phase-field-based finite element model for two-phase ferrofluid flows",
+      "volume": "36",
+      "year": "2024",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2025022515041318900_c54",
+      "first-page": "1001",
+      "article-title": "Nature of the instability of the interface between two liquids in a constant field",
+      "volume": "14",
+      "year": "1970",
+      "journal-title": "Dokl. Phys."
+    },
+    {
+      "key": "2025022515041318900_c55",
+      "doi-asserted-by": "publisher",
+      "first-page": "A30",
+      "DOI": "10.1017/jfm.2020.1128",
+      "article-title": "Instability of the miscible magnetic/non-magnetic fluid interface",
+      "volume": "913",
+      "year": "2021",
+      "journal-title": "J. Fluid Mech"
+    },
+    {
+      "key": "2025022515041318900_c56",
+      "doi-asserted-by": "publisher",
+      "first-page": "671",
+      "DOI": "10.1017/S0022112067001697",
+      "article-title": "The interfacial stability of a ferromagnetic fluid",
+      "volume": "30",
+      "year": "1967",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2025022515041318900_c57",
+      "doi-asserted-by": "publisher",
+      "first-page": "901",
+      "DOI": "10.1016/j.ijmultiphaseflow.2004.03.010",
+      "article-title": "A pseudocompressibility method for the numerical simulation of incompressible multifluid flows",
+      "volume": "30",
+      "year": "2004",
+      "journal-title": "Int. J. Multiphase Flow"
+    },
+    {
+      "key": "2025022515041318900_c58",
+      "doi-asserted-by": "publisher",
+      "first-page": "344",
+      "DOI": "10.1002/fld.3897",
+      "article-title": "Development of LBGK and incompressible LBGK-based lattice Boltzmann flux solvers for simulation of incompressible flows",
+      "volume": "75",
+      "year": "2014",
+      "journal-title": "Numer. Methods Fluids."
+    },
+    {
+      "key": "2025022515041318900_c59",
+      "doi-asserted-by": "publisher",
+      "first-page": "336",
+      "DOI": "10.1016/j.jcp.2015.03.005",
+      "article-title": "A mass-conserved diffuse interface method and its application for incompressible multiphase flows with large density ratio",
+      "volume": "290",
+      "year": "2015",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "2025022515041318900_c60",
+      "doi-asserted-by": "publisher",
+      "first-page": "166693",
+      "DOI": "10.1016/j.jmmm.2020.166693",
+      "article-title": "Measuring the Kelvin-Helmholtz instability, stabilized by a tangential magnetic field",
+      "volume": "505",
+      "year": "2020",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "2025022515041318900_c61",
+      "doi-asserted-by": "publisher",
+      "first-page": "77",
+      "DOI": "10.1016/j.euromechflu.2014.08.001",
+      "article-title": "Two-dimensional Kelvin–Helmholtz instabilities of multi-component fluids",
+      "volume": "49",
+      "year": "2015",
+      "journal-title": "Eur. J. Mech. B Fluids"
+    }
+  ],
+  "container-title": [
+    "Physics of Fluids"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://pubs.aip.org/aip/pof/article-pdf/doi/10.1063/5.0256574/20411416/022148_1_5.0256574.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "https://pubs.aip.org/aip/pof/article-pdf/doi/10.1063/5.0256574/20411416/022148_1_5.0256574.pdf",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        2,
+        25
+      ]
+    ],
+    "date-time": "2025-02-25T15:04:30Z",
+    "timestamp": 1740495870000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.aip.org/pof/article/37/2/022148/3337253/Phase-field-lattice-Boltzmann-model-with-adaptive"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        2,
+        1
+      ]
+    ]
+  },
+  "references-count": 61,
+  "journal-issue": {
+    "issue": "2",
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1063/5.0256574",
+  "relation": {},
+  "ISSN": [
+    "1070-6631",
+    "1089-7666"
+  ],
+  "issn-type": [
+    {
+      "value": "1070-6631",
+      "type": "print"
+    },
+    {
+      "value": "1089-7666",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published-other": {
+    "date-parts": [
+      [
+        2025,
+        2
+      ]
+    ]
+  },
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        2,
+        1
+      ]
+    ]
+  },
+  "article-number": "022148"
+}

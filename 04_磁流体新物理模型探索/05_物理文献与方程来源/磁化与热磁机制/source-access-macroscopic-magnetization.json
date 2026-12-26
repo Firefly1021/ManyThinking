@@ -1,0 +1,29 @@
+[
+  {
+    "paper": "mueller-liu-2001-ferrofluid-dynamics",
+    "doi": "10.1103/PhysRevE.64.061405",
+    "url": "https://uni-tuebingen.de/fileadmin/Uni_Tuebingen/Fakultaeten/MathePhysik/Institute/ITP/Dokumente/liu/phys-rev-e64-061405_2001.pdf",
+    "pages": 7,
+    "bytes": 100228,
+    "sha256": "9ff221de767ad9184058fac269151561ea7cc680a1b1cc1ce975dec39caacafc",
+    "rendered_pdf_pages": [
+      4,
+      6
+    ],
+    "status": "downloaded and extracted; reading scope recorded separately"
+  },
+  {
+    "paper": "ilg-evangelopoulos-2018-viscoelastic-magnetization",
+    "doi": "10.1103/PhysRevE.97.032610",
+    "url": "https://centaur.reading.ac.uk/76122/1/ferroGLE.pdf",
+    "pages": 17,
+    "bytes": 1303581,
+    "sha256": "09cc01fc0a32f1897db42c174146a7c2da32fc01529ca15e8f176e691364716f",
+    "rendered_pdf_pages": [
+      2,
+      3,
+      5
+    ],
+    "status": "downloaded and extracted; reading scope recorded separately"
+  }
+]

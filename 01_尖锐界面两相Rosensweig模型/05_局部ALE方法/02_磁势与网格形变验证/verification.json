@@ -1,0 +1,28 @@
+{
+  "mesh": {
+    "nodes": 25,
+    "triangles": 32,
+    "magnetization_scalar_nodes": 30
+  },
+  "static_constraint_residual": 5.195866041575926e-16,
+  "shape_chain_rule": [
+    {
+      "epsilon": 0.001,
+      "absolute_error": 1.205157085237829e-09
+    },
+    {
+      "epsilon": 0.0001,
+      "absolute_error": 8.503198145604074e-12
+    },
+    {
+      "epsilon": 1e-05,
+      "absolute_error": 9.815495638498817e-12
+    }
+  ],
+  "projection_residual": 3.980011516810073e-17,
+  "skew_transport_metric_residual": 1.9233724385241558e-17,
+  "total_magnetic_exchange_residual": 0.0,
+  "total_exchange_centered_difference_error": 3.040134463616617e-11,
+  "naive_A_minus_interface_work_for_interior_motion": 7.812500000000007e-06,
+  "scope": "P1 fitted FE operator verification only; no full PDE time stepping, no BDF2 stability theorem."
+}

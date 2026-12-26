@@ -1,0 +1,199 @@
+% !TEX program = xelatex
+% 编译方式：在本目录运行两次 xelatex 研究生开题报告.tex。
+% 每页的 \note 中附有讲述提示及文献出处。默认只输出五页投影稿。
+\documentclass{beamer}
+\usepackage[UTF8]{ctex}
+\usefonttheme{professionalfonts}
+\usepackage{amsmath,amssymb,bm,booktabs,graphicx,tikz,tcolorbox}
+\usetikzlibrary{arrows.meta}
+\usepackage{NJUPT}
+
+% 使用 XTUBeamer 的主题、页眉、页脚与校徽，取消分节时自动插入的目录页。
+\AtBeginSection[]{}
+\AtBeginSubsection[]{}
+\setbeameroption{hide notes}
+\setbeamertemplate{navigation symbols}{}
+% 双行题名，略收紧署名、单位和日期之间的留白。
+\setbeamertemplate{author}[default][sep=6pt]
+\setbeamertemplate{institute}[default][sep=6pt]
+\setbeamertemplate{date}[default][sep=6pt]
+\newcommand{\reporter}{孙贺龙}
+\newcommand{\reportdate}{2026 年 12 月}
+\author{\reporter}
+\title[两相 Rosensweig 模型的贴体 ALE 有限元方法]{%
+  尖锐界面两相 Rosensweig 模型的\\贴体 ALE 有限元方法}
+\subtitle{研究生学位论文开题报告}
+\institute{湘潭大学}
+\date{\reportdate}
+\titlegraphic{\includegraphics[width=.2\linewidth]{pic/XTU.png}}
+\hypersetup{unicode=true,
+  pdftitle={尖锐界面两相 Rosensweig 模型的贴体 ALE 有限元方法},
+  pdfsubject={研究生学位论文开题报告},
+  pdfauthor={\reporter}}
+
+\newcommand{\topic}[1]{{\color{njupt}\heiti #1}}
+\newcommand{\uvec}{\bm u}
+\newcommand{\mvec}{\bm m}
+\newcommand{\wvec}{\bm w}
+\newcommand{\hvec}{\bm h}
+\newcommand{\nvec}{\bm\nu}
+\newcommand{\refwang}{\href{https://doi.org/10.1016/j.jcp.2025.114542}{\textcolor{njupt}{Wang 等（2026）}}}
+\newcommand{\refdong}{\href{https://doi.org/10.1016/j.jcp.2025.114617}{\textcolor{njupt}{Dong 等（2026）}}}
+
+\begin{document}
+\kaishu
+
+\begin{frame}
+  \titlepage
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 各位老师好。我想研究磁性液滴的数值模拟。液滴在磁场中变形时，界面和磁化区域都在移动。怎样区分真实的形变与网格运动引入的误差？
+      \item 我计划从保留颗粒自旋的两相 Rosensweig 模型入手，研究贴体移动网格上的有限元方法。
+    \end{itemize}
+  }
+\end{frame}
+
+\section{选题背景}
+\begin{frame}{外磁场作用下的磁性液滴}
+  \small
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.465\textwidth}
+      \centering
+      \input{pic/droplet.tex}
+    \end{column}
+    \begin{column}{.485\textwidth}
+      \href{https://doi.org/10.1103/PhysRevE.60.4272}{磁应力可使液滴沿磁场方向拉长，表面张力则抑制形变。}\par
+      \medskip
+      拟考察外场强度如何影响液滴的\topic{长短轴比}。
+    \end{column}
+  \end{columns}
+  \vspace{.65em}
+
+  {\footnotesize
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+      \toprule
+      \topic{相关工作} & \topic{研究对象} & \topic{数值方法} \\
+      \midrule
+      \refwang & 两相 Shliomis 模型 & 后向 Euler 与贴体 ALE \\
+      \refdong & 单相 Rosensweig 模型 & 时间二阶能量稳定格式 \\
+      \bottomrule
+    \end{tabular*}\par
+  }
+  \vspace{.8em}
+  {\centering\topic{计入颗粒自旋后，如何在移动网格上兼顾能量稳定性与时间二阶精度？}\par}
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 图中画的是一滴浸在非磁性液体中的磁流体。拟从均匀外场下的温和形变入手，跟踪液滴沿磁场方向和垂直方向的尺寸。
+      \item Wang 等用尖锐界面描述两相流动。Dong 等在单相问题中保留了独立的颗粒角速度。把这两点结合起来时，还要处理磁化区域随界面移动产生的能量项。
+    \end{itemize}
+    \bigskip
+    \textbf{文献}
+    \begin{itemize}
+      \item \href{https://doi.org/10.1103/PhysRevE.60.4272}{Elongation of confined ferrofluid droplets under applied fields. Phys. Rev. E 60 (1999), 4272.}
+      \item \href{https://doi.org/10.1016/j.jcp.2025.114542}{J. Wang, Z. Xia, L. Xu, Z. Yang. Sharp interface modeling and simulations of two-phase ferrofluid flows. J. Comput. Phys. 547 (2026), 114542.}
+      \item \href{https://doi.org/10.1016/j.jcp.2025.114617}{X. Dong, H. Huang, Y. Huang, X. Yang. A fully discrete finite element method with second-order temporal accuracy for the Rosensweig model. J. Comput. Phys. 549 (2026), 114617.}
+    \end{itemize}
+  }
+\end{frame}
+
+\section{研究内容}
+\begin{frame}{两相 Rosensweig 模型中的颗粒自旋与界面运动}
+  \small
+  拟在两相中求解流速 $\uvec$ 和磁势 $\varphi$。颗粒角速度 $\wvec$ 与磁化强度 $\mvec$ 只在磁相内求解，非磁相内取 $\mvec=\bm 0$。
+  \par\bigskip
+  \topic{磁相内的磁化方程}
+  \[
+    \partial_t\mvec+(\uvec\cdot\nabla)\mvec
+    =\underbrace{\wvec\times\mvec}_{\text{颗粒自旋}}
+    +\underbrace{\frac{\chi\hvec-\mvec}{\varsigma}}_{\text{磁化松弛}} .
+  \]
+  其中 $\hvec=\nabla\varphi$ 为磁场，$\chi$ 为磁化率，$\varsigma$ 为松弛时间。
+  \par\bigskip
+  \topic{界面运动与磁场传输条件}
+  \[
+     V_\Gamma=\uvec\cdot\nvec,\qquad
+     [\varphi]=0,\qquad [(\hvec+\mvec)\cdot\nvec]=0 .
+  \]
+  界面的法向速度与流体相同，磁势与磁通密度的法向分量连续。拟分析界面应力所做的功，推导两相系统的能量律。
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 颗粒的自旋与流体的局部转动可以不同，拟用角动量方程求出颗粒角速度。磁化方程的右端分别描述自旋对磁化方向的影响和向平衡磁化的松弛。
+      \item $\nvec$ 从磁相指向非磁相，方括号表示磁相侧的迹减去非磁相侧的迹。磁势连续时，磁场的法向分量仍可跳跃。拟先研究不与容器壁接触的光滑闭界面。
+      \item 推导时将核对磁应力和表面张力在界面上所做的功，区分外磁场输入与系统内部的耗散。
+    \end{itemize}
+    \bigskip
+    \textbf{文献}
+    \begin{itemize}
+      \item \href{https://doi.org/10.1137/18M1224957}{R. H. Nochetto, K. Trivisa, F. Weber. On the Dynamics of Ferrofluids. SIAM J. Math. Anal. 51 (2019), 4245--4286.}
+      \item \href{https://doi.org/10.1016/j.jcp.2025.114542}{Wang 等，J. Comput. Phys. 547 (2026)，第 2 节。}
+    \end{itemize}
+  }
+\end{frame}
+
+\section{研究方案}
+\begin{frame}{贴体 ALE 有限元方法与稳定性分析}
+  \small
+  \topic{局部网格更新}\quad 拟用网格边拟合液滴界面，保持单元连接关系不变，将界面位移延拓到邻近节点。
+  \par\medskip
+  \topic{空间离散}\quad 拟用连续分片一次元在全域逼近磁势，在磁相内逼近磁化强度和颗粒角速度。
+  \par\medskip
+  \topic{时间推进}\quad 拟对网格速度作二阶外推，用二阶后向差分（BDF2）推进物理量。按单元体积变化对前两层解加权，并用标量辅助变量（SAV）处理表面能。
+  \par\medskip
+  \begin{tcolorbox}[colback=white,colframe=njupt,sharpish corners,
+      title={无外磁场时拟证明的能量估计},boxrule=.7pt,
+      top=1mm,bottom=1.2mm,left=2mm,right=2mm]
+    \centering
+    $\displaystyle \mathcal E_h^{n+1}+\tau\,\mathcal D_h^{n+1}
+    \leq \mathcal E_h^n,\qquad \mathcal D_h^{n+1}\geq 0.$\par
+    \vspace{.35em}
+    \footnotesize $\mathcal E_h^n$ 表示修正离散能量，$\mathcal D_h^{n+1}$ 表示耗散率，$\tau$ 为时间步长。
+  \end{tcolorbox}
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item ALE 指任意拉格朗日欧拉方法。拟先让网格边跟随界面运动，再限制邻接节点之间的相对位移，研究怎样避免单元翻转。
+      \item 时间差分需要比较三张不同网格上的量。拟按单元体积变化给历史项加权，并考察网格速度二阶外推与几何变化是否相容。
+      \item 希望在网格映射有效且没有外磁场时建立修正能量估计。对有外场的情形，拟计入外场做功，并单独检验实际界面面积的变化。
+    \end{itemize}
+    \bigskip
+    \textbf{文献}
+    \begin{itemize}
+      \item \href{https://doi.org/10.1016/j.jcp.2023.112276}{H. Garcke, R. Nürnberg, Q. Zhao. Structure-preserving discretizations of two-phase Navier--Stokes flow using fitted and unfitted approaches. J. Comput. Phys. 489 (2023), 112276.}
+    \end{itemize}
+  }
+\end{frame}
+
+\section{研究计划}
+\begin{frame}{研究进度与数值验证计划}
+  \small
+  \renewcommand{\arraystretch}{1.42}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+    \toprule
+    \topic{开题后} & \topic{拟开展的工作} \\
+    \midrule
+    第 1 至 2 个月   & 建立两相模型的弱形式，推导连续能量律。\\
+    第 3 至 5 个月   & 构造局部 ALE 格式，分析离散能量稳定性。\\
+    第 6 至 9 个月   & 研究磁通量散度及其界面跳跃对时间误差的影响。\\
+    第 10 至 12 个月 & 完成数值实验，整理程序和算例，撰写学位论文。\\
+    \bottomrule
+  \end{tabular*}
+  \par\bigskip
+  \topic{能量耗散}\quad 在无外场的液滴松弛实验中，逐步检验能量不等式。
+  \par\medskip
+  \topic{时间精度}\quad 用制造解检验收敛阶。在空间误差足够小的条件下，时间步长减半后，速度和磁场的 $L^2$ 误差能否降至原来的 $1/4$？
+  \par\medskip
+  \topic{计算效率}\quad 改变外场强度并记录液滴长短轴比。在长短轴比误差相近时，比较局部与全域 ALE 的平均每步耗时。
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 先做无外场的液滴松弛实验，逐步记录修正能量，再用有外场的算例检验液滴形变。希望形成一套可复现的计算程序和算例，并完成学位论文。
+      \item 误差分析拟从动量方程入手，在数值区域上估计速度、角速度与磁场误差。相内磁通量散度和界面跳跃要分别控制，时间收敛阶以分析和加密实验为准。
+      \item 制造解实验拟先加密空间网格以控制空间误差，再依次减半时间步长。液滴实验拟以加密网格和小步长的计算结果为参考，在相同物理参数下比较长短轴比误差与完整时间步的成本。
+    \end{itemize}
+  }
+\end{frame}
+\end{document}

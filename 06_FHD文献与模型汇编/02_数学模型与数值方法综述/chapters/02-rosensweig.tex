@@ -1,0 +1,245 @@
+\chapter{单相 Rosensweig 模型}
+
+本章各篇均保留独立自旋场。平移、微旋转、磁化和磁场之间的耦合是这一大类的共同结构，但磁化扩散、惯性系数和磁边界不完全相同。除 Wu--Xie 的有量纲正则化模型外，其余各节采用对应论文的常密度归一化形式。
+
+\section{Nochetto--Salgado--Tomas（2016）：非扩散及正则化 Rosensweig 模型}
+文献\cite{nochetto2016}的未知量为 $\uu,p,\vct w,\mm,\hh$，其中 $\hh=\nabla\varphi$。计算域 $\Omega\subset\R^3$ 为有界单连通域，外加场 $\ha$ 光滑，并满足 $\Curl\ha=0$、$\Div\ha=0$。本地 PDF 第 2--6 页对应原文式（1）--（26）。
+
+\subsection{体方程与磁势闭合}
+\begin{subequations}\label{eq:nst-model}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-(\nu+\nu_r)\Delta\uu+\nabla p
+ =2\nu_r\Curl\vct w+\mu_0(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &j\vct w_t+j(\uu\cdot\nabla)\vct w-c_1\Delta\vct w
+ -c_2\nabla\Div\vct w+4\nu_r\vct w
+ =2\nu_r\Curl\uu+\mu_0\mm\times\hh,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\sigma\Delta\mm
+ =\vct w\times\mm-\mathcal T^{-1}(\mm-\kappa_0\hh),\\
+ &\hh=\ha+\vct h_d=\nabla\varphi,\qquad
+ -\Delta\varphi=\Div\mm.
+\end{align}
+\end{subequations}
+$\nu,\nu_r,j,c_1,c_2,\mathcal T,\kappa_0$ 为材料常数，$\sigma\ge0$ 为磁化扩散系数；$\mathcal T$ 是弛豫时间，$\kappa_0$ 为常磁化率。取 $\sigma=0$ 为文章主要关注的非扩散情形。初值及无滑移、无自旋边界为
+\begin{equation}
+ (\uu,\vct w,\mm)|_{t=0}=(\uu_0,\vct w_0,\mm_0),
+ \qquad\uu=0,\quad\vct w=0\quad\text{于 }\partial\Omega.
+\end{equation}
+文中采用的有限域磁边界和规范为
+\begin{equation}\label{eq:nst-magbc}
+ \partial_n\varphi=(\ha-\mm)\cdot\nn,
+ \qquad\int_\Omega\varphi\dd x=0.
+\end{equation}
+由此得到完整磁势弱问题
+\begin{equation}
+ (\nabla\varphi,\nabla\psi)=(\ha-\mm,\nabla\psi)
+ \quad\text{对所有 }\psi\in H^1(\Omega).
+\end{equation}
+
+\subsection{文章分别研究的三种磁化边界分支}
+\begin{enumerate}
+ \item $\sigma=0$：在 $\uu\cdot\nn=0$ 的封闭边界上不另加磁化空间边界条件。
+ \item $\sigma>0$：使用自然边界
+ \begin{equation}
+ (\Curl\mm)\times\nn=0,\qquad\Div\mm=0.
+ \end{equation}
+ \item $\sigma>0$：使用向边界平衡磁化松弛的 Robin 型条件
+ \begin{subequations}
+ \begin{align}
+  &(\Curl\mm)\times\nn+\gamma\bigl[\mm-(\mm\cdot\nn)\nn
+    -\kappa_0\{\hh-(\hh\cdot\nn)\nn\}\bigr]=0,\\
+  &\Div\mm+\gamma(\mm\cdot\nn-\kappa_0\hh\cdot\nn)=0.
+ \end{align}
+ \end{subequations}
+\end{enumerate}
+三组条件是可选的不同定解分支，不能同时施加。文章还讨论一般磁/电型边界及全空间退磁场的传输条件，但实际有限域模型是\eqref{eq:nst-model}配\eqref{eq:nst-magbc}和上述一个分支。
+
+\subsection{忽略退磁场的简化分支}
+该文后续收敛分析另考虑 $\hh=\ha$ 已知的简化模型：保留\eqref{eq:nst-model}的流动、自旋和磁化方程，但以给定场替代磁势求解，并采用相应非扩散设定。该分支的假设比完整退磁场模型更强，其结论不自动适用于所有完整磁场耦合情形。
+
+\modelnote{有限域磁势边界来自外域截断近似。文章明确区分完整空间传输与简化磁边界，且对磁化扩散的物理依据持谨慎态度。}
+
+\section{Nochetto--Trivisa--Weber（2019）：无磁化扩散的 Rosensweig 初边值问题}
+文献\cite{nochetto2019}在 $\Omega\subset\R^d$（$d=2,3$）的光滑单连通域上取自旋惯性系数归一为 1，不加入磁化扩散。未知量为 $\uu,p,\vct w,\mm,\varphi$。依据本地 PDF 第 1--5 页、原文式（1.1）--（1.11）。
+
+\subsection{完整控制方程、初值与边界}
+\begin{subequations}\label{eq:ntw-model}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-(\nu+\nu_r)\Delta\uu+\nabla p
+ =2\nu_r\Curl\vct w+\mu_0(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\vct w_t+(\uu\cdot\nabla)\vct w-c_1\Delta\vct w
+ -c_2\nabla\Div\vct w+4\nu_r\vct w
+ =2\nu_r\Curl\uu+\mu_0\mm\times\hh,\\
+ &\mm_t+(\uu\cdot\nabla)\mm
+ =\vct w\times\mm-\tau^{-1}(\mm-\kappa_0\hh),\\
+ &\Curl\hh=0,\quad\Div(\hh+\mm)=0,\quad\hh=\nabla\varphi,\\
+ &-\Delta\varphi=\Div\mm.
+\end{align}
+\end{subequations}
+\begin{subequations}\label{eq:ntw-data}
+\begin{align}
+ &(\uu,\vct w,\mm)|_{t=0}=(\uu_0,\vct w_0,\mm_0),\\
+ &\uu_0\in L^2_{\Div}(\Omega),\qquad
+ \vct w_0,\mm_0\in L^2(\Omega)^d,\\
+ &\uu=0,\quad\vct w=0,\quad
+ \partial_n\varphi=(\ha-\mm)\cdot\nn\quad\text{于 }\partial\Omega,\\
+ &\int_\Omega\varphi\dd x=0,\qquad
+ \Curl\ha=0,\quad\Div\ha=0.
+\end{align}
+\end{subequations}
+$\ha$ 为给定的时空光滑外场。磁化没有额外边界条件；压力可取零均值规范。与上一节相比，最重要的是 $\sigma=0$ 和特定能量/弱解设置，而非另添新的物理项。
+
+\subsection{该初边值问题的能量及准平衡极限}
+\begin{align}
+ E&=\tfrac12\norm{\uu}^2+\tfrac12\norm{\vct w}^2
+ +\frac{\mu_0}{2\kappa_0}\norm{\mm}^2+\tfrac{\mu_0}{2}\norm{\hh}^2,\\
+ D&=\nu\norm{\nabla\uu}^2+c_1\norm{\nabla\vct w}^2
+ +c_2\norm{\Div\vct w}^2+\nu_r\norm{\Curl\uu-2\vct w}^2
+ +\frac{\mu_0}{\tau\kappa_0}\norm{\mm-\kappa_0\hh}^2.
+\end{align}
+光滑解形式上满足 $\mathrm dE/\mathrm dt+D=\mu_0(\partial_t\ha,\hh)$；文章对弱解建立相应积分不等式。
+其 $\tau\to0$ 极限系统完整写为
+\begin{subequations}\label{eq:ntw-limit}
+\begin{align}
+ &\vct U_t+(\vct U\cdot\nabla)\vct U-(\nu+\nu_r)\Delta\vct U+\nabla P
+ =2\nu_r\Curl\vct W+\mu_0(\vct M\cdot\nabla)\vct H,\\
+ &\Div\vct U=0,\\
+ &\vct W_t+(\vct U\cdot\nabla)\vct W-c_1\Delta\vct W
+ -c_2\nabla\Div\vct W+4\nu_r\vct W=2\nu_r\Curl\vct U,\\
+ &\vct M=\kappa_0\vct H,\quad\Curl\vct H=0,\quad
+ \Div((1+\kappa_0)\vct H)=0,\\
+ &\vct U=0,\quad\vct W=0,\quad
+ \vct H\cdot\nn=(1+\kappa_0)^{-1}\ha\cdot\nn
+ \quad\text{于 }\partial\Omega.
+\end{align}
+\end{subequations}
+极限初值由选取的极限数据给定；讨论收敛速率时还需要与原系统初值相容。磁化趋于平衡不等于独立自旋变量消失。
+
+\section{Wu--Xie（2025）：有量纲正则化 Rosensweig 模型}
+文献\cite{wuxie2025}的本地阅读副本为 2024 年预印本。其磁源与边界采用不同于前两节的约定，以下保留原文的 $\vct H,\vct H_e$，不将其直接替换成前文总场 $\hh$ 与外加场 $\ha$。依据本地 PDF 第 3--4 页、原文式（1）--（17）。
+
+\subsection{控制方程与数据}
+未知量是 $\uu,p,\ww,\mm,\vct H$。在 $\Omega\subset\R^3$ 内，
+\begin{subequations}\label{eq:wx-model}
+\begin{align}
+ &\rho\bigl(\uu_t+(\uu\cdot\nabla)\uu\bigr)
+ -(\eta+\zeta)\Delta\uu+\nabla p
+ =\mu_0(\mm\cdot\nabla)\vct H+2\zeta\Curl\ww,\\
+ &\Div\uu=0,\\
+ &\rho\kappa\bigl(\ww_t+(\uu\cdot\nabla)\ww\bigr)
+ -\eta'\Delta\ww-(\eta'+\lambda')\nabla\Div\ww
+ =\mu_0\mm\times\vct H+2\zeta(\Curl\uu-2\ww),\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\sigma\Delta\mm
+ =\ww\times\mm-\tau^{-1}(\mm-\chi_0\vct H),\\
+ &\Curl\vct H=0,\qquad
+ \mu_0\Div(\vct H+\mm)=-\Div\vct H_e.
+\end{align}
+\end{subequations}
+所有材料参数 $\rho,\eta,\zeta,\mu_0,\kappa,\eta',\lambda',\sigma,\tau,\chi_0$ 按文章取正，尤其 $\sigma>0$。
+\begin{subequations}\label{eq:wx-data}
+\begin{align}
+ &\uu=0,\quad\ww=0,\quad\mm\cdot\nn=0,
+ \quad(\Curl\mm)\times\nn=0,\quad\vct H\cdot\nn=0
+ \quad\text{于 }\partial\Omega,\\
+ &\vct H_e\cdot\nn=0\quad\text{于 }\partial\Omega,\\
+ &(\uu,\ww,\mm)|_{t=0}=(\uu_0,\ww_0,\mm_0).
+\end{align}
+\end{subequations}
+磁源 $\vct H_e$ 及初始数据满足文中正则性和相容性假设；例如初始速度无散且满足齐次边界。原文对 $\vct H$ 的势/混合表述采用其专门函数空间，不能另行把本节改成前文的非齐次磁势 Neumann 闭合。
+
+\subsection{混合模型中实际出现的辅助未知量}
+文章引入
+\begin{equation}
+ \vct z=\uu\times\mm,\qquad\vct k=\Curl\mm,
+ \qquad\widetilde p=p-\frac{\mu_0}{2}\mm\cdot\vct H.
+\end{equation}
+磁场约束采用混合弱式
+\begin{subequations}
+\begin{align}
+ &(\vct H,\vct G)+(\phi,\Div\vct G)=0,\\
+ &\mu_0(\Div\vct H+\Div\mm,r)+(\Div\vct H_e,r)=0,
+\end{align}
+\end{subequations}
+其中 $\vct G$ 取文中的 $H_0(\Div)$ 测试空间，$r$ 取零均值标量空间。$\vct z,\vct k,\widetilde p,\phi$ 用于混合重构，并非新增物理本构。
+\modelnote{本节模型含磁化扩散和特殊源/边界，不能与无扩散总场--外加场模型逐项混用；文中的非线性全离散方程还需要相应迭代求解。}
+
+\section{Zhang--He--Yang（2025）：用于旋转流计算的 Rosensweig 模型}
+文献\cite{zhang2025}在 $\Omega\subset\R^d$（$d=2,3$）上采用以下非扩散模型，保留自旋惯性密度 $\zeta$。依据本地 PDF 第 4--6 页、原文式（2.1）--（2.23）。
+
+\subsection{完整连续方程及初边值条件}
+\begin{subequations}\label{eq:zhang25-model}
+\begin{align}
+ &\uu_t-(\nu+\nu_r)\Delta\uu+(\uu\cdot\nabla)\uu+\nabla p
+ =2\nu_r\Curl\vct w+\mu(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\zeta\vct w_t+\zeta(\uu\cdot\nabla)\vct w-c_1\Delta\vct w
+ -c_2\nabla\Div\vct w+4\nu_r\vct w
+ =2\nu_r\Curl\uu+\mu\mm\times\hh,\\
+ &\mm_t+(\uu\cdot\nabla)\mm
+ =\vct w\times\mm-\tau^{-1}(\mm-\chi_0\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+\begin{subequations}
+\begin{align}
+ &\uu=0,\quad\vct w=0,\quad
+ \partial_n\varphi=(\ha-\mm)\cdot\nn\quad\text{于 }\partial\Omega,\\
+ &(\uu,\vct w,\mm)|_{t=0}=(\uu_0,\vct w_0,\mm_0),\qquad
+ \int_\Omega\varphi\dd x=0,\\
+ &\Curl\ha=0,\quad\Div\ha=0.
+\end{align}
+\end{subequations}
+$\nu,\nu_r,c_1,c_2,\zeta,\chi_0,\tau$ 为正材料参数；$\mu$ 为该文磁耦合常数。二维计算取 $\vct w=(0,0,w(x,y))$，因此 $\Div\vct w=0$；这是一种二维嵌入，不是删除所有自旋作用。
+
+\subsection{连续能量及算法重构的界限}
+其连续能量采用
+\begin{equation}
+ E=\tfrac12\norm{\uu}^2+\tfrac\zeta2\norm{\vct w}^2
+ +\tfrac\mu2\norm{\hh}^2+\frac\mu{2\chi_0}\norm{\mm}^2.
+\end{equation}
+论文给出的稳定估计控制 $\nu_r\norm{\Curl\uu-2\vct w}^2$，并以外加场及其时间导数控制外力输入。其二阶线性解耦算法引入非局部辅助变量并重构磁势约束，但这些变量不改变上述连续物理未知量。离散能量必须按文章含辅助变量和投影贡献的定义理解。
+
+\section{Dong--Huang--Huang--Yang（2026）：BDF2 方法所用 Rosensweig 模型}
+文献\cite{dong2026}在三维有界凸多面体上，取自旋惯性归一为 1，以 $\varsigma$ 表示磁弛豫时间。依据本地 PDF 第 2--5 页、原文式（2.1）--（2.11）。
+
+\subsection{原始初边值模型}
+\begin{subequations}\label{eq:dong-model}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-(\nu+\nu_r)\Delta\uu+\nabla p
+ =2\nu_r\Curl\vct w+\mu(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\vct w_t+(\uu\cdot\nabla)\vct w-\eta_s\Delta\vct w
+ -\eta\nabla\Div\vct w+4\nu_r\vct w
+ =2\nu_r\Curl\uu+\mu\mm\times\hh,\\
+ &\mm_t+(\uu\cdot\nabla)\mm
+ =\vct w\times\mm-\varsigma^{-1}(\mm-\chi\hh),\\
+ &\Curl\hh=0,\quad\Div(\hh+\mm)=0,\quad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+\begin{subequations}\label{eq:dong-data}
+\begin{align}
+ &\uu=0,\quad\vct w=0,\quad
+ \partial_n\varphi=(\ha-\mm)\cdot\nn\quad\text{于 }\partial\Omega,\\
+ &(\uu,\vct w,\mm)|_{t=0}=(\uu_0,\vct w_0,\mm_0),\quad
+ \int_\Omega\varphi\dd x=0,\\
+ &-\Delta\varphi=\Div\mm-\Div\ha,
+ \qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{align}
+\end{subequations}
+$\nu,\nu_r,\mu,\eta_s,\eta,\varsigma,\chi$ 均为正系数；$\eta_s,\eta$ 在本节控制自旋扩散，不是前面两相方程中的动态黏度函数。
+
+\subsection{文章用于离散的磁势动态重构}
+在原磁势约束与磁化方程基础上，文中以
+\begin{equation}
+ \vct F=\vct w\times\mm-(\uu\cdot\nabla)\mm
+ -(\Div\uu)\mm-\varsigma^{-1}\ha-\partial_t\ha
+\end{equation}
+将磁势方程重写为
+\begin{equation}
+ -\Delta\varphi_t-\frac{\chi+1}{\varsigma}\Delta\varphi
+ -\Div\vct F=0,
+\end{equation}
+并保留原磁势边界及兼容的初始磁势。该方程中的时间导数来自约束重构，并非新的电磁传播模型。初始磁势由\eqref{eq:dong-data}的椭圆问题确定，不能任意指定。
+
+\modelnote{原文的 BDF2--外推格式是线性的，但新时间层 $\uu,\vct w,\mm,\varphi$ 仍相互耦合。所谓原变量能量估计仍包含 BDF2 历史组合 $2q^n-q^{n-1}$；这与单层物理能量逐步单调是不同表述。}

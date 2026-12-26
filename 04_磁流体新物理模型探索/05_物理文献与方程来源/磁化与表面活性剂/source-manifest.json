@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-23",
+  "files": [
+    {
+      "file": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-new-physical-models\\sources\\gertack-etal-2025-preprint-active-surface.pdf",
+      "pages": 22,
+      "sha256": "e4e9e176c9c33e174ced5e0dc8f346e5c1307982e98f31cdc59e058bb5ab9e46"
+    },
+    {
+      "file": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-new-physical-models\\sources\\pisegna-etal-2025-hnrch.pdf",
+      "pages": 7,
+      "sha256": "3e4b1db1772d9e09720a5b630820d9a36a564c7506b8da369ebb34d36a31801c"
+    }
+  ],
+  "scope": "model equations checked; not full paper audits"
+}

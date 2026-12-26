@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-23",
+  "records": [
+    {
+      "file": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-physical-model-survey\\sources\\guo-shen-xu-xu-2026-semipermeable.pdf",
+      "source": "https://www.math.purdue.edu/~shen7/pub/GSXX_JCP26.pdf",
+      "pages": 26,
+      "sha256": "971cb44f6c949bb430c7cebe8e0f25cbc63d404ec4a5883e163649637b64939d",
+      "key_pages": [
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        24
+      ],
+      "reading_scope": "model-method-key-proof audit; not an independent reproof of all estimates; no author-code runs"
+    },
+    {
+      "file": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-physical-model-survey\\sources\\kloppe-aland-2024-surfaces.pdf",
+      "source": "https://tubaf.qucosa.de/api/qucosa:104094/attachment/ATT-0/",
+      "pages": 20,
+      "sha256": "a101f9568776e3b1adff940a6693fb4c8eedc2fbccc8b11d371aca70924d9330",
+      "key_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        15,
+        18
+      ],
+      "reading_scope": "model-method-key-proof audit; not an independent reproof of all estimates; no author-code runs"
+    },
+    {
+      "file": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-physical-model-survey\\sources\\abels-garcke-wittmann-2026-phase-transition.pdf",
+      "source": "https://epub.uni-regensburg.de/78397/1/s00021-025-00986-4-1.pdf",
+      "pages": 37,
+      "sha256": "c765f5bc223bea1d6722760844b5f306abbf78a275b6b389e268f6cfceec134e",
+      "key_pages": [
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        24,
+        25,
+        26,
+        28,
+        29,
+        34,
+        35
+      ],
+      "reading_scope": "model-method-key-proof audit; not an independent reproof of all estimates; no author-code runs"
+    },
+    {
+      "file": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-physical-model-survey\\sources\\liang-tong-wang-zhang-shi-2026-surfactant.pdf",
+      "source": "D:\\BaiduNetdiskDownload\\1-s2.0-S0021999125008666-main.pdf",
+      "pages": 21,
+      "sha256": "884038d83a1c142a21a7cc3d5605be5cce36dda059defd4b0766b46eed038514",
+      "key_pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "reading_scope": "model-method-key-proof audit; not an independent reproof of all estimates; no author-code runs"
+    }
+  ]
+}

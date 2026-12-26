@@ -1,0 +1,35 @@
+% !TEX root = ../研究生开题报告_10页版.tex
+% 局部界面示意。沿用课题示意图中分隔界面的曲线，两幅图截取同一段。
+% 图的边缘只表示局部视窗，不表示物理边界。
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\normalsize,line width=.65pt]
+  \begin{scope}
+    \clip (0,0) rectangle (5.6,3.05);
+    \def\wave{plot[domain=0:5.6,samples=101,smooth,variable=\x]
+      (\x,{1.5+.32*sin(360*\x/5.6)})}
+    \ifdiffuse
+      \foreach \i in {0,...,36} {
+        \pgfmathsetmacro{\dy}{.42-.84*\i/36}
+        \pgfmathsetmacro{\tint}{12*(1-cos(180*\i/36))}
+        \path[fill=njupt!\tint,yshift=\dy cm] \wave -- (5.6,-.5) -- (0,-.5) -- cycle;
+      }
+      \node at (1.18,2.55) {$c\approx-1$};
+      \node at (1.18,.65) {$c\approx 1$};
+      \draw[njupt,thin,|<->|] (4.2,.76) -- (4.2,1.60);
+      \node[text=njupt] (tag) at (4.22,2.30) {过渡层};
+      \draw[thin,njupt] (tag) -- (4.2,1.68);
+    \else
+      \path[fill=njupt!24] \wave -- (5.6,0) -- (0,0) -- cycle;
+      \draw[njupt,line width=1.1pt] \wave;
+      \node at (1.18,2.55) {$\Omega_2(t)$};
+      \node at (1.18,.65) {$\Omega_1(t)$};
+      \node[text=njupt] (tag) at (4.52,2.13) {$\Gamma(t)$};
+      \draw[thin,njupt] (tag) -- (4.2,1.18);
+      \draw[->,njupt] (2.8,1.50) -- ++({.72*.32*pi/2.8},.72)
+        node[above,text=njupt] {$\boldsymbol{\nu}$};
+    \fi
+  \end{scope}
+  \draw[black!50,thin] (0,0) rectangle (5.6,3.05);
+\end{tikzpicture}%
+}
+

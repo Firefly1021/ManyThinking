@@ -1,0 +1,363 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        17
+      ]
+    ],
+    "date-time": "2026-09-17T23:03:43Z",
+    "timestamp": 1789686223435,
+    "version": "4.0.1"
+  },
+  "reference-count": 32,
+  "publisher": "Global Science Press",
+  "issue": "2",
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [],
+  "abstract": "<jats:p>Mixed finite element methods are considered for a ferrofluid flow model\nwith magnetization paralleled to the magnetic field. The ferrofluid model is a coupled system of the Maxwell equations and the incompressible Navier-Stokes equations. By skillfully introducing some new variables, the model is rewritten as several\ndecoupled subsystems that can be solved independently. Mixed finite element formulations are given to discretize the decoupled systems with proper finite element\nspaces. Existence and uniqueness of the mixed finite element solutions are shown,\nand optimal order error estimates are obtained under some reasonable assumptions.\nNumerical experiments confirm the theoretical results.</jats:p>",
+  "DOI": "10.4208/nmtma.oa-2022-0163",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2023,
+        3,
+        29
+      ]
+    ],
+    "date-time": "2023-03-29T04:47:56Z",
+    "timestamp": 1680065276000
+  },
+  "page": "489-510",
+  "source": "Crossref",
+  "is-referenced-by-count": 9,
+  "title": [
+    "Mixed Finite Element Methods for the Ferrofluid Model with Magnetization Paralleled to the Magnetic Field"
+  ],
+  "prefix": "10.4208",
+  "volume": "16",
+  "author": [
+    {
+      "given": "Yongke",
+      "family": "Wu",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/04qr3zq92",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "School of Mathematical Sciences, University of Electronic Science and Technology of China, Chengdu, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Xiaoping",
+      "family": "Xie",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/011ashp19",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "School of Mathematical, Sichuan University, Chengdu, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "2725",
+  "published-online": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        10
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "ref1",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[1] Y. AMIRAT AND K. HAMDACHE, Global weak solutions to a ferrofluid flow model, Math. Methods Appl. Sci. 31(2) (2008), 123-151.",
+      "DOI": "10.1002/mma.896"
+    },
+    {
+      "key": "ref2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[2] Y. AMIRAT AND K. HAMDACHE, Strong solutions to the equations of a ferrofluid flow model, J. Math. Anal. Appl. 353(1) (2009), 271-294.",
+      "DOI": "10.1016/j.jmaa.2008.11.084"
+    },
+    {
+      "key": "ref3",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[3] Y. AMIRAT AND K. HAMDACHE, Unique solvability of equations of motion for ferrofluids, Nonlinear Anal. 73(2) (2010), 471-494.",
+      "DOI": "10.1016/j.na.2010.03.042"
+    },
+    {
+      "key": "ref4",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[4] Y. AMIRAT, K. HAMDACHE, AND F. MURAT, Global weak solutions to equations of motion for magnetic fluids, J. Math. Fluid Mech. 10(3) (2008), 326-351.",
+      "DOI": "10.1007/s00021-006-0234-6"
+    },
+    {
+      "key": "ref5",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[5] D. N. ARNOLD, R. S. FALK, AND J. GOPALAKRISHNAN, Mixed finite element approximation of the vector Laplacian with Dirichlet boundary conditions, Math. Models Methods Appl. Sci. 22(09) (2012), 1250024.",
+      "DOI": "10.1142/S0218202512500248"
+    },
+    {
+      "key": "ref6",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[6] D. N. ARNOLD, R. S. FALK, AND R. WINTHER, Finite element exterior calculus, homological techniques, and applications, Acta Numer. 15 (2006), 1-155.",
+      "DOI": "10.1017/S0962492906210018"
+    },
+    {
+      "key": "ref7",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[7] D. N. ARNOLD, R. S. FALK, AND R. WINTHER, Finite element exterior calculus: From hodge theory to numerical stability, Bull. New Ser. Am. Math. Soc. 47(2) (2010), 281-354.",
+      "DOI": "10.1090/S0273-0979-10-01278-4"
+    },
+    {
+      "key": "ref8",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[8] L. BOCCARDO, F. MURAT, AND J.-P. PUEL, L ∞ estimate for some nonlinear elliptic partial differential equations and application to an existence result, SIAM J. Math. Anal. 23(2) (1992), 326-333.",
+      "DOI": "10.1137/0523016"
+    },
+    {
+      "key": "ref9",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[9] F. BREZZI, M. FORTIN, Mixed and Hybrid Finite Element Methods, Springer-Verlag, 1991.",
+      "DOI": "10.1007/978-1-4612-3172-1"
+    },
+    {
+      "key": "ref10",
+      "unstructured": "[10] L. CHEN, iFEM: An integrated finite element methods package in Matlab, Technical Report, University of California at Irvine, 2009."
+    },
+    {
+      "key": "ref11",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[11] P. CIARLET, The Finite Element Method for Elliptic Problems, North-Holland, 1978.",
+      "DOI": "10.1115/1.3424474"
+    },
+    {
+      "key": "ref12",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[12] M. CROUZEIX AND P.-A. RAVIART, Conforming and nonconforming finite element methods for solving the stationary Stokes equations I, Rev. Fr. Autom. Inform. Rech. Opér., Inform. 7(3) (1973), 33-75.",
+      "DOI": "10.1051/m2an/197307R300331"
+    },
+    {
+      "key": "ref13",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[13] A. GIL, J. SEGURA, N. M. TEMME, Numerical Methods for Special Functions, SIAM, 2007.",
+      "DOI": "10.1137/1.9780898717822"
+    },
+    {
+      "key": "ref14",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[14] V. GIRAULT AND P.-A. RAVIART, Finite Element Methods for Navier-Stokes Equations, Springer-Verlag, 1986.",
+      "DOI": "10.1007/978-3-642-61623-5"
+    },
+    {
+      "key": "ref15",
+      "unstructured": "[15] V. GIRAULT AND P.-A. RAVIART, Finite Element Methods for Navier-Stokes Equations: The-ory and Algorithms, Springer Science & Business Media, 2012."
+    },
+    {
+      "key": "ref16",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[16] P. KNOBLOCH, S. SCHÜTZE, AND L. TOBISKA, Numerical treatment of a free surface problem in ferrohydrodynamics, Proc. Appl. Math. Mech. 10(1) (2010), 573-574.",
+      "DOI": "10.1002/pamm.201010279"
+    },
+    {
+      "key": "ref17",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[17] O. LAVROVA, G. MATTHIES, T. MITKOVA, V. POLEVIKOV, AND L. TOBISKA, Numerical treat-ment of free surface problems in ferrohydrodynamics, J. Phys. Condens. Matter 18(38) (2006), 2657-2669.",
+      "DOI": "10.1088/0953-8984/18/38/S09"
+    },
+    {
+      "key": "ref18",
+      "unstructured": "[18] K. I. MOROZOV AND M. I. SHLIOMIS, Ferrofluids: Magnetically Controllable Fluids and Their Applications, in: Lecture Notes in Physics, Springer, 2002."
+    },
+    {
+      "key": "ref19",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[19] J.-C. NÉDÉLEC, Mixed finite elements in R 3, Numer. Math. 35(3) (1980), 315-341.",
+      "DOI": "10.1007/BF01396415"
+    },
+    {
+      "key": "ref20",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[20] J.-C. NÉDÉLEC, A new family of mixed finite elements in r 3, Numer. Math. 50(1) (1986), 57-81.",
+      "DOI": "10.1007/BF01389668"
+    },
+    {
+      "key": "ref21",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[21] R. NOCHETTO, A. SALGADO, AND I. TOMAS, The equations of ferrohydrodynamics: Model-ing and numerical methods, Math. Models Methods Appl. Sci. 26(13) (2016), 2393-2449.",
+      "DOI": "10.1142/S0218202516500573"
+    },
+    {
+      "key": "ref22",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[22] R. NOCHETTO, A. SALGADO, AND I. TOMAS, On the dynamics of ferrofluids: Global weak solutions to the Rosensweig system and rigorous convergence to equilibrium, SIAM J. Math. Anal. 51(6) (2019), 4245-4286.",
+      "DOI": "10.1137/18M1224957"
+    },
+    {
+      "key": "ref23",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[23] Q. PANKHURST, J. CONNOLLY, S. JONES, AND J. DOBSON, Applications of magnetic nano-particles in biomedicine, J. Phys. D 36 (2003), R167-R181.",
+      "DOI": "10.1088/0022-3727/36/13/201"
+    },
+    {
+      "key": "ref24",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[24] R. ROSENSWEIG, Magnetic fluids, Annu. Rev. Fluid Mech. 19 (1987), 437-463.",
+      "DOI": "10.1146/annurev.fl.19.010187.002253"
+    },
+    {
+      "key": "ref25",
+      "unstructured": "[25] R. ROSENSWEIG, Ferrohydrodynamics, Cambridge University Press, 1985."
+    },
+    {
+      "key": "ref26",
+      "unstructured": "[26] M. I. SHLIOMIS, Effective viscosity of magnetic suspensions, Sov. Phys. JETP. 34(6) (1972), 1291-1294."
+    },
+    {
+      "key": "ref27",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[27] S. M. SNYDER, T. CADER, AND B. A. FINLAYSON, Finite element model of magnetoconvec-tion of a ferrofluid, J. Magn. Magn. Mater. 262(2) (2003), 269-279.",
+      "DOI": "10.1016/S0304-8853(02)01502-0"
+    },
+    {
+      "key": "ref28",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[28] E. SǓLI AND D. MAYERS, An Introduction to Numerical Analysis, Cabridge University Press, 2003.",
+      "DOI": "10.1017/CBO9780511801181"
+    },
+    {
+      "key": "ref29",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[29] Y. WU AND X. XIE, Energy-preserving mixed finite element methods for a ferrofluid flow model, arXiv: 2206.03129, 2022.",
+      "DOI": "10.2139/ssrn.4369062"
+    },
+    {
+      "key": "ref30",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[30] G. YOSHIKAWA, K. HIRATA, F. MIYASAKA, AND O. YU, Numerical analysis of transitional behavior of ferrofluid employing MPS method and FEM, IEEE Trans. Magn. 47(5) (2010), 1370-1373.",
+      "DOI": "10.1109/TMAG.2010.2079918"
+    },
+    {
+      "key": "ref31",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[31] M. ZAHN, Magnetic fluid and nanoparticle applications to nanotechnology, J. Nanopart. Res. 3(73) (2001), 73-78.",
+      "DOI": "10.1023/A:1011497813424"
+    },
+    {
+      "key": "ref32",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[32] G. ZHANG, X. HE, AND X. YANG, Decoupled, linear, and unconditionally energy stable fully discrete finite element numerical scheme for a two-phase ferrohydrodynamics model, SIAM J. Sci. Comput. 43(1) (2021), B167-B193.",
+      "DOI": "10.1137/19M1288280"
+    }
+  ],
+  "container-title": [
+    "Numerical Mathematics: Theory, Methods and Applications"
+  ],
+  "original-title": [],
+  "link": [
+    {
+      "URL": "https://global-sci.com/article/90216/download",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        17
+      ]
+    ],
+    "date-time": "2026-09-17T22:20:05Z",
+    "timestamp": 1789683605000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://www.global-sci.com/nmtma/article/view/14442"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        10
+      ]
+    ]
+  },
+  "references-count": 32,
+  "journal-issue": {
+    "issue": "2",
+    "published-online": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.4208/nmtma.oa-2022-0163",
+  "relation": {},
+  "ISSN": [
+    "1004-8979",
+    "2079-7338"
+  ],
+  "issn-type": [
+    {
+      "value": "1004-8979",
+      "type": "print"
+    },
+    {
+      "value": "2079-7338",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        4,
+        10
+      ]
+    ]
+  }
+}

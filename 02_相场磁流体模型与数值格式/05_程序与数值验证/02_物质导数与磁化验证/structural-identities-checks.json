@@ -1,0 +1,25 @@
+{
+  "scope": "Pointwise derivative and continuous weak-identity checks only; no time scheme, PDE stability, or novelty claim.",
+  "saturation": {
+    "samples": 600,
+    "maximum_normalized_jacobian_error": 1.4840106664585678e-11,
+    "maximum_eigenvalue_formula_error": 3.552713678800501e-15,
+    "maximum_joint_lipschitz_ratio": 0.8072758704705393
+  },
+  "whole_system_force_pairings": [
+    {
+      "applied_field_curl_z": 0.0,
+      "strong_force_pairing": -0.019087301587301226,
+      "adjoint_without_correction": -0.01908730158730379,
+      "applied_curl_correction": 0.0,
+      "residual": 2.563921297493721e-15
+    },
+    {
+      "applied_field_curl_z": 1.4,
+      "strong_force_pairing": -0.023326190476190126,
+      "adjoint_without_correction": -0.02900396825397094,
+      "applied_curl_correction": 0.005677777777777768,
+      "residual": 3.0461744238152733e-15
+    }
+  ]
+}

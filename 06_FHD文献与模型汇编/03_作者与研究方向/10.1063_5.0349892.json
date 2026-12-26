@@ -1,0 +1,859 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        20
+      ]
+    ],
+    "date-time": "2026-08-20T12:24:58Z",
+    "timestamp": 1787228698959,
+    "version": "build-2736575974"
+  },
+  "reference-count": 53,
+  "publisher": "AIP Publishing",
+  "issue": "8",
+  "funder": [
+    {
+      "DOI": "10.13039/501100012226",
+      "name": "Fundamental Research Funds for the Central Universities",
+      "doi-asserted-by": "crossref",
+      "award": [
+        "2025YJS149"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "2025YJS149"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100012226",
+          "id-type": "DOI",
+          "asserted-by": "crossref"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "crossref",
+      "award": [
+        "12172039"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12172039"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "crossref"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "crossref",
+      "award": [
+        "12102228"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12102228"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "crossref"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "crossref",
+      "award": [
+        "11802159"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "11802159"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "crossref"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "pubs.aip.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [],
+  "published-print": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        1
+      ]
+    ]
+  },
+  "abstract": "<jats:p>In this work, theoretical analysis and numerical simulations are conducted to investigate the Rayleigh–Plateau instability (RPI) of a ferrofluid cylinder surrounded by another immiscible viscous fluid within an axisymmetric framework. Starting from Maxwell's equations and fluid governing equations, a universal dispersion relation incorporating binary viscous dissipation, surface tension, and a uniform axial magnetic field is derived in cylindrical coordinates. Through normal mode analysis, the quantitative effects of the magnetic Bond number, Ohnesorge number, and relative magnetic permeability on the perturbation growth rate and cutoff wavenumber are systematically explored. To validate the analytical theory and capture the nonlinear evolution process, an axisymmetric Lattice Boltzmann Method based on phase-field theory is employed to simulate the RPI phenomena of the ferrofluid cylinder. The results indicate that the presence of an axial magnetic field significantly reduces the cutoff wavenumber and suppresses the development of the instability. Furthermore, although the variation in the viscosity ratio between the inner and outer phases does not alter the thermodynamic cutoff wavenumber of the system, it induces a significant “kinetic retardation” phenomenon by modifying the energy dissipation pathway during the dynamic evolution process, thereby enabling spatiotemporal decoupled control over the breakup time and the droplet size. Energy analysis further elucidates the synergistic regulation mechanism of magnetic field intensity and binary viscosity on the RPI. This research provides a solid theoretical foundation for predicting the dynamic behavior of binary ferrofluid systems and achieving the controllable generation of magnetic droplets.</jats:p>",
+  "DOI": "10.1063/5.0349892",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        20
+      ]
+    ],
+    "date-time": "2026-08-20T11:42:46Z",
+    "timestamp": 1787226166000
+  },
+  "update-policy": "https://doi.org/10.1063/aip-crossmark-policy-page",
+  "source": "Crossref",
+  "is-referenced-by-count": 0,
+  "title": [
+    "Rayleigh–Plateau instability in viscous binary ferrofluid flow under a uniform magnetic field"
+  ],
+  "prefix": "10.1063",
+  "volume": "38",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0009-0003-5458-4099",
+      "authenticated-orcid": false,
+      "given": "Yuqi",
+      "family": "Zhu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-5947-2577",
+      "authenticated-orcid": false,
+      "given": "Yang",
+      "family": "Hu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0009-1500-0525",
+      "authenticated-orcid": false,
+      "given": "Qianxi",
+      "family": "Cheng",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Qiang",
+      "family": "He",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Decai",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "317",
+  "published-online": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        20
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "2026082007424253600_c1",
+      "doi-asserted-by": "publisher",
+      "first-page": "1054",
+      "DOI": "10.1016/j.jmmm.2015.10.112",
+      "article-title": "Printing microstructures in a polymer matrix using a ferrofluid droplet",
+      "volume": "401",
+      "year": "2016",
+      "journal-title": "J. Magn. Magn. Mater"
+    },
+    {
+      "issue": "10",
+      "key": "2026082007424253600_c2",
+      "doi-asserted-by": "publisher",
+      "first-page": "1404",
+      "DOI": "10.1016/j.jmmm.2010.11.059",
+      "article-title": "Cancer therapy with drug loaded magnetic nanoparticles – magnetic drug targeting",
+      "volume": "323",
+      "year": "2011",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "issue": "4",
+      "key": "2026082007424253600_c3",
+      "doi-asserted-by": "publisher",
+      "first-page": "477",
+      "DOI": "10.1007/BF01089602",
+      "article-title": "Investigation into the stability of a stationary cylindrical column of magnetizable liquid",
+      "volume": "15",
+      "year": "1980",
+      "journal-title": "Fluid Dyn."
+    },
+    {
+      "issue": "4",
+      "key": "2026082007424253600_c5",
+      "doi-asserted-by": "publisher",
+      "first-page": "541",
+      "DOI": "10.1007/BF00859405",
+      "article-title": "Stability of an axisymmetric jet of magnetizable fluid",
+      "volume": "19",
+      "year": "1978",
+      "journal-title": "J. Appl. Mech. Tech. Phys."
+    },
+    {
+      "key": "2026082007424253600_c6",
+      "doi-asserted-by": "publisher",
+      "first-page": "401",
+      "DOI": "10.1017/jfm.2014.275",
+      "article-title": "Solitary waves on a ferrofluid jet",
+      "volume": "750",
+      "year": "2014",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "issue": "9",
+      "key": "2026082007424253600_c7",
+      "doi-asserted-by": "publisher",
+      "first-page": "094502",
+      "DOI": "10.1103/PhysRevLett.104.094502",
+      "article-title": "Observation of axisymmetric solitary waves on the surface of a ferrofluid",
+      "volume": "104",
+      "year": "2010",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "2026082007424253600_c8",
+      "doi-asserted-by": "publisher",
+      "first-page": "A20",
+      "DOI": "10.1017/jfm.2022.324",
+      "article-title": "Linear stability of a ferrofluid centred around a current-carrying wire",
+      "volume": "942",
+      "year": "2022",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "issue": "6",
+      "key": "2026082007424253600_c9",
+      "doi-asserted-by": "publisher",
+      "first-page": "2435",
+      "DOI": "10.1021/la030261x",
+      "article-title": "Nanoparticle composition of a ferrofluid and its effects on the magnetic properties",
+      "volume": "20",
+      "year": "2004",
+      "journal-title": "Langmuir"
+    },
+    {
+      "issue": "11",
+      "key": "2026082007424253600_c10",
+      "doi-asserted-by": "publisher",
+      "first-page": "112116",
+      "DOI": "10.1063/5.0169793",
+      "article-title": "New experiments and theory on ferrofluid cylinder in an azimuthal magnetic field",
+      "volume": "35",
+      "year": "2023",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2026082007424253600_c11",
+      "doi-asserted-by": "publisher",
+      "first-page": "A137",
+      "DOI": "10.1017/jfm.2021.171",
+      "article-title": "Linear stability analysis of a Newtonian ferrofluid cylinder under a magnetic field",
+      "volume": "915",
+      "year": "2021",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2026082007424253600_c12",
+      "doi-asserted-by": "publisher",
+      "first-page": "A36",
+      "DOI": "10.1017/jfm.2021.782",
+      "article-title": "Linear stability analysis of a Newtonian ferrofluid cylinder surrounded by a Newtonian fluid",
+      "volume": "927",
+      "year": "2021",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2026082007424253600_c13",
+      "volume-title": "Hydrodynamic and Hydromagnetic Stability",
+      "year": "1961"
+    },
+    {
+      "issue": "7",
+      "key": "2026082007424253600_c14",
+      "doi-asserted-by": "publisher",
+      "first-page": "073306",
+      "DOI": "10.1063/5.0009983",
+      "article-title": "Effects of external magnetic fields on the rheology and magnetization of dilute emulsions of ferrofluid droplets in shear flows",
+      "volume": "32",
+      "year": "2020",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "issue": "1792",
+      "key": "2026082007424253600_c15",
+      "doi-asserted-by": "publisher",
+      "first-page": "437",
+      "DOI": "10.1098/rsta.2001.0955",
+      "article-title": "Multiple–relaxation–time lattice Boltzmann models in three dimensions",
+      "volume": "360",
+      "year": "2002",
+      "journal-title": "Philos. Trans. R. Soc. London A"
+    },
+    {
+      "key": "2026082007424253600_c16",
+      "doi-asserted-by": "publisher",
+      "first-page": "414",
+      "DOI": "10.1017/jfm.2019.60",
+      "article-title": "Travelling wave solutions on an axisymmetric ferrofluid jet",
+      "volume": "865",
+      "year": "2019",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "issue": "13",
+      "key": "2026082007424253600_c17",
+      "doi-asserted-by": "publisher",
+      "first-page": "2400824",
+      "DOI": "10.1002/admi.202400824",
+      "article-title": "Ferrofluid-based bioink for 3D printed skeletal muscle tissues with enhanced force and magnetic response",
+      "volume": "12",
+      "year": "2025",
+      "journal-title": "Adv. Mater. Interfaces"
+    },
+    {
+      "key": "2026082007424253600_c18",
+      "doi-asserted-by": "publisher",
+      "first-page": "81",
+      "DOI": "10.1017/S0022112008000724",
+      "article-title": "Normal-mode linear analysis and initial conditions of capillary jets",
+      "volume": "602",
+      "year": "2008",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2026082007424253600_c19",
+      "doi-asserted-by": "publisher",
+      "first-page": "117721",
+      "DOI": "10.1016/j.cma.2024.117721",
+      "article-title": "An end-to-end deep learning method for solving nonlocal Allen–Cahn and Cahn–Hilliard phase-field models",
+      "volume": "436",
+      "year": "2025",
+      "journal-title": "Comput. Methods Appl. Mech. Eng."
+    },
+    {
+      "key": "2026082007424253600_c20",
+      "doi-asserted-by": "publisher",
+      "first-page": "116",
+      "DOI": "10.1016/j.icheatmasstransfer.2016.07.005",
+      "article-title": "Shift-periodic boundary condition for heat transfer computations in lattice Boltzmann method",
+      "volume": "77",
+      "year": "2016",
+      "journal-title": "Int. Commun. Heat Mass Transfer"
+    },
+    {
+      "issue": "3",
+      "key": "2026082007424253600_c21",
+      "doi-asserted-by": "publisher",
+      "first-page": "033301",
+      "DOI": "10.1103/PhysRevE.98.033301",
+      "article-title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows",
+      "volume": "98",
+      "year": "2018",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "issue": "4",
+      "key": "2026082007424253600_c22",
+      "doi-asserted-by": "publisher",
+      "first-page": "043103",
+      "DOI": "10.1063/5.0044839",
+      "article-title": "Investigating the lubrication mechanism and stiffness of oil-based ferrofluids in spur gear drives",
+      "volume": "33",
+      "year": "2021",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "issue": "12",
+      "key": "2026082007424253600_c23",
+      "doi-asserted-by": "publisher",
+      "first-page": "2052",
+      "DOI": "10.1063/1.1694264",
+      "article-title": "Spatial instability of a jet",
+      "volume": "16",
+      "year": "1973",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2026082007424253600_c24",
+      "doi-asserted-by": "publisher",
+      "first-page": "168222",
+      "DOI": "10.1016/j.jmmm.2021.168222",
+      "article-title": "Engineering applications of ferrofluids: A review",
+      "volume": "537",
+      "year": "2021",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "2026082007424253600_c25",
+      "doi-asserted-by": "publisher",
+      "first-page": "275",
+      "DOI": "10.1146/annurev.fluid.32.1.275",
+      "article-title": "Liquid jet instability and atomization in a coaxial gas stream",
+      "volume": "32",
+      "year": "2000",
+      "journal-title": "Annu. Rev. Fluid Mech."
+    },
+    {
+      "key": "2026082007424253600_c26",
+      "doi-asserted-by": "publisher",
+      "first-page": "15",
+      "DOI": "10.1016/j.addma.2018.12.012",
+      "article-title": "Creating 3D printed magnetic devices with ferrofluids and liquid metals",
+      "volume": "26",
+      "year": "2019",
+      "journal-title": "Addit. Manuf."
+    },
+    {
+      "issue": "6",
+      "key": "2026082007424253600_c27",
+      "doi-asserted-by": "publisher",
+      "first-page": "712",
+      "DOI": "10.1108/ILT-09-2015-0122",
+      "article-title": "Effects of fluid inertia forces in ferrofluid lubricated circular stepped squeeze films – Shliomis model",
+      "volume": "68",
+      "year": "2016",
+      "journal-title": "Ind. Lubr. Tribol."
+    },
+    {
+      "issue": "3–2",
+      "key": "2026082007424253600_c28",
+      "doi-asserted-by": "publisher",
+      "first-page": "035308",
+      "DOI": "10.1103/PhysRevE.107.035308",
+      "article-title": "Improved hybrid Allen-Cahn phase-field-based lattice Boltzmann method for incompressible two-phase flows",
+      "volume": "107",
+      "year": "2023",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "issue": "5",
+      "key": "2026082007424253600_c29",
+      "doi-asserted-by": "publisher",
+      "first-page": "396",
+      "DOI": "10.1002/ls.1701",
+      "article-title": "Parameter design and dynamic stability of controllable damping ferrofluid bearing",
+      "volume": "36",
+      "year": "2024",
+      "journal-title": "Lubr. Sci."
+    },
+    {
+      "key": "2026082007424253600_c30",
+      "doi-asserted-by": "publisher",
+      "first-page": "490",
+      "DOI": "10.1007/s40430-025-05806-4",
+      "article-title": "Advancement in biomedical applications of ferrofluids",
+      "volume": "47",
+      "year": "2025",
+      "journal-title": "J. Braz. Soc. Mech. Sci. Eng."
+    },
+    {
+      "key": "2026082007424253600_c31",
+      "doi-asserted-by": "publisher",
+      "first-page": "109108",
+      "DOI": "10.1016/j.ijthermalsci.2024.109108",
+      "article-title": "Magnetic field impact on ferronanofluid laminar flow",
+      "volume": "203",
+      "year": "2024",
+      "journal-title": "Int. J. Therm. Sci."
+    },
+    {
+      "key": "2026082007424253600_c32",
+      "volume-title": "Statique Exp érimentale et Théorique Des Liquides Soumis Aux Seules Forces Moléculaires",
+      "year": "1873"
+    },
+    {
+      "issue": "2",
+      "key": "2026082007424253600_c33",
+      "doi-asserted-by": "publisher",
+      "first-page": "219",
+      "DOI": "10.1016/0304-8853(88)90192-8",
+      "article-title": "Effect of magnetic fields on the capillary instability of an annular liquid jet",
+      "volume": "72",
+      "year": "1988",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "2026082007424253600_c34",
+      "doi-asserted-by": "publisher",
+      "first-page": "184",
+      "DOI": "10.1016/0304-8853(90)90120-F",
+      "article-title": "Capillary instability of a streaming cylindrical liquid jet submerged in a streaming fluid under the influence of magnetic fields",
+      "volume": "86",
+      "year": "1990",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "issue": "1",
+      "key": "2026082007424253600_c35",
+      "doi-asserted-by": "publisher",
+      "first-page": "189",
+      "DOI": "10.1016/0304-8853(90)90181-O",
+      "article-title": "Effect of magnetic fields on the capillary instability of an annular liquid jet having a solid mantle",
+      "volume": "84",
+      "year": "1990",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "issue": "1",
+      "key": "2026082007424253600_c36",
+      "doi-asserted-by": "publisher",
+      "first-page": "4",
+      "DOI": "10.1112/plms/s1-10.1.4",
+      "article-title": "On the instability of jets",
+      "volume": "s1-10",
+      "year": "1878",
+      "journal-title": "Proc. London Math. Soc."
+    },
+    {
+      "key": "2026082007424253600_c37",
+      "doi-asserted-by": "publisher",
+      "first-page": "169",
+      "DOI": "10.1017/jfm.2018.677",
+      "article-title": "Weakly nonlinear instability of a Newtonian liquid jet",
+      "volume": "856",
+      "year": "2018",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2026082007424253600_c38",
+      "volume-title": "Ferrohydrodynamics. Cambridge Monographs on Mechanics and Applied Mathematics",
+      "year": "1985"
+    },
+    {
+      "key": "2026082007424253600_c39",
+      "doi-asserted-by": "publisher",
+      "first-page": "129421",
+      "DOI": "10.1016/j.molliq.2026.129421",
+      "article-title": "Magnetic manipulation of non-magnetic liquid marbles via ferrofluid marbles using switchable attractive and repulsive forces: Dynamics and on-demand position control",
+      "volume": "449",
+      "year": "2026",
+      "journal-title": "J. Mol. Liq."
+    },
+    {
+      "key": "2026082007424253600_c40",
+      "doi-asserted-by": "publisher",
+      "first-page": "127279",
+      "DOI": "10.1016/j.molliq.2025.127279",
+      "article-title": "Experimental investigation of reciprocating ferrofluid marble motion driven by repulsive and attractive magnetic forces: A scheme for mixing enhancement during transportation",
+      "volume": "426",
+      "year": "2025",
+      "journal-title": "J. Mol. Liq."
+    },
+    {
+      "key": "2026082007424253600_c41",
+      "doi-asserted-by": "publisher",
+      "first-page": "7",
+      "DOI": "10.1007/s00162-026-00777-1",
+      "article-title": "CLIP: A CUDA-Accelerated lattice Boltzmann framework for interfacial phenomena with application to liquid jet simulations",
+      "volume": "40",
+      "year": "2026",
+      "journal-title": "Theor. Comput. Fluid Dyn."
+    },
+    {
+      "key": "2026082007424253600_c42",
+      "doi-asserted-by": "publisher",
+      "first-page": "118246",
+      "DOI": "10.1016/j.cma.2025.118246",
+      "article-title": "A 3D Lattice Boltzmann method for accurate wetting of ternary fluids with broad rheological variability",
+      "volume": "446",
+      "year": "2025",
+      "journal-title": "Comput. Methods Appl. Mech. Eng."
+    },
+    {
+      "key": "2026082007424253600_c43",
+      "doi-asserted-by": "publisher",
+      "first-page": "117278",
+      "DOI": "10.1016/j.applthermaleng.2021.117278",
+      "article-title": "Numerical analysis of two-phase ferrofluid forced convection in an annulus subjected to magnetic sources",
+      "volume": "196",
+      "year": "2021",
+      "journal-title": "Appl. Therm. Eng."
+    },
+    {
+      "issue": "2",
+      "key": "2026082007424253600_c44",
+      "doi-asserted-by": "publisher",
+      "first-page": "156",
+      "DOI": "10.22364/mhd",
+      "article-title": "Disintegration of streams of magnetic fluid",
+      "volume": "11",
+      "year": "1975",
+      "journal-title": "Magnetohydrodynamics"
+    },
+    {
+      "issue": "23",
+      "key": "2026082007424253600_c45",
+      "doi-asserted-by": "publisher",
+      "first-page": "1879",
+      "DOI": "10.1002/elps.202300064",
+      "article-title": "Magnetic regulation on evaporation behavior of ferrofluid sessile droplets",
+      "volume": "44",
+      "year": "2023",
+      "journal-title": "Electrophoresis"
+    },
+    {
+      "issue": "4",
+      "key": "2026082007424253600_c46",
+      "doi-asserted-by": "publisher",
+      "first-page": "537",
+      "DOI": "10.1016/0016-0032(88)90061-0",
+      "article-title": "The effect of a vertical magnetic field on the capillary instability of a liquid–liquid jet",
+      "volume": "325",
+      "year": "1988",
+      "journal-title": "J. Franklin Inst."
+    },
+    {
+      "key": "2026082007424253600_c47",
+      "doi-asserted-by": "publisher",
+      "first-page": "A23",
+      "DOI": "10.1017/jfm.2024.1196",
+      "article-title": "Dynamics of solitary waves on a ferrofluid jet: The Hamiltonian framework",
+      "volume": "1002",
+      "year": "2025",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2026082007424253600_c48",
+      "doi-asserted-by": "publisher",
+      "first-page": "A10",
+      "DOI": "10.1017/jfm.2025.11004",
+      "article-title": "Strongly nonlinear waves in an axisymmetric jet of ferrofluid surrounded by a non-magnetisable fluid",
+      "volume": "1026",
+      "year": "2026",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "issue": "6",
+      "key": "2026082007424253600_c49",
+      "doi-asserted-by": "publisher",
+      "first-page": "325",
+      "DOI": "10.1016/0169-5983(96)00020-2",
+      "article-title": "Absolute, convective, and global instability of a magnetic liquid jet",
+      "volume": "18",
+      "year": "1996",
+      "journal-title": "Fluid Dyn. Res."
+    },
+    {
+      "key": "2026082007424253600_c50",
+      "doi-asserted-by": "publisher",
+      "first-page": "113029",
+      "DOI": "10.1016/j.vacuum.2024.113029",
+      "article-title": "Experimental study on self-repairing performance of the interlaced ferrofluid seal",
+      "volume": "222",
+      "year": "2024",
+      "journal-title": "Vacuum"
+    },
+    {
+      "key": "2026082007424253600_c51",
+      "doi-asserted-by": "publisher",
+      "first-page": "114854",
+      "DOI": "10.1016/j.vacuum.2025.114854",
+      "article-title": "Experimental study of symmetric interlocking ferrofluid vacuum rotary seals with different key parameters",
+      "volume": "244",
+      "year": "2026",
+      "journal-title": "Vacuum"
+    },
+    {
+      "issue": "31",
+      "key": "2026082007424253600_c52",
+      "doi-asserted-by": "publisher",
+      "first-page": "8531",
+      "DOI": "10.1021/acs.langmuir.5b02097",
+      "article-title": "Magnetic-field-assisted fabrication and manipulation of nonspherical polymer particles in ferrofluid-based droplet microfluidics",
+      "volume": "31",
+      "year": "2015",
+      "journal-title": "Langmuir"
+    },
+    {
+      "key": "2026082007424253600_c53",
+      "doi-asserted-by": "publisher",
+      "first-page": "281",
+      "DOI": "10.1016/j.matcom.2025.04.034",
+      "article-title": "Phase field-lattice Boltzmann model for axisymmetric two-phase ferrofluid flows",
+      "volume": "237",
+      "year": "2025",
+      "journal-title": "Math. Comput. Simul."
+    },
+    {
+      "issue": "4",
+      "key": "2026082007424253600_c54",
+      "doi-asserted-by": "publisher",
+      "first-page": "043301",
+      "DOI": "10.1103/PhysRevE.87.043301",
+      "article-title": "Phase-field-based lattice Boltzmann model for incompressible binary fluid systems with density and viscosity contrasts",
+      "volume": "87",
+      "year": "2013",
+      "journal-title": "Phys. Rev. E"
+    }
+  ],
+  "container-title": [
+    "Physics of Fluids"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://pubs.aip.org/aip/pof/article-pdf/doi/10.1063/5.0349892/21113945/084113_1_5.0349892.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "https://pubs.aip.org/aip/pof/article-pdf/doi/10.1063/5.0349892/21113945/084113_1_5.0349892.pdf",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        20
+      ]
+    ],
+    "date-time": "2026-08-20T11:42:48Z",
+    "timestamp": 1787226168000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.aip.org/pof/article/38/8/084113/3402680/Rayleigh-Plateau-instability-in-viscous-binary"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        1
+      ]
+    ]
+  },
+  "references-count": 53,
+  "journal-issue": {
+    "issue": "8",
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          1
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1063/5.0349892",
+  "relation": {},
+  "ISSN": [
+    "1070-6631",
+    "1089-7666"
+  ],
+  "issn-type": [
+    {
+      "value": "1070-6631",
+      "type": "print"
+    },
+    {
+      "value": "1089-7666",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published-other": {
+    "date-parts": [
+      [
+        2026,
+        8
+      ]
+    ]
+  },
+  "published": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        1
+      ]
+    ]
+  },
+  "article-number": "084113"
+}

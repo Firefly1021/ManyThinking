@@ -1,0 +1,188 @@
+\chapter{旋转磁场下液滴的约化 FHD 模型}
+
+\section{Lebedev--Engel--Morozov--Bauke（2003）：椭球形状与旋转约化模型}
+文献\cite{lebedev2003}结合实验、磁静力和低 Reynolds 数流动，采用形状与旋转分步约化。它不是任意形状自由边界 PDE 的直接全场求解。本节保留原文含 $4\pi$ 的磁学单位约定，不与前章 SI 记号直接混合。依据 PDF 第 7--19 页、原文式（2）--（52）及相应讨论。
+
+\subsection{形状、磁场与材料输入}
+液滴近似为半轴 $a\ge b\ge c$ 的椭球，体积 $V=4\pi R^3/3$ 固定，
+\begin{equation}
+ abc=R^3,\qquad\epsilon_b=a/b,\quad\epsilon_c=a/c.
+\end{equation}
+形状未知量可取 $\epsilon_b,\epsilon_c$。用 $a_1=a,a_2=b,a_3=c$，退磁因子可明确写为几何积分
+\begin{equation}
+ n_i=\frac{abc}{2}\int_0^\infty
+ \frac{\dd s}{(a_i^2+s)\sqrt{(a^2+s)(b^2+s)(c^2+s)}},
+ \qquad\sum_i n_i=1.
+\end{equation}
+这是原文以椭圆积分表述的几何量的等价积分定义。表面积也可不借特殊函数直接写成
+\begin{equation}
+ S=abc\int_{\mathbb S^2}
+ \sqrt{q_1^2/a^2+q_2^2/b^2+q_3^2/c^2}\dd S_q.
+\end{equation}
+外加场为 $\vct G$，内部场为 $\vct H$、均匀磁化为 $\vct M$，有
+\begin{equation}\label{eq:lebedev-demag}
+ G_i=H_i+4\pi n_iM_i\qquad(i=1,2,3).
+\end{equation}
+材料输入包括外内黏度 $\eta^{(e)},\eta^{(i)}$、表面张力 $\alpha$、静态磁化曲线以及动态磁化率或弛豫参数。原文磁应力分量为
+\begin{equation}
+ \sigma^{m}_{ik}=\frac1{4\pi}
+ \left(H_iB_k-\tfrac12H^2\delta_{ik}\right)
+ +\tfrac12(M_iH_k-M_kH_i).
+\end{equation}
+
+\subsection{圆偏振场下的线性磁化与形状闭合}
+取
+\begin{equation}
+ \vct G(t)=\Re\{G e^{\mathrm i\omega_{\mathrm{ext}}t}(1,-\mathrm i,0)\},
+ \qquad\chi=\chi_1-\mathrm i\chi_2.
+\end{equation}
+磁化的周期响应为
+\begin{equation}
+ \widehat{\vct M}
+ =G\chi e^{\mathrm i\omega_{\mathrm{ext}}t}
+ \left(\frac1{1+4\pi\chi n_1},
+ \frac{-\mathrm i}{1+4\pi\chi n_2},0\right),
+ \qquad\vct M=\Re\widehat{\vct M}.
+\end{equation}
+形状由定体积下的能量最小化决定：
+\begin{equation}\label{eq:lebedev-shape}
+ (\epsilon_b,\epsilon_c)\in
+ \operatorname*{arg\,min}_{abc=R^3}
+ \left\{\alpha S(a,b,c)+\overline E_m(a,b,c)\right\},
+\end{equation}
+其中精确的线性周期平均磁能可记为
+\begin{equation}
+ \overline E_m=-\frac{VG^2}{4}\Re
+ \left(\frac\chi{1+4\pi\chi n_1}
+ +\frac\chi{1+4\pi\chi n_2}\right).
+\end{equation}
+在文中 $|\chi_2/\chi_1|^2\ll1$ 近似下，
+\begin{equation}
+ \overline E_m\simeq-\frac{VG^2\chi_1}{4}
+ \left(\frac1{q_1}+\frac1{q_2}\right),
+ \qquad q_i=1+4\pi\chi_1n_i.
+\end{equation}
+磁 Bond 数为 $B_m=G^2R/\alpha$。形状支路的稳定性由该能量的局部极小性质判断，而非由任意形状界面的全 PDE 稳定性定理得到。
+
+\subsection{内部流、外部流与两个旋转未知量}
+在液滴形状共转坐标中，原文假设内部流为
+\begin{equation}
+ \vct v^{(i)}=(-\zeta ay/b,\;\zeta bx/a,\;0).
+\end{equation}
+$\Omega$ 为液滴形状整体旋转频率，$\zeta$ 为内部流涡量参数；二者均需确定。内外流满足
+\begin{equation}
+ \eta^{(i,e)}\Delta\vct v^{(i,e)}=\nabla p^{(i,e)},
+ \qquad\Div\vct v^{(i,e)}=0.
+\end{equation}
+外部流分解为 $\vct v^{(e)}=\vct v^{(i)}+\vct v^{(J)}$，其中
+\begin{equation}
+ \vct v^{(J)}=0\quad\text{于椭球表面},\qquad
+ \vct v^{(J)}\to
+ \bigl(y(\Omega+\zeta a/b),-x(\Omega+\zeta b/a),0\bigr)
+ \quad(r\to\infty).
+\end{equation}
+这规定了所需的外部 Stokes 问题。令
+\begin{equation}
+ \gamma_{12}=\gamma_{21}=\frac\zeta2(a/b-b/a),\qquad
+ \omega_{12}=-\omega_{21}=\Omega+\frac\zeta2(a/b+b/a),
+\end{equation}
+并定义
+\begin{align}
+ n'_3&=\frac{n_2-n_1}{a^2-b^2},\\
+ A_{12}&=\frac{2(n_1\gamma_{12}+b^2n'_3\omega_{12})}
+ {(a^2n_1+b^2n_2)n'_3},\\
+ A_{21}&=\frac{2(n_2\gamma_{12}-a^2n'_3\omega_{12})}
+ {(a^2n_1+b^2n_2)n'_3}.
+\end{align}
+圆对称极限 $a=b$ 按几何连续极限处理，不直接代入 $0/0$。
+
+\subsection{圆偏振下闭合的旋转代数系统}
+令 $\mathcal A=A_{12}-A_{21}$。文中在忽略 $O((\chi_2/\chi_1)^2)$ 后，以两个方程确定 $\Omega,\zeta$：
+\begin{subequations}\label{eq:lebedev-rotation}
+\begin{align}
+ \mathcal A&=\frac{\chi_2G^2}{2\eta^{(e)}}
+ \left(q_1^{-2}+q_2^{-2}\right),\\
+ \mathcal A-\zeta\left(1-\frac{\eta^{(i)}}{\eta^{(e)}}\right)
+ (a/b-b/a)^2
+ &=\frac{\chi_2G^2}{2\eta^{(e)}}
+ \frac{a/b+b/a}{q_1q_2}.
+\end{align}
+\end{subequations}
+第一式来自外部黏性力矩与平均磁力矩平衡，其中
+\begin{equation}
+ L_z^{(v)}=V\eta^{(e)}(A_{21}-A_{12}),\qquad
+ \overline L_z^{(m)}=\frac{VG^2\chi_2}{2}
+ (q_1^{-2}+q_2^{-2}).
+\end{equation}
+第二式来自界面切向应力的积分功率平衡。其未消元的两条闭合为
+\begin{align}
+ &L_z^{(v)}+\overline L_z^{(m)}=0,\\
+ &\int_{\partial V}v_i^{(i)}\sigma_{ik}^{(i)}\nu_k\dd S
+ =\int_{\partial V}v_i^{(e)}\sigma_{ik}^{(e)}\nu_k\dd S.
+\end{align}
+应力为相应的压力、Newton 黏性应力及前述磁应力之和，重复指标求和；磁项按外场周期平均。原文明确说明近似流场一般不能逐点满足全部切向应力连续，因此采用该积分闭合。该模型给定外场和材料后先解\eqref{eq:lebedev-shape}，再解\eqref{eq:lebedev-rotation}，不需要指定任意瞬态流场初值；多稳态分支则还要指定所跟踪的稳定形状支路。
+
+\subsection{非线性磁化与动态弛豫扩展}
+用实测 $M_{\mathrm{eq}}(H)$ 代替线性本构时，轴对称椭球 $a=b$ 的内部场满足
+\begin{equation}
+ H+4\pi nM_{\mathrm{eq}}(H)=G.
+\end{equation}
+一般三轴形状在圆偏振下满足
+\begin{equation}
+ \frac1{G^2}=
+ \frac{\cos^2(\omega_{\mathrm{ext}}t)}{(H+4\pi n_1M_{\mathrm{eq}}(H))^2}
+ +\frac{\sin^2(\omega_{\mathrm{ext}}t)}{(H+4\pi n_2M_{\mathrm{eq}}(H))^2}.
+\end{equation}
+磁能按原文的构成积分和周期平均给出
+\begin{equation}
+ E_m(t)=-V\int_{\vct0}^{\vct G(t)}
+ \vct M(\vct G')\cdot\dd\vct G',\qquad
+ \overline E_m=\frac1{T_{\mathrm{ext}}}\int_0^{T_{\mathrm{ext}}}E_m(t)\dd t,
+\end{equation}
+其中形状能量问题采用不含磁耗散的平衡构成路径。为计算非线性耗散转动，文章另采用
+\begin{equation}\label{eq:lebedev-nonlinear}
+ \partial_t\vct M
+ =-\frac{\vct H\cdot(\vct M-\vct M_{\mathrm{eq}}(\vct H))}
+ {\tau_\parallel H^2}\vct H
+ -\frac1{\tau_\perp H^2}\vct H\times(\vct M\times\vct H).
+\end{equation}
+它与\eqref{eq:lebedev-demag}及外场周期驱动组成磁化常微分方程，$\tau_\parallel,\tau_\perp$ 为给定弛豫参数或材料函数。取周期响应后，计算
+\begin{equation}
+ \overline{\vct L}^{(m)}
+ =V\overline{\vct M\times\vct G}
+\end{equation}
+及磁切向功率，再与相同的黏性力矩、积分功率闭合求 $\Omega,\zeta$。初始磁化若用于瞬态积分需给定；文章关注的是驱动后的周期响应，而非任意磁化初值的独立分析。
+
+\subsection{椭圆偏振场扩展}
+若
+\begin{equation}
+ \vct G=(G_{0x}\cos\omega_{\mathrm{ext}}t,
+ G_{0y}\sin\omega_{\mathrm{ext}}t,0),
+\end{equation}
+设液滴长轴相对实验室 $x$ 轴转角为 $\theta$，则共转坐标的复场为
+\begin{equation}
+ \widehat{\vct G}'=e^{\mathrm i\omega_{\mathrm{ext}}t}
+ (G_{0x}\cos\theta-\mathrm iG_{0y}\sin\theta,
+ -G_{0x}\sin\theta-\mathrm iG_{0y}\cos\theta,0),
+\end{equation}
+\begin{equation}
+ \widehat M'_x=\frac{\chi\widehat G'_x}{1+4\pi\chi n_1},
+ \qquad\widehat M'_y=\frac{\chi\widehat G'_y}{1+4\pi\chi n_2}.
+\end{equation}
+在一个磁场周期内冻结慢变量 $\theta$，完整的平均力矩可直接计算为
+\begin{equation}\label{eq:lebedev-elliptic-torque}
+ \overline L_z^{(m)}(\theta)=\frac V2\Re
+ \left(\widehat M'_x\widehat G_y'^*
+ -\widehat M'_y\widehat G_x'^*\right).
+\end{equation}
+以该式替代圆偏振磁力矩，并以相同内外流和切向积分功率闭合，得到随角度变化的转速 $\dot\theta=\Omega(\theta)$；给定初始取向 $\theta(0)$ 即可跟踪慢转动。原文展开式中既有 $\chi_2G_{0x}G_{0y}$ 型耗散力矩，也有与 $(G_{0x}^2-G_{0y}^2)\sin2\theta$ 相关的取向力矩，因此不能把所有转动都归为同一种磁耗散机制。
+
+若考虑场的椭圆率引起的形状调制，原文使用
+\begin{align}
+ \overline E_m(\theta)=-\frac{V\chi_1}{8}\Bigl[&
+ (G_{0x}^2+G_{0y}^2)(q_1^{-1}+q_2^{-1})\notag\\
+ &+(G_{0x}^2-G_{0y}^2)\cos2\theta\,(q_1^{-1}-q_2^{-1})\Bigr],
+\end{align}
+并在给定 $\theta$ 下以 $\alpha S+\overline E_m(\theta)$ 的极小值确定形状。原文主要分析固定形状的取向力矩，并指出完整形状反馈还需先求 $\epsilon_b(\theta),\epsilon_c(\theta)$；没有把该反馈的全求解作为已经完成的结果。
+
+\modelnote{线性、非线性与椭圆偏振是同一篇论文中的不同约化分支。实测磁化曲线、动态磁化率和几何近似是闭合输入，不是从不可压流方程自动求出的参数；尖峰的实验存在也不表示椭球理论能解析表示尖峰界面。}

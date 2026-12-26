@@ -1,0 +1,28 @@
+{
+  "scope": "constitutive derivatives and source bound only; no PDE theorem",
+  "parameters": {
+    "Ms": 1.0,
+    "chi_L": 1.0,
+    "tau_r": 1.0,
+    "kappa": 0.3333333333333333
+  },
+  "directional_checks": 36,
+  "max_scaled_directional_error": 1.0736091256854743e-08,
+  "nonmagnetic_endpoint_checks": [
+    {
+      "theta": 0.01,
+      "source_norm": 0.014324859023149231,
+      "uniform_bound": 0.021022703842524297
+    },
+    {
+      "theta": 1e-06,
+      "source_norm": 1.4324859023149232e-06,
+      "uniform_bound": 2.1022703842524297e-06
+    },
+    {
+      "theta": 1e-12,
+      "source_norm": 1.432485902314923e-12,
+      "uniform_bound": 2.10227038425243e-12
+    }
+  ]
+}

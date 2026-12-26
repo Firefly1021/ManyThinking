@@ -1,0 +1,797 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2025,
+        9,
+        18
+      ]
+    ],
+    "date-time": "2025-09-18T17:43:27Z",
+    "timestamp": 1758217407657,
+    "version": "3.44.0"
+  },
+  "reference-count": 46,
+  "publisher": "Springer Science and Business Media LLC",
+  "issue": "4",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            7,
+            16
+          ]
+        ],
+        "date-time": "2025-07-16T00:00:00Z",
+        "timestamp": 1752624000000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            7,
+            16
+          ]
+        ],
+        "date-time": "2025-07-16T00:00:00Z",
+        "timestamp": 1752624000000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/100000001",
+      "name": "National Science Foundation",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "2309731"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "2309731"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000001",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "link.springer.com"
+    ],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Adv Comput Math"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2025,
+        8
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10444-025-10249-5",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        7,
+        16
+      ]
+    ],
+    "date-time": "2025-07-16T06:30:14Z",
+    "timestamp": 1752647414000
+  },
+  "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 0,
+  "title": [
+    "Energy-stable and efficient finite element schemes for the Shliomis model of ferrofluid flows"
+  ],
+  "prefix": "10.1007",
+  "volume": "51",
+  "author": [
+    {
+      "given": "Guo-Dong",
+      "family": "Zhang",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Kejia",
+      "family": "Pan",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Xiaoming",
+      "family": "He",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Xiaofeng",
+      "family": "Yang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    }
+  ],
+  "member": "297",
+  "published-online": {
+    "date-parts": [
+      [
+        2025,
+        7,
+        16
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "10249_CR1",
+      "unstructured": "Stephen, P.S.: Low viscosity magnetic fluid obtained by the colloidal suspension of magnetic particles US Patent 3215572 November 2 (1965)"
+    },
+    {
+      "issue": "30",
+      "key": "10249_CR2",
+      "doi-asserted-by": "publisher",
+      "first-page": "9045",
+      "DOI": "10.1021/la5009939",
+      "volume": "30",
+      "author": "J Byrom",
+      "year": "2014",
+      "unstructured": "Byrom, J., Han, P., Savory, M., Biswal, S.L.: Directing assembly of DNA-coated colloids with magnetic fields to generate rigid, semiflexible, and flexible chains. Langmuir 30(30), 9045–9052 (2014)",
+      "journal-title": "Langmuir"
+    },
+    {
+      "key": "10249_CR3",
+      "doi-asserted-by": "publisher",
+      "first-page": "257",
+      "DOI": "10.1016/j.physa.2015.01.053",
+      "volume": "428",
+      "author": "AS Elkady",
+      "year": "2015",
+      "unstructured": "Elkady, A.S., Iskakova, L., Zubarev, A.: On the self-assembly of net-like nanostructures in ferrofluids. Phys. A 428, 257–265 (2015)",
+      "journal-title": "Phys. A"
+    },
+    {
+      "key": "10249_CR4",
+      "doi-asserted-by": "publisher",
+      "first-page": "414",
+      "DOI": "10.1017/jfm.2019.60",
+      "volume": "865",
+      "author": "A Doak",
+      "year": "2019",
+      "unstructured": "Doak, A., Vanden-Broeck, J.-M.: Travelling wave solutions on an axisymmetric ferrofluid jet. J. Fluid Mech. 865, 414–439 (2019)",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10249_CR5",
+      "doi-asserted-by": "publisher",
+      "first-page": "414",
+      "DOI": "10.1016/j.jcp.2016.05.055",
+      "volume": "321",
+      "author": "P Guyenne",
+      "year": "2016",
+      "unstructured": "Guyenne, P., Parau, E.I.: An operator expansion method for computing nonlinear surface waves on a ferrofluid jet. J. Comput. Phys. 321, 414–434 (2016)",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "issue": "21",
+      "key": "10249_CR6",
+      "doi-asserted-by": "publisher",
+      "first-page": "2701",
+      "DOI": "10.1016/j.jmmm.2011.06.016",
+      "volume": "323",
+      "author": "S Pal",
+      "year": "2011",
+      "unstructured": "Pal, S., Datta, A., Sen, S., Mukhopdhyay, A., Bandopadhyay, K., Ganguly, R.: Characterization of a ferrofluid-based thermomagnetic pump for microfluidic applications. J. Magn. Magn. Mater. 323(21), 2701–2709 (2011)",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "issue": "1–4",
+      "key": "10249_CR7",
+      "doi-asserted-by": "publisher",
+      "first-page": "65",
+      "DOI": "10.1007/s10404-011-0849-7",
+      "volume": "12",
+      "author": "J Zhu",
+      "year": "2012",
+      "unstructured": "Zhu, J., Liang, L., Xuan, X.: On-chip manipulation of nonmagnetic particles in paramagnetic solutions using embedded permanent magnets. Microfluid. Nanofluidics 12(1–4), 65–73 (2012)",
+      "journal-title": "Microfluid. Nanofluidics"
+    },
+    {
+      "key": "10249_CR8",
+      "doi-asserted-by": "publisher",
+      "first-page": "118",
+      "DOI": "10.1016/j.jmmm.2013.07.021",
+      "volume": "346",
+      "author": "J Zeng",
+      "year": "2013",
+      "unstructured": "Zeng, J., Deng, Y., Vedantam, P., Tzeng, T.R., Xuan, X.: Magnetic separation of particles and cells in ferrofluid flow through a straight microchannel using two offset magnets. J. Magn. Magn. Mater. 346, 118–123 (2013)",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "issue": "1",
+      "key": "10249_CR9",
+      "doi-asserted-by": "publisher",
+      "first-page": "118",
+      "DOI": "10.1016/j.jmmm.2013.07.021",
+      "volume": "346",
+      "author": "J Zeng",
+      "year": "2013",
+      "unstructured": "Zeng, J., Deng, Y., Vedantam, P., Tzeng, T., Xuan, X.: Magnetic separation of particles and cells in ferrofluid flow through a straight microchannel using two offset magnets. J. Magn. Magn. Mater. 346(1), 118–123 (2013)",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "10249_CR10",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Kole, M., Khandekar, S.: Engineering applications of ferrofluids: a review. J. Magn. Magn. Mater. 537,(2021)",
+      "DOI": "10.1016/j.jmmm.2021.168222"
+    },
+    {
+      "issue": "3",
+      "key": "10249_CR11",
+      "first-page": "227",
+      "volume": "28",
+      "author": "M Latorre",
+      "year": "2009",
+      "unstructured": "Latorre, M., Rinaldi, C.: Applications of magnetic nanoparticles in medicine: magnetic fluid hyperthermia. Puerto Rico Health Sci. J. 28(3), 227–238 (2009)",
+      "journal-title": "Puerto Rico Health Sci. J."
+    },
+    {
+      "issue": "16",
+      "key": "10249_CR12",
+      "doi-asserted-by": "publisher",
+      "first-page": "5545",
+      "DOI": "10.3390/s21165545",
+      "volume": "21",
+      "author": "I Raouf",
+      "year": "2021",
+      "unstructured": "Raouf, I., Gas, P., Kim, H.: Numerical investigation of ferrofluid preparation during in-vitro culture of cancer therapy for magnetic nanoparticle hyperthermia. Sensors 21(16), 5545 (2021)",
+      "journal-title": "Sensors"
+    },
+    {
+      "key": "10249_CR13",
+      "doi-asserted-by": "publisher",
+      "first-page": "36",
+      "DOI": "10.1017/jfm.2021.782",
+      "volume": "927",
+      "author": "R Canu",
+      "year": "2021",
+      "unstructured": "Canu, R., Renoult, M.C.: Linear stability analysis of a Newtonian ferrofluid cylinder surrounded by a Newtonian fluid. J. Fluid Mech. 927, 36–13 (2021)",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10249_CR14",
+      "doi-asserted-by": "publisher",
+      "first-page": "137",
+      "DOI": "10.1017/jfm.2021.171",
+      "volume": "915",
+      "author": "R Canu",
+      "year": "2021",
+      "unstructured": "Canu, R., Renoult, M.C.: Linear stability analysis of a Newtonian ferrofluid cylinder under a magnetic field. J. Fluid Mech. 915, 137–31 (2021)",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "issue": "4",
+      "key": "10249_CR15",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevE.93.043106",
+      "volume": "93",
+      "author": "A Lange",
+      "year": "2016",
+      "unstructured": "Lange, A., Gollwitzer, C., Maretzki, R., Rehberg, I., Richter, R.: Retarding the growth of the Rosensweig instability unveils a new scaling regime. Phys. Rev. E 93(4), 043106 (2016)",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "10249_CR16",
+      "doi-asserted-by": "publisher",
+      "first-page": "455",
+      "DOI": "10.1017/jfm.2018.83",
+      "volume": "840",
+      "author": "T Vieu",
+      "year": "2018",
+      "unstructured": "Vieu, T., Walter, C.: Shape and fission instabilities of ferrofluids in non-uniform magnetic fields. J. Fluid Mech. 840, 455–497 (2018)",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10249_CR17",
+      "doi-asserted-by": "publisher",
+      "first-page": "847",
+      "DOI": "10.1017/jfm.2016.231",
+      "volume": "795",
+      "author": "H Rahman",
+      "year": "2016",
+      "unstructured": "Rahman, H., Suslov, S.A.: Magneto-gravitational convection in a vertical layer of ferrofluid in a uniform oblique magnetic field. J. Fluid Mech. 795, 847–875 (2016)",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10249_CR18",
+      "doi-asserted-by": "publisher",
+      "first-page": "316",
+      "DOI": "10.1017/jfm.2014.709",
+      "volume": "764",
+      "author": "H Rahman",
+      "year": "2015",
+      "unstructured": "Rahman, H., Suslov, S.A.: Thermomagnetic convection in a layer of ferrofluid placed in a uniform oblique external magnetic field. J. Fluid Mech. 764, 316–348 (2015)",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10249_CR19",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cnsns.2020.105213",
+      "volume": "85",
+      "author": "F Bai",
+      "year": "2020",
+      "unstructured": "Bai, F., Han, D., He, X.-M., Yang, X.: Deformation and coalescence of ferrodroplets in Rosensweig model using the phase field and modified level set approaches under uniform magnetic fields. Commun. Nonlinear Sci. Numer. Simul. 85, 105213 (2020)",
+      "journal-title": "Commun. Nonlinear Sci. Numer. Simul."
+    },
+    {
+      "issue": "5",
+      "key": "10249_CR20",
+      "doi-asserted-by": "publisher",
+      "first-page": "053105",
+      "DOI": "10.1103/PhysRevE.100.053105",
+      "volume": "100",
+      "author": "S Mouraya",
+      "year": "2019",
+      "unstructured": "Mouraya, S., Banerjee, S.: Determination of energy flux rate in homogeneous ferrohydrodynamic turbulence using two-point statistics. Phys. Rev. E 100(5), 053105–6 (2019)",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "10249_CR21",
+      "doi-asserted-by": "publisher",
+      "first-page": "15",
+      "DOI": "10.1017/jfm.2021.245",
+      "volume": "917",
+      "author": "S Shyam",
+      "year": "2021",
+      "unstructured": "Shyam, S., Mondal, P.K., Mehta, B.: Magnetofluidic mixing of a ferrofluid droplet under the influence of a time-dependent external field. J. Fluid Mech. 917, 15–29 (2021)",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10249_CR22",
+      "unstructured": "Rosensweig, R.E.: Ferrohydrodynamics Dover Publications (1997)"
+    },
+    {
+      "key": "10249_CR23",
+      "doi-asserted-by": "publisher",
+      "first-page": "85",
+      "DOI": "10.1007/3-540-45646-5_5",
+      "volume": "594",
+      "author": "MI Shliomis",
+      "year": "2002",
+      "unstructured": "Shliomis, M.I.: Ferrohydrodynamics: retrospective and issues. Lect. Notes Phys. 594, 85–111 (2002)",
+      "journal-title": "Lect. Notes Phys."
+    },
+    {
+      "issue": "2",
+      "key": "10249_CR24",
+      "doi-asserted-by": "publisher",
+      "first-page": "471",
+      "DOI": "10.1016/j.na.2010.03.042",
+      "volume": "73",
+      "author": "Y Amirat",
+      "year": "2010",
+      "unstructured": "Amirat, Y., Hamdache, K.: Unique solvability of equations of motion for ferrofluids. Nonlinear Anal. Theory Methods Appl. 73(2), 471–494 (2010)",
+      "journal-title": "Nonlinear Anal. Theory Methods Appl."
+    },
+    {
+      "issue": "6",
+      "key": "10249_CR25",
+      "doi-asserted-by": "publisher",
+      "first-page": "2329",
+      "DOI": "10.3934/cpaa.2016039",
+      "volume": "15",
+      "author": "Y Amirat",
+      "year": "2016",
+      "unstructured": "Amirat, Y., Hamdache, K.: Steady state solutions of ferrofluid flow models. Commun. Pure Appl. Anal. 15(6), 2329–2355 (2016)",
+      "journal-title": "Commun. Pure Appl. Anal."
+    },
+    {
+      "issue": "2",
+      "key": "10249_CR26",
+      "doi-asserted-by": "publisher",
+      "first-page": "424",
+      "DOI": "10.1016/j.jmaa.2009.10.032",
+      "volume": "364",
+      "author": "Z Tan",
+      "year": "2010",
+      "unstructured": "Tan, Z., Wang, Y.: Global analysis for strong solutions to the equations of a ferrofluid flow model. J. Math. Anal. Appl. 364(2), 424–436 (2010)",
+      "journal-title": "J. Math. Anal. Appl."
+    },
+    {
+      "issue": "5",
+      "key": "10249_CR27",
+      "doi-asserted-by": "publisher",
+      "first-page": "4254",
+      "DOI": "10.1016/j.nonrwa.2010.05.012",
+      "volume": "11",
+      "author": "Y Wang",
+      "year": "2010",
+      "unstructured": "Wang, Y., Tan, Z.: Global existence and asymptotic analysis of weak solutions to the equations of ferrohydrodynamics. Nonlinear Anal. Real World Appl. 11(5), 4254–4268 (2010)",
+      "journal-title": "Nonlinear Anal. Real World Appl."
+    },
+    {
+      "issue": "3",
+      "key": "10249_CR28",
+      "doi-asserted-by": "publisher",
+      "first-page": "839",
+      "DOI": "10.1093/imamat/hxu016",
+      "volume": "80",
+      "author": "P Vafeas",
+      "year": "2015",
+      "unstructured": "Vafeas, P., Papadopoulos, P.K., Hatzikonstantinou, P.M.: Analytical integro-differential representation of flow fields for the micropolar Stokes flow of a conducting ferrofluid. IMA J. Appl. Math. 80(3), 839–864 (2015)",
+      "journal-title": "IMA J. Appl. Math."
+    },
+    {
+      "issue": "9",
+      "key": "10249_CR29",
+      "doi-asserted-by": "publisher",
+      "first-page": "5290",
+      "DOI": "10.1016/j.jde.2019.05.030",
+      "volume": "267",
+      "author": "Z Wang",
+      "year": "2019",
+      "unstructured": "Wang, Z., Yang, J.: Well-posedness of axisymmetric nonlinear surface waves on a ferrofluid jet. J. Diff. Equat. 267(9), 5290–5317 (2019)",
+      "journal-title": "J. Diff. Equat."
+    },
+    {
+      "issue": "5",
+      "key": "10249_CR30",
+      "doi-asserted-by": "publisher",
+      "first-page": "2718",
+      "DOI": "10.1016/j.jde.2018.08.043",
+      "volume": "266",
+      "author": "S Scrobogna",
+      "year": "2019",
+      "unstructured": "Scrobogna, S.: On the global well-posedness of a class of 2D solutions for the Rosensweig system of ferrofluids. J. Diff. Equat. 266(5), 2718–2761 (2019)",
+      "journal-title": "J. Diff. Equat."
+    },
+    {
+      "issue": "6",
+      "key": "10249_CR31",
+      "doi-asserted-by": "publisher",
+      "first-page": "4245",
+      "DOI": "10.1137/18M1224957",
+      "volume": "51",
+      "author": "RH Nochetto",
+      "year": "2019",
+      "unstructured": "Nochetto, R.H., Trivisa, K., Weber, F.: On the dynamics of ferrofluids: global weak solutions to the Rosensweig system and rigorous convergence to equilibrium. SIAM J. Math. Anal. 51(6), 4245–4286 (2019)",
+      "journal-title": "SIAM J. Math. Anal."
+    },
+    {
+      "issue": "1",
+      "key": "10249_CR32",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1109/TMAG.2019.2949362",
+      "volume": "56",
+      "author": "SN El Dine",
+      "year": "2019",
+      "unstructured": "El Dine, S.N., Mininger, X., Nore, C., Zanella, R., Bouillault, F., Guermond, J.-L.: Impact of magnets on ferrofluid cooling process: experimental and numerical approaches. IEEE T. Magn. 56(1), 1–4 (2019)",
+      "journal-title": "IEEE T. Magn."
+    },
+    {
+      "key": "10249_CR33",
+      "doi-asserted-by": "publisher",
+      "first-page": "52",
+      "DOI": "10.1016/j.jmmm.2018.08.016",
+      "volume": "469",
+      "author": "R Zanella",
+      "year": "2019",
+      "unstructured": "Zanella, R., Nore, C., Bouillault, F., Guermond, J.-L., Mininger, X.: Influence of thermomagnetic convection and ferrofluid thermophysical properties on heat transfers in a cylindrical container heated by a solenoid. J. Magn. Magn. Mater. 469, 52–63 (2019)",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "issue": "3",
+      "key": "10249_CR34",
+      "doi-asserted-by": "publisher",
+      "first-page": "1",
+      "DOI": "10.1109/TMAG.2017.2749539",
+      "volume": "54",
+      "author": "R Zanella",
+      "year": "2017",
+      "unstructured": "Zanella, R., Nore, C., Bouillault, F., Cappanera, L., Tomas, I., Mininger, X., Guermond, J.-L.: Study of magnetoconvection impact on a coil cooling by ferrofluid with a spectral/finite-element method. IEEE T. Magn. 54(3), 1–4 (2017)",
+      "journal-title": "IEEE T. Magn."
+    },
+    {
+      "key": "10249_CR35",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Zanella, R., Nore, C., Mininger, X., Bouillault, F., Guermond, J.-L.: Numerical study of cooling by ferrofluids in an electrical transformer using an axisymmetric model. IEEE T. Magn. 57(7), (2021)",
+      "DOI": "10.1109/TMAG.2021.3066412"
+    },
+    {
+      "issue": "13",
+      "key": "10249_CR36",
+      "doi-asserted-by": "publisher",
+      "first-page": "2393",
+      "DOI": "10.1142/S0218202516500573",
+      "volume": "26",
+      "author": "RH Nochetto",
+      "year": "2016",
+      "unstructured": "Nochetto, R.H., Salgado, A.J., Tomas, I.: The equations of ferrohydrodynamics: Modeling and numerical methods. Math. Models Methods Appl. Sci. 26(13), 2393–2449 (2016)",
+      "journal-title": "Math. Models Methods Appl. Sci."
+    },
+    {
+      "key": "10249_CR37",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Wu, Y., Xie, X.: Energy-stable mixed finite element methods for a ferrofluid flow model. Commun. Nonlinear Sci. Numer. Simul. 107330 (2023)",
+      "DOI": "10.1016/j.cnsns.2023.107330"
+    },
+    {
+      "key": "10249_CR38",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Mao, S., Sun, J.: Error estimates of finite element method for the incompressible ferrohydrodynamics equations. Commun. Appl. Math. Comput. 1–51 (2024)",
+      "DOI": "10.1007/s42967-023-00347-w"
+    },
+    {
+      "key": "10249_CR39",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Girault, V., Raviart, P.A.: Finite element method for navier-stokes equations: Theory and algorithms. Springer-Verlag, Berlin, Heidelberg, 395–414 (1987)",
+      "DOI": "10.1007/978-3-642-61623-5"
+    },
+    {
+      "issue": "1",
+      "key": "10249_CR40",
+      "doi-asserted-by": "publisher",
+      "first-page": "167",
+      "DOI": "10.1137/19M1288280",
+      "volume": "43",
+      "author": "G-D Zhang",
+      "year": "2021",
+      "unstructured": "Zhang, G.-D., He, X., Yang, X.: Decoupled, linear, and unconditionally energy stable fully discrete finite element numerical scheme for a two-phase ferrohydrodynamics model. SIAM J. Sci. Comput. 43(1), 167–193 (2021)",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10249_CR41",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cam.2023.115409",
+      "volume": "436",
+      "author": "C Wang",
+      "year": "2024",
+      "unstructured": "Wang, C., Wang, J., Wise, S., Xia, Z., Xu, L.: Convergence analysis of a temporally second-order accurate finite element scheme for the Cahn-Hilliard-Magnetohydrodynamics system of equations. J. Comput. Appl. Math. 436, 115409 (2024)",
+      "journal-title": "J. Comput. Appl. Math."
+    },
+    {
+      "key": "10249_CR42",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Wang, C., Wang, J., Xia, Z., Xu, L.: Optimal error estimates of a Crank-Nicolson finite element projection method for magnetohydrodynamic equations. ESAIM: Math. Model. Numer. Anal. 56(3), 767–789 (2022)",
+      "DOI": "10.1051/m2an/2022020"
+    },
+    {
+      "key": "10249_CR43",
+      "doi-asserted-by": "publisher",
+      "first-page": "6011",
+      "DOI": "10.1016/j.cma.2005.10.010",
+      "volume": "195",
+      "author": "JL Guermond",
+      "year": "2006",
+      "unstructured": "Guermond, J.L., Minev, P., Shen, J.: An overview of projection methods for incompressible flows. Comput. Meth. Appl. Mech. Engrg. 195, 6011–6045 (2006)",
+      "journal-title": "Comput. Meth. Appl. Mech. Engrg."
+    },
+    {
+      "issue": "1",
+      "key": "10249_CR44",
+      "doi-asserted-by": "publisher",
+      "first-page": "291",
+      "DOI": "10.1016/j.cej.2011.04.003",
+      "volume": "171",
+      "author": "Y Lin",
+      "year": "2011",
+      "unstructured": "Lin, Y., Yu, X., Wang, Z., Tu, S., Wang, Z.: Design and evaluation of an easily fabricated micromixer with three-dimensional periodic perturbation. Chem. Eng. J. 171(1), 291–300 (2011)",
+      "journal-title": "Chem. Eng. J."
+    },
+    {
+      "issue": "2",
+      "key": "10249_CR45",
+      "doi-asserted-by": "publisher",
+      "first-page": "267",
+      "DOI": "10.1016/j.sna.2009.05.004",
+      "volume": "153",
+      "author": "T Tsai",
+      "year": "2009",
+      "unstructured": "Tsai, T., Liou, D., Kuo, L., Chen, P.: Rapid mixing between ferro-nanofluid and water in a semi-active y-type micromixer. Sensors Actuators A Phys. 153(2), 267–273 (2009)",
+      "journal-title": "Sensors Actuators A Phys."
+    },
+    {
+      "issue": "1",
+      "key": "10249_CR46",
+      "first-page": "270",
+      "volume": "9",
+      "author": "L Fu",
+      "year": "2010",
+      "unstructured": "Fu, L., Tsai, C., Leong, K., Wen, C.: Rapid micromixer via ferrofluids. Phys. Procedia 9(1), 270–273 (2010)",
+      "journal-title": "Rapid micromixer via ferrofluids. Phys. Procedia"
+    }
+  ],
+  "container-title": [
+    "Advances in Computational Mathematics"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://link.springer.com/content/pdf/10.1007/s10444-025-10249-5.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://link.springer.com/article/10.1007/s10444-025-10249-5/fulltext.html",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://link.springer.com/content/pdf/10.1007/s10444-025-10249-5.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        9,
+        18
+      ]
+    ],
+    "date-time": "2025-09-18T09:26:14Z",
+    "timestamp": 1758187574000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://link.springer.com/10.1007/s10444-025-10249-5"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        7,
+        16
+      ]
+    ]
+  },
+  "references-count": 46,
+  "journal-issue": {
+    "issue": "4",
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          8
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "10249"
+  ],
+  "URL": "https://doi.org/10.1007/s10444-025-10249-5",
+  "relation": {},
+  "ISSN": [
+    "1019-7168",
+    "1572-9044"
+  ],
+  "issn-type": [
+    {
+      "type": "print",
+      "value": "1019-7168"
+    },
+    {
+      "type": "electronic",
+      "value": "1572-9044"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        7,
+        16
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "28 October 2024",
+      "order": 1,
+      "name": "received",
+      "label": "Received",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "4 July 2025",
+      "order": 2,
+      "name": "accepted",
+      "label": "Accepted",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "16 July 2025",
+      "order": 3,
+      "name": "first_online",
+      "label": "First Online",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "order": 1,
+      "name": "Ethics",
+      "group": {
+        "name": "EthicsHeading",
+        "label": "Declarations"
+      }
+    },
+    {
+      "value": "The authors declare no competing interests.",
+      "order": 2,
+      "name": "Ethics",
+      "group": {
+        "name": "EthicsHeading",
+        "label": "Conflict of interest"
+      }
+    }
+  ],
+  "article-number": "36"
+}

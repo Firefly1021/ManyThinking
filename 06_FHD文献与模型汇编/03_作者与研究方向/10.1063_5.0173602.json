@@ -1,0 +1,685 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2025,
+        12,
+        4
+      ]
+    ],
+    "date-time": "2025-12-04T10:06:36Z",
+    "timestamp": 1764842796004,
+    "version": "3.41.2"
+  },
+  "reference-count": 38,
+  "publisher": "AIP Publishing",
+  "issue": "11",
+  "funder": [
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12172203"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12172203"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "pubs.aip.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [],
+  "published-print": {
+    "date-parts": [
+      [
+        2023,
+        11,
+        1
+      ]
+    ]
+  },
+  "abstract": "<jats:p>This study numerically examines the Rosensweig instability of a ferrofluid-infused surface (FIS), which is an overlayer surface formed on the top of a porous substrate into which the ferrofluid is infused. FIS inherits the lubricating property of liquid-infused surfaces and the magnetic property of the ferrofluid, allowing an external control by a magnetic field. Currently, the evolution mechanisms of the Rosensweig instability of the FIS remain unclear. By using the recently developed coupled numerical scheme, which consists of the simplified multiphase lattice Boltzmann method and the self-correcting method for the Maxwell magnetic field equations, the intriguing mechanism and evolution dynamics of the ferrofluid spikes on the FIS are investigated systematically by examining the effects of overlayer thickness, substrate pore size, and magnetic field strength. The results are also analyzed by the Rosensweig instability theory. This study provides a theoretical and numerical basis for the magnetic field control of droplet or bubble motions on the FIS.</jats:p>",
+  "DOI": "10.1063/5.0173602",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2023,
+        11,
+        2
+      ]
+    ],
+    "date-time": "2023-11-02T12:04:38Z",
+    "timestamp": 1698926678000
+  },
+  "update-policy": "https://doi.org/10.1063/aip-crossmark-policy-page",
+  "source": "Crossref",
+  "is-referenced-by-count": 5,
+  "title": [
+    "On the Rosensweig instability of ferrofluid-infused surfaces under a uniform magnetic field"
+  ],
+  "prefix": "10.1063",
+  "volume": "35",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0009-0009-7199-8270",
+      "authenticated-orcid": false,
+      "given": "Xiang-Fan",
+      "family": "Li",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-8477-8308",
+      "authenticated-orcid": false,
+      "given": "Ya-Ping",
+      "family": "Wang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Yong-Chao",
+      "family": "Zhang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0005-9208-8162",
+      "authenticated-orcid": false,
+      "given": "Tian-Pei",
+      "family": "He",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-8139-3912",
+      "authenticated-orcid": false,
+      "given": "Xiao-Dong",
+      "family": "Niu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Adnan",
+      "family": "Khan",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Key Laboratory of Intelligent Manufacturing Technology (Shantou University), MOE 1 , 243 Daxue Road, Shantou 515063, Guangdong, China"
+        },
+        {
+          "name": "College of Engineering, Shantou University 2 , 243 Daxue Road, Shantou 515063, Guangdong, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "De-Cai",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-0973-2657",
+      "authenticated-orcid": false,
+      "given": "Hiroshi",
+      "family": "Yamaguchi",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Energy Conversion Research Center, Doshisha University 4 , Kyoto 630-0321, Japan"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    }
+  ],
+  "member": "317",
+  "published-online": {
+    "date-parts": [
+      [
+        2023,
+        11,
+        2
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "2023110212041283900_c1",
+      "doi-asserted-by": "publisher",
+      "first-page": "443",
+      "DOI": "10.1038/nature10447",
+      "article-title": "Bioinspired self-repairing slippery surfaces with pressure-stable omniphobicity",
+      "volume": "477",
+      "year": "2011",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "2023110212041283900_c2",
+      "doi-asserted-by": "publisher",
+      "first-page": "8517",
+      "DOI": "10.1021/acsnano.9b04129",
+      "article-title": "Liquid-infused surfaces: A review of theory, design, and applications",
+      "volume": "13",
+      "year": "2019",
+      "journal-title": "ACS Nano"
+    },
+    {
+      "key": "2023110212041283900_c3",
+      "doi-asserted-by": "publisher",
+      "first-page": "107308",
+      "DOI": "10.1016/j.porgcoat.2022.107308",
+      "article-title": "Slippery liquid infused porous surfaces with anti-icing performance fabricated by direct laser interference lithography",
+      "volume": "175",
+      "year": "2023",
+      "journal-title": "Prog. Org. Coat."
+    },
+    {
+      "key": "2023110212041283900_c4",
+      "doi-asserted-by": "publisher",
+      "first-page": "448",
+      "DOI": "10.1017/jfm.2017.503",
+      "article-title": "Substantial drag reduction in turbulent flow using liquid-infused surfaces",
+      "volume": "827",
+      "year": "2017",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2023110212041283900_c5",
+      "doi-asserted-by": "publisher",
+      "first-page": "13182",
+      "DOI": "10.1073/pnas.1201973109",
+      "article-title": "Liquid-infused structured surfaces with exceptional anti-biofouling performance",
+      "volume": "109",
+      "year": "2012",
+      "journal-title": "Proc. Natl. Acad. Sci. U.S.A."
+    },
+    {
+      "key": "2023110212041283900_c6",
+      "doi-asserted-by": "publisher",
+      "first-page": "6569",
+      "DOI": "10.1021/nn302310q",
+      "article-title": "Liquid-infused nanostructured surfaces with extreme anti-ice and anti-frost performance",
+      "volume": "6",
+      "year": "2012",
+      "journal-title": "ACS Nano"
+    },
+    {
+      "key": "2023110212041283900_c7",
+      "doi-asserted-by": "publisher",
+      "first-page": "3688",
+      "DOI": "10.1039/D0CS00036A",
+      "article-title": "Life and death of liquid-infused surfaces: A review on the choice, analysis and fate of the infused liquid layer",
+      "volume": "49",
+      "year": "2020",
+      "journal-title": "Chem. Soc. Rev."
+    },
+    {
+      "key": "2023110212041283900_c8",
+      "doi-asserted-by": "publisher",
+      "first-page": "801",
+      "DOI": "10.3390/nano11030801",
+      "article-title": "A review of smart lubricant-infused surfaces for droplet manipulation",
+      "volume": "11",
+      "year": "2021",
+      "journal-title": "Nanomaterials"
+    },
+    {
+      "key": "2023110212041283900_c9",
+      "doi-asserted-by": "publisher",
+      "first-page": "1901130",
+      "DOI": "10.1002/adfm.201901130",
+      "article-title": "External stimuli responsive liquid-infused surfaces switching between slippery and nonslippery states: Fabrications and applications",
+      "volume": "30",
+      "year": "2020",
+      "journal-title": "Adv. Funct. Mater."
+    },
+    {
+      "key": "2023110212041283900_c10",
+      "doi-asserted-by": "publisher",
+      "first-page": "1624",
+      "DOI": "10.1126/science.288.5471.1624",
+      "article-title": "Light-driven motion of liquids on a photoresponsive surface",
+      "volume": "288",
+      "year": "2000",
+      "journal-title": "Science"
+    },
+    {
+      "key": "2023110212041283900_c11",
+      "doi-asserted-by": "publisher",
+      "first-page": "1895",
+      "DOI": "10.1002/adma.201304798",
+      "article-title": "Temperature-driven switching of water adhesion on organogel surface",
+      "volume": "26",
+      "year": "2014",
+      "journal-title": "Adv. Mater."
+    },
+    {
+      "key": "2023110212041283900_c12",
+      "doi-asserted-by": "publisher",
+      "first-page": "277",
+      "DOI": "10.1126/science.291.5502.277",
+      "article-title": "Fluid control in multichannel structures by electrocapillary pressure",
+      "volume": "291",
+      "year": "2001",
+      "journal-title": "Science"
+    },
+    {
+      "key": "2023110212041283900_c13",
+      "doi-asserted-by": "publisher",
+      "first-page": "145",
+      "DOI": "10.1007/s11249-010-9693-2",
+      "article-title": "Study on the ferrofluid lubrication with an external magnetic field",
+      "volume": "41",
+      "year": "2011",
+      "journal-title": "Tribol. Lett."
+    },
+    {
+      "key": "2023110212041283900_c14",
+      "doi-asserted-by": "publisher",
+      "first-page": "671",
+      "DOI": "10.1017/S0022112067001697",
+      "article-title": "The interfacial stability of a ferromagnetic fluid",
+      "volume": "30",
+      "year": "1967",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2023110212041283900_c15",
+      "doi-asserted-by": "publisher",
+      "first-page": "943",
+      "DOI": "10.1021/ed076p943",
+      "article-title": "Preparation and properties of an aqueous ferrofluid",
+      "volume": "76",
+      "year": "1999",
+      "journal-title": "J. Chem. Educ."
+    },
+    {
+      "key": "2023110212041283900_c16",
+      "doi-asserted-by": "publisher",
+      "first-page": "022005",
+      "DOI": "10.1063/1.5079624",
+      "article-title": "Numerical investigation on yielding phenomena of magnetorheological fluid flowing through microchannel governed by transverse magnetic field",
+      "volume": "31",
+      "year": "2019",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2023110212041283900_c17",
+      "doi-asserted-by": "publisher",
+      "first-page": "052104",
+      "DOI": "10.1063/5.0007381",
+      "article-title": "Peak instability in an elastic interface ferrofluid",
+      "volume": "32",
+      "year": "2020",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2023110212041283900_c18",
+      "doi-asserted-by": "publisher",
+      "first-page": "76",
+      "DOI": "10.1016/j.triboint.2009.04.050",
+      "article-title": "Mechanical properties of ferrofluid applications: Centering effect and capacity of a seal",
+      "volume": "43",
+      "year": "2010",
+      "journal-title": "Tribol. Int."
+    },
+    {
+      "key": "2023110212041283900_c19",
+      "doi-asserted-by": "publisher",
+      "first-page": "909",
+      "DOI": "10.1177/1535370216640942",
+      "article-title": "Immobilized liquid layers: A new approach to anti-adhesion surfaces for medical applications",
+      "volume": "241",
+      "year": "2016",
+      "journal-title": "Exp. Biol. Med."
+    },
+    {
+      "key": "2023110212041283900_c20",
+      "doi-asserted-by": "publisher",
+      "first-page": "1501",
+      "DOI": "10.1016/j.jmmm.2009.02.073",
+      "article-title": "Ferrofluids of magnetic multicore nanoparticles for biomedical applications",
+      "volume": "321",
+      "year": "2009",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "2023110212041283900_c21",
+      "doi-asserted-by": "publisher",
+      "first-page": "256",
+      "DOI": "10.1016/j.triboint.2007.07.006",
+      "article-title": "Free boundary of lubricant film in ferrofluid journal bearings",
+      "volume": "41",
+      "year": "2008",
+      "journal-title": "Tribol. Int."
+    },
+    {
+      "key": "2023110212041283900_c22",
+      "doi-asserted-by": "publisher",
+      "first-page": "984761",
+      "DOI": "10.3389/fmats.2022.984761",
+      "article-title": "A comparative study of magnetic seals by ferrofluids, magnetorheological fluids and magnetic powders",
+      "volume": "9",
+      "year": "2022",
+      "journal-title": "Front. Mater."
+    },
+    {
+      "key": "2023110212041283900_c23",
+      "doi-asserted-by": "publisher",
+      "first-page": "5513",
+      "DOI": "10.1021/acs.nanolett.0c02091",
+      "article-title": "High performance bubble manipulation on ferrofluid-infused laser-ablated microstructured surfaces",
+      "volume": "20",
+      "year": "2020",
+      "journal-title": "Nano Lett."
+    },
+    {
+      "key": "2023110212041283900_c24",
+      "doi-asserted-by": "publisher",
+      "first-page": "6220",
+      "DOI": "10.1021/acsnano.6b02318",
+      "article-title": "Fast responsive and controllable liquid transport on a magnetic fluid/nanoarray composite interface",
+      "volume": "10",
+      "year": "2016",
+      "journal-title": "ACS Nano"
+    },
+    {
+      "key": "2023110212041283900_c25",
+      "doi-asserted-by": "publisher",
+      "first-page": "77",
+      "DOI": "10.1038/s41586-018-0250-8",
+      "article-title": "Multifunctional ferrofluid-infused surfaces with reconfigurable multiscale topography",
+      "volume": "559",
+      "year": "2018",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "2023110212041283900_c26",
+      "doi-asserted-by": "publisher",
+      "first-page": "1927",
+      "DOI": "10.1063/1.1711103",
+      "article-title": "Ferrohydrodynamics",
+      "volume": "7",
+      "year": "1964",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2023110212041283900_c27",
+      "doi-asserted-by": "publisher",
+      "first-page": "530",
+      "DOI": "10.1021/ar4001923",
+      "article-title": "Stimuli-responsive chemomechanical actuation: A hybrid materials approach",
+      "volume": "47",
+      "year": "2014",
+      "journal-title": "Acc. Chem. Res."
+    },
+    {
+      "key": "2023110212041283900_c28",
+      "doi-asserted-by": "publisher",
+      "first-page": "066301",
+      "DOI": "10.1103/PhysRevE.76.066301",
+      "article-title": "Growth of surface undulations at the Rosensweig instability",
+      "volume": "76",
+      "year": "2007",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2023110212041283900_c29",
+      "doi-asserted-by": "publisher",
+      "first-page": "219",
+      "DOI": "10.1016/j.apm.2022.12.025",
+      "article-title": "A magnetic field coupling fractional step lattice Boltzmann model for the complex interfacial behavior in magnetic multiphase flows",
+      "volume": "117",
+      "year": "2023",
+      "journal-title": "Appl. Math. Modell."
+    },
+    {
+      "key": "2023110212041283900_c30",
+      "doi-asserted-by": "publisher",
+      "first-page": "127503",
+      "DOI": "10.1016/j.amc.2022.127503",
+      "article-title": "A simplified phase-field lattice Boltzmann method with a self-corrected magnetic field for the evolution of spike structures in ferrofluids",
+      "volume": "436",
+      "year": "2023",
+      "journal-title": "Appl. Math. Comput."
+    },
+    {
+      "key": "2023110212041283900_c31",
+      "doi-asserted-by": "publisher",
+      "first-page": "1584",
+      "DOI": "10.1002/fld.4840",
+      "article-title": "Motion, deformation, and coalescence of ferrofluid droplets subjected to a uniform magnetic field",
+      "volume": "92",
+      "year": "2020",
+      "journal-title": "Int. J. Numer. Methods Fluids"
+    },
+    {
+      "key": "2023110212041283900_c32",
+      "doi-asserted-by": "publisher",
+      "first-page": "012102",
+      "DOI": "10.1063/5.0131884",
+      "article-title": "A numerical investigation on the deformation of ferrofluid droplets",
+      "volume": "35",
+      "year": "2023",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2023110212041283900_c33",
+      "doi-asserted-by": "publisher",
+      "first-page": "105821",
+      "DOI": "10.1016/j.compfluid.2023.105821",
+      "article-title": "A hybrid immersed interface and phase-field-based lattice Boltzmann method for multiphase ferrofluid flow",
+      "volume": "255",
+      "year": "2023",
+      "journal-title": "Comput. Fluids"
+    },
+    {
+      "key": "2023110212041283900_c34",
+      "doi-asserted-by": "publisher",
+      "first-page": "033301",
+      "DOI": "10.1103/PhysRevE.98.033301",
+      "article-title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows",
+      "volume": "98",
+      "year": "2018",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2023110212041283900_c35",
+      "doi-asserted-by": "publisher",
+      "first-page": "063314",
+      "DOI": "10.1103/PhysRevE.98.063314",
+      "article-title": "Simplified multiphase lattice Boltzmann method for simulating multiphase flows with large density ratios and complex interfaces",
+      "volume": "98",
+      "year": "2018",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2023110212041283900_c36",
+      "doi-asserted-by": "publisher",
+      "first-page": "042115",
+      "DOI": "10.1063/5.0047553",
+      "article-title": "Wetting dynamics of a sessile ferrofluid droplet on solid substrates with different wettabilities",
+      "volume": "33",
+      "year": "2021",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2023110212041283900_c37",
+      "doi-asserted-by": "publisher",
+      "first-page": "301",
+      "DOI": "10.1006/jcph.1994.1027",
+      "article-title": "A self-correcting procedure for computational liquid metal magnetohydrodynamics",
+      "volume": "110",
+      "year": "1994",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "2023110212041283900_c38",
+      "doi-asserted-by": "publisher",
+      "first-page": "26",
+      "DOI": "10.1038/s43246-022-00249-z",
+      "article-title": "Ferrofluidic aqueous two-phase system with ultralow interfacial tension and micro-pattern formation",
+      "volume": "3",
+      "year": "2022",
+      "journal-title": "Commun. Mater."
+    }
+  ],
+  "container-title": [
+    "Physics of Fluids"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://pubs.aip.org/aip/pof/article-pdf/doi/10.1063/5.0173602/18195173/113306_1_5.0173602.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "https://pubs.aip.org/aip/pof/article-pdf/doi/10.1063/5.0173602/18195173/113306_1_5.0173602.pdf",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2023,
+        11,
+        2
+      ]
+    ],
+    "date-time": "2023-11-02T12:04:42Z",
+    "timestamp": 1698926682000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.aip.org/pof/article/35/11/113306/2919493/On-the-Rosensweig-instability-of-ferrofluid"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2023,
+        11,
+        1
+      ]
+    ]
+  },
+  "references-count": 38,
+  "journal-issue": {
+    "issue": "11",
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          11,
+          1
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1063/5.0173602",
+  "relation": {},
+  "ISSN": [
+    "1070-6631",
+    "1089-7666"
+  ],
+  "issn-type": [
+    {
+      "type": "print",
+      "value": "1070-6631"
+    },
+    {
+      "type": "electronic",
+      "value": "1089-7666"
+    }
+  ],
+  "subject": [],
+  "published-other": {
+    "date-parts": [
+      [
+        2023,
+        11
+      ]
+    ]
+  },
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        11,
+        1
+      ]
+    ]
+  },
+  "article-number": "113306"
+}

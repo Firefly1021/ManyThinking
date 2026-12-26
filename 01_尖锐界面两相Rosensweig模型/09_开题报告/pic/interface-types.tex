@@ -1,0 +1,100 @@
+% !TEX root = ../研究生开题报告_10页版.tex
+% 采用同一条局部界面曲线，红色为磁相，蓝色为非磁相。
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\normalsize,line width=.65pt]
+  \begin{scope}
+    \clip (0,0) rectangle (5.6,3.05);
+    \def\wave{plot[domain=0:5.6,samples=101,smooth,variable=\x]
+      (\x,{1.5+.32*sin(360*\x/5.6)})}
+    \ifdiffuse
+      % Dong、Huang、Yang 论文稿第 16 页图 1 的首帧。逐行取图像中列的 RGB 值。
+      % 原图第一相在下方，第二相在上方。过渡层的相对厚度按原图中液层总高 523 像素换算。
+      \fill[phaseBlue] (0,0) rectangle (5.6,3.05);
+      \foreach \rowindex/\rgbcode in {319/2368AD,%
+        323/2469AD,%
+        324/256AAE,%
+        326/266BAF,%
+        327/276CAF,%
+        328/276CB0,%
+        329/286DB0,%
+        330/2A6FB1,%
+        331/2C71B2,%
+        332/2E72B3,%
+        333/3074B4,%
+        334/3276B4,%
+        335/3377B5,%
+        336/3579B6,%
+        337/3B7FB9,%
+        338/4084BC,%
+        339/4589BE,%
+        340/4B8EC1,%
+        341/5093C4,%
+        342/5598C7,%
+        343/5B9EC9,%
+        344/69AAD0,%
+        345/7AB3D5,%
+        346/8ABDDA,%
+        347/9BC6DF,%
+        348/ACCFE4,%
+        349/BCD9E9,%
+        350/CFE4EF,%
+        351/DCEAF2,%
+        352/E5EFF4,%
+        353/EFF3F5,%
+        354/F7F7F6,%
+        355/F9EFE8,%
+        356/FAE7DB,%
+        357/FBE3D5,%
+        358/FCDFCD,%
+        359/FDD9C5,%
+        360/F9C6AD,%
+        361/F6B496,%
+        362/F3A17F,%
+        363/F08F69,%
+        364/EE8961,%
+        365/E87E5C,%
+        366/E27357,%
+        367/DC6851,%
+        368/D65D4C,%
+        369/D05247,%
+        370/CA4741,%
+        371/C8433F,%
+        372/C63E3D,%
+        373/C3393B,%
+        374/C13439,%
+        375/BF3036,%
+        376/BC2B34,%
+        377/BA2632,%
+        378/B92531,%
+        379/B82430,%
+        380/B82330,%
+        381/B7212F,%
+        382/B6202E,%
+        383/B61E2E,%
+        384/B51D2D,%
+        386/B41C2D,%
+        388/B41B2C,%
+        390/B31A2C}{
+        \pgfmathsetmacro{\dy}{(354-\rowindex)*3.05/523}
+        \edef\newband{\noexpand\definecolor{bandcolor}{HTML}{\rgbcode}}\newband
+        \path[fill=bandcolor,yshift=\dy cm] \wave -- (5.6,-.55) -- (0,-.55) -- cycle;
+      }
+      \node[text=white] at (1.20,2.48) {$\phi\approx-1$};
+      \node[text=white] at (1.20,.65) {$\phi\approx 1$};
+      \draw[white,thin,|<->|,preaction={draw=black!53,line width=.95pt}] (4.2,.972) -- (4.2,1.384);
+      \node[text=white] (tag) at (4.20,2.10) {过渡层};
+      \draw[thin,white] (tag) -- (4.2,1.46);
+    \else
+      % Wang 等 (2026) 第 13 页图 9 中红、蓝两相直接相接。
+      \fill[sharpBlue] (0,0) rectangle (5.6,3.05);
+      \path[fill=sharpRed] \wave -- (5.6,0) -- (0,0) -- cycle;
+      \node[text=white] at (1.20,2.48) {$\Omega_2(t)$};
+      \node[text=white] at (1.20,.65) {$\Omega_1(t)$};
+      \node[text=white] (tag) at (4.52,2.13) {$\Gamma(t)$};
+      \draw[thin,white] (tag) -- (4.2,1.18);
+      \draw[->,white] (2.8,1.50) -- ++({.72*.32*pi/2.8},.72)
+        node[above,text=white] {$\boldsymbol{\nu}$};
+    \fi
+  \end{scope}
+\end{tikzpicture}%
+}

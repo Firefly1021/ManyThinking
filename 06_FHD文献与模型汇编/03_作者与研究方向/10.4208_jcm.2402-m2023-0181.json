@@ -1,0 +1,448 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        17
+      ]
+    ],
+    "date-time": "2026-09-17T22:04:35Z",
+    "timestamp": 1789682675567,
+    "version": "4.0.1"
+  },
+  "reference-count": 41,
+  "publisher": "Global Science Press",
+  "issue": "4",
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [],
+  "abstract": "<jats:p>In this paper, we propose and analyze a first-order, semi-implicit, and unconditionally energy-stable scheme for an incompressible ferrohydrodynamics flow. We consider the constitutive equation describing the behavior of magnetic fluid provided by Shliomis, which consists of the Navier-Stokes equation, the magnetization equation, and the magnetostatics equation. By using an existing regularization method, we derive some prior estimates for the solutions. We then bring up a rigorous error analysis of the temporal semi-discretization scheme based on these prior estimates. Through a series of experiments, we verify the convergence and energy stability of the proposed scheme and simulate the behavior of ferrohydrodynamics flow in the background of practical applications.</jats:p>",
+  "DOI": "10.4208/jcm.2402-m2023-0181",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2024,
+        5,
+        26
+      ]
+    ],
+    "date-time": "2024-05-26T23:12:45Z",
+    "timestamp": 1716765165000
+  },
+  "page": "866-897",
+  "source": "Crossref",
+  "is-referenced-by-count": 7,
+  "title": [
+    "A First-Order, Semi-Implicit, and Unconditionally Energy-Stable Scheme for an Incompressible Ferrohydrodynamics Flow"
+  ],
+  "prefix": "10.4208",
+  "volume": "43",
+  "author": [
+    {
+      "given": "Xiaojing",
+      "family": "Dong",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00xsfaz62",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "School of Mathematics and Computational Science, Hunan Key Laboratory for Computation and Simulation in Science and Engineering, Key Laboratory of Intelligent Computing & Information Processing of Ministry of Education, Xiangtan University, Xiangtan, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0002-1831-6647",
+      "authenticated-orcid": false,
+      "given": "Huayi",
+      "family": "Huang",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00xsfaz62",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "School of Mathematics and Computational Science, Hunan Key Laboratory for Computation and Simulation in Science and Engineering, Key Laboratory of Intelligent Computing & Information Processing of Ministry of Education, Xiangtan University, Xiangtan, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Yunqing",
+      "family": "Huang",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "id": [
+            {
+              "id": "https://ror.org/00xsfaz62",
+              "id-type": "ROR",
+              "asserted-by": "publisher"
+            }
+          ],
+          "name": "School of Mathematics and Computational Science, Hunan Key Laboratory for Computation and Simulation in Science and Engineering, Key Laboratory of Intelligent Computing & Information Processing of Ministry of Education, Xiangtan University, Xiangtan, China"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "2725",
+  "published-online": {
+    "date-parts": [
+      [
+        2025,
+        7,
+        12
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "ref1",
+      "unstructured": "[1] C. Alexiou, W. Arnold, R.J. Klein, F.G. Parak, P. Hulin, C. Bergemann, W. Erhardt, S. Wagenpfeil, and A.S. Lubbe, Locoregional cancer treatment with magnetic drug targeting, Cancer Res., 60 (2000), 6641–6648."
+    },
+    {
+      "key": "ref2",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[2] Y. Amirat and K. Hamdache, Global weak solutions to a ferrofluid flow model, Math. Methods Appl. Sci., 31 (2008), 123–151.",
+      "DOI": "10.1002/mma.896"
+    },
+    {
+      "key": "ref3",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[3] Y. Amirat and K. Hamdache, Strong solutions to the equations of a ferrofluid flow model, J. Math. Anal. Appl., 353 (2009), 271–294.",
+      "DOI": "10.1016/j.jmaa.2008.11.084"
+    },
+    {
+      "key": "ref4",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[4] Y. Amirat and K. Hamdache, Unique solvability of equations of motion for ferrofluids, Nonlinear Anal. Theory Methods Appl., 73 (2010), 471–494.",
+      "DOI": "10.1016/j.na.2010.03.042"
+    },
+    {
+      "key": "ref5",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[5] Y. Amirat, K. Hamdache, and F. Murat, Global weak solutions to equations of motion for magnetic fluids, J. Math. Fluid Mech., 10 (2008), 326–351.",
+      "DOI": "10.1007/s00021-006-0234-6"
+    },
+    {
+      "key": "ref6",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[6] R.L. Bailey, Lesser known applications of ferrofluids, J. Magn. Magn. Mater., 39 (1983), 178–182.",
+      "DOI": "10.1016/0304-8853(83)90428-6"
+    },
+    {
+      "key": "ref7",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[7] B.M. Berkovsky and V. Bashtovoy, Magnetic Fluids and Applications Handbook, Begell House, 1996.",
+      "DOI": "10.1615/978-1-56700-062-7.0"
+    },
+    {
+      "key": "ref8",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[8] E. Blums, Heat and mass transfer phenomena, in: Ferrofluids. Lecture Notes in Physics, Springer, 594 (2002), 124–139.",
+      "DOI": "10.1007/3-540-45646-5_7"
+    },
+    {
+      "key": "ref9",
+      "unstructured": "[9] A. Bossavit, Computational Electromagnetism, Academic Press, 1998."
+    },
+    {
+      "key": "ref10",
+      "unstructured": "[10] G. Chen, Introduction to Sobolev Space, Science Press, 2013."
+    },
+    {
+      "key": "ref11",
+      "unstructured": "[11] C.J. Crowley and W.D. Stacy, Magnetic Pump for Ferrofluids, Patent: US4808079A, 1989."
+    },
+    {
+      "key": "ref12",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[12] G.D. Gaspari, Bloch equation for conduction-electron spin resonance, Phys. Rev., 151 (1966), 215–219.",
+      "DOI": "10.1103/PhysRev.151.215"
+    },
+    {
+      "key": "ref13",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[13] J.F. Gerbeau, C. Le Bris, and T. Lelièvre, Mathematical Methods for the Magnetohydrodynamics of Liquid Metals, Oxford University Press, 2006.",
+      "DOI": "10.1093/acprof:oso/9780198566656.001.0001"
+    },
+    {
+      "key": "ref14",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[14] V. Girault and P.A. Raviart, Finite Element Approximation of the Navier-Stokes Equations, Springer, 1986.",
+      "DOI": "10.1007/978-3-642-61623-5_4"
+    },
+    {
+      "key": "ref15",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[15] Y. He, A fully discrete stabilized finite-element method for the time-dependent Navier-Stokes problem, IMA J. Numer. Anal., 23 (2003), 665–691.",
+      "DOI": "10.1093/imanum/23.4.665"
+    },
+    {
+      "key": "ref16",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[16] Y. He, Unconditional convergence of the Euler semi-implicit scheme for the three-dimensional incompressible MHD equations, IMA J. Numer. Anal., 35 (2015), 767–801.",
+      "DOI": "10.1093/imanum/dru015"
+    },
+    {
+      "key": "ref17",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[17] R. Hergt and W. Andra, Physical limits of hyperthermia using magnetite fine particles, IEEE Trans. Magn., 34 (1998), 3745–3754.",
+      "DOI": "10.1109/20.718537"
+    },
+    {
+      "key": "ref18",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[18] L. Mao, S. Elborai, X. He, M. Zahn, and H. Koser, Direct observation of closed-loop ferrohydrodynamic pumping under traveling magnetic fields, Phys. Rev. B, 84 (2011).",
+      "DOI": "10.1103/PhysRevB.84.104431"
+    },
+    {
+      "key": "ref19",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[19] L. Mao and H. Koser, Ferrohydrodynamic pumping in spatially traveling sinusoidally time-varying magnetic fields, J. Magn. Magn. Mater., 289 (2005), 199–202.",
+      "DOI": "10.1016/j.jmmm.2004.11.058"
+    },
+    {
+      "key": "ref20",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[20] S. Maruno, K. Yubakami, and M. Soga, Plain paper recording process using magnetic fluids magneto-fluid-graphy, J. Magn. Magn. Mater., 39 (1983), 187–189.",
+      "DOI": "10.1016/0304-8853(83)90430-4"
+    },
+    {
+      "key": "ref21",
+      "unstructured": "[21] V.F. Medvedev and M.S. Krakov, Effect of magnetic liquid on separation of flow in sinusoidal channel, Magnetohydrodynamics, 20:2 (1984), 117–121."
+    },
+    {
+      "key": "ref22",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[22] J.L. Neuringer and R.E. Rosensweig, Ferrohydrodynamics, Phys. Fluids, 7 (1964), 1927–1937.",
+      "DOI": "10.1063/1.1711103"
+    },
+    {
+      "key": "ref23",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[23] R.H. Nochetto, A.J. Salgado, and I. Tomas, A diffuse interface model for two-phase ferrofluid flows, Comput. Methods Appl. Mech. Engrg., 309 (2016), 497–531.",
+      "DOI": "10.1016/j.cma.2016.06.011"
+    },
+    {
+      "key": "ref24",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[24] R.H. Nochetto, A.J. Salgado, and I. Tomas, The equations of ferrohydrodynamics: Modeling and numerical methods, Math. Models Methods Appl. Sci., 26 (2016), 2393–2449.",
+      "DOI": "10.1142/S0218202516500573"
+    },
+    {
+      "key": "ref25",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[25] R.H. Nochetto, K. Trivisa, and F. Weber, On the dynamics of ferrofluids: Global weak solutions to the Rosensweig system and rigorous convergence to equilibrium, SIAM J. Math. Anal., 51 (2019), 4245–4286.",
+      "DOI": "10.1137/18M1224957"
+    },
+    {
+      "key": "ref26",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[26] S. Odenbach, Recent progress in magnetic fluid research, J. Phys. Condens. Matter, 16 (2004), R1135–R1150.",
+      "DOI": "10.1088/0953-8984/16/32/R02"
+    },
+    {
+      "key": "ref27",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[27] K. Raj, B. Moskowitz, and R. Casciari, Advances in ferrofluid technology, J. Magn. Magn. Mater., 149 (1995), 174–180.",
+      "DOI": "10.1016/0304-8853(95)00365-7"
+    },
+    {
+      "key": "ref28",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[28] J.C. Robinson, J.L. Rodrigo, and W. Sadowski, The Three-Dimensional Navier–Stokes Equations, Cambridge University Press, 2016.",
+      "DOI": "10.1017/CBO9781139095143"
+    },
+    {
+      "key": "ref29",
+      "unstructured": "[29] R.E. Rosensweig, Ferrohydrodynamics, Cambridge University Press, 1985."
+    },
+    {
+      "key": "ref30",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[30] R.E. Rosensweig, Magnetic fluids, Annu. Rev. Fluid Mech., 19 (1987), 437–463.",
+      "DOI": "10.1146/annurev.fl.19.010187.002253"
+    },
+    {
+      "key": "ref31",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[31] R.E. Rosensweig, Basic equations for magnetic fluids with internal rotations, in: Ferrofluids. Lecture Notes in Physics, Springer, 594 (2002), 61–84.",
+      "DOI": "10.1007/3-540-45646-5_4"
+    },
+    {
+      "key": "ref32",
+      "unstructured": "[32] I.G. Shaposhnikov and M.I. Shliomis, Hydrodynamics of a magnetizable medium, Magn. Gidrodin., (1975), 47–58."
+    },
+    {
+      "key": "ref33",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[33] J. Shen, Long time stability and convergence for fully discrete nonlinear Galerkin methods, Appl. Anal., 38 (1990), 201–229.",
+      "DOI": "10.1080/00036819008839963"
+    },
+    {
+      "key": "ref34",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[34] J. Shimoiizaka, K. Nakatsuka, T. Fujita, and A. Kounosu, Sink-float separators using permanent magnets and water based magnetic fluid, IEEE Trans. Magn., 16 (1980), 368–371.",
+      "DOI": "10.1109/TMAG.1980.1060588"
+    },
+    {
+      "key": "ref35",
+      "unstructured": "[35] M.I. Shliomis, Effective viscosity of magnetic suspensions, Sov. Phys. JETP, 34 (1972), 1291–1294."
+    },
+    {
+      "key": "ref36",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[36] M.I. Shliomis, Ferrohydrodynamics: Retrospective and issues, in: Ferrofluids. Lecture Notes in Physics, Springer, 594 (2002), 85–111.",
+      "DOI": "10.1007/3-540-45646-5_5"
+    },
+    {
+      "key": "ref37",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[37] H.C. Torrey, Bloch equations with diffusion terms, Phys. Rev., 104 (1956), 563–565.",
+      "DOI": "10.1103/PhysRev.104.563"
+    },
+    {
+      "key": "ref38",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[38] Y. Wu and X. Xie, Energy-stable mixed finite element methods for a ferrofluid flow model, Commun. Nonlinear Sci. Numer. Simul., 125 (2023), 107330.",
+      "DOI": "10.1016/j.cnsns.2023.107330"
+    },
+    {
+      "key": "ref39",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[39] M. Zahn and D.R. Greer, Ferrohydrodynamic pumping in spatially uniform sinusoidally timevarying magnetic fields, J. Magn. Magn. Mater., 149 (1995), 165–173.",
+      "DOI": "10.1016/0304-8853(95)00363-0"
+    },
+    {
+      "key": "ref40",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[40] M. Zahn and P.N. Wainman, Effects of fluid convection and particle spin on ferrohydrodynamic pumping in traveling wave magnetic fields, J. Magn. Magn. Mater., 122 (1993), 323–328.",
+      "DOI": "10.1016/0304-8853(93)91102-D"
+    },
+    {
+      "key": "ref41",
+      "doi-asserted-by": "crossref",
+      "unstructured": "[41] G.D. Zhang, X. He, and X. Yang, Decoupled, linear, and unconditionally energy stable fully discrete finite element numerical scheme for a two-phase ferrohydrodynamics model, SIAM J. Sci. Comput., 43 (2021), B167–B193.",
+      "DOI": "10.1137/19M1288280"
+    }
+  ],
+  "container-title": [
+    "Journal of Computational Mathematics"
+  ],
+  "original-title": [],
+  "link": [
+    {
+      "URL": "https://global-sci.org/index.php/JCM/article/download/12653/25221",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://global-sci.org/index.php/JCM/article/download/12653/25222",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://global-sci.org/index.php/JCM/article/download/12653/25221",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        17
+      ]
+    ],
+    "date-time": "2026-09-17T21:19:21Z",
+    "timestamp": 1789679961000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://www.global-sci.com/JCM/article/view/12653"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        7,
+        12
+      ]
+    ]
+  },
+  "references-count": 41,
+  "journal-issue": {
+    "issue": "4",
+    "published-online": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.4208/jcm.2402-m2023-0181",
+  "relation": {},
+  "ISSN": [
+    "0254-9409",
+    "1991-7139"
+  ],
+  "issn-type": [
+    {
+      "value": "0254-9409",
+      "type": "print"
+    },
+    {
+      "value": "1991-7139",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        7,
+        12
+      ]
+    ]
+  }
+}

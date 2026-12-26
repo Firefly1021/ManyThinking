@@ -1,0 +1,444 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={式 (43) 右端逐项估计与磁场时间正则性},pdfauthor={两相 Rosensweig 模型研究笔记}}
+\linespread{1.09}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\parskip}{.3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 两相 Rosensweig 模型\quad 时间半离散误差估计}
+\fancyhead[R]{\small 式 (43) 右端的散度估计}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=.15em,afterskip=.48em},
+subsection={format=\large\bfseries,beforeskip=.55em,afterskip=.15em}}
+\raggedbottom
+\newcommand{\A}{\bm A}
+\newcommand{\U}{\bm U}
+\newcommand{\W}{\bm W}
+\newcommand{\M}{\bm M}
+\newcommand{\HH}{\bm H}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\Ss}{\bm S}
+\newcommand{\RR}{\bm R}
+\newcommand{\CC}{\bm C}
+\newcommand{\GG}{\bm G}
+\newcommand{\N}{\bm\nu}
+\newcommand{\bd}{\bm d}
+\newcommand{\B}{\bm B}
+\newcommand{\Y}{\bm Y}
+\newcommand{\V}{\bm V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dt}{D_2}
+\newcommand{\Dh}{\mathcal D_\tau}
+\newcommand{\LL}{\mathcal L_\tau}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\en}{\mathcal E}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\{#1\}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\inn}[2]{\left(#1,#2\right)}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\newcommand{\pder}{\partial}
+\newcommand{\pr}{\mathfrak D_\tau}
+\newcommand{\eqn}[1]{\tag{#1}}
+
+\newcommand{\Div}{\mathsf D}
+\newcommand{\Bd}{\mathsf B}
+\newcommand{\Dt}{\mathsf d}
+\newcommand{\Z}{\bm Z}
+\newcommand{\ex}{\mathcal V}
+\newcommand{\mn}{\mathcal M}
+\newcommand{\hs}{\mathcal H}
+\newcommand{\er}{\mathcal U}
+\newcommand{\Og}[1]{O_{#1}}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\E}{\mathsf E}
+\newcommand{\fm}{\bm f}
+\newcommand{\gm}{\bm c}
+\newcommand{\bmP}{\bm p}
+\newcommand{\bfe}{\bm e}
+\newcommand{\bb}{\bm b}
+\newcommand{\RH}{\mathcal R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 式 (43) 右端逐项估计与磁场时间正则性\par}
+\vspace{.35em}
+{\large 两相 Rosensweig 模型的 ALE--BDF2 时间误差分析续记\par}
+\end{center}
+\noindent
+\textbf{核心结论。}外推交换子对磁化强度只用到一次时间差分。为估计式 (53) 中的几何余项，还需要磁场的二阶差分。下文从磁化和磁势方程推出这两类界，最后把速度、角速度的时间差分换成它们通常的 $H^1$ 误差。结论限于相内散度，几何与界面条件在末页列出。
+
+\section{沿用式 (43) 的记号}
+取 $k=n+1$，$\lambda=1/\varsigma$。在固定参考相上记
+\[
+ F_k=\nabla_\xi\Psi^k,\quad J_k=\det F_k,\quad s_k=\sqrt{J_k},\quad
+ \wh v^k=v^k\circ\Psi^k,\qquad \Div_k z=\tr(\nabla_\xi z\,F_k^{-1}).
+\]
+下文 $\|\,\cdot\,\|_j$ 表示分相 $H^j$ 范数，$j=0$ 即 $L^2$。除标明物理坐标 $x$ 的差分外，所有差分均在固定参考点计算。记
+\[
+ \delta v^k=v^k-v^{k-1},\quad (Ev)^k=2v^{k-1}-v^{k-2},\quad
+ \delta^2=I-E,\quad D_2 v^k=\frac{3\delta v^k-\delta v^{k-1}}{2\tau}.
+\]
+令 $\wh{v^{*,k}}=(E\wh v)^k$，$\A=\bm a^*$，$\HH=\nabla\Phi$，$\Ss=\M^*+\HH-\ha$，
+$q=\dv\Ss$。$\M,\W,\chi$ 在非磁相取零，$\chi$ 在各相为常数，$\dv\ha=0$。设
+\[
+ \LL v=\Dh v-(\A\cdot\nabla)v-\tfrac12(\dv\A)v,\qquad
+ \wh{\Dh v}^{\,k}=s_k^{-1}D_2(s\wh v)^k,
+\]
+\[
+ \TT(\bm v,\bm z)y=(\bm v\cdot\nabla)y+\tfrac12(\dv\bm v)y-\bm z\times y,
+ \quad\TT=\TT(\U,\W),\quad \TT_*=\TT(\U^*,\W^*).
+\]
+从 $k=4$ 起，式 (43) 用相内紧支撑函数检验给出
+\begin{align}
+ \dv(\LL\Ss)+\lambda q&=\dv(\RR_1+\RR_2+\RR_3+\RR_4),\notag\\
+ \RR_1=(\TT-\TT_*)\M^*,\quad &\RR_2=[\LL+\TT_*,E]\M,\notag\\
+ \RR_3=-\lambda\chi\,\delta^2\HH,\quad &\RR_4=D_2^x\ha-\LL\ha .
+ \eqn{62}
+\end{align}
+这里 $[L,E]=LE-EL$。式 (51) 的实际体项为 $\dv\GG=\dv(\RR-\CC(\Ss))$。区分这两个右端，可以查明哪一步真正需要 $\delta^2\wh\HH$ 的 $H^1$ 界。
+
+\subsection{后文要用的几何交换项}
+前一份笔记在式 (49)--(53) 使用 $P_k=s_k F_k^{-1}$。对任意向量序列 $v$，设 $Y^k=s_k\wh v^k$，$B(v)=\tfrac12(\dv v)I-\nabla v$，则
+\[
+ \wh{\CC(v)}^{\,k}
+ =\frac{F_k}{J_k}\left[
+ (P_k\wh{B(\A^k)}-D_2P_k)Y^k+
+ \frac{\delta P_k}{\tau}\delta^2Y^k+
+ \frac{\delta^2P_k}{2\tau}(Y^k-Y^{k-2})\right].
+\]
+若 $p=\dv v$，相内有
+$\wh{\dv\LL v}=J_k^{-1}D_2(J\wh p)^k-\wh{\dv(\A p)}+\wh{\dv\CC(v)}$。
+这条恒等式将用于外场项和起步层。
+
+
+\newpage
+\section{二阶外推与第一个耦合项}
+\subsection{证明中采用的空间界}
+取 $d=2,3$。分相参考区域固定。假定 $J_k\ge c>0$，映射及其逆一致光滑。为同时覆盖第 6 页的曲面估计，取 $\Psi^k$ 在 $W^{4,\infty}$ 中、$\wh\A^k$ 在 $W^{3,\infty}$ 中一致有界，其一、二阶差分分别为 $O(\tau)$ 和 $O(\tau^2)$。$\A^1$ 用起步速度，只要求与 $\A^2$ 的一阶差分界。假设 $\ha\in C^2_tW^{3,\infty}_x$，并假定时间半离散解满足
+\begin{equation}
+ \sup_j\big(\|\wh\U^j\|_3+\|\wh\W^j\|_2+\|\wh\M^j\|_3+
+             \|\wh\HH^j\|_3\big)\le C . \eqn{63}
+\end{equation}
+这是一组充分的空间假设。它们比原格式的能量稳定界强。先保留
+\[
+ \ex_j=\tau(\|\delta\wh\U^j\|_2+\|\delta\wh\W^j\|_1)
+       +\|\delta^2\wh\U^j\|_1+\|\delta^2\wh\W^j\|_1 .
+\]
+$j=1$ 时省去二阶差分，$j\le0$ 时约定 $\ex_j=0$。末页将消去对数值速度时间差分的独立要求。
+
+\subsection{乘积恒等式}
+对线性算子序列 $B_k$ 和任意 $v^k$，直接展开有
+\begin{equation}
+ \boxed{ B_k(Ev)^k-E(Bv)^k
+   =(\delta^2B)_k(Ev)^k+2(\delta B)_{k-1}\delta v^{k-1}. }
+ \eqn{64}
+\end{equation}
+两侧同为 $2(B_k-B_{k-1})v^{k-1}-(B_k-B_{k-2})v^{k-2}$。由于每层 $\Div_j\wh\U^j=0$，有
+\begin{align}
+ \Div_k(E\wh\U)^k
+ &= (\delta^2\Div)_k(E\wh\U)^k
+   +2(\delta\Div)_{k-1}\delta\wh\U^{k-1},\notag\\
+ \|\Div_k(E\wh\U)^k\|_1&\le C(\tau^2+\ex_{k-1}).\eqn{65}
+\end{align}
+这里 $\|\delta^i\Div\|_{H^2\to H^1}\le C\tau^i$，$i=1,2$。这一步保留了外推速度在当前网格下的散度。
+
+\subsection{速度与角速度的外推差}
+由 $\TT-\TT_*=\TT(\delta^2\U,\delta^2\W)$ 及 $\Div_k\delta^2\wh\U^k=-\Div_k(E\wh\U)^k$，使用 $H^2\cdot H^1\hookrightarrow H^1$ 与 $\|\wh{\M^*}\|_3\le C$，得
+\begin{equation}
+ \boxed{\|\dv\RR_1^k\|_0\le C\|\RR_1^k\|_1
+        \le C(\tau^2+\ex_k+\ex_{k-1}).} \eqn{66}
+\end{equation}
+输运项把 $\delta^2\wh\U$ 与 $\nabla\M^*$ 相乘，只用前者的 $H^1$ 范数。式 (65) 避免了对 $\delta^2\wh\U$ 要求 $H^2$ 界。
+
+
+\newpage
+\section{逐项计算输运算子与外推的交换项}
+\subsection{保留两个历史权重}
+以下简记 $m^k=\wh\M^k$，$v^k=(E\wh\U)^k-\wh\A^k$。将半密度差分展开为
+\begin{align}
+ \wh{(\LL+\TT_*)\M}^{\,k}
+ &=D_2m^k+\sum_{j=0}^2 B_{j,k}m^{k-j}, \notag\\
+ B_{0,k}z&=(F_k^{-1}v^k)\cdot\nabla_\xi z
+       +\tfrac12(\Div_k v^k)z-(E\wh\W)^k\times z,\notag\\
+ B_{1,k}&=\alpha_k I,\quad B_{2,k}=\beta_k I,\qquad
+ \alpha_k=\frac{2\delta s_k}{\tau s_k},\quad
+ \beta_k=-\frac{s_k-s_{k-2}}{2\tau s_k} .\eqn{67}
+\end{align}
+$D_2$ 与 $E$ 在固定参考点严格交换。把式 (64) 用于平移序列 $m^{k-j}$，有
+\begin{equation}
+ \boxed{\wh\RR_2^k=\sum_{j=0}^2
+ \left[(\delta^2 B_j)_k(Em)^{k-j}
+ +2(\delta B_j)_{k-1}\,\delta m^{k-1-j}\right].} \eqn{68}
+\end{equation}
+对整个右端作用当前的 $\Div_k$。这样没有把 $\Div_k$ 移到历史层的操作，也就无需再添加一个散度交换子。
+
+\subsection{空间算子的系数差分}
+先用第 5 页将证明的 $\|\delta m^i\|_2\le C\tau$。设
+$L_k=\tau^2+\sum_{i=k-3}^{k-1}\ex_i$。用式 (65) 逐层估计 $\Div_j(E\wh\U)^j$，有
+\begin{align*}
+ &\|\delta^2(F^{-1}v)^k\|_1+\|\delta^2(\Div v)^k\|_1+
+       \|(E\delta^2\wh\W)^k\|_1\le C L_k,\\
+ &\tau\|(\delta B_0)_{k-1}\|_{H^2\to H^1}\le C L_k .
+\end{align*}
+第一行中对流系数用
+$\delta^2(fg)^k=(\delta^2 f)^kg^k+2\delta f^{k-1}\delta g^k+f^{k-2}\delta^2g^k$。
+散度系数中的 $\delta^2(\Div E\wh\U)$ 直接按三层式 (65) 求和。第二行先对系数做一次差分，再乘上 $\tau$。因此
+\[
+ \|(\delta^2 B_0)_k(Em)^k\|_1
+ +2\|(\delta B_0)_{k-1}\delta m^{k-1}\|_1\le C L_k .
+\]
+第一项用 $m$ 的 $H^3$ 界，第二项用 $\delta m$ 的 $H^2$ 界。由此可见，磁化强度在这个交换子中只需一阶时间差分。
+
+\subsection{为什么直接展开会多要时间导数}
+若先估计 $D_2(Em)-E(D_2m)$ 的两部分，就可能分别出现三阶时间差商。实际在 $k\ge4$ 时，两部分的分子完全一样，都是
+\[
+ 6m^{k-1}-11m^{k-2}+6m^{k-3}-m^{k-4}.
+\]
+因此从一开始就可以去掉这个差。半密度带来的 $\alpha,\beta$ 则仍须按下一页处理。
+
+
+\newpage
+\section{历史系数、磁场和外加场}
+\subsection{历史系数的合并}
+式 (67) 中的 $1/\tau$ 容易造成多要一次几何时间差分。令
+\[
+ c_k=\alpha_k+\beta_k=\frac{D_2s_k}{s_k},\quad
+ \wh\V^k=D_2\Psi^k,\quad
+ \eta_k=\|(\nabla(\A^k-\V^k))^\wedge\|_{W^{1,\infty}},\qquad k\ge2 .
+\]
+$\eta_k$ 只计速度梯度的匹配。对 $s(F)=\sqrt{\det F}$ 在 $F_k$ 处作 Taylor 展开，二次项的分子为
+$-4(\delta F_k)^{\otimes2}+(2\delta F_k-\delta^2F_k)^{\otimes2}=O(\tau^3)$。故
+\[
+ c_k=\tfrac12\Div_k\wh\V^k+\Og{W^{1,\infty}}(\tau^2),\qquad
+ \|\delta^2 c_k\|_{W^{1,\infty}}\le C\Big(\tau^2+\sum_{i=k-2}^k\eta_i\Big).
+\]
+式 (68) 中的两项合为
+\[
+ (\delta^2\alpha)_k(Em)^{k-1}+(\delta^2\beta)_k(Em)^{k-2}
+ =(\delta^2c)_k(Em)^{k-1}-(\delta^2\beta)_k(E\delta m)^{k-1}.
+\]
+由于 $\|\delta\alpha\|_{W^{1,\infty}}+\|\delta\beta\|_{W^{1,\infty}}\le C\tau$，最后一项以及式 (68) 中其余两个历史乘积都是 $O_{H^1}(\tau^2)$。最终得到
+\begin{equation}
+ \boxed{\|\dv\RR_2^k\|_0\le C\Big(\tau^2+
+     \sum_{i=k-3}^{k-1}\ex_i+\sum_{i=k-2}^k\eta_i\Big).} \eqn{69}
+\end{equation}
+若另有 $\|\delta^3s\|_{W^{1,\infty}}\le C\tau^3$，直接估计 $\delta^2\alpha,\delta^2\beta$ 即可在式 (69) 中去掉 $\eta$。式 (53) 的匹配条件仍须单独检查。
+
+\subsection{松弛项与外场项}
+记 $\Z^k=(E\wh\M)^k+\wh\HH^k$。因 $\Div_k\Z^k=\wh q^k$，式 (64) 给出
+\begin{align}
+ \Div_k\delta^2\wh\HH^k={}&\delta^2\wh q^k-\Div_k(E\delta^2\wh\M)^k\notag\\
+ &-(\delta^2\Div)_k(E\Z)^k-2(\delta\Div)_{k-1}\delta\Z^{k-1} .\eqn{70}
+\end{align}
+当 $\|\delta\Z\|_1\le C\tau$ 时，第二行是 $O_{L^2}(\tau^2)$。将上式乘 $-\lambda\chi$ 就是 $\wh{\dv\RR_3}$。又因 $\dv D_2^x\ha=0$，由式 (50) 的反对称张量恒等式，
+\begin{equation}
+ \dv\RR_4=-\dv\CC(\ha),\qquad
+ \dv(\RR_4-\CC(\Ss))=-\dv\CC(\M^*+\HH). \eqn{71}
+\end{equation}
+这两个恒等式均在相内成立，界面法向通量仍须用完整的向量式。
+
+
+\newpage
+\section{从磁化方程推出时间差分界}
+用 $\Dt^1v=\delta v^1/\tau$，$\Dt^kv=D_2v^k$（$k\ge2$），统一表示起步与后续各步。起步外推取零时刻数据。以下等式对参考坐标中的序列成立。定义
+\[
+ \RH_k(Q,z)=s_k^{-1}\{\Dt^k(Qz)-Q_k\Dt^k z\}.
+\]
+在第一步 $\RH_1(Q,z)=\delta Q_1 z^0/(\tau s_1)$。在 $k\ge2$ 时
+\begin{equation}
+ \RH_k(Q,z)=\frac{4\delta Q_k z^{k-1}-(Q_k-Q_{k-2})z^{k-2}}
+                    {2\tau s_k}. \eqn{72}
+\end{equation}
+若 $\|\delta^i Q\|_{W^{2,\infty}}\le C\tau^i$（$i=0,1,2$），$\|z^j\|_2\le C$，则 $\|\RH_k\|_2\le C$。若还知 $\|\delta z^j\|_1\le C\tau$，则 $\|\RH_k-\RH_{k-1}\|_1\le C\tau$。在 $k=2$ 处把 $z^1$ 写成 $z^0+\delta z^1$，$z^0$ 的系数之差为 $D_2 Q_2/s_2-\delta Q_1/(\tau s_1)=O(\tau)$。
+
+\subsection{先证明一阶时间差分界}
+用 $m=\wh\M$、$v=\wh{\U^*}-\wh\A$，相内磁化方程精确写成
+\begin{align}
+ \Dt^k m={}&-(F_k^{-1}v^k)\cdot\nabla_\xi m^k
+ -\tfrac12(\Div_k v^k)m^k+\wh{\W^{*,k}}\times m^k\notag\\
+ &-\lambda(m^k-\chi\wh\HH^k)-\RH_k(s,m)=:f_M^k. \eqn{73}
+\end{align}
+由式 (63)、(72) 及 $H^2$ 的乘积估计，$\|f_M^k\|_2\le C$。第一步 $\delta m^1=\tau f_M^1$，以后 $3\delta m^k=\delta m^{k-1}+2\tau f_M^k$。递推即得 $\|\delta m^k\|_2\le C\tau$，这就补齐了式 (68)--(69) 使用的一阶界。
+
+\subsection{再做一次差分}
+用第 6--7 页证明的 $\|\delta\wh\HH^k\|_1\le C\tau$，对式 (73) 取差，
+\[
+ \tau\|\delta f_M^k\|_1\le C(\tau^2+\ex_{k-1}+\ex_{k-2}),\qquad k\ge2 .
+\]
+外推系数在 $k=2$ 处的差为 $2\delta\wh\U^1,2\delta\wh\W^1$。两种时间格式相减后得到
+\begin{equation}
+ \boxed{3\delta^2m^2=2\tau\,\delta f_M^2,\quad
+ 3\delta^2m^k-\delta^2m^{k-1}=2\tau\,\delta f_M^k\quad(k\ge3).} \eqn{74}
+\end{equation}
+
+\subsection{式 (70) 中的散度项如何处理}
+只估计 $\dv\RR$ 时，式 (70) 给出
+\[
+ \|\wh{\dv\RR_3^k}+\lambda\chi\delta^2\wh q^k\|_0
+ \le C\big(\tau^2+\|\delta^2m^{k-1}\|_1+\|\delta^2m^{k-2}\|_1\big).
+\]
+因 $J$ 一致有界且远离零，$\|\delta^2\wh q^k\|_0^2\le C(\en_k+\en_{k-1})$。乘以时间权重 $\tau$ 后可由离散 Gronwall 处理。这条路线对 $\RR_3$ 只用到磁场一阶时间差分。式 (53) 中矩阵乘 $\delta^2Y$ 后再取散度，还需下两页的估计。
+
+
+\newpage
+\section{用磁势方程估计磁场时间差分}
+\subsection{把时间差分放到标量磁势上}
+本页先取光滑闭界面，与光滑外壁分离。令 $\Pi_\Gamma=I-\N\otimes\N$。由 $\Phi$ 连续可知 $[\HH]$ 的切向分量为零。磁势方程面项的向量为
+$b[\HH]+(\U\cdot\N)\M^{*,+}$，其中 $b=\A\cdot\N$。用零迹、任意法向导数的测试函数可知该向量的法向分量为零。故原方程为
+\begin{align*}
+ (\Dh\HH,\nabla\psi)&=(\fm,\nabla\psi)
+             -\ip{\gm}{\nabla_\Gamma\psi}_\Gamma,\qquad
+ \gm=(\U\cdot\N)\Pi_\Gamma\M^{*,+},\\
+ \fm&=(\A\cdot\nabla)\HH+\tfrac12(\dv\A)\HH-\lambda(1+\chi)\HH\\
+ &\quad +(\U\cdot\nabla)\M^*-\W\times\M^*+\Dt_x^k\ha+\lambda\ha .
+\end{align*}
+这里 $\dv\U=0$，$\Dt_x^k$ 在固定物理坐标计算。置
+\[
+ T_k=F_k^{-T},\quad \bmP^k=\nabla_\xi\wh\Phi^k,\quad
+ \wh\HH^k=T_k\bmP^k,\quad K_k=J_kF_k^{-1}T_k,\quad \Lambda^k=\Dt^k\wh\Phi .
+\]
+由于 $\wh{\Dh\HH}^{\,k}=T_k\nabla_\xi\Lambda^k+\RH_k(sT,\bmP)$，在参考域有
+\begin{align}
+ (K_k\nabla_\xi\Lambda^k,\nabla_\xi z)
+  &=(\B^k,\nabla_\xi z)+\ip{\ell^k}{z}_{\wh\Gamma},\notag\\
+ \B^k=J_kF_k^{-1}(\wh\fm^k-\RH_k(sT,\bmP)),\qquad
+ &\ell^k=J_{\Gamma,k}(\dv_{\Gamma^k}\gm^k)^\wedge . \eqn{75}
+\end{align}
+$J_{\Gamma,k}$ 为曲面 Jacobian。此处是由时间离散磁势方程得到的椭圆问题，没有另加逐层的静磁约束。
+
+\subsection{分相椭圆估计}
+对式 (75) 取零均值代表，使用一致的分相正则性估计
+\begin{equation}
+ \|\nabla_\xi\Lambda^k\|_j\le C\big(\|\B^k\|_j+
+          \|\ell^k\|_{H^{j-1/2}(\wh\Gamma)}\big),\qquad j=1,2 .\eqn{76}
+\end{equation}
+体向量分部积分后给出 $H^{j-1}$ 源项和 $H^{j-1/2}$ 通量。可对算子加单位项，在右端加回 $\Lambda^k$，再用低阶能量估计和 Poincaré 不等式，应用
+\href{https://arxiv.org/pdf/1212.6287\#page=7}{Li、Nistor、Qiao，第 3 节定理 1}。它要求光滑界面与外壁分离。有接触线时还会出现边缘积分，需要另证相容条件与正则性，不能直接套用该定理。
+
+\subsection{时间正则性从哪里来}
+式 (75) 右端只含各层的磁场、已知外场差商和几何系数。特别地，式 (72) 中的 $z=\bmP$ 只取历史值。先由 $j=2$ 得到磁场的一阶差分界，再用 $j=1$ 估计相邻两步之差。若已经有 $\|\delta\wh\HH^k\|_2\le C\tau$，则磁场部分只需 $j=1$ 的椭圆正则性。
+
+
+\newpage
+\section{二阶时间差分与体项的总估计}
+由式 (63)、(72)，有 $\|\B^k\|_2+\|\ell^k\|_{H^{3/2}}\le C$。这里使用了 $\U,\M^*$ 的 $H^{5/2}$ 迹及曲面上一阶散度。由式 (76) 取 $j=2$，得 $\|\Dt^k\bmP\|_2\le C$。用第 5 页一阶递推即有
+\[
+ \|\delta\bmP^k\|_2+\|\delta\wh\HH^k\|_2\le C\tau .
+\]
+相邻两步的式 (75) 相减，左端系数取 $K_k$，右端的体向量与面源项变为
+$\delta\B^k-(\delta K_k)\nabla_\xi\Lambda^{k-1}$ 和 $\delta\ell^k$。由刚得到的一阶界，
+\begin{align*}
+ \|\delta\B^k\|_1+\|\delta\ell^k\|_{H^{1/2}}
+ &\le C\big(\tau+\|\delta\wh\U^k\|_2+\|\delta\wh\W^k\|_1\big).
+\end{align*}
+其中 $\delta\gm$ 用 $H^{3/2}$ 迹，外场两次相邻差商之差只用二阶时间导数。运用式 (76) 的 $j=1$ 情形，得到 $\tau\|\nabla_\xi\delta\Lambda^k\|_1\le C(\tau^2+\ex_k)$。故 $\bmP$ 满足与式 (74) 相同的递推，右端换为 $2\tau\nabla_\xi\delta\Lambda^k$。
+
+\subsection{把两条递推放在一起}
+记 $a_k=\|\delta^2\wh\M^k\|_1+\|\delta^2\bmP^k\|_1$，设 $a_1=0$。则
+\begin{equation}
+ a_k\le\tfrac13 a_{k-1}+C\Big(\tau^2+\sum_{i=k-2}^k\ex_i\Big),\qquad
+ \|\delta^2\wh\HH^k\|_1\le C(a_k+\tau^2). \eqn{77}
+\end{equation}
+第二式由 $\wh\HH=T\bmP$ 的乘积恒等式得出。卷积核 $3^{-j}$ 的和为 $3/2$。故对任意 $m\le N$，$N\tau\le T_{\rm end}$，有
+\begin{equation}
+ \tau\sum_{k=2}^m a_k^2\le C\Big(\tau^4+\tau\sum_{k=1}^m\ex_k^2\Big). \eqn{78}
+\end{equation}
+对 $Y^k=s_k\Z^k$，式 (53) 中 $P_k=s_k F_k^{-1}$ 的主系数满足
+$\|P_k\wh{B(\A^k)}-D_2P_k\|_{W^{1,\infty}}\le C(\tau^2+\eta_k)$，其中 $B(v)=\tfrac12(\dv v)I-\nabla v$。由式 (54)、(71)、(77) 得
+\[
+ \|\dv\CC(\M^*+\HH)^k\|_0\le C(\tau^2+\eta_k+a_k+a_{k-1}+a_{k-2}).
+\]
+单取 $\ha$ 同理有 $\|\dv\RR_4^k\|_0\le C(\tau^2+\eta_k)$。最后用 $\|\dv\RR_3^k\|_0\le C(a_k+\tau^2)$，与式 (66)、(69)、(78) 合并，得到
+\begin{equation}
+ \boxed{\tau\sum_{k=4}^m\|\dv\GG^k\|_0^2
+ \le C\Big(\tau^4+\tau\sum_{k=2}^m\eta_k^2+\tau\sum_{k=1}^m\ex_k^2\Big).} \eqn{79}
+\end{equation}
+
+
+\newpage
+\section{核对起步层的散度}
+式 (56) 的初始能量涉及 $q^2,q^3$。直接指定这两个量为二阶会掩盖第一步的影响。为此只在前三步先考察
+\[
+ \overline{\Ss}^k=\M^k+\HH^k-\ha^k,\quad
+ \overline q^k=\dv\overline{\Ss}^k,\quad \overline r^k=J_k\wh{\overline q}^{\,k}.
+\]
+初始静磁方程给出 $\overline q^0=0$。前两节的一阶时间差分界与 $\Div_k$ 的变化给出
+$\|\wh{\overline q}^{\,k}\|_1\le C\tau$，$1\le k\le3$。这一粗界足以控制起步时的输运。
+
+\subsection{相加当层的两个方程}
+取相内检验，直接相加当层的磁化方程与磁势方程。由式 (50) 和外场无散，得到
+\begin{align}
+ J_k^{-1}\Dt^k\overline r-\wh{\dv(\A^k\overline q^k)}
+ +\lambda\wh{\overline q}^{\,k}
+ &=\wh{\dv\big(\TT\M^*-\TT_*\M-\CC(\M+\HH)\big)}^{\,k}. \eqn{80}
+\end{align}
+首步式 (50) 中的所有时间差分取后向 Euler。假定按主稿起步，
+$\wh\A^1=\delta\Psi^1/\tau$。用 $P_1\wh{B(\A^1)}-\delta P_1/\tau=O(\tau)$ 和一阶差分界，得 $\|\CC(\M+\HH)^1\|_1\le C\tau$。第 2、3 步只需用
+$\|\delta^2(s(\wh\M+\wh\HH))\|_1\le C\tau$，故相应的界为 $C(\tau+\eta_k)$。
+
+令 $d_i=\|\delta\wh\U^i\|_1+\|\delta\wh\W^i\|_1$。在前三层，
+$\|\Div_k\wh{\U^{*,k}}\|_1\le C\tau$，这由各层不可压和 $\Div_k-\Div_j=O(\tau)$ 得到。拆成 $(\TT-\TT_*)\M^*+\TT_*(\M^*-\M)$，用 $\|\wh{\M^{*,k}}-\wh\M^k\|_2\le C\tau$，得
+\[
+ \|\TT\M^*-\TT_*\M\|_1\le C\Big(\tau+\sum_{i=1}^k d_i\Big).
+\]
+在式 (80) 中估计 $\Dt^k\overline r$ 并只迭代三步，得到
+$\|\overline q^j\|_0\le C\tau(\tau+\sum_{i=1}^3d_i+\eta_2+\eta_3)$。
+
+\subsection{换回外推量}
+对式 (73) 的前两次相邻差，用上述 $\Div_k\wh{\U^{*,k}}=O_{H^1}(\tau)$ 和 $m$ 的 $H^3$ 界，有 $\|\delta f_M^j\|_1\le C(\tau+\sum_{i=1}^j d_i)$。由式 (74) 和 $\wh q^j=\wh{\overline q}^{\,j}-\Div_j\delta^2\wh\M^j$ 得
+\begin{equation}
+ \|q^2\|_0+\|q^3\|_0\le C\tau\Big(\tau+\sum_{i=1}^3d_i+\eta_2+\eta_3\Big). \eqn{81}
+\end{equation}
+
+
+\newpage
+\section{与通常的速度误差合并}
+在同一参考相上，令 $e_u^k=\wh{\bm u}(t_k)-\wh\U^k$，
+$e_w^k=\wh{\bm w}(t_k)-\wh\W^k$，记 $u_k=\|e_u^k\|_1+\|e_w^k\|_1$。
+初值取准确值。设精确解拉回后的第一差分在 $H^2\times H^1$ 中为 $O(\tau)$，第二差分在 $H^1\times H^1$ 中为 $O(\tau^2)$，且精确速度在 $H^3$ 中有界。由式 (63) 和插值不等式，
+\[
+ \tau\|e_u^i\|_2\le C\tau\|e_u^i\|_1^{1/2}\|e_u^i\|_3^{1/2}
+ \le C(\tau^2+\|e_u^i\|_1).
+\]
+因此 $\ex_k\le C(\tau^2+\sum_{i=\max(0,k-2)}^k u_i)$，
+$d_k\le C(\tau+u_k+u_{k-1})$。代入式 (79)、(81)，得到
+\begin{equation}
+ \en_3+\tau\sum_{k=4}^m\|\dv\GG^k\|_0^2
+ \le C\Big(\tau^4+\tau\sum_{k=2}^m\eta_k^2+\tau\sum_{k=1}^m u_k^2\Big).
+ \eqn{82}
+\end{equation}
+这里 $r^k=J_k\wh q^k$，$\en_k$ 为式 (56) 的加权能量，与 $\|q^k\|_0^2+\|q^{k-1}\|_0^2$ 一致等价。记 $\Gamma_*^k=\{\A^k\cdot\N^k\ne0\}$。使用式 (56) 的几何及权函数条件，对足够小的 $\tau$ 作离散 Gronwall 估计，得到
+\begin{equation}
+ \boxed{\begin{aligned}
+ \max_{2\le j\le m}\|\dv\Ss^j\|_0^2
+ \le C\bigg(&\tau^4+\tau\sum_{k=1}^m
+   \big(\|e_u^k\|_1^2+\|e_w^k\|_1^2\big)\\
+ &+\tau\sum_{k=2}^m\eta_k^2+
+ \tau\sum_{k=4}^m\|[q^k]\|_{0,\Gamma_*^k}^2\bigg).
+ \end{aligned}} \eqn{83}
+\end{equation}
+\subsection{精确解只需时间积分界}
+上面的逐层时间假设还可弱化。对 $z=\wh{\bm u},\wh{\bm w}$，利用相邻区间上的积分，
+\[
+ \tau\sum_k\|\delta z^k\|_X^2\le \tau^2\|z_t\|_{L^2_t X}^2,\qquad
+ \tau\sum_{k\ge2}\|\delta^2 z^k\|_1^2\le 2\tau^4\|z_{tt}\|_{L^2_t H^1}^2 .
+\]
+第一式速度取 $X=H^2$，角速度取 $X=H^1$。第二式由
+$\delta^2z^k=\int_{t_{k-1}}^{t_k}\int_{s-\tau}^s z_{tt}(r)\,\dd r\,\dd s$ 得到。$z\in H^2_tH^1$ 还保证起步所需的 $z_t\in L^\infty_t H^1$。因此直接对式 (79) 求和的各项用上述积分界，仍得到式 (82)--(83)。
+
+\subsection{结论的适用范围}
+若几何、界面两项之和为 $O(\tau^4)$，且速度与角速度有相应的二阶累计 $H^1$ 误差界，则相内散度为二阶。做联合估计时可给式 (82) 乘一个充分小的固定常数，把速度和角速度梯度项交给相应黏性耗散。若主稿允许的 $\eta_s=0$，须另证角速度的 $H^1$ 控制。即使有耗散，其他方程中返回的散度项也要检查其系数和时间权重。
+
+式 (63) 的一致空间界、式 (76) 在接触线处的适用性、式 (61) 涉及的几何匹配及式 (58) 的界面跳跃，均无法由二阶外推恒等式单独保证。式 (83) 说明体项能与常规误差估计衔接，尚需这些条件才能得到完整的两相收敛定理。
+\end{document}

@@ -1,0 +1,97 @@
+[
+  {
+    "title": "Numerical simulation of the ferrohydrodynamics flow using an unconditionally stable second‐order scheme",
+    "doi": "10.1002/zamm.202400025",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "Energy-stable and efficient finite element schemes for the Shliomis model of ferrofluid flows",
+    "doi": "10.1007/s10444-025-10249-5",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "On the stability of a variable time step scheme for the ferrohydrodynamics flow",
+    "doi": "10.1007/s10473-026-0223-1",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "On the Rosensweig model: A linear, energy-stable, and convergent finite element method",
+    "doi": "10.1007/s11425-024-2393-y",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "A magnetic field coupling lattice Boltzmann model and its application on the merging process of multiple-ferrofluid-droplet system",
+    "doi": "10.1016/j.amc.2020.125769",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "A simplified phase-field lattice Boltzmann method with a self-corrected magnetic field for the evolution of spike structures in ferrofluids",
+    "doi": "10.1016/j.amc.2022.127503",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "A magnetic field coupling fractional step lattice Boltzmann model for the complex interfacial behavior in magnetic multiphase flows",
+    "doi": "10.1016/j.apm.2022.12.025",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "A numerical study of rupture of a ferrofluid interlayer in a sandwiched fluid system",
+    "doi": "10.1016/j.apm.2024.115810",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "An unconditionally stable variable time step scheme for two-phase ferrofluid flows",
+    "doi": "10.1016/j.cma.2025.118018",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "Stability and convergence of a variable time step scheme for Rosensweig’s ferrohydrodynamics equations",
+    "doi": "10.1016/j.cnsns.2025.109271",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "A hybrid immersed interface and phase-field-based lattice Boltzmann method for multiphase ferrofluid flow",
+    "doi": "10.1016/j.compfluid.2023.105821",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "A diffuse interface model and fully decoupled, energy-stable scheme for the two-phase ferrofluid flows in porous media",
+    "doi": "10.1016/j.jcp.2025.114561",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "Phase field-lattice Boltzmann model for axisymmetric two-phase ferrofluid flows",
+    "doi": "10.1016/j.matcom.2025.04.034",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "On the Rosensweig instability of ferrofluid-infused surfaces under a uniform magnetic field",
+    "doi": "10.1063/5.0173602",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "Magnetic field-induced interfacial pattern formation in thin ferrofluid drops",
+    "doi": "10.1063/5.0207888",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "Phase-field lattice Boltzmann model with adaptive mesh refinement for ferrofluid interfacial dynamics",
+    "doi": "10.1063/5.0256574",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "Ferrofluid dynamics with a free energy magnetic model in the simplified lattice Boltzmann method",
+    "doi": "10.1063/5.0302541",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "Rayleigh–Plateau instability in viscous binary ferrofluid flow under a uniform magnetic field",
+    "doi": "10.1063/5.0349892",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  },
+  {
+    "title": "A First-Order, Semi-Implicit, and Unconditionally Energy-Stable Scheme for an Incompressible Ferrohydrodynamics Flow",
+    "doi": "10.4208/jcm.2402-m2023-0181",
+    "reason": "已核实正式发表；尚未取得足够模型正文，未将摘要转换为连续方程。"
+  }
+]

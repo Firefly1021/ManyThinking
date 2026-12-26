@@ -1,0 +1,178 @@
+{
+  "scope": "Endpoint magnetic reaction/constraint elimination, beta retained. No additional evolved fields, no complete transport/momentum/phase format or original-energy stability claim.",
+  "coercivity_test_scope": "Pointwise tensor checks plus bounded weak endpoint magnetic stage with prescribed known forcing.",
+  "pointwise_checks": [
+    {
+      "dimension": 2,
+      "parallel_rate": 1.0,
+      "perpendicular_rate": 1.0,
+      "samples": 120,
+      "minimum_symmetric_flux_eigenvalue": 1.0000014944334161,
+      "minimum_margin_above_proven_bound": 1.4944334161270945e-06
+    },
+    {
+      "dimension": 2,
+      "parallel_rate": 0.01,
+      "perpendicular_rate": 100.0,
+      "samples": 120,
+      "minimum_symmetric_flux_eigenvalue": 0.9900782539253685,
+      "minimum_margin_above_proven_bound": 0.4900782539253685
+    },
+    {
+      "dimension": 2,
+      "parallel_rate": 100.0,
+      "perpendicular_rate": 0.01,
+      "samples": 120,
+      "minimum_symmetric_flux_eigenvalue": 1.0000309914189374,
+      "minimum_margin_above_proven_bound": 0.5000309914189374
+    },
+    {
+      "dimension": 2,
+      "parallel_rate": 1.1,
+      "perpendicular_rate": 1.7,
+      "samples": 120,
+      "minimum_symmetric_flux_eigenvalue": 0.9998648581177243,
+      "minimum_margin_above_proven_bound": 0.4998648581177243
+    },
+    {
+      "dimension": 3,
+      "parallel_rate": 1.0,
+      "perpendicular_rate": 1.0,
+      "samples": 120,
+      "minimum_symmetric_flux_eigenvalue": 1.000000939398827,
+      "minimum_margin_above_proven_bound": 9.39398826949045e-07
+    },
+    {
+      "dimension": 3,
+      "parallel_rate": 0.01,
+      "perpendicular_rate": 100.0,
+      "samples": 120,
+      "minimum_symmetric_flux_eigenvalue": 0.9903957288323835,
+      "minimum_margin_above_proven_bound": 0.49039572883238347
+    },
+    {
+      "dimension": 3,
+      "parallel_rate": 100.0,
+      "perpendicular_rate": 0.01,
+      "samples": 120,
+      "minimum_symmetric_flux_eigenvalue": 0.9932400513951725,
+      "minimum_margin_above_proven_bound": 0.49324005139517246
+    },
+    {
+      "dimension": 3,
+      "parallel_rate": 1.1,
+      "perpendicular_rate": 1.7,
+      "samples": 120,
+      "minimum_symmetric_flux_eigenvalue": 0.9994249104486839,
+      "minimum_margin_above_proven_bound": 0.49942491044868387
+    }
+  ],
+  "unregularized_flux_example": {
+    "rate": 1.0,
+    "beta": 100.0,
+    "parallel_rate": 1.0,
+    "perpendicular_rate": 100.0,
+    "eta": 99.0,
+    "a": [
+      1.0,
+      1.0
+    ],
+    "b": [
+      10.0,
+      0.0
+    ],
+    "k": 0.0,
+    "raw_flux_symmetric_min": -8.666381769058798,
+    "geometric_linearization_flux_symmetric_min": 0.9980483588606908
+  },
+  "weak_endpoint_checks": [
+    {
+      "dt": 0.01,
+      "eta": 0.005967180507210342,
+      "full_unknowns": 118,
+      "potential_unknowns": 20,
+      "local_blocks": 49,
+      "potential_symmetric_min": 1.0008715412631997,
+      "full_vs_scalar_potential_difference": 5.554097282882592e-17,
+      "endpoint_constraint_residual": 3.682838844869338e-17,
+      "endpoint_magnetic_equation_residual": 6.765987319387086e-15,
+      "field_energy_balance_residual": 4.607859233063394e-18,
+      "geometry_work_signed": 7.125817851576676e-11
+    },
+    {
+      "dt": 0.2,
+      "eta": 0.10810810810810809,
+      "full_unknowns": 118,
+      "potential_unknowns": 20,
+      "local_blocks": 49,
+      "potential_symmetric_min": 1.0156715746580256,
+      "full_vs_scalar_potential_difference": 6.324343138932212e-17,
+      "endpoint_constraint_residual": 8.598820268433497e-17,
+      "endpoint_magnetic_equation_residual": 2.306595211858756e-16,
+      "field_energy_balance_residual": -1.8214596497756474e-17,
+      "geometry_work_signed": 2.723485504200669e-07
+    },
+    {
+      "dt": 1.0,
+      "eta": 0.38709677419354827,
+      "full_unknowns": 118,
+      "potential_unknowns": 20,
+      "local_blocks": 49,
+      "potential_symmetric_min": 1.0516852089509587,
+      "full_vs_scalar_potential_difference": 3.337441551152857e-17,
+      "endpoint_constraint_residual": 2.5487639744475274e-17,
+      "endpoint_magnetic_equation_residual": 4.1502715358719774e-17,
+      "field_energy_balance_residual": -6.938893903907228e-18,
+      "geometry_work_signed": 4.895346784737028e-06
+    },
+    {
+      "dt": 3.0,
+      "eta": 0.6792452830188678,
+      "full_unknowns": 118,
+      "potential_unknowns": 20,
+      "local_blocks": 49,
+      "potential_symmetric_min": 1.0709483079942106,
+      "full_vs_scalar_potential_difference": 2.9582283702695863e-17,
+      "endpoint_constraint_residual": 2.059813376635827e-17,
+      "endpoint_magnetic_equation_residual": 3.3969457303358534e-17,
+      "field_energy_balance_residual": -6.938893903907228e-18,
+      "geometry_work_signed": 3.272983608945191e-05
+    }
+  ],
+  "uniform_invariant_subcase_parameters": {
+    "rp": 1.1,
+    "rt": 1.7,
+    "delta": 0.2,
+    "chi": 0.4,
+    "beta": 0.35,
+    "phase": 0.6
+  },
+  "uniform_subcase_scope": "Spatially constant phase=.6 and magnetization; u=0; h=ha-m. This is an invariant subcase of the full PDE with the selected Neumann magnetic boundary, not a two-phase interface test.",
+  "reference_1024_vs_2048_difference": 4.537421195513984e-16,
+  "uniform_subcase_temporal_convergence": [
+    {
+      "steps": 8,
+      "magnetization_error": 2.8528114464245498e-05
+    },
+    {
+      "steps": 16,
+      "magnetization_error": 7.022881877879411e-06,
+      "observed_order": 2.022249321734914
+    },
+    {
+      "steps": 32,
+      "magnetization_error": 1.7473015800804654e-06,
+      "observed_order": 2.0069345343448295
+    },
+    {
+      "steps": 64,
+      "magnetization_error": 4.361181808341892e-07,
+      "observed_order": 2.0023375958087675
+    },
+    {
+      "steps": 128,
+      "magnetization_error": 1.0896320355649225e-07,
+      "observed_order": 2.0008781097162287
+    }
+  ]
+}

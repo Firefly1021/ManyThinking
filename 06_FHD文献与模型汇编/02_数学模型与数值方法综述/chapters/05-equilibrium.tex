@@ -1,0 +1,156 @@
+\chapter{平衡磁化本构的两相 FHD 模型}
+
+本章两篇直接通过磁化本构确定磁场响应，不另求独立的磁化时间演化或颗粒自旋方程。它们分别采用局部通量型守恒 Allen--Cahn 和 Cahn--Hilliard 界面方程。二者的相场动力学、材料插值与初边界设置不可互换。
+
+\section{Hu--Li--Niu（2018）：局部守恒 AC 与 Langevin 磁化模型}
+文献\cite{hu2018}明确忽略内部旋转。未知量为相场 $\phi\in[0,1]$、流速 $\uu$、压力 $p$、磁势 $\psi$，$\vct H,\vct M,\vct B$ 由下列本构和约束得到。依据 PDF 第 2--5、8--10 页，原文式（1）--（16）、（54）--（64）。
+
+\subsection{磁场和磁化的完整闭合}
+\begin{subequations}\label{eq:hu-magnetic}
+\begin{align}
+ &\Div\vct B=0,\qquad\Curl\vct H=0,\qquad\vct H=-\nabla\psi,\\
+ &\vct B=\mu_0(\vct H+\vct M)=\mu\vct H,
+ \qquad\mu=\mu_0(1+\chi),\\
+ &\vct M=\chi(H)\vct H,\qquad H=|\vct H|,\\
+ &\chi(H)=\frac{M_s}{H}
+ \left[\coth\left(\frac{3\chi_0H}{M_s}\right)
+ -\frac{M_s}{3\chi_0H}\right],\\
+ &\Div(\mu\nabla\psi)=0.
+\end{align}
+\end{subequations}
+$H=0$ 时按连续极限定义，非磁区域取无相应磁化源。文中材料磁化率由相别和该相本构指定；模型段未唯一给出跨弥散层的通用磁导率插值公式，不能替作者补成某个特定线性函数。低场算例也明确采用 $\chi=\chi_0$ 的近似。
+
+磁应力和磁体力按文章为
+\begin{align}
+ \vct T_m&=-\tfrac{\mu_0}{2}|\vct H|^2\I
+ +\vct H\otimes\vct B,\\
+ \vct f_m&=\Div\vct T_m
+ =\frac{\mu-\mu_0}{2}\nabla|\vct H|^2.
+\end{align}
+上述化简使用磁静力和平行磁化；不可脱离这些条件照搬到一般非平行磁化模型。
+
+\subsection{界面和不可压流方程}
+\begin{subequations}\label{eq:hu-fluid}
+\begin{align}
+ &\phi_t+\Div(\uu\phi)
+ =\Div\left[M_\phi\left(\nabla\phi
+ +\frac4\xi\phi(\phi-1)\widehat{\nn}\right)\right],\\
+ &\widehat{\nn}=\frac{\nabla\phi}{|\nabla\phi|},\qquad
+ \mu_\phi=4\beta\phi(\phi-1)(\phi-\tfrac12)-\kappa\Delta\phi,\\
+ &\vct f_s=\mu_\phi\nabla\phi,\qquad
+ \beta=\frac{12\gamma}{\ell_I},\quad\kappa=\frac{3\ell_I\gamma}{2},\\
+ &\Div\uu=0,\\
+ &\rho\bigl(\uu_t+\Div(\uu\otimes\uu)\bigr)
+ =-\nabla p+\eta\Delta\uu+\vct f_m+\vct f_s+\vct f_b.
+\end{align}
+\end{subequations}
+这里以 $\ell_I$ 重命名原文式（16）中记为 $D$ 的界面尺度，避免与应变率算子混淆；$\xi$ 保留原文 AC 方程中的界面参数。$\vct f_b$ 是按算例给定的其他体力。相场梯度为零处的法向需在数值实现中处理。
+
+密度由
+\begin{equation}
+ \rho=\rho_l+\phi(\rho_h-\rho_l)
+\end{equation}
+给出。文章在多相格子 Boltzmann 实现中对黏性相关松弛参数采用谐和处理；由其式（34）对应的关系可记成
+\begin{equation}
+ \frac{\rho}{\eta}=\frac{\rho_l}{\eta_l}
+ +\phi\left(\frac{\rho_h}{\eta_h}-\frac{\rho_l}{\eta_l}\right).
+\end{equation}
+此处 $h,l$ 为高低密度相记号，不是有效磁场符号。
+
+\subsection{实际使用的边界类型和初始数据}
+文章没有给所有算例一个共同初值函数，初始液滴/气泡几何、流速和磁源按算例规定。其给出的闭合包括：
+\begin{enumerate}
+ \item 均匀竖直场算例的矩形磁场域，顶部和底部取 $\partial_y\psi=H_0$，左右取 $\partial_x\psi=0$；液滴形变算例流动边界取无滑移。
+ \item 理想磁性界面满足 $H_{1,t}=H_{2,t}$、$\mu_1H_{1,n}=\mu_2H_{2,n}$，全空间测试使用给定远场。
+ \item 壁面润湿的相场条件为
+ \begin{equation}
+ \nn_w\cdot\nabla\phi_w
+ =-\frac4\xi\cos\theta_{
+ \mathrm{eq}}\,\phi_w(1-\phi_w).
+ \end{equation}
+ 对二阶守恒 AC，采用其相应单一相场边界，不另复制 CH 的化学势边界。流动可在上下壁无滑移、左右周期。
+ \item 永磁体算例使用更大的磁场计算域，指定永磁体区磁化 $\vct M_p$、流体区磁化 $\chi\vct H$、其他区域磁化零，磁势方程改为
+ \begin{equation}
+ \Delta\psi=\Div\vct M_{\mathrm{all}},\qquad
+ \partial_{n_m}\psi=0\quad\text{于磁场域外边界}.
+ \end{equation}
+\end{enumerate}
+求磁势时引入的伪时间方程 $\psi_s=\Div(\varepsilon\mu\nabla\psi)$ 服务于磁静力求解；$s$ 在此表示求解用伪时间，不是颗粒磁弛豫的物理时间。
+
+\section{Yuan 等（2024）：CH 相场与平衡磁化的有限元模型}
+文献\cite{yuan2024}取 $\phi\in[-1,1]$，未知量为 $\phi,G,\uu,p,\psi$。相别的密度、动态黏度、磁导率分别记为 $\rho_i,\eta_i,\mu_i$。依据 PDF 第 4--5 页、原文式（1）--（29）。
+
+\subsection{相场和材料关系}
+\begin{subequations}\label{eq:yuan-phase}
+\begin{align}
+ &\phi_t+\uu\cdot\nabla\phi=\Div(M(\phi)\nabla G),\\
+ &G=\beta F(\phi)-\kappa\Delta\phi,
+ \qquad F(\phi)=4\phi(\phi^2-1),\\
+ &\beta=\frac{3\gamma}{4\epsilon},\qquad
+ \kappa=\frac38\epsilon\gamma,\\
+ &\rho(\phi)=\frac{\rho_1+\rho_2}{2}
+ +\frac{\rho_1-\rho_2}{2}\phi,\\
+ &\eta(\phi)=\frac{\eta_1+\eta_2}{2}
+ +\frac{\eta_1-\eta_2}{2}\phi,\\
+ &\mu(\phi)=\frac{\mu_1+\mu_2}{2}
+ +\frac{\mu_1-\mu_2}{2}\phi.
+\end{align}
+\end{subequations}
+注意本节原文 $F$ 表示四次双阱势的导数形状，不是前几节的势能函数。文中列出两种迁移率选择：
+\begin{equation}
+ M(\phi)=\epsilon M_0\quad\text{或}\quad
+ M(\phi)=M_0\max(1-\phi^2,0),\qquad
+ M_0=c_0\frac{\epsilon^2|U|}{\gamma}.
+\end{equation}
+$U$ 为速度尺度、$c_0$ 为经验系数。材料插值计算时文中还用截断量 $\widehat\phi=\phi$（$|\phi|\le1$）及 $\widehat\phi=\operatorname{sign}\phi$（否则），避免材料参数失去物理范围。
+
+\subsection{磁静力和平衡磁化}
+\begin{subequations}\label{eq:yuan-magnetic}
+\begin{align}
+ &\Curl\vct H=0,\quad\Div\vct B=0,\quad\vct H=-\nabla\psi,\\
+ &\vct B=\mu_0(\vct H+\vct M)=\mu\vct H,
+ \qquad\vct M=\chi(H)\vct H,\\
+ &\chi(H)=\frac{M_s}{H}\mathcal L\left(\frac{3\chi_0H}{M_s}\right),
+ \qquad\mathcal L(a)=\coth a-a^{-1},\\
+ &\Div(-\mu\nabla\psi)=0,\qquad
+ \vct f_m=\frac{\mu-\mu_0}{2}\nabla|\vct H|^2.
+\end{align}
+\end{subequations}
+原文同时列出场强相关磁化率与相间磁导率插值。二者在计算时需结合所选材料和低场近似确定：若 $\chi$ 随 $H$ 更新，则磁势连续本构是非线性的；若相内磁导率固定，则是给定材料参数的变系数问题。本汇编不将这两个层次强行合成一个原文未指定的全非线性更新规则。
+
+\subsection{流动方程和作者使用的扩散质量通量形式}
+文中先写
+\begin{subequations}\label{eq:yuan-adv}
+\begin{align}
+ &\rho\bigl(\uu_t+(\uu\cdot\nabla)\uu\bigr)
+ =-\nabla p+\eta\Div\D(\uu)+\vct f_s+\vct f_b+\vct f_m,\\
+ &\Div\uu=0,\qquad\vct f_s=-\phi\nabla G.
+\end{align}
+\end{subequations}
+并给出密度连续关系
+\begin{equation}\label{eq:yuan-mass}
+ \rho_t+\Div(\rho\uu)
+ -\frac{\rho_1-\rho_2}{2}\Div(M(\phi)\nabla G)=0.
+\end{equation}
+在随后汇总的系统中采用
+\begin{equation}\label{eq:yuan-cons}
+ \partial_t(\rho\uu)
+ +\Div\left(\rho\uu\otimes\uu
+ -\frac{\rho_1-\rho_2}{2}\uu\otimes M(\phi)\nabla G\right)
+ =-\nabla p+\eta\Div\D(\uu)+\vct f_s+\vct f_b+\vct f_m.
+\end{equation}
+本节张量通量按第 $i$ 分量为 $\partial_j(u_iJ_j)$ 的约定书写。式\eqref{eq:yuan-cons}的惯性包含扩散通量，不可在比较时遗漏。原文黏性项写为 $\eta\Div\D(\uu)$，这里按原式保留；不自行替换为另一黏性应力约定。
+
+\subsection{初边值条件}
+原文的壁面和磁势条件为
+\begin{subequations}\label{eq:yuan-data}
+\begin{align}
+ &\uu|_{\partial\Omega}=0,\qquad\partial_nG=0,\\
+ &\partial_n\phi=-\sqrt{\frac{2\beta}{\kappa}}
+ \cos\theta_c(1-\phi^2),\\
+ &\partial_n\psi=H_{n,\Gamma}.
+\end{align}
+\end{subequations}
+其中 $H_{n,\Gamma}$ 按论文作为磁势法向导数的边界输入，不能在 $\vct H=-\nabla\psi$ 下无解释地将它改成同号的 $\vct H\cdot\nn$。其离散 CH 步骤又使用 $\partial_n\phi=0$ 的中性润湿设置，对应 $\theta_c=\pi/2$。初始 $\phi_0,\uu_0$ 与磁场边界按各个液滴、气泡、剪切和界面失稳算例给定；磁势本身由椭圆约束确定。
+
+\modelnote{本节完整模型为相场\eqref{eq:yuan-phase}、所选磁化/磁导率闭合\eqref{eq:yuan-magnetic}、不可压条件、作者汇总使用的动量式\eqref{eq:yuan-cons}及对应初边值数据。\eqref{eq:yuan-adv}与\eqref{eq:yuan-cons}的严格改写还涉及扩散动量输运；列出二者不代表自动证明一般变密度下逐项等价。}

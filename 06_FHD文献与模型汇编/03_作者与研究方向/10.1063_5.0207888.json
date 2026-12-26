@@ -1,0 +1,764 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2025,
+        11,
+        7
+      ]
+    ],
+    "date-time": "2025-11-07T19:32:49Z",
+    "timestamp": 1762543969995,
+    "version": "3.41.2"
+  },
+  "reference-count": 41,
+  "publisher": "AIP Publishing",
+  "issue": "4",
+  "funder": [
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "51927810"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "51927810"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12172039"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12172039"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "pubs.aip.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [],
+  "published-print": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        1
+      ]
+    ]
+  },
+  "abstract": "<jats:p>This study investigates the pattern-forming behavior of ferrofluid droplets under the influence of radial magnetic fields. The experimental setup involves depositing initially circular ferrofluid drops surrounded by an immiscible nonmagnetic fluid on a plate with an electromagnet placed below. Through systematic experimentation and theoretical analysis, we explore the effects of two distinct radial magnetic fields on the outer and inner shapes of the droplets. Results reveal the emergence of various intricate interface patterns, including spike-like structures and fingerlike protrusions, as the magnetic Bond number and droplet initial diameter vary. The experimental observations are supported by theoretical predictions derived from mode-coupling differential equations, which provide insight into the underlying dynamics governing pattern formation. This study sheds light on the complex interplay between magnetic and hydrodynamic effects in ferrofluid systems, with implications for diverse applications ranging from microfluidics to biomedical engineering.</jats:p>",
+  "DOI": "10.1063/5.0207888",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        18
+      ]
+    ],
+    "date-time": "2024-04-18T11:25:49Z",
+    "timestamp": 1713439549000
+  },
+  "update-policy": "https://doi.org/10.1063/aip-crossmark-policy-page",
+  "source": "Crossref",
+  "is-referenced-by-count": 2,
+  "title": [
+    "Magnetic field-induced interfacial pattern formation in thin ferrofluid drops"
+  ],
+  "prefix": "10.1063",
+  "volume": "36",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-7005-4149",
+      "authenticated-orcid": false,
+      "given": "Qianping",
+      "family": "Li",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "School of Mechanical, Electronic and Control Engineering, Beijing Jiaotong University 1 , Beijing 100044, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Decai",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "State Key Laboratory of Tribology, Tsinghua University 2 , Beijing 100084, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-0256-6342",
+      "authenticated-orcid": false,
+      "given": "Shiting",
+      "family": "Zhang",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Mechanical, Electronic and Control Engineering, Beijing Jiaotong University 1 , Beijing 100044, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-5947-2577",
+      "authenticated-orcid": false,
+      "given": "Yang",
+      "family": "Hu",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Mechanical, Electronic and Control Engineering, Beijing Jiaotong University 1 , Beijing 100044, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0001-8610-6417",
+      "authenticated-orcid": false,
+      "given": "Yijian",
+      "family": "Wei",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Mechanical, Electronic and Control Engineering, Beijing Jiaotong University 1 , Beijing 100044, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Wenjuan",
+      "family": "Yu",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Mechanical, Electronic and Control Engineering, Beijing Jiaotong University 1 , Beijing 100044, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Zhibin",
+      "family": "Wang",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Mechanical, Electronic and Control Engineering, Beijing Jiaotong University 1 , Beijing 100044, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0002-7185-2262",
+      "authenticated-orcid": false,
+      "given": "Yajing",
+      "family": "Qiao",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Mechanical, Electronic and Control Engineering, Beijing Jiaotong University 1 , Beijing 100044, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0009-0001-1048-1595",
+      "authenticated-orcid": false,
+      "given": "Lifen",
+      "family": "Liu",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Mechanical, Electronic and Control Engineering, Beijing Jiaotong University 1 , Beijing 100044, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-8139-3912",
+      "authenticated-orcid": false,
+      "given": "Xiaodong",
+      "family": "Niu",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "College of Engineering, Shantou University 3 , 243 Daxue Road, Shantou, 515063 Guangdong, China"
+        }
+      ],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    }
+  ],
+  "member": "317",
+  "published-online": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        18
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "volume-title": "Ferrohydrodynamics",
+      "year": "1985",
+      "key": "2024041811244251800_c1"
+    },
+    {
+      "volume-title": "Magnetic Fluids",
+      "year": "1997",
+      "key": "2024041811244251800_c2"
+    },
+    {
+      "volume-title": "Magnetic Fluids and Applications Handbook",
+      "year": "1996",
+      "key": "2024041811244251800_c3"
+    },
+    {
+      "key": "2024041811244251800_c4",
+      "doi-asserted-by": "publisher",
+      "first-page": "184503",
+      "DOI": "10.1103/PhysRevLett.94.184503",
+      "article-title": "Two-dimensional solitons on the surface of magnetic fluids",
+      "volume": "94",
+      "year": "2005",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "2024041811244251800_c5",
+      "doi-asserted-by": "publisher",
+      "first-page": "671",
+      "DOI": "10.1017/S0022112067001697",
+      "article-title": "The interfacial stability of a ferromagnetic fluid",
+      "volume": "30",
+      "year": "1967",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2024041811244251800_c6",
+      "doi-asserted-by": "publisher",
+      "first-page": "012102",
+      "DOI": "10.1063/5.0131884",
+      "article-title": "A numerical investigation on the deformation of ferrofluid droplets",
+      "volume": "35",
+      "year": "2023",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2024041811244251800_c7",
+      "doi-asserted-by": "publisher",
+      "first-page": "033301",
+      "DOI": "10.1103/PhysRevE.98.033301",
+      "article-title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows",
+      "volume": "98",
+      "year": "2018",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2024041811244251800_c8",
+      "doi-asserted-by": "publisher",
+      "first-page": "105821",
+      "DOI": "10.1016/j.compfluid.2023.105821",
+      "article-title": "A hybrid immersed interface and phase-field-based lattice Boltzmann method for multiphase ferrofluid flow",
+      "volume": "255",
+      "year": "2023",
+      "journal-title": "Comput. Fluids"
+    },
+    {
+      "key": "2024041811244251800_c9",
+      "doi-asserted-by": "publisher",
+      "first-page": "032919",
+      "DOI": "10.1103/PhysRevE.91.032919",
+      "article-title": "Energy-driven pattern formation in planar dipole-dipole systems in the presence of weak noise",
+      "volume": "91",
+      "year": "2015",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2024041811244251800_c10",
+      "first-page": "21",
+      "article-title": "Magnetostatic instabilities in plane layers of magnetizable liquids",
+      "volume": "1",
+      "year": "1980",
+      "journal-title": "Magnetohydrodynamics"
+    },
+    {
+      "key": "2024041811244251800_c11",
+      "first-page": "113",
+      "article-title": "Dynamics of magnetostatic instabilities",
+      "volume": "17",
+      "year": "1981",
+      "journal-title": "Magnetohydrodynamics"
+    },
+    {
+      "key": "2024041811244251800_c12",
+      "doi-asserted-by": "publisher",
+      "first-page": "044101",
+      "DOI": "10.1063/1.4978890",
+      "article-title": "Instabilities of nanofluid flow displacements in porous media",
+      "volume": "29",
+      "year": "2017",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2024041811244251800_c13",
+      "doi-asserted-by": "publisher",
+      "first-page": "017301",
+      "DOI": "10.1103/PhysRevE.67.017301",
+      "article-title": "Controlling fingering instabilities in rotating ferrofluids",
+      "volume": "67",
+      "year": "2003",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2024041811244251800_c14",
+      "doi-asserted-by": "publisher",
+      "first-page": "016304",
+      "DOI": "10.1103/PhysRevE.77.016304",
+      "article-title": "Ferrofluid patterns in a radial magnetic field: Linear stability, nonlinear dynamics, and exact solutions",
+      "volume": "77",
+      "year": "2008",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2024041811244251800_c15",
+      "doi-asserted-by": "publisher",
+      "first-page": "389",
+      "DOI": "10.1140/epje/i2007-10199-x",
+      "article-title": "Confined ferrofluid droplet in crossed magnetic fields",
+      "volume": "23",
+      "year": "2007",
+      "journal-title": "Eur. Phys. J. E"
+    },
+    {
+      "key": "2024041811244251800_c16",
+      "doi-asserted-by": "publisher",
+      "first-page": "036310",
+      "DOI": "10.1103/PhysRevE.75.036310",
+      "article-title": "Fingering patterns in the lifting flow of a confined miscible ferrofluid",
+      "volume": "75",
+      "year": "2007",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2024041811244251800_c17",
+      "doi-asserted-by": "publisher",
+      "first-page": "293",
+      "DOI": "10.1016/S0304-8853(02)00632-7",
+      "article-title": "Labyrinthine instability of miscible magnetic fluids",
+      "volume": "252",
+      "year": "2002",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "2024041811244251800_c18",
+      "doi-asserted-by": "publisher",
+      "first-page": "044002",
+      "DOI": "10.1103/PhysRevFluids.3.044002",
+      "article-title": "Fingering patterns in magnetic fluids: Perturbative solutions and the stability of exact stationary shapes",
+      "volume": "3",
+      "year": "2018",
+      "journal-title": "Phys. Rev. Fluids"
+    },
+    {
+      "key": "2024041811244251800_c19",
+      "doi-asserted-by": "publisher",
+      "first-page": "022608",
+      "DOI": "10.1103/PhysRevE.99.022608",
+      "article-title": "Wrinkling and folding patterns in a confined ferrofluid droplet with an elastic interface",
+      "volume": "99",
+      "year": "2019",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2024041811244251800_c20",
+      "doi-asserted-by": "publisher",
+      "first-page": "065113",
+      "DOI": "10.1103/PhysRevE.104.065113",
+      "article-title": "Shape instabilities in confined ferrofluids under crossed magnetic fields",
+      "volume": "104",
+      "year": "2021",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2024041811244251800_c21",
+      "doi-asserted-by": "publisher",
+      "first-page": "134101",
+      "DOI": "10.1063/1.5143007",
+      "article-title": "Selectively controlled magnetic microrobots with opposing helices",
+      "volume": "116",
+      "year": "2020",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "2024041811244251800_c22",
+      "doi-asserted-by": "publisher",
+      "first-page": "eaav4494",
+      "DOI": "10.1126/scirobotics.aav4494",
+      "article-title": "Millimeter-scale flexible robots with programmable three-dimensional magnetization and motions",
+      "volume": "4",
+      "year": "2019",
+      "journal-title": "Sci. Robot."
+    },
+    {
+      "key": "2024041811244251800_c23",
+      "doi-asserted-by": "publisher",
+      "first-page": "E6007",
+      "DOI": "10.1073/pnas.1608193113",
+      "article-title": "Shape-programmable magnetic soft matter",
+      "volume": "113",
+      "year": "2016",
+      "journal-title": "Proc. Natl. Acad. Sci. U. S. A."
+    },
+    {
+      "key": "2024041811244251800_c24",
+      "doi-asserted-by": "publisher",
+      "first-page": "55",
+      "DOI": "10.1146/annurev-bioeng-010510-103409",
+      "article-title": "Microrobots for minimally invasive medicine",
+      "volume": "12",
+      "year": "2010",
+      "journal-title": "Annu. Rev. Biomed. Eng."
+    },
+    {
+      "key": "2024041811244251800_c25",
+      "doi-asserted-by": "publisher",
+      "first-page": "89",
+      "DOI": "10.1051/epn:2005305",
+      "article-title": "Magnetic micromanipulation in the living cell",
+      "volume": "36",
+      "year": "2005",
+      "journal-title": "Europhys. News"
+    },
+    {
+      "key": "2024041811244251800_c26",
+      "doi-asserted-by": "publisher",
+      "first-page": "181",
+      "DOI": "10.1038/nmeth.4101",
+      "article-title": "In vivo quantification of spatially varying mechanical properties in developing tissues",
+      "volume": "14",
+      "year": "2017",
+      "journal-title": "Nat. Methods"
+    },
+    {
+      "volume-title": "Morphogenesis: Origins of Patterns and Shapes",
+      "year": "2011",
+      "key": "2024041811244251800_c27"
+    },
+    {
+      "key": "2024041811244251800_c28",
+      "doi-asserted-by": "publisher",
+      "first-page": "3785",
+      "DOI": "10.1021/jp807770n",
+      "article-title": "Modulated phases: Review and recent results",
+      "volume": "113",
+      "year": "2009",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2024041811244251800_c29",
+      "unstructured": "M.\n            Igonin\n          , “\nHydrodynamic instabilities of miscible and immiscible magnetic fluids in a Hele-Shaw cell,” Ph.D. dissertation (Université Paris-Diderot-Paris VII, 2004)."
+    },
+    {
+      "key": "2024041811244251800_c30",
+      "doi-asserted-by": "publisher",
+      "first-page": "931",
+      "DOI": "10.1103/RevModPhys.69.931",
+      "article-title": "Long-scale evolution of thin liquid films",
+      "volume": "69",
+      "year": "1997",
+      "journal-title": "Rev. Mod. Phys."
+    },
+    {
+      "key": "2024041811244251800_c31",
+      "doi-asserted-by": "publisher",
+      "first-page": "046303",
+      "DOI": "10.1103/PhysRevE.81.046303",
+      "article-title": "Field-induced patterns in confined magnetorheological fluids",
+      "volume": "81",
+      "year": "2010",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "2024041811244251800_c32",
+      "doi-asserted-by": "publisher",
+      "first-page": "073104",
+      "DOI": "10.1063/1.3608277",
+      "article-title": "Controllable adhesion using field-activated fluids",
+      "volume": "23",
+      "year": "2011",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "2024041811244251800_c33",
+      "doi-asserted-by": "publisher",
+      "first-page": "249",
+      "DOI": "10.1016/0377-0257(81)80024-9",
+      "article-title": "Use of the parallel-plate plastometer for the characterisation of viscous fluids with a yield stress",
+      "volume": "8",
+      "year": "1981",
+      "journal-title": "J. Non-Newtonian Fluid Mech."
+    },
+    {
+      "key": "2024041811244251800_c34",
+      "doi-asserted-by": "publisher",
+      "first-page": "363",
+      "DOI": "10.1017/S002211209800370X",
+      "article-title": "Saffman-Taylor instability in yield-stress fluids",
+      "volume": "380",
+      "year": "1999",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "2024041811244251800_c35",
+      "doi-asserted-by": "publisher",
+      "first-page": "977",
+      "DOI": "10.1103/RevModPhys.58.977",
+      "article-title": "Viscous flows two dimensions",
+      "volume": "58",
+      "year": "1986",
+      "journal-title": "Rev. Mod. Phys."
+    },
+    {
+      "key": "2024041811244251800_c36",
+      "doi-asserted-by": "publisher",
+      "first-page": "809",
+      "DOI": "10.1063/1.1784931",
+      "article-title": "Viscous fingering as a paradigm of interfacial pattern formation: Recent results and new challenges",
+      "volume": "14",
+      "year": "2004",
+      "journal-title": "Chaos"
+    },
+    {
+      "key": "2024041811244251800_c37",
+      "doi-asserted-by": "publisher",
+      "first-page": "271",
+      "DOI": "10.1146/annurev.fl.19.010187.001415",
+      "article-title": "Viscous fingering in porous media",
+      "volume": "19",
+      "year": "1987",
+      "journal-title": "Annu. Rev. Fluid Mech."
+    },
+    {
+      "key": "2024041811244251800_c38",
+      "doi-asserted-by": "publisher",
+      "first-page": "5280",
+      "DOI": "10.1103/PhysRevA.39.5280",
+      "article-title": "Variation of the shape energy and applications to spheres and cylinders",
+      "volume": "39",
+      "year": "1989",
+      "journal-title": "Phys. Rev. A"
+    },
+    {
+      "key": "2024041811244251800_c39",
+      "doi-asserted-by": "publisher",
+      "first-page": "693",
+      "DOI": "10.1515/znc-1973-11-1209",
+      "article-title": "Elastic properties of lipid bilayers: Theory and possible experiments",
+      "volume": "28",
+      "year": "1973",
+      "journal-title": "Z. Naturforsch. C"
+    },
+    {
+      "key": "2024041811244251800_c40",
+      "doi-asserted-by": "publisher",
+      "first-page": "61",
+      "DOI": "10.1016/S0022-5193(70)80032-7",
+      "article-title": "The minimum energy of bending as a possible explanation of the biconcave shape of the human red blood cell",
+      "volume": "26",
+      "year": "1970",
+      "journal-title": "J. Theor. Biol."
+    },
+    {
+      "key": "2024041811244251800_c41",
+      "doi-asserted-by": "publisher",
+      "first-page": "315",
+      "DOI": "10.1016/S0167-2789(98)00097-9",
+      "article-title": "Radial fingering in a Hele-Shaw cell: A weakly nonlinear analysis",
+      "volume": "120",
+      "year": "1998",
+      "journal-title": "Physica D"
+    }
+  ],
+  "container-title": [
+    "Physics of Fluids"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://pubs.aip.org/aip/pof/article-pdf/doi/10.1063/5.0207888/19888298/042111_1_5.0207888.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "https://pubs.aip.org/aip/pof/article-pdf/doi/10.1063/5.0207888/19888298/042111_1_5.0207888.pdf",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        18
+      ]
+    ],
+    "date-time": "2024-04-18T11:25:54Z",
+    "timestamp": 1713439554000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.aip.org/pof/article/36/4/042111/3283220/Magnetic-field-induced-interfacial-pattern"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        1
+      ]
+    ]
+  },
+  "references-count": 41,
+  "journal-issue": {
+    "issue": "4",
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          4,
+          1
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1063/5.0207888",
+  "relation": {},
+  "ISSN": [
+    "1070-6631",
+    "1089-7666"
+  ],
+  "issn-type": [
+    {
+      "type": "print",
+      "value": "1070-6631"
+    },
+    {
+      "type": "electronic",
+      "value": "1089-7666"
+    }
+  ],
+  "subject": [],
+  "published-other": {
+    "date-parts": [
+      [
+        2024,
+        4
+      ]
+    ]
+  },
+  "published": {
+    "date-parts": [
+      [
+        2024,
+        4,
+        1
+      ]
+    ]
+  },
+  "article-number": "042111"
+}

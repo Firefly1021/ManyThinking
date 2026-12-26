@@ -1,0 +1,33 @@
+{
+  "phase_probe": {
+    "simple_counterexample": {
+      "x_old": 0.1,
+      "dt": 0.5,
+      "predictor": 0.335,
+      "x_new": 0.7631603176429969,
+      "old_energy": 0.577,
+      "new_energy": 1.163229849896434,
+      "energy_change": 0.586229849896434
+    },
+    "worst_scan": {
+      "x_old": 0.003,
+      "dt": 8.792939362647273,
+      "predictor": 0.1322514604436591,
+      "x_new": 2.34502317677321,
+      "energy_change": 275.45900343228357,
+      "old_energy": 0.6249559008099999,
+      "new_energy": 276.08395933309356
+    },
+    "chain_defect_residual": 1.1368683772161603e-13,
+    "warning": "No unconditional original-energy stability is established; positive change refutes it for this semidiscrete diagnostic."
+  },
+  "full_abstract_balance": {
+    "mass_residual": 0.0,
+    "constraint_residual": 2.0766023972114993e-16,
+    "energy_balance_residual": 3.885780586188048e-16,
+    "phase_chain_defect": 0.11882750712278206,
+    "exchange_lag_work": -0.08943313315267665,
+    "external_work": 0.022417652690424613,
+    "note": "Random finite-dimensional weak-form identity only; no full PDE convergence or energy theorem."
+  }
+}

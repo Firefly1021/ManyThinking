@@ -1,0 +1,192 @@
+--- a/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
++++ b/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
+@@ -637,45 +637,113 @@
+ \mathcal{X}_{0,h}^{n}=\{\bm y_h\in \mathcal X_h^n:\bm y_h\cdot\bm n=0\; \text{on}\; \partial\Gamma^{n}_h\}
+ $$
+ 
+-\paragraph{局部ALE映射.}
+-各层网格保持顶点编号、单元连接关系和相标记不变.定义向前ALE映射$\Psi^{n,n+1}_h:\Omega\to\Omega$为
+-$$
+-\Psi^{n,n+1}_h(\bm x)=\bm x+\tau\bm a_h^{n}(\bm x),\quad \forall \bm x\in\Omega,
+-$$
+-因此$\mathcal{T}_h^{n+1}=\Psi^{n,n+1}_h(\mathcal{T}_h^n)$,记$B^{n+1,n}_h=(\Psi^{n,n+1}_h)^{-1}$.
+-设$\bm x_i^n$和$\phi_i^n$分别为$\mathcal T_h^n$的第$i$个顶点及其分片一次基函数.给定第$n$层的界面速度$D_t\bm X_h^n$,在界面上取
+-$$
+- \bm x_i^{n+1}=\bm x_i^n+\tau D_t\bm X_h^n(\bm x_i^n),\qquad \bm x_i^n\in\Gamma_h^n .
+-$$
+-起步时采用给定的初始界面速度.上式确定本步积分所用的界面$\Gamma_h^{n+1}$.在该界面上求参数化函数$\bm X_h^{n+1}$.
+-
+-下面确定其余顶点的位置.设$\widehat{\bm x}_i$为参考网格顶点,$\bm s_i=\bm x_i^{n+1}-\widehat{\bm x}_i$.记$\mathcal A$为已给定位置的界面和外壁顶点集,令$\bm s_a=\bm g_a$ $(a\in\mathcal A)$.在每条边$ij$上要求$\|\bm s_i-\bm s_j\|_\infty\leq b_{ij}$,记$D_G(i,j)$为以$b_{ij}$为边权的最短路长.若任意$a,c\in\mathcal A$满足$\|\bm g_a-\bm g_c\|_\infty\leq D_G(a,c)$,则可逐分量取
++\subsection{Local ALE update}
++以初始剖分$\widehat{\mathcal T}_h=\mathcal T_h^0$为参考网格,各时间层保持顶点编号、单元连接关系和相标记不变.记$\widehat{\bm x}_i$和$\bm x_i^n$为第$i$个顶点的参考坐标和当前坐标,$\phi_i^n$为$\mathcal T_h^n$上相应的连续分片一次基函数.令$\bm s_i^k=\bm x_i^k-\widehat{\bm x}_i$,则局部ALE映射为
++$$
++ \Psi_h^{n,n+1}(\bm x)=\bm x+
++ \sum_{i:\,\bm s_i^{n+1}\ne\bm s_i^n}
++       (\bm s_i^{n+1}-\bm s_i^n)\phi_i^n(\bm x).
++$$
++由$\phi_i^n(\bm x_j^n)=\delta_{ij}$可知$\Psi_h^{n,n+1}(\bm x_j^n)=\bm x_j^{n+1}$.若单元的各顶点均未移动,则该单元上的映射为恒等映射.
++
++\paragraph{界面顶点与体网格顶点的更新.}
++已知第$n$层的界面速度$D_t\bm X_h^n$,取
++$$
++ \bm x_a^{n+1}=\bm x_a^n+\tau D_t\bm X_h^n(\bm x_a^n),
++ \qquad \bm x_a^n\in\Gamma_h^n .
++$$
++起步时采用给定的初始界面速度.接触点或接触线沿所在壁面移动.上式确定本步积分所用的界面$\Gamma_h^{n+1}$,在该界面上求参数化函数$\bm X_h^{n+1}$.
++
++取参考网格的顶点和边构成图$G$.若$\widehat{\mathcal T}_h$为控制网格$\widehat{\mathcal T}_H$的相容细分,也可在$\widehat{\mathcal T}_H$上构造$G$,此时独立给定位置的顶点均取为控制顶点,其余细网格顶点由分片线性插值确定.记$\mathcal A$为位置已给定的界面和外壁顶点集,$\bm g_a=\bm x_a^{n+1}-\widehat{\bm x}_a$.在界面上有$\bm g_a=\bm s_a^n+\tau D_t\bm X_h^n(\bm x_a^n)$,固定的外壁顶点取$\bm g_a=\bm0$.简记$\bm s_i=\bm s_i^{n+1}$.由于
++$$
++ \bm x_j^{n+1}-\bm x_i^{n+1}
++ =\widehat{\bm x}_j-\widehat{\bm x}_i+\bm s_j-\bm s_i,
++$$
++我们在每条边$ij$上限制两个端点的相对位移.记$\ell_K$为构造图$G$所用的参考单元$K$的最小高,给定$0<\theta<1$,取
++$$
++ b_{ij}=\frac{\theta}{d\sqrt d}\min_{K\supset ij}\ell_K,\qquad
++ \|\bm s_i-\bm s_j\|_\infty\le b_{ij},\qquad
++ \bm s_a=\bm g_a\quad(a\in\mathcal A).
++$$
++记$D_G(i,j)$为以$b_{ij}$为边权的最短路长.存在满足上述条件的位移的充要条件为
++$$
++ \|\bm g_a-\bm g_c\|_\infty\le D_G(a,c),\qquad a,c\in\mathcal A .
++$$
++事实上,沿路径将各边上的不等式相加即得必要性,并得到每个分量$s_i^\ell$的取值范围$[L_i^\ell,U_i^\ell]$,其中
++$$
++ L_i^\ell=\max_{a\in\mathcal A}\{g_a^\ell-D_G(a,i)\},\qquad
++ U_i^\ell=\min_{a\in\mathcal A}\{g_a^\ell+D_G(a,i)\}.
++$$
++反之,由上述相容条件和三角不等式得$L_i^\ell\le U_i^\ell$且$L_a^\ell=U_a^\ell=g_a^\ell$.在各区间内取距零最近的值,即
+ $$
+  s_i^\ell=\max_{a\in\mathcal A}[g_a^\ell-D_G(a,i)]_+
+-          -\max_{a\in\mathcal A}[-g_a^\ell-D_G(a,i)]_+,\quad
+- [z]_+=\max(z,0).
+-$$
+-沿各条路径将位移差的限制相加,得到$s_i^\ell$的取值区间
+-$$
+- \left[\max_{a\in\mathcal A}\{g_a^\ell-D_G(a,i)\},
+-       \min_{a\in\mathcal A}\{g_a^\ell+D_G(a,i)\}\right].
+-$$
+-位移公式取该区间内距零最近的值.当每个$a\in\mathcal A$都满足$D_G(a,i)\geq\|\bm g_a\|_\infty$时,顶点$i$可留在参考位置.由三角不等式,两端点在相邻顶点上的差均不超过$b_{ij}$,故所得位移满足边上的限制.若要使一组相邻单元恢复参考形状,可令组内边权为零,重新计算最短路长并检验给定位移的相容性.相容时组内顶点作同一平移,否则仍用原边权.
+-
+-记$\ell_K$为参考单元$K$的最小高,取$0<\theta<1$和$b_{ij}=\frac{\theta}{d\sqrt d}\min_{K\supset ij}\ell_K$.将分片一次位移$\bm s$在单元上按重心坐标展开,以一个顶点为基点,其余$d$项分别满足$\|\bm s_j-\bm s_i\|_2\leq\theta\ell_K/d$和$\|\nabla\lambda_j\|\leq1/\ell_K$,故$\|\nabla\bm s\|_2\leq\theta$.因此参考单元上的映射保向.若外壁映射为保持各壁面的保向同胚,则由分片仿射映射的全局可逆性及固定的相标记,得到逐相保向双射.于是
+-$$
+-\begin{aligned}
+- \tau\bm a_h^n(\bm x)&=\sum_{i:\,\bm x_i^{n+1}\ne\bm x_i^n}
+-          (\bm x_i^{n+1}-\bm x_i^n)\phi_i^n(\bm x),\\
+- J_h^{n,n+1}&=\det\nabla\Psi_h^{n,n+1}
+-      \geq\left(\frac{1-\theta}{1+\theta}\right)^d>0 .
+-\end{aligned}
+-$$
+-这里$\Psi_h^{n,n+1}(\Gamma_h^n)=\Gamma_h^{n+1}$,行列式的下界由相邻两层相对于参考网格的映射的奇异值均在$[1-\theta,1+\theta]$内得到.若某个单元的顶点均未移动,则该单元上的映射为恒等映射.
+-
+-例如$\bm x^n_j$表示$\mathcal{T}_h^n$中的第$j$个顶点,则$\bm x^{n+1}_j=\Psi^{n,n+1}_h(\bm x^n_j)$表示$\mathcal{T}_h^{n+1}$中对应的顶点,而上一时间层对应的节点为$\bm x^{n-1}_j=B^{n,n-1}_h(\bm x^n_j)$.
+-
+-设$V^n_h$是定义在当前网格$\mathcal{T}_h^n$上的有限元函数空间,我们需要求解有限元函数$v^{n+1}_h$,$v^n_h$是已知的,定义其在新网格上的ALE对应的函数为$\widehat{v}^{n\to n+1}_h=v^n_h\circ B^{n+1,n}_h$,对于$v^{n-1}_h\in V^{n-1}_h$,先定义复合映射$B^{n+1,n-1}_h=B^{n,n-1}_h\circ B^{n+1,n}_h$,那么在新网格上对应的有限元函数定义为$\widehat{v}_h^{n-1\to n+1}=v^{n-1}_h\circ B^{n+1,n-1}_h$.相应的ALE-BDF2时间差分定义为
++           -\max_{a\in\mathcal A}[-g_a^\ell-D_G(a,i)]_+,\qquad
++ [z]_+=\max\{z,0\}.
++$$
++由于$L_i^\ell$和$U_i^\ell$在边$ij$两端的差的绝对值均不超过$b_{ij}$,取$s_i^\ell=\max\{L_i^\ell,\min\{0,U_i^\ell\}\}$后仍满足该限制.又因$s_i^\ell\ne0$当且仅当$L_i^\ell>0$或$U_i^\ell<0$,故
++$$
++ \{i:\bm s_i\ne\bm0\}
++   =\bigcup_{a\in\mathcal A}\{i:D_G(a,i)<\|\bm g_a\|_\infty\}.
++$$
++这个集合中的顶点在任一可行位移下均须离开参考位置,其余顶点可同时取参考坐标.
++
++位移公式中的两个最大值可用截断的多源\mbox{Dijkstra}搜索计算.对每个分量分别以$[\pm g_a^\ell]_+$为起点$a$的初值,其余顶点的初值为零.以正值的相反数为键建立最小堆.记顶点$i$的当前值为$p_i$.每次取出$p_i$最大的顶点$i$,沿边$ij$仅在$p_i-b_{ij}>p_j$时令$p_j=p_i-b_{ij}$并更新堆.沿一条路径传到终点的值等于起点值减去路径长,故堆空时即得所需的最大值.核对给定数据并检验非零位移顶点的邻边即可判定相容性.
++
++\paragraph{网格块的恢复.}
++设$S$为参考网格的一个连通顶点集.块内各边恢复参考边向量等价于$\bm s_i=\bm t$ $(i\in S)$.此时顶点均在$S$中的单元与其参考单元全等.由上面的区间表示,这样的平移存在当且仅当
++$$
++ \max_{i\in S}L_i^\ell\le\min_{i\in S}U_i^\ell,\qquad \ell=1,\ldots,d .
++$$
++事实上,公共平移的各分量必在相应的公共区间内.反之,在各公共区间内取$t^\ell$,则对$i\in S$和$a\in\mathcal A$有$\|\bm t-\bm g_a\|_\infty\le D_G(a,i)$.将$S$中各点加入给定顶点集后仍满足相容条件,故上述公式给出所需的延拓.
++
++在参考网格上预先选取互不相交的连通块,记录每个顶点所属的块和相邻单元.选取与$\{i:\bm s_i\ne\bm0\}\cup\{i:\bm s_i^n\ne\bm0\}$相交的网格块.若某个块内的位移不全相同,则将各选定块的内部边权置零,保留块间边权,把每个块收缩为一个顶点.记所得商图为$G'$,收缩映射为$\pi$.由于零边权等价于两端位移相同,各块能同时恢复参考形状的充要条件为
++$$
++ \|\bm g_a-\bm g_c\|_\infty\le D_{G'}(\pi(a),\pi(c)),\qquad a,c\in\mathcal A .
++$$
++在商图上重复上述搜索.若相容,将所得位移按$\pi$展开到原图,否则保留原图上的位移.收缩只用于计算距离,单元连接表保持不变.
++
++用最终位移更新$\bm x_i^{n+1}=\widehat{\bm x}_i+\bm s_i^{n+1}$.特别地,若$\bm s_i^n\ne\bm0$而$\bm s_i^{n+1}=\bm0$,则该顶点回到参考位置.在两层非零位移顶点的并集中比较坐标,由相邻单元表得到本步移动的单元编号集
++$$
++ \mathcal M_n=\bigcup_{i:\,\bm s_i^{n+1}\ne\bm s_i^n}
++                  \{j:\bm x_i^n\text{ 为 }K_j^n\text{ 的顶点}\}.
++$$
++
++\paragraph{网格质量.}
++记$\bm s_h^k$为参考网格上第$k$层位移的分片线性插值,$\Psi^k=\mathrm{id}+\bm s_h^k$.在参考单元$K$上,取重心坐标$\lambda_0,\ldots,\lambda_d$,由$|\nabla\lambda_i|\le1/\ell_K$得
++$$
++ \nabla\bm s_h^k=\sum_{i=1}^d(\bm s_i^k-\bm s_0^k)\otimes\nabla\lambda_i,\qquad
++ \|\nabla\bm s_h^k\|_2\le\sum_{i=1}^d\frac{\sqrt d\,b_{0i}}{\ell_K}\le\theta .
++$$
++因此$\nabla\Psi^k$的奇异值在$[1-\theta,1+\theta]$内,且$I+t\nabla\bm s_h^k$在$0\le t\le1$时非奇异,故$\Psi^k$在每个单元上保向.细单元继承所在控制单元的仿射映射.设各层给定数据满足原图上的相容条件,外壁映射为保持各壁面的保向同胚.由分片仿射映射的全局可逆性及固定的相标记,$\Psi_h^{n,n+1}=\Psi^{n+1}\circ(\Psi^n)^{-1}$将$\mathcal T_h^n$逐相双射到$\mathcal T_h^{n+1}$,并将$\Gamma_h^n$映到$\Gamma_h^{n+1}$.记$J_h^{n,n+1}=\det\nabla\Psi_h^{n,n+1}$,则
++$$
++ \left(\frac{1-\theta}{1+\theta}\right)^d\le J_h^{n,n+1}
++ \le\left(\frac{1+\theta}{1-\theta}\right)^d,\qquad
++ \frac{\diam K^k}{r_{K^k}}\le\frac{1+\theta}{1-\theta}\frac{\diam K}{r_K}.
++$$
++这里$K^k$为$K$在第$k$层对应的单元,$r_K$为内切球半径.第二个估计由直径至多放大$1+\theta$倍及参考内切球的像包含半径为$(1-\theta)r_K$的球得到.该估计与时间层数无关.
++
++\paragraph{两层历史的局部计算.}
++对$n\ge1$,对流项中的网格速度$\bm a_h^{*,n+1}$由$\mathcal T_h^{n+1}$上的节点值分片线性插值得到,
++$$
++ \bm a_h^{*,n+1}(\bm x_i^{n+1})
++ =\frac{3\bm x_i^{n+1}-4\bm x_i^n+\bm x_i^{n-1}}{2\tau}
++ =\frac{3(\bm s_i^{n+1}-\bm s_i^n)-(\bm s_i^n-\bm s_i^{n-1})}{2\tau}.
++$$
++若$j\notin\mathcal M_n$,则在$K_j^n$上$\Psi_h^{n,n+1}=\mathrm{id}$且$J_h^{n,n+1}=1$.当$j\in\mathcal M_{n-1}\setminus\mathcal M_n$时,该单元上的网格速度仍含上一步的位移增量.因此本步更新单元几何量只需遍历$\mathcal M_n$,计算网格速度和两层历史传递的几何量只需遍历$\mathcal M_n\cup\mathcal M_{n-1}$.
++
++记$N_h$为参考网格顶点数与单元数之和,$M_\Gamma$为各层界面顶点数与其余给定位移非零的顶点数之和的上界.设构造$G$的网格拟一致且形状正则,尺度为$H$,各单元的细分数及各块的顶点数一致有界.设存在与$H$和$n$无关的常数$A_0,c_0>0$,使得
++$$
++ \max_{a\in\mathcal A}\|\bm g_a\|_\infty\le A_0H,\qquad
++ b_{ij}\ge c_0H,\quad ij\text{ 为原图的边}.
++$$
++若沿$m$条边传播后仍有正值,则$mc_0H<A_0H$.商图中不同顶点间的边权仍不小于$c_0H$.由于两图的顶点度数一致有界,从每个给定顶点出发至多访问常数个顶点.由相邻单元数和各块的顶点数有界即得
++$$
++ \#(\mathcal M_n\cup\mathcal M_{n-1})\le C M_\Gamma .
++$$
++预先建立相邻关系、计算边权并标记固定外壁顶点需$O(N_h)$次运算.逐个起点作截断搜索并只更新访问过的标记时,$N_T$步网格更新及历史传递的几何计算共需$O(N_h+N_T M_\Gamma)$次运算.用二叉堆合并各起点时,每步至多处理$O(M_\Gamma)$次入堆和出堆操作,搜索的运算量为$O(M_\Gamma\log(1+M_\Gamma))$.
++
++\subsection{ALE--BDF2 discretization}
++记$B_h^{n+1,n}=(\Psi_h^{n,n+1})^{-1}$和$B_h^{n+1,n-1}=B_h^{n,n-1}\circ B_h^{n+1,n}$.对定义在$\mathcal T_h^k$上的有限元函数$v_h^k$,令$\widehat v_h^{k\to n+1}=v_h^k\circ B_h^{n+1,k}$ $(k=n,n-1)$.相应的ALE-BDF2时间差分定义为
+ $$
+ D_t v^{n+1}_h=\frac{3v^{n+1}_h-4\widehat{v}^{n\to n+1}_h+\widehat{v}^{n-1\to n+1}_h}{2\tau}.
+ $$
+@@ -685,18 +753,16 @@
+ $$
+  \mathcal P_h^{n-1\to n+1}=\mathcal P_h^{n\to n+1}\mathcal P_h^{n-1\to n}.
+ $$
+-由此定义历史相容的BDF2差分
++当$j\notin\mathcal M_n$时,在$K_j^{n+1}$上有
++$$
++ \mathcal P_h^{n\to n+1}v_h^n=v_h^n,\qquad
++ \mathcal P_h^{n-1\to n+1}v_h^{n-1}=\mathcal P_h^{n-1\to n}v_h^{n-1}.
++$$
++若$j\notin\mathcal M_n\cup\mathcal M_{n-1}$,则两层传递均为恒等映射且$\bm a_h^{*,n+1}=\bm0$.定义历史相容的BDF2差分
+ $$
+ \mathcal{D}_{\tau}v^{n+1}_h=\frac{3v^{n+1}_h-4\mathcal{P}^{n\to n+1}_hv^n_h+\mathcal{P}^{n-1\to n+1}_hv^{n-1}_h}{2\tau}
+ $$
+-对于光滑的ALE轨迹,这个导数近似$\partial^{\bullet}_t v+\frac{1}{2}(\nabla\cdot\bm a)v$.设$\widehat{\Omega}$是固定参考区域,考虑ALE映射$\Psi:\widehat{\Omega}\to \Omega$,为了比较三个时间层的函数,我们选择一个共同的参考网格$\widehat{\mathcal{T}}_h$,满足
+-$$
+-\Psi^k:\widehat{\mathcal{T}}_h\to \mathcal{T}^k_h,\quad k=n-1,n,n+1
+-$$
+-下文在参考区域上的计算中暂略下标$h$.设$\Psi^k=\Psi(t^k)$.旧网格上的点$\bm x^n$对应于$\widehat{\bm x}=(\Psi^n)^{-1}(\bm x^n)$,其在新网格上的位置为$\bm x^{n+1}=\Psi^{n+1}(\widehat{\bm x})$,也即是
+-$$
+-\Psi^{n,n+1}=\Psi^{n+1}\circ (\Psi^n)^{-1}
+-$$
++对于光滑的ALE轨迹,这个导数近似$\partial^{\bullet}_t v+\frac12(\nabla\cdot\bm a)v$.设$\widehat\Omega$为参考网格所在的区域.以下暂略下标$h$,取$\Psi^k=\Psi(\cdot,t^k)$ $(k=n-1,n,n+1)$,其中$\Psi(\cdot,t)$为通过上述各层网格映射的光滑时间插值.令$\bm x^k=\Psi^k(\widehat{\bm x})$.
+ 记$J^k=\det \nabla\Psi^k$,那么由链式法则$\nabla\Psi^{n,n+1}(\bm x^n)=\nabla\Psi^{n+1}(\widehat{\bm x})\cdot [\nabla\Psi^n(\widehat{\bm x})]^{-1}$,两边取行列式就是
+ $$
+ J^{n,n+1}(\bm x^n)=\det \nabla\Psi^{n+1}(\widehat{\bm x})\cdot \det [\nabla\Psi^n(\widehat{\bm x})]^{-1}=\frac{J^{n+1}(\widehat{\bm x})}{J^n(\widehat{\bm x})}
+@@ -758,11 +824,7 @@
+  v^{*,n+1}_h=2v^n_h\circ B^{n+1,n}_h-v^{n-1}_h\circ B^{n+1,n-1}_h
+ $$
+ 
+-对于$\bm X_h$和$\kappa_h$,映射$B_h^{n+1,j}$限制在界面上.标量$r$的$D_t$取通常的BDF2差分.记$\bm\omega_h^k=\tfrac12\nabla\times\bm u_h^k$和$Q_h^k=\sqrt{\gamma|\Gamma_h^k|+C_0}$.对流项中的已知网格速度$\bm a_h^{*,n+1}$由网格节点坐标作BDF2差分后分片线性插值得到,即
+-$$
+- \bm a_h^{*,n+1}(\bm x_i^{n+1})
+-    =\frac{3\bm x_i^{n+1}-4\bm x_i^n+\bm x_i^{n-1}}{2\tau}.
+-$$
++对于$\bm X_h$和$\kappa_h$,映射$B_h^{n+1,j}$限制在界面上.标量$r$的$D_t$取通常的BDF2差分.记$\bm\omega_h^k=\tfrac12\nabla\times\bm u_h^k$和$Q_h^k=\sqrt{\gamma|\Gamma_h^k|+C_0}$.
+ 
+ \paragraph{磁势方程的离散.}
+ 取$j=n,n-1$,设$K^j$和$K^{n+1}$为同一编号的单元.由于磁势的梯度在单元上为常向量,由变量替换直接得到

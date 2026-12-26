@@ -1,0 +1,91 @@
+{
+  "scope": "Necessity test for directly closing a constraint under relaxation; does not exclude alternative reformulations or schemes.",
+  "constant_scalar": {
+    "wave_direction": [
+      1,
+      1
+    ],
+    "reaction": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "initial_constraint_of_q": 0.0,
+    "constraint_leakage_norm": 0.0,
+    "finite_time_derivative_residual": 0.0,
+    "kernel_invariance_operator_norm": 0.0
+  },
+  "constant_anisotropic_generic_mode": {
+    "wave_direction": [
+      1,
+      1
+    ],
+    "reaction": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "initial_constraint_of_q": 0.0,
+    "constraint_leakage_norm": 0.49999999999999994,
+    "finite_time_derivative_residual": 7.499959384229146e-07,
+    "kernel_invariance_operator_norm": 0.5
+  },
+  "constant_anisotropic_aligned_mode": {
+    "wave_direction": [
+      1,
+      0
+    ],
+    "reaction": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "initial_constraint_of_q": 0.0,
+    "constraint_leakage_norm": 0.0,
+    "finite_time_derivative_residual": 0.0,
+    "kernel_invariance_operator_norm": 0.0
+  },
+  "spatially_variable_scalar": {
+    "gamma_min": 0.5,
+    "gamma_max": 1.5,
+    "initial_constraint_rms": 0.0,
+    "constraint_leakage_rms": 0.1767766952966369,
+    "leakage_relative_to_input_rms": 0.25,
+    "finite_time_derivative_residual": 1.7897156868839804e-07
+  },
+  "actual_magnetic_candidate": [
+    {
+      "grid": 5,
+      "magnetic_relaxation_kernel_leakage_norm": 0.2503407132854222,
+      "candidate_velocity_schur_symmetric_min": 3.811294413288945,
+      "scope": "Existing magnetic prototype with two rates, saturation, actual predicted field; frozen-stage check."
+    },
+    {
+      "grid": 7,
+      "magnetic_relaxation_kernel_leakage_norm": 0.2598133230126251,
+      "candidate_velocity_schur_symmetric_min": 3.835582782274113,
+      "scope": "Existing magnetic prototype with two rates, saturation, actual predicted field; frozen-stage check."
+    },
+    {
+      "grid": 9,
+      "magnetic_relaxation_kernel_leakage_norm": 0.2580333549530961,
+      "candidate_velocity_schur_symmetric_min": 3.85277665082945,
+      "scope": "Existing magnetic prototype with two rates, saturation, actual predicted field; frozen-stage check."
+    }
+  ]
+}

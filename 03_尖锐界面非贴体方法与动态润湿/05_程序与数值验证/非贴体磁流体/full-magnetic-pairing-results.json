@@ -1,0 +1,62 @@
+{
+  "fixed_mesh_pairing": [
+    {
+      "dimension": 2,
+      "bulk_elements": 18,
+      "potential_nodes": 16,
+      "velocity_P2_nodes": 49,
+      "velocity_divergence_and_wall_constraint_residual": 1.687538997430238e-14,
+      "central_transport_self_test": 2.1417058664735533e-15,
+      "upwind_self_test_nonnegative": 8.838113435877197e-05,
+      "upwind_full_magnetic_energy_contribution": -0.008661351167159633,
+      "magnetic_relaxation_dissipation": 5.3295400589929915,
+      "transport_rotation_magnetic_work": 0.358931347155614,
+      "original_stress_weak_work": 0.5693938720062786,
+      "original_wall_torque_power": 0.24371051256317533,
+      "direct_stress_pairing_defect_after_wall_power_removed": -0.4541730374138399,
+      "central_magnetic_energy_identity_residual": -3.83026943495679e-15,
+      "upwind_magnetic_energy_identity_residual": -4.9960036108132044e-15,
+      "central_magnetic_energy_rate_fd_error": 1.4350298727094923e-11,
+      "scope": "Actual continuous-P2 velocity, discontinuous-P1 magnetization and continuous-P1 magnetic potential on a fixed simplicial mesh, single material, uniform applied field. Instantaneous operator identities; not a moving two-phase PDE solution or theorem."
+    },
+    {
+      "dimension": 3,
+      "bulk_elements": 48,
+      "potential_nodes": 27,
+      "velocity_P2_nodes": 125,
+      "velocity_divergence_and_wall_constraint_residual": 9.769962616701378e-15,
+      "central_transport_self_test": -4.738162281806463e-16,
+      "upwind_self_test_nonnegative": 1.6531887969014258e-05,
+      "upwind_full_magnetic_energy_contribution": -0.0016201250209634025,
+      "magnetic_relaxation_dissipation": 2.101877141581639,
+      "transport_rotation_magnetic_work": -0.16246125429950697,
+      "original_stress_weak_work": 0.09475636520029324,
+      "original_wall_torque_power": -0.02859077527689876,
+      "direct_stress_pairing_defect_after_wall_power_removed": -0.22862684422290144,
+      "central_magnetic_energy_identity_residual": 2.220446049250313e-16,
+      "upwind_magnetic_energy_identity_residual": 1.3877787807814457e-16,
+      "central_magnetic_energy_rate_fd_error": 4.019762300799812e-11,
+      "scope": "Actual continuous-P2 velocity, discontinuous-P1 magnetization and continuous-P1 magnetic potential on a fixed simplicial mesh, single material, uniform applied field. Instantaneous operator identities; not a moving two-phase PDE solution or theorem."
+    }
+  ],
+  "moving_interface_trace": [
+    {
+      "dimension": 2,
+      "interface_segments": 4,
+      "velocity_divergence_and_wall_residual": 1.4210854715202004e-14,
+      "interface_kinematic_equation_residual": 0.0,
+      "integrated_relative_normal_speed": 3.469446951953614e-17,
+      "magnetic_interface_remainder": -0.0003274024121497155,
+      "scope": "Actual P2 bulk velocity, P1 magnetic potential, phase-constant magnetization and independent P1 interface. Instantaneous trace compatibility check, not a coupled moving-interface PDE solution."
+    },
+    {
+      "dimension": 2,
+      "interface_segments": 8,
+      "velocity_divergence_and_wall_residual": 1.4210854715202004e-14,
+      "interface_kinematic_equation_residual": 0.0,
+      "integrated_relative_normal_speed": 2.42861286636753e-17,
+      "magnetic_interface_remainder": -5.731356604599786e-05,
+      "scope": "Actual P2 bulk velocity, P1 magnetic potential, phase-constant magnetization and independent P1 interface. Instantaneous trace compatibility check, not a coupled moving-interface PDE solution."
+    }
+  ]
+}

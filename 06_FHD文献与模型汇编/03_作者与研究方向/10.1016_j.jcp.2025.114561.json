@@ -1,0 +1,896 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        6,
+        6
+      ]
+    ],
+    "date-time": "2026-06-06T05:18:19Z",
+    "timestamp": 1780723099896,
+    "version": "3.54.1"
+  },
+  "reference-count": 43,
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2026-03-01T00:00:00Z",
+        "timestamp": 1772323200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2026-03-01T00:00:00Z",
+        "timestamp": 1772323200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            12,
+            5
+          ]
+        ],
+        "date-time": "2025-12-05T00:00:00Z",
+        "timestamp": 1764892800000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "http://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/100000001",
+      "name": "National Science Foundation",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DMS-2309733"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DMS-2309733"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000001",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000001",
+      "name": "National Science Foundation",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DMS-2309731"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DMS-2309731"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000001",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100012269",
+      "name": "Science and Technology Innovative Research Team in Higher Educational Institutions of Hunan Province",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/501100012269",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100013314",
+      "name": "Higher Education Discipline Innovation Project",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/501100013314",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12271468"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12271468"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12171415"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12171415"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100007129",
+      "name": "Natural Science Foundation of Shandong Province",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "ZR2024YQ045"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "ZR2024YQ045"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100007129",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100007129",
+      "name": "Natural Science Foundation of Shandong Province",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12431014"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12431014"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100007129",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "elsevier.com",
+      "sciencedirect.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Journal of Computational Physics"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2026,
+        3
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.jcp.2025.114561",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        12,
+        7
+      ]
+    ],
+    "date-time": "2025-12-07T23:01:00Z",
+    "timestamp": 1765148460000
+  },
+  "page": "114561",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 1,
+  "special_numbering": "C",
+  "title": [
+    "A diffuse interface model and fully decoupled, energy-stable scheme for the two-phase ferrofluid flows in porous media"
+  ],
+  "prefix": "10.1016",
+  "volume": "548",
+  "author": [
+    {
+      "given": "Guo-Dong",
+      "family": "Zhang",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Shuai",
+      "family": "Zhou",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-0404-0638",
+      "authenticated-orcid": false,
+      "given": "Yunqing",
+      "family": "Huang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-1270-4972",
+      "authenticated-orcid": false,
+      "given": "Xiaoming",
+      "family": "He",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-7382-3006",
+      "authenticated-orcid": false,
+      "given": "Xiaofeng",
+      "family": "Yang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0001",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.applthermaleng.2019.114462",
+      "article-title": "Heat transfer enhancement of a fin-and-tube compact heat exchanger by employing magnetite ferrofluid flow and an external magnetic field",
+      "volume": "164",
+      "author": "Bezaatpour",
+      "year": "2020",
+      "journal-title": "Appl. Therm. Eng."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0002",
+      "first-page": "1",
+      "article-title": "Micro-magnetofluidics: interactions between magnetism and fluid flow on the microscale",
+      "volume": "12",
+      "author": "Nam-Trung",
+      "year": "2012",
+      "journal-title": "Microfluid Nanofluid"
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0003",
+      "doi-asserted-by": "crossref",
+      "first-page": "18",
+      "DOI": "10.1016/j.jmmm.2017.11.090",
+      "article-title": "Modeling of ferrofluid-based microvalves in the magnetic field created by a current-carrying wire",
+      "volume": "470",
+      "author": "Vinogradova",
+      "year": "2019",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0004",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.molliq.2022.119773",
+      "article-title": "Electric field-induced assembly of magnetic nanoparticles from dielectric ferrofluids on planar interface",
+      "volume": "362",
+      "author": "Karpets",
+      "year": "2022",
+      "journal-title": "J. Mol. Liq."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0005",
+      "doi-asserted-by": "crossref",
+      "first-page": "319",
+      "DOI": "10.1023/A:1006611702281",
+      "article-title": "Numerical simulation of ferrofluid flow for subsurface environmental engineering applications",
+      "volume": "38",
+      "author": "Oldenburg",
+      "year": "2000",
+      "journal-title": "Transp. Porous Media"
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0006",
+      "series-title": "Technical Report",
+      "article-title": "Theoretical and Experimental Investigations of Ferrofluids for Guiding and Detecting Liquids in the Subsurface",
+      "author": "Moridis",
+      "year": "1998"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.jcp.2025.114561_bib0007",
+      "doi-asserted-by": "crossref",
+      "first-page": "332",
+      "DOI": "10.1093/imammb/dqac009",
+      "article-title": "Multi-scale modelling of nanoparticle delivery and heat transport in vascularised tumours",
+      "volume": "39",
+      "author": "Al Sariri",
+      "year": "2022",
+      "journal-title": "Math. Med. Biol."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0008",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.3389/feart.2021.693531",
+      "article-title": "Numerical simulation of ferrofluid flow in heterogeneous and fractured porous media based on finite element method",
+      "volume": "9",
+      "author": "Huang",
+      "year": "2021",
+      "journal-title": "Front. Earth Sci."
+    },
+    {
+      "issue": "30",
+      "key": "10.1016/j.jcp.2025.114561_bib0009",
+      "doi-asserted-by": "crossref",
+      "first-page": "26473",
+      "DOI": "10.1021/acsomega.2c02444",
+      "article-title": "Oil displacement by the magnetic fluid inside a cylindrical sand-filled sample: experiments and numerical simulations",
+      "volume": "7",
+      "author": "Dou",
+      "year": "2022",
+      "journal-title": "ACS Omega"
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0010",
+      "series-title": "SPE Reservoir Simulation Conference",
+      "article-title": "Characterizing reservoir heterogeneities using magnetic nanoparticles",
+      "author": "Rahmani",
+      "year": "2015"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.jcp.2025.114561_bib0011",
+      "doi-asserted-by": "crossref",
+      "first-page": "437",
+      "DOI": "10.1146/annurev.fl.19.010187.002253",
+      "article-title": "Magnetic fluids",
+      "volume": "19",
+      "author": "Rosensweig",
+      "year": "1987",
+      "journal-title": "Annu. Rev. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0012",
+      "series-title": "Ferrohydrodynamics",
+      "author": "Rosensweig",
+      "year": "1997"
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.jcp.2025.114561_bib0013",
+      "first-page": "2411",
+      "article-title": "Effective viscosity of magnetic suspensions",
+      "volume": "61",
+      "author": "Shliomis",
+      "year": "1972",
+      "journal-title": "Zh. Eksp. Teor. Fiz"
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0014",
+      "series-title": "Ferrofluids: Magnetically Controllable Fluids and Their Applications",
+      "first-page": "85",
+      "article-title": "Ferrohydrodynamics: retrospective and issues",
+      "author": "Shliomis",
+      "year": "2002"
+    },
+    {
+      "issue": "13",
+      "key": "10.1016/j.jcp.2025.114561_bib0015",
+      "doi-asserted-by": "crossref",
+      "first-page": "2393",
+      "DOI": "10.1142/S0218202516500573",
+      "article-title": "The equations of ferrohydrodynamics: modeling and numerical methods",
+      "volume": "26",
+      "author": "Nochetto",
+      "year": "2016",
+      "journal-title": "Math. Models Methods Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0016",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cnsns.2023.107330",
+      "article-title": "Energy-stable mixed finite element methods for a ferrofluid flow model",
+      "volume": "125",
+      "author": "Wu",
+      "year": "2023",
+      "journal-title": "Commun. Nonlinear Sci. Numer. Simul."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0017",
+      "first-page": "1",
+      "article-title": "Error estimates of finite element method for the incompressible ferrohydrodynamics equations",
+      "author": "Mao",
+      "year": "2024",
+      "journal-title": "Commun. Appl. Math. Comput."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.jcp.2025.114561_bib0018",
+      "doi-asserted-by": "crossref",
+      "first-page": "B28",
+      "DOI": "10.1137/24M1640914",
+      "article-title": "Efficient fully discrete finite element scheme for the ferrohydrodynamic rosensweig model and simulations of ferrofluid rotational flow problems",
+      "volume": "47",
+      "author": "Zhang",
+      "year": "2025",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0019",
+      "doi-asserted-by": "crossref",
+      "first-page": "2753",
+      "DOI": "10.1007/s11425-024-2393-y",
+      "article-title": "On the rosensweig model: a linear, energy-stable, and convergent finite element method",
+      "volume": "68",
+      "author": "Dong",
+      "year": "2025",
+      "journal-title": "Sci. China Math."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0020",
+      "doi-asserted-by": "crossref",
+      "first-page": "497",
+      "DOI": "10.1016/j.cma.2016.06.011",
+      "article-title": "A diffuse interface model for two-phase ferrofluid flows",
+      "volume": "309",
+      "author": "Nochetto",
+      "year": "2016",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.jcp.2025.114561_bib0021",
+      "doi-asserted-by": "crossref",
+      "first-page": "B167",
+      "DOI": "10.1137/19M1288280",
+      "article-title": "Decoupled, linear, and unconditionally energy stable fully discrete finite element numerical scheme for a two-phase ferrohydrodynamics model",
+      "volume": "43",
+      "author": "Zhang",
+      "year": "2021",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.jcp.2025.114561_bib0022",
+      "doi-asserted-by": "crossref",
+      "first-page": "B253",
+      "DOI": "10.1137/22M1499376",
+      "article-title": "Reformulated weak formulation and efficient fully discrete finite element method for a two-phase ferrohydrodynamics shliomis model",
+      "volume": "45",
+      "author": "Zhang",
+      "year": "2023",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.jcp.2025.114561_bib0023",
+      "doi-asserted-by": "crossref",
+      "first-page": "B77",
+      "DOI": "10.1137/23M1569125",
+      "article-title": "A unified framework of the SAV-ZEC method for a mass-conserved Allen–Cahn type two-phase ferrofluid flow model",
+      "volume": "46",
+      "author": "Zhang",
+      "year": "2024",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0024",
+      "doi-asserted-by": "crossref",
+      "first-page": "441",
+      "DOI": "10.1016/j.expthermflusci.2018.03.036",
+      "article-title": "Experimental study of internal forced convection of ferrofluid flow in non-magnetizable/magnetizable porous media",
+      "volume": "96",
+      "author": "Shafii",
+      "year": "2018",
+      "journal-title": "Exp. Therm. Fluid Sci."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.jcp.2025.114561_bib0025",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1080/08916152.2014.926431",
+      "article-title": "Effect of magnetic field on internal forced convection of ferrofluid flow in porous media",
+      "volume": "29",
+      "author": "Sadrhosseini",
+      "year": "2016",
+      "journal-title": "Exp. Heat Transf."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.jcp.2025.114561_bib0026",
+      "doi-asserted-by": "crossref",
+      "first-page": "367",
+      "DOI": "10.1007/s11242-022-01809-0",
+      "article-title": "Ferrofluid impregnation efficiency and its spatial variability in natural and synthetic porous media: implications for magnetic pore fabric studies",
+      "volume": "144",
+      "author": "Pugnetti",
+      "year": "2022",
+      "journal-title": "Transp. Porous Media"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.jcp.2025.114561_bib0027",
+      "first-page": "131",
+      "article-title": "Ferrohydrodynamics mixed convection of a ferrofluid in a vertical channel with porous blocks of various shapes",
+      "volume": "16",
+      "author": "Guerroudj",
+      "year": "2022",
+      "journal-title": "J. Appl. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0028",
+      "series-title": "Waves Random Complex Media",
+      "first-page": "1",
+      "article-title": "Flow and heat transfer of ferro nanofluid in a porous medium under the impact of a static magnetic field",
+      "author": "Abbas",
+      "year": "2021"
+    },
+    {
+      "issue": "44",
+      "key": "10.1016/j.jcp.2025.114561_bib0029",
+      "doi-asserted-by": "crossref",
+      "first-page": "5224",
+      "DOI": "10.1002/adma.201101364",
+      "article-title": "Multifunctional porous materials through ferrofluids",
+      "volume": "23",
+      "author": "González-Alfaro",
+      "year": "2011",
+      "journal-title": "Adv. Mater."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.jcp.2025.114561_bib0030",
+      "doi-asserted-by": "crossref",
+      "first-page": "275",
+      "DOI": "10.1109/TMAG.1980.1060586",
+      "article-title": "Stability of magnetic fluid penetration through a porous medium with uniform magnetic field oblique to the interface",
+      "volume": "16",
+      "author": "Zahn",
+      "year": "1980",
+      "journal-title": "IEEE T. Magn."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0031",
+      "doi-asserted-by": "crossref",
+      "first-page": "191",
+      "DOI": "10.1007/s11242-013-0185-3",
+      "article-title": "Ferrofluid permeation into three-dimensional random porous media:a numerical study using the lattice Boltzmann method",
+      "volume": "99",
+      "author": "Hadavand",
+      "year": "2013",
+      "journal-title": "Transp. Porous Media"
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.jcp.2025.114561_bib0032",
+      "doi-asserted-by": "crossref",
+      "first-page": "1363",
+      "DOI": "10.1007/s11242-024-02077-w",
+      "article-title": "Magneto-permeability effect in ferrofluid flow through porous media studied via multiparticle collision dynamics",
+      "volume": "151",
+      "author": "Ilg",
+      "year": "2024",
+      "journal-title": "Transp. Porous Media"
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0033",
+      "doi-asserted-by": "crossref",
+      "first-page": "133",
+      "DOI": "10.1007/s00033-005-2067-1",
+      "article-title": "Nonlinear Kelvin-Helmholtz instability of two miscible ferrofluids in porous media",
+      "volume": "57",
+      "author": "Moatimid",
+      "year": "2005",
+      "journal-title": "Z. Angew. Math. Phys."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.jcp.2025.114561_bib0034",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jmaa.2023.127129",
+      "article-title": "Homogenization of ferrofluid flow models in porous media with Langevin magnetization law",
+      "volume": "525",
+      "author": "Amirat",
+      "year": "2023",
+      "journal-title": "J. Math. Anal. Appl."
+    },
+    {
+      "issue": "215",
+      "key": "10.1016/j.jcp.2025.114561_bib0035",
+      "doi-asserted-by": "crossref",
+      "first-page": "1039",
+      "DOI": "10.1090/S0025-5718-96-00750-8",
+      "article-title": "On error estimates of the projection methods for the Navier-Stokes equations: second-order schemes",
+      "volume": "65",
+      "author": "Shen",
+      "year": "1996",
+      "journal-title": "Math. Comp."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.jcp.2025.114561_bib0036",
+      "first-page": "315",
+      "article-title": "Navier-Stokes/Darcy coupling: modeling, analysis, and numerical approximation",
+      "volume": "22",
+      "author": "Discacciati",
+      "year": "2009",
+      "journal-title": "Rev. Mat. Comput."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.jcp.2025.114561_bib0037",
+      "doi-asserted-by": "crossref",
+      "first-page": "474",
+      "DOI": "10.1137/17M1150153",
+      "article-title": "A new class of efficient and robust energy stable schemes for gradient flows",
+      "volume": "61",
+      "author": "Shen",
+      "year": "2019",
+      "journal-title": "SIAM Rev."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.jcp.2025.114561_bib0038",
+      "doi-asserted-by": "crossref",
+      "first-page": "B479",
+      "DOI": "10.1137/20M1336734",
+      "article-title": "On a novel fully decoupled, second-order accurate energy stable numerical scheme for a binary fluid-surfactant phase-field model",
+      "volume": "43",
+      "author": "Yang",
+      "year": "2021",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.jcp.2025.114561_bib0039",
+      "doi-asserted-by": "crossref",
+      "first-page": "1189",
+      "DOI": "10.4208/cicp.101111.110512a",
+      "article-title": "Efficient energy stable schemes with spectral discretization in space for anisotropic Cahn-Hilliard systems",
+      "volume": "13",
+      "author": "Chen",
+      "year": "2013",
+      "journal-title": "Commun. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0040",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1007/s10915-020-01151-x",
+      "article-title": "Convergence analysis for the invariant energy quadratization (IEQ) schemes for solving the Cahn–Hilliard and allen–Cahn equations with general nonlinear potential",
+      "volume": "82",
+      "author": "Yang",
+      "year": "2020",
+      "journal-title": "J. Sci. Comput."
+    },
+    {
+      "issue": "1242",
+      "key": "10.1016/j.jcp.2025.114561_bib0041",
+      "first-page": "312",
+      "article-title": "The penetration of a fluid into a porous medium or hele-Shaw cell containing a more viscous liquid",
+      "volume": "245",
+      "author": "Saffman",
+      "year": "1958",
+      "journal-title": "Proc. R. Soc. Lond. Ser. A Math. Phys. Eng. Sci."
+    },
+    {
+      "key": "10.1016/j.jcp.2025.114561_bib0042",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1017/jfm.2019.932",
+      "article-title": "Control of radial miscible viscous fingering",
+      "volume": "884",
+      "author": "Sharma",
+      "year": "2020",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "issue": "10",
+      "key": "10.1016/j.jcp.2025.114561_bib0043",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevFluids.4.104003",
+      "article-title": "Numerical study of immiscible viscous fingering in chemically reactive Hele-Shaw flows: production of surfactants",
+      "volume": "4",
+      "author": "Tsuzuki",
+      "year": "2019",
+      "journal-title": "Phys. Rev. Fluids"
+    }
+  ],
+  "container-title": [
+    "Journal of Computational Physics"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0021999125008435?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0021999125008435?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        3,
+        19
+      ]
+    ],
+    "date-time": "2026-03-19T03:57:52Z",
+    "timestamp": 1773892672000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0021999125008435"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        3
+      ]
+    ]
+  },
+  "references-count": 43,
+  "alternative-id": [
+    "S0021999125008435"
+  ],
+  "URL": "https://doi.org/10.1016/j.jcp.2025.114561",
+  "relation": {},
+  "ISSN": [
+    "0021-9991"
+  ],
+  "issn-type": [
+    {
+      "value": "0021-9991",
+      "type": "print"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2026,
+        3
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Elsevier",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "A diffuse interface model and fully decoupled, energy-stable scheme for the two-phase ferrofluid flows in porous media",
+      "name": "articletitle",
+      "label": "Article Title"
+    },
+    {
+      "value": "Journal of Computational Physics",
+      "name": "journaltitle",
+      "label": "Journal Title"
+    },
+    {
+      "value": "https://doi.org/10.1016/j.jcp.2025.114561",
+      "name": "articlelink",
+      "label": "CrossRef DOI link to publisher maintained version"
+    },
+    {
+      "value": "article",
+      "name": "content_type",
+      "label": "Content Type"
+    },
+    {
+      "value": "© 2025 The Author(s). Published by Elsevier Inc.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ],
+  "article-number": "114561"
+}

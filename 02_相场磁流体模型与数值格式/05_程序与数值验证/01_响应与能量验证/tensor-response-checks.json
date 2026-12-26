@@ -1,0 +1,50 @@
+{
+  "model": "Corotational Maxwell stress, periodic 2D, original symmetric tensor with three independent components.",
+  "shared_solver": "response_core.advance_response, identical to magnetic prototype",
+  "scope": "Fixed-grid temporal test and conditional frozen-coefficient stability; no full PDE convergence or novelty claim.",
+  "temporal_convergence": [
+    {
+      "steps": 16,
+      "max_shift": 1.54258006330816,
+      "initial_shifted_operator_symmetric_min": 2.0579067813401424,
+      "min_velocity_symmetric_eigenvalue": 18.247558946893175,
+      "max_energy_identity_residual": 2.6020852139652106e-17,
+      "max_transport_norm_residual": 2.7755575615628914e-17,
+      "max_stage_norm_bound_violation": 0.0,
+      "rms_error_against_fine_RK4": 0.00012168047927243854
+    },
+    {
+      "steps": 32,
+      "max_shift": 1.54258006330816,
+      "initial_shifted_operator_symmetric_min": 2.0579067813401424,
+      "min_velocity_symmetric_eigenvalue": 34.245284953068314,
+      "max_energy_identity_residual": 2.0383000842727483e-17,
+      "max_transport_norm_residual": 2.7755575615628914e-17,
+      "max_stage_norm_bound_violation": 0.0,
+      "rms_error_against_fine_RK4": 3.1431766095987786e-05,
+      "observed_order": 1.9528024986032555
+    },
+    {
+      "steps": 64,
+      "max_shift": 1.54258006330816,
+      "initial_shifted_operator_symmetric_min": 2.0579067813401424,
+      "min_velocity_symmetric_eigenvalue": 66.24403247677061,
+      "max_energy_identity_residual": 4.7271214720367993e-17,
+      "max_transport_norm_residual": 5.551115123125783e-17,
+      "max_stage_norm_bound_violation": 0.0,
+      "rms_error_against_fine_RK4": 8.008657907691561e-06,
+      "observed_order": 1.972590936014387
+    },
+    {
+      "steps": 128,
+      "max_shift": 1.54258006330816,
+      "initial_shifted_operator_symmetric_min": 2.0579067813401424,
+      "min_velocity_symmetric_eigenvalue": 130.24337388899897,
+      "max_energy_identity_residual": 4.2500725161431774e-17,
+      "max_transport_norm_residual": 6.938893903907228e-17,
+      "max_stage_norm_bound_violation": 0.0,
+      "rms_error_against_fine_RK4": 2.022647007633882e-06,
+      "observed_order": 1.9853159330813532
+    }
+  ]
+}

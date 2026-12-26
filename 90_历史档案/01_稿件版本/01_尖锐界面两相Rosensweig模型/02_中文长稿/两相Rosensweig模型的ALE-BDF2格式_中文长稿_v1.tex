@@ -1,0 +1,903 @@
+% !TEX program = xelatex
+\documentclass[UTF8,zihao=-4,a4paper,leqno,fontset=fandol]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,tikz,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,pdftitle={尖锐界面两相 Rosensweig 模型的贴体 ALE 有限元方法}]{hyperref}
+\usepackage{bookmark}
+\ctexset{section={format=\large\bfseries,beforeskip=14pt,afterskip=6pt,aftername=\quad},
+ subsection={format=\normalsize\bfseries,beforeskip=10pt,afterskip=4pt,aftername=\quad}}
+\numberwithin{equation}{section}
+\newtheoremstyle{cn}{7pt}{6pt}{\normalfont}{2em}{\bfseries}{}{.8em}{}
+\theoremstyle{cn}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}{引理}[section]
+\newtheorem{prop}{命题}[section]
+\newtheorem{remark}{注}[section]
+\newtheorem{cor}{推论}[section]
+\renewenvironment{proof}{\par\pushQED{\qed}\normalfont\indent\textbf{证明}\quad}{\popQED\par\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\small 尖锐界面两相 Rosensweig 模型的贴体 ALE 有限元方法}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\allowdisplaybreaks[3]\raggedbottom
+\setlength{\jot}{4pt}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dt}{\frac{\mathrm d}{\mathrm dt}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Curl}{\operatorname{curl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\uV}{\bm u}\newcommand{\vV}{\bm v}
+\newcommand{\wV}{\bm w}\newcommand{\zV}{\bm z}
+\newcommand{\mV}{\bm m}\newcommand{\hV}{\bm h}\newcommand{\ha}{\bm h_a}
+\newcommand{\aV}{\bm a}\newcommand{\bV}{\bm b}\newcommand{\gV}{\bm g}
+\newcommand{\nV}{\bm n}\newcommand{\nuV}{\bm\nu}\newcommand{\om}{\bm\omega}
+\newcommand{\XV}{\bm X}\newcommand{\YV}{\bm Y}
+\newcommand{\of}{\Omega_f(t)}\newcommand{\on}{\Omega_n(t)}
+\newcommand{\ip}[3]{(#1,#2)_{#3}}
+\newcommand{\du}[3]{\langle #1,#2\rangle_{#3}}
+\newcommand{\nm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\Av}[1]{\{#1\}}\newcommand{\Jp}[1]{[#1]}
+\newcommand{\Da}{\mathcal D_{\aV}}\newcommand{\Pa}{\mathcal P}
+\newcommand{\DD}{\mathcal D_\tau}\newcommand{\dtau}{\delta_\tau}
+\newcommand{\W}{\mathcal B}\newcommand{\Cgrid}{\mathcal C}
+\newcommand{\gammac}{\Gamma_h^{n+1}}
+\newcommand{\Ah}{\mathcal A}\newcommand{\Ft}{F^{\mathsf T}}
+\newcommand{\dis}{\mathrm{disc}}
+\newcommand{\kk}{\bm\ell}
+\newcommand{\sym}{\mathrm{sym}}
+\newcommand{\hf}{\Omega_{f,h}^{n+1}}
+\newcommand{\vh}{\bm v_h}
+\newcommand{\uh}{\bm u_h^{n+1}}
+\newcommand{\wh}{\bm w_h^{n+1}}
+\newcommand{\mh}{\bm m_h^{n+1}}
+\newcommand{\ph}{\varphi_h^{n+1}}
+\newcommand{\hh}{\bm h_h^{n+1}}
+\newcommand{\oh}{\bm\omega_h^{n+1}}
+\newcommand{\ah}{\bm a_{h,2}^{n+1}}
+\newcommand{\xh}{\bm X_h^{n+1}}
+\newcommand{\nh}{\bm\nu_h^{n+1}}
+\newcommand{\bh}{\bm b_h^{n+1}}
+\newcommand{\ms}{\bm m_h^{*,n+1}}
+\newcommand{\ks}{\kappa_h^{*,n+1}}
+\newcommand{\qh}{Q_h^{n+1}}
+\newcommand{\Ts}{\mathcal T}
+\newcommand{\Rs}{\mathbb R}
+\newcommand{\Dt}{\partial_t^\bullet}
+\newcommand{\Fm}{\mathcal F_{f,h}^\circ}
+\newcommand{\ud}{\bm\zeta_u}
+\newcommand{\zW}{\bm\zeta_w}
+\newcommand{\udn}{\bm\zeta_{u,h}^{n+1}}
+\newcommand{\wdn}{\bm\zeta_{w,h}^{n+1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+ {\Large\bfseries 尖锐界面两相 Rosensweig 模型的贴体 ALE 有限元方法}
+\end{center}
+\begingroup\small
+\noindent\textbf{摘要}\quad
+本文研究由磁流体和非磁流体组成的两相 Rosensweig 模型。两相流体的密度和黏度可以不同，角速度方程和磁化方程仅在磁流体所占区域内成立。对随网格运动的测试函数，我们将磁静力方程的弱形式关于时间求导，利用磁化方程得到磁势方程的一种等价形式，并证明相应的连续能量律。在空间离散中，磁势采用连续分片一次有限元逼近。磁场在不同时间层上的内积可逐单元计算，网格运动所引起的积分项可化为当前网格上相邻单元的法向导数的积分。为确定贴体网格上内部节点的位置，我们给出一个局部 ALE 映射的显式构造，证明了网格单元形状正则的充分条件，并给出若干相邻单元同时恢复其参考形状的充要条件。最后，结合两步向后差分公式，构造线性的全离散有限元格式，证明其离散能量稳定性。
+
+\smallskip\noindent\textbf{关键词}\quad 两相磁流体，Rosensweig 模型，尖锐界面，任意拉格朗日--欧拉方法，有限元方法，能量稳定性
+\par\endgroup
+
+\section{引言}
+设磁流体和非磁流体为两种不可压缩且互不相溶的流体。当外加磁场随时间变化时，磁流体中磁性粒子的磁矩和角速度随之改变，流体的运动又引起两相界面的变化。用 Rosensweig 模型描述这一过程时，除速度、压力、磁化强度和磁势外，还需考虑磁性粒子的角速度。在非磁流体中，磁化强度为零，磁场一般仍不为零。因此，磁化方程与磁势方程的求解区域不同。
+
+关于两相磁流体的有限元方法，Zhang、He 和 Yang~\cite{he,he23,he24} 对几类相场模型构造了能量稳定的全离散格式。Dong、Huang 和 Yang~\cite{dhy} 在考虑粒子转动的两相磁流体模型中，利用磁化方程重构了磁势方程。本文考虑两相流体由一条曲线或一个曲面分开的情形。设 $\Omega_f(t)$ 为磁流体所占区域，$\Omega$ 为两相流体所占的区域，$\varphi$ 和 $\mV$ 分别为磁势和磁化强度。磁静力方程的弱形式为
+\[
+ (\nabla\varphi,\nabla\psi)_\Omega+(\mV,\nabla\psi)_{\Omega_f(t)}
+       =(\ha,\nabla\psi)_\Omega,\qquad \forall\,\psi\in H^1(\Omega).
+\]
+由于 $\Omega_f(t)$ 随时间变化，上式的第二项关于时间的导数还与界面速度有关。另一方面，$\varphi$ 在界面上连续，而 $\nabla\varphi$ 的法向分量一般不连续。
+
+我们取随 ALE 映射运动的测试函数 $\psi(t)$，对上式两边关于时间求导。在参考区域上，关于未知函数 $\varphi$ 的两项分别含有 $\nabla_{\xi}\partial_t\widehat\varphi$ 和 $\nabla_{\xi}\widehat\varphi$，其中 $\widehat\varphi$ 为 $\varphi$ 在参考区域上的复合函数。因而对磁势只需求一阶空间导数。进一步，利用磁场在界面上的传输条件，可以将动量方程和磁势方程中的两个非线性项写成同一个三线性型。这一性质使得我们在对非线性项作线性化处理后，仍能得到离散磁场能量的估计。
+
+对贴体有限元方法，已知界面节点的位置后，还需要确定区域内部节点的位置。我们以参考网格中一条边的两个端点的位移差来控制该边的变形。沿网格的边将这些不等式相加，就得到各节点位移的上下界。由此可以直接确定哪些节点可取原来的位置，以及哪些相邻单元可通过同一平移恢复其在参考网格中的形状。利用这一构造，无需求解确定网格速度的椭圆型方程。
+
+本文的其余部分安排如下。第~2~节给出尖锐界面两相 Rosensweig 模型，推导其 ALE 弱形式并证明连续能量律。第~3~节给出局部 ALE 映射和全离散有限元格式，讨论离散方程组的可解性，并证明离散能量稳定性。
+
+\section{尖锐界面两相 Rosensweig 模型}\label{sec:model}
+\subsection{连续模型}\label{sec:continuous}
+我们考虑固定边界的有界连通区域 $\Omega\subset\Rs^d$，$d=2,3$。在每个时刻 $t\in[0,T]$，设
+\[
+ \Omega=\Omega_f(t)\cup\Gamma(t)\cup\Omega_n(t),\qquad
+ \Gamma(t)=\overline{\Omega_f(t)}\cap\overline{\Omega_n(t)}\cap\Omega .
+\]
+其中 $\Omega_f(t)$ 和 $\Omega_n(t)$ 分别为磁流体和非磁流体所占的区域，$\Gamma(t)$ 为两相流体的分界面。以下将界面的边界记为 $\partial\Gamma(t)$，并允许 $\partial\Gamma(t)\subset\partial\Omega$。记 $\nV$ 为 $\partial\Omega$ 的单位外法向量，$\nuV$ 为 $\Gamma(t)$ 的单位法向量，由 $\Omega_f(t)$ 指向 $\Omega_n(t)$，如图~\ref{fig:geo} 所示。
+\begin{figure}[htbp]
+ \centering
+ \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,thick,font=\small]
+ \foreach \a in {0,7.25}{
+   \draw (\a,0) rectangle ++(5.95,2.85);
+ }
+ \draw (0,1.42) .. controls (1.1,1.42) and (1.4,.78) .. (2.48,1.04)
+   .. controls (3.46,1.28) and (4.22,2.04) .. (5.95,2.04);
+ \draw[->] (2.48,1.04)--(2.30,1.83) node[above]{$\nuV$};
+ \node at (1.1,2.10) {$\of$}; \node at (4.65,.72) {$\on$};
+ \node at (3.75,1.92) {$\Gamma(t)$};
+ \draw[->] (5.95,1.17)--(6.60,1.17) node[above]{$\nV$};
+ \draw (10.10,1.4) ellipse (1.70 and .88);
+ \node at (10.1,1.4) {$\of$};\node at (8.43,2.33) {$\on$};
+ \draw[->] (11.8,1.4)--(12.63,1.4) node[above]{$\nuV$};
+ \node at (10.70,2.50) {$\Gamma(t)$};
+ \draw[->] (13.20,1.17)--(13.85,1.17) node[above]{$\nV$};
+ \end{tikzpicture}
+ \caption{两相流体所占的区域及界面法向量的取向。}\label{fig:geo}
+\end{figure}
+
+令 $\Omega^+(t)=\Omega_f(t)$，$\Omega^-(t)=\Omega_n(t)$。对于分片光滑的函数 $v$，用 $v^\pm$ 分别表示 $v$ 在 $\Omega^\pm(t)$ 上的限制，也用 $v_f,v_n$ 表示。定义
+\[
+ [v]=v_f|_\Gamma-v_n|_\Gamma,\qquad
+ \Av v=\tfrac12(v_f|_\Gamma+v_n|_\Gamma).
+\]
+设 $\uV,p,\wV,\mV$ 和 $\varphi$ 分别为流体速度、压力、磁性粒子的角速度、磁化强度和磁势。令
+\[
+ D(\uV)=\tfrac12(\nabla\uV+(\nabla\uV)^T),\qquad
+ \om=\tfrac12\nabla\times\uV,\qquad \hV=\nabla\varphi,
+\]
+其中 $\hV$ 为总磁场，$\int_\Omega\varphi\dd x=0$。给定足够光滑的外加磁场 $\ha$，满足 $\nabla\times\ha=\bm0$ 及 $\nabla\cdot\ha=0$。两相流体的材料参数取为
+\[
+ (\rho,\nu,\mathcal J,\nu_r,\chi)=
+ \begin{cases}
+  (\rho_f,\nu_f,\mathcal J_f,\nu_{rf},\chi_f),&x\in\Omega_f(t),\\
+  (\rho_n,\nu_n,0,0,0),&x\in\Omega_n(t).
+ \end{cases}
+\]
+这里 $\rho$、$\nu$、$\mathcal J$、$\nu_r$ 和 $\chi$ 分别为质量密度、动力黏度、转动惯量密度、旋转黏度和磁化率。假设 $\rho_f,\rho_n,\nu_f,\nu_n,\mathcal J_f,\chi_f$ 均为正常数，$\nu_{rf}\ge0$。用 $\eta_s,\eta\ge0$ 表示角速度方程中的黏性系数，$\mu>0$ 为磁导率常数，$\gamma>0$ 为表面张力系数，$0<\varsigma<\infty$ 为磁化松弛时间。以下记 $\lambda=1/\varsigma$。
+
+在 $\Omega^\pm(t)$ 内，动量方程和不可压缩条件分别为
+\begin{align}
+ &\rho^\pm\big(\partial_t\uV^\pm+(\uV^\pm\cdot\nabla)\uV^\pm\big)
+  -\nabla\cdot(2\nu^\pm D(\uV^\pm))+\nabla p^\pm\notag\\
+ &\hspace{16mm}=\nabla\times\big(2\nu_r^\pm(\wV^\pm-\om^\pm)\big)
+                 +\mu(\mV^\pm\cdot\nabla)\hV^\pm,\label{eq:mom}\\
+ &\nabla\cdot\uV^\pm=0.\label{eq:inc}
+\end{align}
+规定 $\mV^+=\mV,\ \wV^+=\wV$，$\mV^-=\wV^-=\bm0$。在 $\Omega_f(t)$ 内，角动量方程和磁化方程为
+\begin{align}
+ &\mathcal J_f\big(\partial_t\wV+(\uV^+\cdot\nabla)\wV\big)
+  -\nabla\cdot(2\eta_s D(\wV))-\eta\nabla(\nabla\cdot\wV)\notag\\
+ &\hspace{16mm}=\mu\mV\times\hV^+-4\nu_{rf}(\wV-\om^+),\label{eq:spin}\\
+ &\partial_t\mV+(\uV^+\cdot\nabla)\mV+
+             \lambda(\mV-\chi_f\hV^+)=\wV\times\mV.\label{eq:mag}
+\end{align}
+磁势方程在两相中均成立，即
+\begin{equation}
+ -\Delta\varphi^\pm=\nabla\cdot(\mV^\pm-\ha)\qquad\text{于 }\Omega^\pm(t).
+ \label{eq:static}
+\end{equation}
+当 $d=2$ 时，将平面向量 $\uV,\mV,\hV$ 的第三个分量补零，取 $\wV=(0,0,w_3)^T$，并令所有函数关于第三个坐标的偏导数为零。此时 $\nabla\cdot\wV=0$，$2D(\wV):D(\zV)=\nabla w_3\cdot\nabla z_3$。
+
+为给出界面条件，记 $\XV(\cdot,t)$ 为 $\Gamma(t)$ 的参数化，$V_\Gamma=\partial_t\XV\cdot\nuV$，并取曲率的符号使得 $\Delta_\Gamma\XV=\kappa\nuV$。这里及下文中，定义在参数区域上的函数均通过 $\XV$ 看作 $\Gamma(t)$ 上的函数。对任意向量 $\bm e$，定义
+\begin{align}
+ \bm T^\pm\bm e
+  &=(2\nu^\pm D(\uV^\pm)-p^\pm I)\bm e
+       +2\bm e\times\big(\nu_r^\pm(\wV^\pm-\om^\pm)\big),\label{eq:stress}\\
+ \bm C_f&=2\eta_sD(\wV)+\eta(\nabla\cdot\wV)I,\notag\\
+ \bm T_m^\pm&=\mu\left(\hV^\pm\otimes(\hV^\pm+\mV^\pm)
+                   -\tfrac12|\hV^\pm|^2 I\right).\label{eq:Tm}
+\end{align}
+$\bm T,\bm C_f$ 和 $\bm T_m$ 分别为机械应力张量、偶应力张量和磁应力张量。取 $(\nabla\vV)_{ij}=\partial_jv_i$，$(\vV\otimes\zV)_{ij}=v_i z_j$，$(\nabla\cdot A)_i=\sum_j\partial_j A_{ij}$。在每个相内，由 $\nabla\times\hV=\bm0$ 及 $\nabla\cdot(\hV+\mV)=0$ 得
+\begin{align*}
+ \frac1\mu(\nabla\cdot\bm T_m)_i
+ &=\sum_j\big((h_j+m_j)\partial_j h_i-h_j\partial_i h_j\big)
+                      +h_i\nabla\cdot(\hV+\mV)\\
+ &=\sum_j m_j\partial_j h_i .
+\end{align*}
+因此 $\nabla\cdot\bm T_m^\pm=\mu(\mV^\pm\cdot\nabla)\hV^\pm$。
+
+假设两相流体在界面上没有质量传输，界面上无自由面电流，且不考虑界面本身的惯性和偶力。我们取如下界面条件~\cite{chaves}
+\begin{align}
+ [\uV]&=\bm0,\qquad V_\Gamma=\uV\cdot\nuV,\label{eq:kin}\\
+ [\varphi]&=0,\qquad [(\hV+\mV)\cdot\nuV]=0,\label{eq:Ht}\\
+ [(\bm T+\bm T_m)\nuV]&=\gamma\kappa\nuV,\qquad \bm C_f\nuV=\bm0.\label{eq:totaltraction}
+\end{align}
+由 \eqref{eq:Ht}，$\hV_f$ 与 $\hV_n$ 在界面上的切向分量相等。记 $s=\mV\cdot\nuV$，$b=\hV_n\cdot\nuV$，则
+\[
+ \hV_f\cdot\nuV=b-s,\qquad [\hV]=-s\nuV,\qquad
+ [|\hV|^2]=(b-s)^2-b^2=-2bs+s^2.
+\]
+将上式代入 \eqref{eq:Tm} 得
+\begin{align*}
+ [\bm T_m\nuV]&=\mu\big(b[\hV]-\tfrac12[|\hV|^2]\nuV\big)\\
+ &=\mu\big(-bs+bs-\tfrac12 s^2\big)\nuV=-\tfrac\mu2 s^2\nuV .
+\end{align*}
+于是 \eqref{eq:totaltraction} 中的第一个条件可以写为
+\begin{equation}
+ [\bm T\nuV]=\left(\gamma\kappa+\tfrac{\mu}{2}
+                       (\mV\cdot\nuV)^2\right)\nuV .\label{eq:mech}
+\end{equation}
+
+在固定外边界上，取自由滑移边界条件及磁势的 Neumann 边界条件
+\begin{align}
+ \uV\cdot\nV=0,\qquad(\bm T\nV)\cdot\bm\tau=0,\qquad
+ \frac{\partial\varphi}{\partial\nV}&=(\ha-\mV)\cdot\nV
+          &&\text{于 }\partial\Omega,\label{eq:wall}\\
+ \wV&=\bm0 &&\text{于 }\partial\Omega_f(t)\cap\partial\Omega,\label{eq:wallw}
+\end{align}
+其中 $\bm\tau$ 为 $\partial\Omega$ 的任一单位切向量。给定初始界面 $\Gamma(0)=\Gamma_0$，初值取为
+\begin{equation}
+ \uV(\cdot,0)=\uV_0\quad\text{于 }\Omega,\qquad
+ \wV(\cdot,0)=\wV_0,\quad \mV(\cdot,0)=\mV_0\quad\text{于 }\Omega_f(0).
+ \label{eq:init}
+\end{equation}
+这里 $\nabla\cdot\uV_0=0$，且初值满足相应的边界条件。初始磁势由 \eqref{eq:static}、\eqref{eq:Ht} 及 \eqref{eq:wall} 确定。
+
+\subsection{磁势方程的重构}\label{sec:reform}
+记 $(\cdot,\cdot)_D$ 和 $\|\cdot\|_D$ 分别为 $L^2(D)$ 的内积和范数，$\langle\cdot,\cdot\rangle_\Sigma$ 为曲线或曲面 $\Sigma$ 上的 $L^2$ 内积。对向量和矩阵函数，内积按分量求和。以下在不引起混淆时，省略区域和界面关于时间的依赖，并记 $(\cdot,\cdot)_f=(\cdot,\cdot)_{\Omega_f(t)}$。令
+\[
+ S=H^1(\Omega)\cap L_0^2(\Omega),\qquad
+ L_0^2(\Omega)=\{q\in L^2(\Omega):(q,1)_\Omega=0\}.
+\]
+用 $\psi\in S$ 乘 \eqref{eq:static}，分别在 $\Omega_f(t)$ 和 $\Omega_n(t)$ 上积分，得到
+\begin{align*}
+ &(\nabla\varphi-\ha,\nabla\psi)_\Omega+(\mV,\nabla\psi)_f\\
+ &\quad=\langle(\hV+\mV-\ha)\cdot\nV,\psi\rangle_{\partial\Omega}
+     +\langle[(\hV+\mV-\ha)\cdot\nuV],\psi\rangle_\Gamma .
+\end{align*}
+由 \eqref{eq:Ht} 及 \eqref{eq:wall}，上式右端的两项均为零。因此磁势方程的弱形式为，求 $\varphi\in S$ 使得
+\begin{equation}
+ (\nabla\varphi-\ha,\nabla\psi)_\Omega+(\mV,\nabla\psi)_f=0,
+ \qquad \forall\,\psi\in S.\label{eq:gauss}
+\end{equation}
+特别地，$\varphi_0\in S$ 满足
+\begin{equation}
+ (\nabla\varphi_0,\nabla\psi)_\Omega
+ =(\ha(0),\nabla\psi)_\Omega-(\mV_0,\nabla\psi)_{\Omega_f(0)},
+ \qquad\forall\,\psi\in S .\label{eq:phi0}
+\end{equation}
+
+设 $\Psi(\cdot,t):\widehat\Omega\to\Omega$ 为逐相双 Lipschitz 的 ALE 映射，满足
+\[
+ \Psi(\widehat\Omega_f,t)=\Omega_f(t),\quad
+ \Psi(\widehat\Omega_n,t)=\Omega_n(t),\quad
+ \Psi(\widehat\Gamma,t)=\Gamma(t),\quad
+ \Psi(\partial\widehat\Omega,t)=\partial\Omega .
+\]
+假设 $\Psi$ 在界面上连续，关于时间充分光滑。对 $x=\Psi(\xi,t)$，记
+\[
+ \aV(x,t)=\partial_t\Psi(\xi,t),\qquad
+ \widehat y(\xi,t)=y(\Psi(\xi,t),t),\qquad
+ \Dt y(x,t)=\partial_t\widehat y(\xi,t)
+           =\partial_t y(x,t)+(\aV\cdot\nabla)y(x,t).
+\]
+由界面的运动学条件及外边界条件，
+\begin{equation}
+ \aV\cdot\nuV=\uV\cdot\nuV=V_\Gamma\quad\text{于 }\Gamma(t),
+ \qquad \aV\cdot\nV=\uV\cdot\nV=0\quad\text{于 }\partial\Omega .
+ \label{eq:compat}
+\end{equation}
+由此可知，$\bV=\uV-\aV$ 在每一相的边界上的法向分量为零。
+
+令 $F=\nabla_\xi\Psi$，$J=\det F>0$。由于 $\partial_tF=((\nabla\aV)\circ\Psi)F$，有
+\[
+ \partial_tJ=J\,\tr(F^{-1}\partial_tF)
+            =J(\nabla\cdot\aV)\circ\Psi .
+\]
+设 $D(t)=\Psi(\widehat D,t)$。在参考区域上关于时间求导，得
+\begin{align}
+ \dt\int_{D(t)} y\dd x
+ &=\dt\int_{\widehat D}\widehat yJ\dd\xi
+   =\int_{\widehat D}\big((\partial_t\widehat y)J+\widehat y\,\partial_tJ\big)\dd\xi
+   \notag\\
+ &=\int_{D(t)}\big(\Dt y+(\nabla\cdot\aV)y\big)\dd x .\label{eq:reynolds}
+\end{align}
+对于在界面两侧分别光滑的函数，我们在两相上分别使用公式 \eqref{eq:reynolds}。
+
+任取 $\widehat\psi\in H^1(\widehat\Omega)$，令
+$\psi(\Psi(\xi,t),t)=\widehat\psi(\xi)$。由于 \eqref{eq:gauss} 中只含 $\psi$ 的梯度，减去 $\psi$ 在 $\Omega$ 上的平均值不影响该式。由链式法则，
+\[
+ (\nabla\psi)\circ\Psi=F^{-T}\nabla_\xi\widehat\psi,\qquad
+ \partial_tF^{-T}=-F^{-T}(\partial_t F)^TF^{-T}.
+\]
+代入 $\partial_t F=((\nabla\aV)\circ\Psi)F$，得
+\begin{equation}
+ \Dt\nabla\psi=-(\nabla\aV)^T\nabla\psi,\qquad
+ \mV\cdot\Dt\nabla\psi=-((\mV\cdot\nabla)\aV)\cdot\nabla\psi .
+ \label{eq:testgrad}
+\end{equation}
+利用 \eqref{eq:reynolds} 和 \eqref{eq:testgrad}，对 \eqref{eq:gauss} 的第二项有
+\begin{align}
+ \dt(\mV,\nabla\psi(t))_f
+  &=(\Dt\mV,\nabla\psi)_f+(\mV,\Dt\nabla\psi)_f
+             +((\nabla\cdot\aV)\mV,\nabla\psi)_f\notag\\
+  &=(\Dt\mV+(\nabla\cdot\aV)\mV-(\mV\cdot\nabla)\aV,\nabla\psi)_f .
+ \label{eq:dmagpair}
+\end{align}
+另一方面，利用 $\nabla\cdot\uV=0$，磁化方程 \eqref{eq:mag} 可以写为
+\begin{align*}
+ \Dt\mV+(\nabla\cdot\aV)\mV
+ &=-(\bV\cdot\nabla)\mV-(\nabla\cdot\bV)\mV
+        +\wV\times\mV-\lambda(\mV-\chi_f\nabla\varphi)\\
+ &=-\nabla\cdot(\mV\otimes\bV)
+        +\wV\times\mV-\lambda(\mV-\chi_f\nabla\varphi).
+\end{align*}
+将上式代入 \eqref{eq:dmagpair}，再将 \eqref{eq:gauss} 两边关于时间求导，得到
+\begin{equation}
+ \begin{aligned}
+ &\dt(\nabla\varphi-\ha,\nabla\psi(t))_\Omega
+    +(\wV\times\mV,\nabla\psi(t))_f
+    -\lambda(\mV-\chi_f\nabla\varphi,\nabla\psi(t))_f\\
+ &\qquad=\big(\nabla\cdot(\mV\otimes(\uV-\aV))
+                  +(\mV\cdot\nabla)\aV,\nabla\psi(t)\big)_f .
+ \end{aligned}\label{eq:unshifted}
+\end{equation}
+反之，若 \eqref{eq:mag}、\eqref{eq:unshifted} 成立，则由 \eqref{eq:dmagpair}，
+\[
+ \dt\big\{(\nabla\varphi-\ha,\nabla\psi(t))_\Omega
+                          +(\mV,\nabla\psi(t))_f\big\}=0 .
+\]
+从 $0$ 到 $t$ 积分，利用初值 \eqref{eq:phi0}，得 \eqref{eq:gauss} 对 $\psi(t)$ 成立。固定 $t$，对任意 $q\in S$，取 $\widehat\psi=q\circ\Psi(\cdot,t)$，则 $\psi(t)=q$。这就证明了在满足磁化方程和相应初值条件的情形下，\eqref{eq:unshifted} 与 \eqref{eq:gauss} 等价。
+
+下面说明 \eqref{eq:unshifted} 中第一项的求导。令 $\widehat\varphi=\varphi\circ\Psi$。作变量代换，有
+\begin{align}
+ (\nabla\varphi,\nabla\psi(t))_\Omega
+ &=\int_{\widehat\Omega}
+       (F^{-T}\nabla_\xi\widehat\varphi)\cdot(F^{-T}\nabla_\xi\widehat\psi)\,J\dd\xi
+       \notag\\
+ &=\int_{\widehat\Omega} A\nabla_\xi\widehat\varphi\cdot\nabla_\xi\widehat\psi\dd\xi,
+ \qquad A=JF^{-1}F^{-T}.\label{eq:metric}
+\end{align}
+由于 $\widehat\psi$ 与 $t$ 无关，故
+\begin{align}
+ \dt(\nabla\varphi,\nabla\psi(t))_\Omega
+  &=(A\nabla_\xi\partial_t\widehat\varphi,\nabla_\xi\widehat\psi)_{\widehat\Omega}
+    +((\partial_t A)\nabla_\xi\widehat\varphi,\nabla_\xi\widehat\psi)_{\widehat\Omega}.
+ \label{eq:metricdt}
+\end{align}
+其中
+\begin{align*}
+ \partial_t A
+ &= (\partial_t J)F^{-1}F^{-T}
+    -JF^{-1}(\partial_tF)F^{-1}F^{-T}
+    -JF^{-1}F^{-T}(\partial_t F)^TF^{-T}\\
+ &=JF^{-1}\left[\big((\nabla\cdot\aV)I-\nabla\aV-(\nabla\aV)^T\big)\circ\Psi\right]F^{-T}.
+\end{align*}
+最后一行中括号内的系数取在 $x=\Psi(\xi,t)$ 处。同理
+\[
+ \dt(\ha,\nabla\psi(t))_\Omega
+   =\big(\partial_t(JF^{-1}(\ha\circ\Psi)),\nabla_\xi\widehat\psi\big)_{\widehat\Omega}.
+\]
+因而当 $A\in C^1([0,T];L^\infty(\widehat\Omega)^{d\times d})$ 时，对 $\widehat\varphi\in C^1([0,T];H^1(\widehat\Omega))$，式 \eqref{eq:metricdt} 的右端有意义。特别地，在 $\nabla_\xi\partial_t\widehat\varphi$ 中，时间导数在固定的参考坐标 $\xi$ 处计算。关于运动区域上双线性型的求导，亦可参见文献~\cite{er}。
+
+\subsection{ALE 弱形式及连续能量律}\label{sec:weak}
+定义
+\begin{align*}
+ \bm V&=\{\vV\in H^1(\Omega)^d:\vV\cdot\nV=0\ \text{于 }\partial\Omega\},
+ & P&=L^2_0(\Omega),\\
+ \bm Z(t)&=\{\zV\in H^1(\of)^{d_w}:\zV=\bm0\ \text{于 }\partial\of\cap\partial\Omega\},
+ &\bm M(t)&=H^1(\of)^d,
+\end{align*}
+其中 $d_w=1$ 当 $d=2$，$d_w=3$ 当 $d=3$。令 $\bm X_0(t)$ 为 $H^1(\Gamma(t))^d$ 中满足相应齐次边界条件的向量函数所成的空间。对于闭合界面，$\bm X_0(t)=H^1(\Gamma(t))^d$。对于与外壁相交的界面，若接触线固定，则 $\YV|_{\partial\Gamma}=\bm0$，若接触线可沿外壁移动，则 $\YV\cdot\nV=0$ 于 $\partial\Gamma$。记 $\bm\beta$ 为 $\Gamma$ 在 $\partial\Gamma$ 上的外单位余法向量，$\nabla_\Gamma=(I-\nuV\nuV^T)\nabla$ 为标量函数的曲面梯度，向量函数的曲面梯度按分量定义。
+
+为处理 \eqref{eq:mom} 中的磁场力项，首先注意到 $\partial_j h_i=\partial_i h_j$。对任意 $\vV\in\bm V$，分部积分得
+\begin{align}
+ ((\mV\cdot\nabla)\hV,\vV)_f
+ &=\sum_{i,j}\int_{\Omega_f}v_im_j\partial_i h_j\dd x \notag\\
+ &=-\sum_{i,j}\int_{\Omega_f} \partial_i(v_im_j)h_j\dd x
+       +\int_\Gamma(\vV\cdot\nuV)\mV\cdot\hV_f\dd s\notag\\
+ &=-\big((\vV\cdot\nabla)\mV+(\nabla\cdot\vV)\mV,\hV\big)_f
+       +\int_\Gamma(\vV\cdot\nuV)\mV\cdot\hV_f\dd s .\label{eq:kelvin}
+\end{align}
+由 $[\hV]=-(\mV\cdot\nuV)\nuV$ 有
+\[
+ \mV\cdot\Av{\hV}=\mV\cdot\hV_f+\tfrac12(\mV\cdot\nuV)^2.
+\]
+根据 \eqref{eq:mech} 和 \eqref{eq:kelvin}，定义三线性型
+\begin{equation}
+ \begin{aligned}
+ \W(\vV,\mV;\gV)
+  ={}&-\big((\vV\cdot\nabla)\mV+(\nabla\cdot\vV)\mV,\gV\big)_f\\
+    &+\int_\Gamma(\vV\cdot\nuV)\mV\cdot\Av{\gV}\dd s .
+ \end{aligned}\label{eq:work}
+\end{equation}
+于是
+\begin{equation}
+ \mu((\mV\cdot\nabla)\hV,\vV)_f+\langle[\bm T\nuV],\vV\rangle_\Gamma
+  =\mu\W(\vV,\mV;\hV)+\gamma\langle\kappa\nuV,\vV\rangle_\Gamma .
+ \label{eq:forceweak}
+\end{equation}
+又由 \eqref{eq:stress}，在每个相内有
+\begin{align*}
+ \bm T:\nabla\vV
+ &=2\nu D(\uV):D(\vV)-p\nabla\cdot\vV
+      +2\sum_j\big(\bm e_j\times(\nu_r(\wV-\om))\big)\cdot\partial_j\vV\\
+ &=2\nu D(\uV):D(\vV)-p\nabla\cdot\vV
+      -2\nu_r(\wV-\om)\cdot(\nabla\times\vV),
+\end{align*}
+其中 $\bm e_j$ 为第 $j$ 个坐标向量。将 $-\nabla\cdot\bm T$ 与 $\vV$ 作内积时，外边界上的积分由 \eqref{eq:wall} 为零，界面上的积分移至等式右端后即为 \eqref{eq:forceweak} 左端的第二项。
+
+设 $c$ 在每相内为常数。对 $D=\Omega_f(t),\Omega_n(t)$ 或 $\Omega$，记
+\begin{align}
+ \Da y&=\Dt y+\tfrac12(\nabla\cdot\aV)y,\label{eq:Da}\\
+ c_c^D(\bV;y,z)&=\tfrac12\big(c(\bV\cdot\nabla)y,z\big)_D
+                 -\tfrac12\big(c(\bV\cdot\nabla)z,y\big)_D .\label{eq:skew}
+\end{align}
+当 $D=\Omega$ 时，含有分片系数的积分按两相分别计算。由 \eqref{eq:compat} 及 $\nabla\cdot\bV=-\nabla\cdot\aV$，
+\begin{align*}
+ \big(c(\bV\cdot\nabla)z,y\big)_D
+   &=-\big(c(\bV\cdot\nabla)y,z\big)_D
+                       +\big(c(\nabla\cdot\aV)y,z\big)_D,\\
+ c_c^D(\bV;y,z)&=\big(c(\bV\cdot\nabla)y,z\big)_D
+                          -\tfrac12\big(c(\nabla\cdot\aV)y,z\big)_D .
+\end{align*}
+注意到在每相内 $\Dt c=0$，所以
+\begin{equation}
+ (\Da(\sqrt c\,y),\sqrt c\,z)_D+c_c^D(\bV;y,z)
+        =\big(c(\partial_t y+(\uV\cdot\nabla)y),z\big)_D .\label{eq:mater}
+\end{equation}
+另外，将 $|y|^2/2$ 代入 \eqref{eq:reynolds} 即得
+\begin{equation}
+ (\Da y,y)_D=(\Dt y,y)_D+\tfrac12((\nabla\cdot\aV)y,y)_D
+                =\tfrac12\dt\|y\|_D^2 .\label{eq:half}
+\end{equation}
+
+以下假设界面及各未知函数充分光滑，使得所用的分部积分和界面迹均有意义。记 $\ud=\sqrt\rho\,\uV$，$\zW=\sqrt{\mathcal J_f}\,\wV$。系统 \eqref{eq:mom}--\eqref{eq:static} 的 ALE 弱形式为，给定 \eqref{eq:init} 和 \eqref{eq:phi0}，求
+\[
+ (\uV,p,\wV,\mV,\varphi)\in\bm V\times P\times\bm Z(t)\times\bm M(t)\times S,
+ \qquad \XV,\quad \kappa\in L^2(\Gamma(t)),
+\]
+其中 $\XV$ 满足给定的初始条件和边界条件，$\partial_t\XV\in\bm X_0(t)$，使得对任意
+\[
+ (\vV,q,\zV,\kk,\psi,\YV,\xi)\in
+ \bm V\times P\times\bm Z(t)\times\bm M(t)\times S
+       \times\bm X_0(t)\times L^2(\Gamma(t))
+\]
+满足
+\begin{align}
+ &\begin{aligned}
+ &(\Da\ud,\sqrt\rho\,\vV)_\Omega+c_\rho^\Omega(\bV;\uV,\vV)
+  +2(\nu D(\uV),D(\vV))_\Omega-(p,\nabla\cdot\vV)_\Omega\\
+ &\quad+(\nabla\cdot\uV,q)_\Omega-2(\nu_{rf}(\wV-\om),\nabla\times\vV)_f\\
+ &\qquad=\mu\W(\vV,\mV;\nabla\varphi)
+                       +\gamma\langle\kappa\nuV,\vV\rangle_\Gamma ,
+ \end{aligned}\label{eq:weakU}\\
+ &\begin{aligned}
+ &(\Da\zW,\sqrt{\mathcal J_f}\,\zV)_f+c_{\mathcal J_f}^{f}(\bV;\wV,\zV)
+       +2(\eta_sD(\wV),D(\zV))_f\\
+ &\quad+(\eta\nabla\cdot\wV,\nabla\cdot\zV)_f+4(\nu_{rf}(\wV-\om),\zV)_f
+                =\mu(\mV\times\nabla\varphi,\zV)_f ,
+ \end{aligned}\label{eq:weakw}\\
+ &(\Da\mV,\kk)_f+c_1^f(\bV;\mV,\kk)
+    +\lambda(\mV-\chi_f\nabla\varphi,\kk)_f-(\wV\times\mV,\kk)_f=0,
+ \label{eq:weakm}\\
+ &\begin{aligned}
+ &\dt(\nabla\varphi-\ha,\nabla\psi(t))_\Omega+
+  (\wV\times\mV-\lambda(\mV-\chi_f\nabla\varphi),\nabla\psi(t))_f\\
+ &\qquad=\big(\nabla\cdot(\mV\otimes(\uV-\aV))+(\mV\cdot\nabla)\aV,
+                  \nabla\psi(t)\big)_f ,
+ \end{aligned}\label{eq:weakphi}\\
+ &\langle\nabla_\Gamma\XV,\nabla_\Gamma\YV\rangle_\Gamma+
+       \langle\kappa\nuV,\YV\rangle_\Gamma
+           =\langle\bm\beta,\YV\rangle_{\partial\Gamma},\label{eq:geoC2}\\
+ &\langle(\partial_t\XV-\uV)\cdot\nuV,\xi\rangle_\Gamma=0.\label{eq:geoC1}
+\end{align}
+式 \eqref{eq:weakphi} 中 $\psi(t)$ 按第~\ref{sec:reform}~节的方式随网格运动。在 \eqref{eq:weakw} 中利用了 $\bm C_f\nuV=\bm0$ 及 $\zV$ 在外边界上的零迹。式 \eqref{eq:geoC2} 由 $\Delta_\Gamma\XV=\kappa\nuV$ 在 $\Gamma$ 上分部积分得到，其中 $\partial_{\bm\beta}\XV=\bm\beta$。若 $\partial\Gamma=\varnothing$，约定相应的边界积分为零。
+
+为证明能量律，先给出磁势方程的一个等价表达式。对分片光滑的向量函数 $\bm y,\bm z$，定义
+\begin{equation}
+ \begin{aligned}
+ \Cgrid_{\aV}(\bm y,\bm z)
+   ={}&-\sum_{i=f,n}\big((\aV\cdot\nabla)\bm y+
+                    \tfrac12(\nabla\cdot\aV)\bm y,\bm z\big)_{\Omega_i(t)}
+       +\int_\Gamma V_\Gamma[\bm y]\cdot\Av{\bm z}\dd s .
+ \end{aligned}\label{eq:central}
+\end{equation}
+\begin{lemma}\label{lem:phi}
+设 \eqref{eq:gauss} 和 \eqref{eq:compat} 成立。则 $\Cgrid_{\aV}(\bm y,\bm z)=-\Cgrid_{\aV}(\bm z,\bm y)$。对于连续且分片光滑的 $\psi$，式 \eqref{eq:weakphi} 可写为
+\begin{equation}
+ \begin{aligned}
+ &(\Da\hV,\nabla\psi)_\Omega+\Cgrid_{\aV}(\hV,\nabla\psi)
+      +\W(\uV,\mV;\nabla\psi)\\
+ &\qquad+(\wV\times\mV,\nabla\psi)_f
+             -\lambda(\mV-\chi_f\hV,\nabla\psi)_f
+       =(\partial_t\ha,\nabla\psi)_\Omega .
+ \end{aligned}\label{eq:powerphi}
+\end{equation}
+\end{lemma}
+\begin{proof}
+由 \eqref{eq:central} 和散度定理，
+\begin{align*}
+ &\Cgrid_{\aV}(\bm y,\bm z)+\Cgrid_{\aV}(\bm z,\bm y)\\
+ &=-\sum_{i=f,n}\int_{\Omega_i(t)}\nabla\cdot\big(\aV(\bm y\cdot\bm z)\big)\dd x
+       +\int_\Gamma V_\Gamma\big([\bm y]\cdot\Av{\bm z}
+                                     +[\bm z]\cdot\Av{\bm y}\big)\dd s\\
+ &=-\int_\Gamma V_\Gamma[\bm y\cdot\bm z]\dd s
+               +\int_\Gamma V_\Gamma[\bm y\cdot\bm z]\dd s=0 .
+\end{align*}
+这里利用了 $\aV\cdot\nV=0$ 及 $[\bm y\cdot\bm z]=[\bm y]\cdot\Av{\bm z}+[\bm z]\cdot\Av{\bm y}$。
+
+记 $\bm R=\hV+\mV-\ha$，其中 $\mV$ 在非磁流体中取零。由 \eqref{eq:gauss} 对两相分别分部积分，得
+\[
+ \nabla\cdot\bm R=0\quad\text{于 }\Omega^\pm(t),\qquad
+ [\bm R\cdot\nuV]=0,\qquad \bm R\cdot\nV|_{\partial\Omega}=0.
+\]
+利用 \eqref{eq:reynolds}、\eqref{eq:testgrad}，并记 $\gV=\nabla\psi(t)$，有
+\begin{align*}
+ \dt(\hV-\ha,\gV)_\Omega
+ &=\sum_{i=f,n}\big(\partial_t(\hV-\ha)+
+        \nabla\cdot((\hV-\ha)\otimes\aV),\gV\big)_{\Omega_i}\\
+ &\quad-\sum_{i=f,n}\big(((\hV-\ha)\cdot\nabla)\aV,\gV\big)_{\Omega_i}.
+\end{align*}
+将 \eqref{eq:weakphi} 的右端移至左端。由于
+\[
+ -\nabla\cdot(\mV\otimes(\uV-\aV))
+       =-\nabla\cdot(\mV\otimes\uV)+\nabla\cdot(\mV\otimes\aV),
+\]
+含有 $\aV$ 的各项之和等于
+\begin{align}
+ &\sum_{i=f,n}\big(\nabla\cdot(\bm R\otimes\aV)-(\bm R\cdot\nabla)\aV,\gV\big)_{\Omega_i}
+  \notag\\
+ &\qquad=\sum_{i=f,n}\big(\nabla\cdot(\bm R\otimes\aV-\aV\otimes\bm R),
+                                  \nabla\psi\big)_{\Omega_i}.
+ \label{eq:stressskew}
+\end{align}
+在每相内分部积分，由于
+\[
+ (\bm R\otimes\aV-\aV\otimes\bm R):\nabla^2\psi
+   =\sum_{i,j}(R_i a_j-a_iR_j)\partial_i\partial_j\psi=0,
+\]
+式 \eqref{eq:stressskew} 的右端只余边界积分。在单位法向量为 $\bm e$ 的边界上，
+\[
+ (\bm R\otimes\aV-\aV\otimes\bm R)\bm e
+              =(\aV\cdot\bm e)\bm R-(\bm R\cdot\bm e)\aV.
+\]
+该向量在 $\partial\Omega$ 上为零，在 $\Gamma$ 上与 $\nuV$ 正交。$\psi$ 在 $\Gamma$ 两侧的切向导数相同，$\aV$ 连续且 $[\bm R\cdot\nuV]=0$，从而
+\begin{align}
+ &\sum_{i=f,n}\big(\nabla\cdot(\bm R\otimes\aV-\aV\otimes\bm R),
+                                      \nabla\psi\big)_{\Omega_i}\notag\\
+ &=\int_\Gamma V_\Gamma[\bm R]\cdot\nabla_\Gamma\psi\dd s
+   =\int_\Gamma V_\Gamma[\bm R]\cdot\Av{\gV}\dd s\notag\\
+ &=\int_\Gamma V_\Gamma[\hV]\cdot\Av{\gV}\dd s
+       +\int_\Gamma(\uV\cdot\nuV)\mV\cdot\Av{\gV}\dd s .
+ \label{eq:ibpB}
+\end{align}
+在最后两步中分别利用了 $[\bm R]\cdot\nuV=0$，$[\ha]=\bm0$ 和 $V_\Gamma=\uV\cdot\nuV$。
+
+将 \eqref{eq:ibpB} 的第一项与 $\sum_{i=f,n}(\partial_t\hV,\gV)_{\Omega_i}$ 相加，由 \eqref{eq:Da} 和 \eqref{eq:central} 得
+\[
+ \sum_{i=f,n}(\partial_t\hV,\gV)_{\Omega_i}
+       +\int_\Gamma V_\Gamma[\hV]\cdot\Av{\gV}\dd s
+  =(\Da\hV,\gV)_\Omega+\Cgrid_{\aV}(\hV,\gV).
+\]
+又由 \eqref{eq:work}，
+\[
+ -(\nabla\cdot(\mV\otimes\uV),\gV)_f
+       +\int_\Gamma(\uV\cdot\nuV)\mV\cdot\Av{\gV}\dd s
+    =\W(\uV,\mV;\gV).
+\]
+代回 \eqref{eq:weakphi} 即得 \eqref{eq:powerphi}。
+\end{proof}
+
+\begin{theorem}\label{thm:C}
+设 $(\uV,p,\wV,\mV,\varphi,\XV,\kappa)$ 为 \eqref{eq:weakU}--\eqref{eq:geoC1} 的光滑解，则有
+\begin{equation}
+ \dt E(t)+D(t)=\mu(\partial_t\ha,\nabla\varphi)_\Omega
+                   +\gamma\langle\bm\beta,\partial_t\XV\rangle_{\partial\Gamma(t)},
+ \label{eq:Cenergy}
+\end{equation}
+其中
+\begin{align}
+ E(t)&=\tfrac12\|\sqrt\rho\,\uV\|_\Omega^2
+       +\tfrac12\|\sqrt{\mathcal J_f}\,\wV\|_f^2
+       +\tfrac{\mu}{2\chi_f}\|\mV\|_f^2
+       +\tfrac{\mu}{2}\|\nabla\varphi\|_\Omega^2+\gamma|\Gamma(t)|,\label{eq:Econt}\\
+ D(t)&=2\|\sqrt\nu D(\uV)\|_\Omega^2+2\eta_s\|D(\wV)\|_f^2
+       +\eta\|\nabla\cdot\wV\|_f^2+4\nu_{rf}\|\wV-\om\|_f^2\notag\\
+     &\qquad+\tfrac{\mu\lambda}{\chi_f}\|\mV-\chi_f\nabla\varphi\|_f^2 .
+ \label{eq:Dcont}
+\end{align}
+特别地，若 $\ha$ 与时间无关，且 $\langle\bm\beta,\partial_t\XV\rangle_{\partial\Gamma(t)}=0$，则 $E(t)$ 关于时间单调不增。
+\end{theorem}
+\begin{proof}
+在 \eqref{eq:weakU} 中取 $\vV=\uV,\ q=p$，利用 $c_\rho^\Omega(\bV;\uV,\uV)=0$ 及 \eqref{eq:half}，得
+\begin{align}
+ &\tfrac12\dt\|\sqrt\rho\,\uV\|_\Omega^2+2\|\sqrt\nu D(\uV)\|_\Omega^2
+                 -2\nu_{rf}(\wV-\om,\nabla\times\uV)_f \notag\\
+ &\qquad=\mu\W(\uV,\mV;\hV)+\gamma\langle\kappa\nuV,\uV\rangle_\Gamma .
+ \label{eq:ce1}
+\end{align}
+在 \eqref{eq:weakw} 中取 $\zV=\wV$，同理有
+\begin{align}
+ &\tfrac12\dt\|\sqrt{\mathcal J_f}\,\wV\|_f^2+2\eta_s\|D(\wV)\|_f^2
+     +\eta\|\nabla\cdot\wV\|_f^2+4\nu_{rf}(\wV-\om,\wV)_f\notag\\
+ &\qquad=\mu(\mV\times\hV,\wV)_f .\label{eq:ce2}
+\end{align}
+由于 $\nabla\times\uV=2\om$，将上面两式含有 $\nu_{rf}$ 的项相加，得到
+\begin{align*}
+ -2\nu_{rf}(\wV-\om,\nabla\times\uV)_f+4\nu_{rf}(\wV-\om,\wV)_f
+   &=4\nu_{rf}(\wV-\om,\wV-\om)_f\\
+   &=4\nu_{rf}\|\wV-\om\|_f^2 .
+\end{align*}
+
+在 \eqref{eq:weakm} 中取 $\kk=\mu\mV/\chi_f$，利用 $(\wV\times\mV)\cdot\mV=0$ 得
+\begin{equation}
+ \tfrac{\mu}{2\chi_f}\dt\|\mV\|_f^2
+         +\tfrac{\mu\lambda}{\chi_f}(\mV-\chi_f\hV,\mV)_f=0.\label{eq:ce3}
+\end{equation}
+固定 $t$，在 \eqref{eq:powerphi} 中取 $\psi=\mu\varphi(t)$。由引理~\ref{lem:phi}，$\Cgrid_{\aV}(\hV,\hV)=0$，故
+\begin{align}
+ &\tfrac\mu2\dt\|\hV\|_\Omega^2+\mu\W(\uV,\mV;\hV)
+   +\mu(\wV\times\mV,\hV)_f
+       -\mu\lambda(\mV-\chi_f\hV,\hV)_f\notag\\
+ &\qquad=\mu(\partial_t\ha,\hV)_\Omega .\label{eq:ce4}
+\end{align}
+这里选取的是测试函数在时刻 $t$ 的值。具体地，取
+$\widehat\psi(\xi)=\mu\varphi(\Psi(\xi,t),t)$，对任意 $s$ 令
+$\psi(\Psi(\xi,s),s)=\widehat\psi(\xi)$。于是在 $s=t$ 时，$\nabla\psi=\mu\hV$，且 \eqref{eq:testgrad} 仍然成立。
+
+注意到
+\begin{align}
+ &\tfrac{\mu\lambda}{\chi_f}(\mV-\chi_f\hV,\mV)_f
+      -\mu\lambda(\mV-\chi_f\hV,\hV)_f\notag\\
+ &\quad=\tfrac{\mu\lambda}{\chi_f}
+       \big(\|\mV\|_f^2-2\chi_f(\mV,\hV)_f+\chi_f^2\|\hV\|_f^2\big)
+       =\tfrac{\mu\lambda}{\chi_f}\|\mV-\chi_f\hV\|_f^2 .
+ \label{eq:physrel}
+\end{align}
+将 \eqref{eq:ce1}--\eqref{eq:ce4} 相加，\eqref{eq:ce1} 右端和 \eqref{eq:ce4} 左端的 $\mu\W(\uV,\mV;\hV)$ 相消。再利用
+$(\mV\times\hV,\wV)_f=(\wV\times\mV,\hV)_f$ 及 \eqref{eq:physrel}，即得
+\begin{equation}
+ \dt\big(E(t)-\gamma|\Gamma(t)|\big)+D(t)
+     =\mu(\partial_t\ha,\hV)_\Omega+\gamma\langle\kappa\nuV,\uV\rangle_\Gamma .
+ \label{eq:bulk}
+\end{equation}
+
+最后计算 $|\Gamma(t)|$ 关于时间的导数。在局部坐标 $(\xi_1,\ldots,\xi_{d-1})$ 下，令 $g_{ij}=\partial_i\XV\cdot\partial_j\XV$，$g=\det(g_{ij})$，$(g^{ij})=(g_{ij})^{-1}$。则
+\begin{align*}
+ \partial_t\sqrt g
+ &=\tfrac{\sqrt g}{2}\sum_{i,j}g^{ij}
+    \big(\partial_i\partial_t\XV\cdot\partial_j\XV+
+                        \partial_i\XV\cdot\partial_j\partial_t\XV\big)\\
+ &=\sqrt g\sum_{i,j}g^{ij}\partial_i\XV\cdot\partial_j\partial_t\XV
+   =\sqrt g\,\nabla_\Gamma\XV:\nabla_\Gamma\partial_t\XV .
+\end{align*}
+在 \eqref{eq:geoC2} 和 \eqref{eq:geoC1} 中分别取 $\YV=\partial_t\XV$ 和 $\xi=\kappa$，得
+\begin{align}
+ \dt|\Gamma(t)|
+  &=\langle\nabla_\Gamma\XV,\nabla_\Gamma\partial_t\XV\rangle_\Gamma\notag\\
+  &=-\langle\kappa\nuV,\partial_t\XV\rangle_\Gamma
+                         +\langle\bm\beta,\partial_t\XV\rangle_{\partial\Gamma}\notag\\
+  &=-\langle\kappa\nuV,\uV\rangle_\Gamma
+                         +\langle\bm\beta,\partial_t\XV\rangle_{\partial\Gamma}.
+ \label{eq:area}
+\end{align}
+将 \eqref{eq:area} 乘以 $\gamma$ 后与 \eqref{eq:bulk} 相加即得 \eqref{eq:Cenergy}。
+\end{proof}
+
+\begin{remark}\label{re:contact}
+若 $\Gamma$ 为闭合界面，或接触线固定，则 \eqref{eq:Cenergy} 右端第二项为零。若接触线沿外壁移动且界面与外壁正交，由 $\bm\beta\parallel\nV$ 和 $\partial_t\XV\cdot\nV=0$ 也有相同的结论。对于一般接触角，条件 $\partial_t\XV\cdot\nV=0$ 只能说明接触线沿壁面移动，式 \eqref{eq:area} 中的边界积分仍需保留。
+\end{remark}
+
+在以下离散格式中，我们考虑
+$\langle\bm\beta,\YV\rangle_{\partial\Gamma}=0$ 对所有 $\YV\in\bm X_0(t)$ 成立的情形。取 $C_0>0$，令
+\[
+ Q(t)=\sqrt{\gamma|\Gamma(t)|+C_0},\qquad r(0)=Q(0).
+\]
+由 $2Q(t)Q'(t)=\gamma\,\mathrm d|\Gamma(t)|/\mathrm dt$ 和 \eqref{eq:area}，引入标量辅助变量 $r(t)$ 满足
+\begin{equation}
+ \frac{\mathrm dr}{\mathrm dt}
+     =-\frac{\gamma}{2Q(t)}\langle\kappa\nuV,\partial_t\XV\rangle_\Gamma .
+ \label{eq:savc}
+\end{equation}
+从而 $(r-Q)'=0$，即 $r(t)=Q(t)$。因此可将 \eqref{eq:weakU} 中的表面张力项写为
+\[
+ \frac{\gamma r(t)}{Q(t)}\langle\kappa\nuV,\vV\rangle_\Gamma,
+ \qquad \gamma|\Gamma(t)|=r(t)^2-C_0 .
+\]
+
+\section{全离散有限元方法}\label{sec:scheme}
+设 $0=t^0<t^1<\cdots<t^N=T$ 为区间 $[0,T]$ 上的等距剖分，$\tau=T/N$。记 $\Ts_h^n$ 为时刻 $t^n$ 区域 $\Omega$ 的相容单纯形剖分，$\Ts_{f,h}^n$ 和 $\Ts_{n,h}^n$ 为相应的两相剖分，$\Omega_{f,h}^n$ 和 $\Omega_{n,h}^n$ 为它们所占的区域。假设 $\Gamma_h^n$ 由两相网格的公共边（$d=2$）或公共三角形面（$d=3$）组成。以下将这两种情形统称为面。
+
+\subsection{局部 ALE 映射}\label{sec:local}
+设 $\widehat{\Ts}_h$ 为给定的参考网格。各层网格的单元、顶点及界面顶点采用相同的编号。记 $\bm x_i^n$ 为 $\Ts_h^n$ 的第 $i$ 个顶点，$\phi_i^n$ 为相应的连续分片一次基函数。已知 $\bm x_i^{n+1}$ 后，令
+\begin{equation}
+ \Psi_h^{n,n+1}(x)
+   =x+\sum_{i:\,\bm x_i^{n+1}\ne\bm x_i^n}
+             (\bm x_i^{n+1}-\bm x_i^n)\phi_i^n(x).
+ \label{eq:nodemap}
+\end{equation}
+由于 $\phi_i^n(\bm x_j^n)=\delta_{ij}$，有 $\Psi_h^{n,n+1}(\bm x_j^n)=\bm x_j^{n+1}$。若 $K\in\Ts_h^n$ 的所有顶点都不动，则 $\Psi_h^{n,n+1}|_K=\id$。因此构造 \eqref{eq:nodemap} 只需确定发生移动的顶点及其新坐标。
+
+在 $t^n$ 时刻，设 $\bm v_{\Gamma,h}^n$ 为已知的界面节点速度。我们先由
+\begin{equation}
+ \bm x_i^{n+1}=\bm x_i^n+\tau\bm v_{\Gamma,h}^n(\bm x_i^n),
+              \qquad \bm x_i^n\in\Gamma_h^n
+ \label{eq:carrier}
+\end{equation}
+确定 $\Gamma_h^{n+1}$。初始界面速度由初值给定，其余各层由下面的界面方程确定。我们用 $\bm x_i^{n+1}$ 表示积分区域 $\Gamma_h^{n+1}$ 上的网格节点，用 $\XV_h^{n+1}$ 表示定义在 $\Gamma_h^{n+1}$ 上的未知向量函数。这两个量在时间离散时需加以区别。
+
+下面考虑如何由 \eqref{eq:carrier} 确定其余顶点的位置。设 $\widehat{\Ts}_H$ 为控制网格，$\widehat{\Ts}_h$ 为其相容细分。可以取 $\widehat{\Ts}_H=\widehat{\Ts}_h$。若两者不同，则要求独立指定位置的界面顶点均为控制网格的顶点，其余细网格顶点的位置用分片线性插值确定。设控制网格的顶点集和边集分别为 $\mathcal V$ 和 $\mathcal E$，记 $G=(\mathcal V,\mathcal E)$。给定顶点的参考坐标 $\bm\xi_i$ 及各单元的顶点编号，便可确定 $G$。令
+\[
+ \bm x_i^{n+1}=\bm\xi_i+\bm s_i,\qquad
+ \bm x_j^{n+1}-\bm x_i^{n+1}
+      =\bm\xi_j-\bm\xi_i+\bm s_j-\bm s_i .
+\]
+可见单元的变形取决于其各边两个端点的位移差。这里 $\bm s_i$ 为顶点相对于参考网格的位移。
+
+设 $\mathcal A$ 为位置已知的顶点集，包括界面顶点和给定位置的外边界顶点，$\bm g_a=\bm x_a^{n+1}-\bm\xi_a$，$a\in\mathcal A$。外边界顶点的给定位置应使每个平直边界面映到自身，且使外边界上的分片线性映射为保向同胚。特别地，固定外壁顶点可取 $\bm g_a=\bm0$。对每条边 $ij\in\mathcal E$，给定 $b_{ij}=b_{ji}>0$，考虑
+\begin{equation}
+ \bm s_a=\bm g_a\quad(a\in\mathcal A),\qquad
+ \|\bm s_i-\bm s_j\|_\infty\le b_{ij}\quad(ij\in\mathcal E).
+ \label{eq:edge}
+\end{equation}
+边权 $b_{ij}$ 的选取见下文 \eqref{eq:weights}。记 $D_G(i,j)$ 为从 $i$ 到 $j$ 的最短路长，即
+\[
+ D_G(i,j)=\min_{\substack{i_0=i,\ i_k=j\\ i_{l-1}i_l\in\mathcal E}}
+                          \sum_{l=1}^k b_{i_{l-1}i_l},\qquad D_G(i,i)=0 .
+\]
+对每个分量 $\ell=1,\ldots,d$，定义
+\begin{equation}
+ L_i^\ell=\max_{a\in\mathcal A}\{g_a^\ell-D_G(a,i)\},\qquad
+ U_i^\ell=\min_{a\in\mathcal A}\{g_a^\ell+D_G(a,i)\}.
+ \label{eq:intervals}
+\end{equation}
+
+\begin{lemma}\label{pr:graph}
+式 \eqref{eq:edge} 有解的充要条件为
+\begin{equation}
+ \|\bm g_a-\bm g_c\|_\infty\le D_G(a,c),\qquad a,c\in\mathcal A .
+ \label{eq:data}
+\end{equation}
+若 \eqref{eq:data} 成立，令 $[z]_+=\max\{z,0\}$，则
+\begin{equation}
+ s_i^\ell=\max_{a\in\mathcal A}[g_a^\ell-D_G(a,i)]_+
+             -\max_{a\in\mathcal A}[-g_a^\ell-D_G(a,i)]_+
+ \label{eq:sgraph}
+\end{equation}
+满足 \eqref{eq:edge}。对任意满足 \eqref{eq:edge} 的 $\bm t_i$，均有 $|s_i^\ell|\le|t_i^\ell|$。
+\end{lemma}
+\begin{proof}
+设 $\bm t$ 满足 \eqref{eq:edge}。沿任意一条连接给定点 $a$ 和顶点 $i$ 的路径 $a=i_0,\ldots,i_k=i$，
+\[
+ |t_i^\ell-g_a^\ell|
+  =\left|\sum_{j=1}^k(t_{i_j}^\ell-t_{i_{j-1}}^\ell)\right|
+  \le\sum_{j=1}^k b_{i_{j-1}i_j} .
+\]
+对所有路径取最小值得 $|t_i^\ell-g_a^\ell|\le D_G(a,i)$。取 $i=c\in\mathcal A$ 即得 \eqref{eq:data}。对所有 $a$ 取上述区间的交集，则有
+\begin{equation}
+ L_i^\ell\le t_i^\ell\le U_i^\ell .\label{eq:it}
+\end{equation}
+
+反之，若 \eqref{eq:data} 成立，则对任意 $a,c\in\mathcal A$，
+\[
+ g_a^\ell-g_c^\ell\le D_G(a,c)\le D_G(a,i)+D_G(i,c).
+\]
+故 $g_a^\ell-D_G(a,i)\le g_c^\ell+D_G(c,i)$，从而 $L_i^\ell\le U_i^\ell$。对 $i\in\mathcal A$，上、下界均等于 $g_i^\ell$。由三角不等式，
+\[
+ |D_G(a,i)-D_G(a,j)|\le D_G(i,j)\le b_{ij},\qquad ij\in\mathcal E .
+\]
+对 $a$ 取最大值或最小值可得
+\[
+ |L_i^\ell-L_j^\ell|\le b_{ij},\qquad |U_i^\ell-U_j^\ell|\le b_{ij}.
+\]
+按实值 Lipschitz 函数的延拓公式~\cite{mcshane}，取
+\[
+ s_i^\ell=\max\{L_i^\ell,\min\{0,U_i^\ell\}\}
+    =\begin{cases}
+       L_i^\ell,&L_i^\ell>0,\\
+       0,&L_i^\ell\le0\le U_i^\ell,\\
+       U_i^\ell,&U_i^\ell<0 .
+     \end{cases}
+\]
+两个具有相同 Lipschitz 常数的函数取最大值或最小值后仍满足原来的 Lipschitz 不等式，故 $|s_i^\ell-s_j^\ell|\le b_{ij}$。又因 $s_i^\ell=[L_i^\ell]_+-[-U_i^\ell]_+$，这就给出了 \eqref{eq:sgraph}。最后，由 \eqref{eq:it} 及上式中三种情形知 $|s_i^\ell|\le |t_i^\ell|$。
+\end{proof}
+
+由引理~\ref{pr:graph} 可知，取 \eqref{eq:sgraph} 时，
+\begin{equation}
+ \{i:\bm s_i\ne\bm0\}
+  =\bigcup_{a\in\mathcal A}
+       \{i:D_G(a,i)<\|\bm g_a\|_\infty\} .
+ \label{eq:supp}
+\end{equation}
+事实上，某一分量非零当且仅当 $L_i^\ell>0$ 或 $U_i^\ell<0$。根据 \eqref{eq:intervals}，这等价于存在 $a\in\mathcal A$ 使得 $D_G(a,i)<|g_a^\ell|$。式 \eqref{eq:supp} 描述的是相对于参考网格有位移的顶点。判断一个顶点在 $t^n$ 到 $t^{n+1}$ 之间是否移动，还需比较 $\bm s_i^{n+1}$ 与 $\bm s_i^n$。
+
+设 $S$ 为控制网格中一组连通的顶点。若 $S$ 中各边的向量均与参考网格中相应的边向量相等，则对每一条内部边 $ij$ 均有 $\bm s_i=\bm s_j$。由连通性知，存在同一向量 $\bm t$ 使得 $\bm s_i=\bm t$，$i\in S$。反之，若对 $S$ 中各顶点作同一平移，则所有顶点都在 $S$ 中的单元均与其参考单元全等。以下称这样的 $S$ 为一个网格块。
+
+\begin{prop}\label{pr:blocks}
+假设 \eqref{eq:data} 成立。给定一个连通的顶点集 $S$，存在满足 \eqref{eq:edge} 且在 $S$ 上为常向量的位移，当且仅当
+\begin{equation}
+ \max_{i\in S}L_i^\ell\le\min_{i\in S}U_i^\ell,\qquad \ell=1,\ldots,d.
+ \label{eq:block}
+\end{equation}
+对于给定的若干互不相交的网格块 $S_1,\ldots,S_k$，将边权改为
+\begin{equation}
+ b_{ij}'=\begin{cases}
+             0,& i,j\in S_\alpha\ \text{对某个 }\alpha\in\{1,\ldots,k\},\\
+             b_{ij},&\text{其余情形}.
+          \end{cases}\label{eq:Q}
+\end{equation}
+将由零权边连通的顶点收缩为一个顶点，记所得的商图为 $G'$，商映射为 $\pi$。存在满足 \eqref{eq:edge} 且在每个 $S_\alpha$ 上分别为常向量的位移，当且仅当
+\begin{equation}
+ \|\bm g_a-\bm g_c\|_\infty
+       \le D_{G'}(\pi(a),\pi(c)),\qquad a,c\in\mathcal A .
+ \label{eq:multiblock}
+\end{equation}
+\end{prop}
+\begin{proof}
+若 $\bm s_i=\bm t$，$i\in S$，则由 \eqref{eq:it} 有 $L_i^\ell\le t^\ell\le U_i^\ell$，故 \eqref{eq:block} 成立。若 \eqref{eq:block} 成立，任取
+\[
+ t^\ell\in\left[\max_{i\in S}L_i^\ell,\ \min_{i\in S}U_i^\ell\right],
+ \qquad \ell=1,\ldots,d .
+\]
+将 $S$ 中各点加入 $\mathcal A$ 并给定位移 $\bm t$。对于 $a\in\mathcal A$ 和 $i\in S$，有
+\[
+ g_a^\ell-D_G(a,i)\le L_i^\ell\le t^\ell\le U_i^\ell
+                         \le g_a^\ell+D_G(a,i).
+\]
+故 $|g_a^\ell-t^\ell|\le D_G(a,i)$。对于 $i,j\in S$，两点的位移差为零。因此扩大后的给定点集仍满足 \eqref{eq:data}，由引理~\ref{pr:graph} 可得所需的位移。若希望平移量的各个分量尽可能小，可在上述公共区间内取距零最近的点。
+
+对多个网格块，令 $b'_{ij}=0$ 等价于在这条边上要求 $\bm s_i=\bm s_j$。因此原图上满足各块平移条件的位移与商图上的位移一一对应。若 $\pi(a)=\pi(c)$，\eqref{eq:multiblock} 要求 $\bm g_a=\bm g_c$。若两个收缩后的顶点间有多条边，取其中最小的边权即可同时满足这些边上的不等式。对 $G'$ 应用引理~\ref{pr:graph} 即得 \eqref{eq:multiblock}。此时在 \eqref{eq:sgraph} 中以 $D_{G'}(\pi(a),\pi(i))$ 代替 $D_G(a,i)$，即可得到每个网格块的平移向量。
+\end{proof}
+
+注意到单独满足 \eqref{eq:block} 的两个相邻网格块，分别取出的平移向量 $\bm t_1,\bm t_2$ 还需满足公共边两端的约束。例如，若 $i\in S_1$，$j\in S_2$ 且 $ij\in\mathcal E$，则 $\|\bm t_1-\bm t_2\|_\infty\le b_{ij}$。在 \eqref{eq:Q} 中保留该边的边权，故由 \eqref{eq:multiblock} 得到的位移自动满足这一条件。收缩仅用于计算距离，$\widehat{\Ts}_h$ 的单元及顶点编号均保持不变。
+
+实际计算时，在参考网格上预先选取互不相交的连通顶点集，并记录每个顶点所属的网格块和以该点为顶点的所有单元。由 \eqref{eq:sgraph} 和命题~\ref{pr:blocks}，从 $\Ts_h^n$ 得到 $\Ts_h^{n+1}$ 的步骤如下。
+
+\smallskip\noindent\textbf{步骤 1.}\quad
+由 \eqref{eq:carrier} 得到界面各顶点的 $\bm g_a$。对每个 $\bm g_a\ne\bm0$ 的顶点 $a$，只计算 $D_G(a,i)<\|\bm g_a\|_\infty$ 的顶点到 $a$ 的最短距离。用 \eqref{eq:sgraph} 确定 $\bm s_i$，其余各点取零。检验给定点的位移及与非零位移顶点相邻的各边是否满足 \eqref{eq:edge}。由引理~\ref{pr:graph}，该检验与检验 \eqref{eq:data} 等价。
+
+\smallskip\noindent\textbf{步骤 2.}\quad
+取步骤 1 中访问过的顶点及满足 $\bm x_i^n\ne\bm\xi_i$ 的顶点所属网格块的并集，去掉重复的网格块。若每个块内各点按步骤 1 所得的位移相同，则取这些位移。否则按 \eqref{eq:Q} 构造商图，在商图上重复步骤 1 的计算，检验展开后的位移是否满足给定条件、各边的不等式及块内的等式。若满足，则取商图上得到的位移。若不满足，则取步骤 1 中得到的位移。
+
+\smallskip\noindent\textbf{步骤 3.}\quad
+令 $\bm x_i^{n+1}=\bm\xi_i+\bm s_i$，在控制单元内插值得到细网格的顶点坐标。比较相邻两层的坐标，将至少有一个顶点移动的单元记入 $\mathcal M_n$，并由 \eqref{eq:nodemap} 得到 $\Psi_h^{n,n+1}$。
+
+\smallskip
+步骤 2 同时考虑前一层已有位移的顶点。例如，当某一网格块已不在 \eqref{eq:supp} 的右端集合内时，步骤 1 给出该块所有顶点的位移均为零。若采用步骤 2 的平移，则其内部各边也与参考网格的相应边相同。若步骤 1 的原图不满足 \eqref{eq:data}，则在给定的边权下不存在满足 \eqref{eq:edge} 的位移。以下关于网格的结论均以原图满足 \eqref{eq:data} 为条件。
+
+\begin{prop}\label{pr:quality}
+记 $\ell_K$ 为参考控制单元 $K$ 的最小高。任取 $0<\theta<1$，令
+\begin{equation}
+ b_{ij}=\frac{\theta}{d\sqrt d}\min_{K\in\widehat{\Ts}_H,\,ij\subset K}\ell_K .
+ \label{eq:weights}
+\end{equation}
+设各层给定点满足 \eqref{eq:data}，外边界映射为 $\partial\Omega$ 到自身的保向同胚。则 \eqref{eq:nodemap} 把 $\Ts_h^n$ 逐相双射到 $\Ts_h^{n+1}$，且
+\begin{equation}
+ \left(\frac{1-\theta}{1+\theta}\right)^d
+  \le\det\nabla\Psi_h^{n,n+1}|_{K^n}
+  \le\left(\frac{1+\theta}{1-\theta}\right)^d .
+ \label{eq:jbound}
+\end{equation}
+设 $h_K$ 和 $r_K$ 分别表示单元 $K$ 的直径和内切球半径，则每个参考细单元 $\widehat K$ 对应的 $K^n$ 满足
+\begin{equation}
+ \frac{h_{K^n}}{r_{K^n}}\le
+       \frac{1+\theta}{1-\theta}\frac{h_{\widehat K}}{r_{\widehat K}}
+       \qquad (0\le n\le N).\label{eq:quality}
+\end{equation}
+\end{prop}
+\begin{proof}
+设 $\bm s_H$ 为顶点位移的分片线性插值，$\widehat\Psi^{n+1}=\id+\bm s_H$。在控制单元 $K$ 内取重心坐标 $\lambda_0,\ldots,\lambda_d$，利用 $\sum_{j=0}^d\nabla\lambda_j=\bm0$，得
+\[
+ \nabla\bm s_H=\sum_{j=1}^d(\bm s_j-\bm s_0)\otimes\nabla\lambda_j .
+\]
+由于 $|\nabla\lambda_j|\le 1/\ell_K$ 和 $|\bm s_j-\bm s_0|\le\sqrt d\,b_{0j}$，由 \eqref{eq:weights}，
+\begin{equation}
+ \|\nabla\bm s_H\|_2
+    \le\sum_{j=1}^d|\bm s_j-\bm s_0|\,|\nabla\lambda_j|
+    \le\sum_{j=1}^d\frac{\sqrt d\,b_{0j}}{\ell_K}\le\theta .
+ \label{eq:theta}
+\end{equation}
+这里 $\|\cdot\|_2$ 为矩阵的谱范数。于是对任意 $\bm z\in\Rs^d$，
+\[
+ (1-\theta)|\bm z|\le |(I+\nabla\bm s_H)\bm z|
+                                     \le(1+\theta)|\bm z| .
+\]
+同样 $I+t\nabla\bm s_H$ 对 $0\le t\le1$ 均非奇异，故其行列式的符号与 $t=0$ 时相同。由奇异值的上下界知
+\[
+ (1-\theta)^d\le\det\nabla\widehat\Psi^{n+1}\le(1+\theta)^d .
+\]
+细单元上的映射是控制单元上仿射映射的限制。直径最多扩大为参考直径的 $1+\theta$ 倍，而参考内切球的像包含半径为 $(1-\theta)r_{\widehat K}$ 的球，故得 \eqref{eq:quality}。
+
+由单纯形剖分上连续分片仿射映射的双射定理~\cite{lipman}，各单元上保持定向且在外边界上为同胚的映射 $\widehat\Psi^{n+1}$ 是全域双射。对 $\widehat\Psi^n$ 有相同的结论。由于
+\[
+ \Psi_h^{n,n+1}=\widehat\Psi^{n+1}\circ(\widehat\Psi^n)^{-1},\qquad
+ \det\nabla\Psi_h^{n,n+1}|_{K^n}
+   =\frac{|K^{n+1}|/|\widehat K|}{|K^n|/|\widehat K|},
+\]
+从而得到 \eqref{eq:jbound}。每个单元所属的相不变，故 $\Psi_h^{n,n+1}$ 在两相上分别为双射。
+\end{proof}
+
+式 \eqref{eq:quality} 的右端与时间层数无关。这是由于在每一层均用 $\bm x_i^n-\bm\xi_i$ 确定相对于同一参考单元的变形。因此，只要各层满足 \eqref{eq:data}，即使界面反复经过同一区域，上式中的常数也不随界面经过的次数增加。
+
+\end{document}

@@ -1,0 +1,200 @@
+{
+  "scope": "Local fixed-input comparison only, not a mesh/PDE/SAV benchmark.",
+  "equal_work": {
+    "unknowns_per_point": 3,
+    "local_linear_solves_per_point": 1,
+    "nonlinear_iterations_per_point": 0,
+    "global_solve_reduction_proved": 0
+  },
+  "local_step_limits": [
+    {
+      "beta": 1.0,
+      "alignment_rate": 0.2260547125530414,
+      "direct_freezing_near_equilibrium_step_limit": 4.423707821465391
+    },
+    {
+      "beta": 10.0,
+      "alignment_rate": 2.260547125530414,
+      "direct_freezing_near_equilibrium_step_limit": 0.44237078214653913
+    },
+    {
+      "beta": 100.0,
+      "alignment_rate": 22.60547125530414,
+      "direct_freezing_near_equilibrium_step_limit": 0.04423707821465392
+    }
+  ],
+  "trajectories": [
+    {
+      "beta": 1.0,
+      "dimensionless_alignment_step": 0.5,
+      "tau": 2.2118539107326955,
+      "method": "direct_freezing",
+      "linearized_spectral_radius": 0.6915106648217719,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 2.7755575615628914e-17,
+      "maximum_distance": 1e-08
+    },
+    {
+      "beta": 1.0,
+      "dimensionless_alignment_step": 0.5,
+      "tau": 2.2118539107326955,
+      "method": "centred",
+      "linearized_spectral_radius": 0.3610378430495359,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 2.7755575615628914e-17,
+      "maximum_distance": 1e-08
+    },
+    {
+      "beta": 1.0,
+      "dimensionless_alignment_step": 1.2,
+      "tau": 5.308449385758469,
+      "method": "direct_freezing",
+      "linearized_spectral_radius": 1.0658423532089583,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 7.848550562485759e-07,
+      "maximum_distance": 7.848550562485759e-07
+    },
+    {
+      "beta": 1.0,
+      "dimensionless_alignment_step": 1.2,
+      "tau": 5.308449385758469,
+      "method": "centred",
+      "linearized_spectral_radius": 0.6727846115784519,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 2.7755575615628914e-17,
+      "maximum_distance": 1e-08
+    },
+    {
+      "beta": 10.0,
+      "dimensionless_alignment_step": 0.5,
+      "tau": 0.22118539107326957,
+      "method": "direct_freezing",
+      "linearized_spectral_radius": 0.4855657308440514,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 8.326672684688674e-17,
+      "maximum_distance": 1e-08
+    },
+    {
+      "beta": 10.0,
+      "dimensionless_alignment_step": 0.5,
+      "tau": 0.22118539107326957,
+      "method": "centred",
+      "linearized_spectral_radius": 0.39081325054278937,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 8.326672684688674e-17,
+      "maximum_distance": 1e-08
+    },
+    {
+      "beta": 10.0,
+      "dimensionless_alignment_step": 1.2,
+      "tau": 0.5308449385758469,
+      "method": "direct_freezing",
+      "linearized_spectral_radius": 1.2052282722106902,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 0.059619561800633714,
+      "maximum_distance": 0.059619561800633714
+    },
+    {
+      "beta": 10.0,
+      "dimensionless_alignment_step": 1.2,
+      "tau": 0.5308449385758469,
+      "method": "centred",
+      "linearized_spectral_radius": 0.02496964869201426,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 2.7755575615628914e-17,
+      "maximum_distance": 1e-08
+    },
+    {
+      "beta": 100.0,
+      "dimensionless_alignment_step": 0.5,
+      "tau": 0.02211853910732696,
+      "method": "direct_freezing",
+      "linearized_spectral_radius": 0.6216603884858057,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 1.942890293094024e-16,
+      "maximum_distance": 1e-08
+    },
+    {
+      "beta": 100.0,
+      "dimensionless_alignment_step": 0.5,
+      "tau": 0.02211853910732696,
+      "method": "centred",
+      "linearized_spectral_radius": 0.57629161789936,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 1.942890293094024e-16,
+      "maximum_distance": 1e-08
+    },
+    {
+      "beta": 100.0,
+      "dimensionless_alignment_step": 1.2,
+      "tau": 0.053084493857584694,
+      "method": "direct_freezing",
+      "linearized_spectral_radius": 1.2631353373847936,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 0.13101832361719606,
+      "maximum_distance": 0.13101832361719606
+    },
+    {
+      "beta": 100.0,
+      "dimensionless_alignment_step": 1.2,
+      "tau": 0.053084493857584694,
+      "method": "centred",
+      "linearized_spectral_radius": 0.215715441831984,
+      "steps": 100,
+      "initial_distance": 1e-08,
+      "final_distance": 1.3877787807814457e-16,
+      "maximum_distance": 1e-08
+    }
+  ],
+  "actual_vector_derivative_checks": [
+    {
+      "centred": false,
+      "measured": [
+        0.07573054020987124,
+        0.293381056422557
+      ],
+      "expected": [
+        0.07573054021681384,
+        0.2933810564227674
+      ]
+    },
+    {
+      "centred": true,
+      "measured": [
+        0.5122176869397723,
+        4.0028068883283365e-17
+      ],
+      "expected": [
+        0.5122176869473181,
+        0.0
+      ]
+    }
+  ],
+  "timing": {
+    "points": 20000,
+    "repeats": 9,
+    "median_seconds": {
+      "direct_freezing": 0.009464200004003942,
+      "centred": 0.012200099998153746
+    },
+    "centred_over_direct": 1.2890788437472105
+  },
+  "caveats": [
+    "Both methods preserve the exact constant equilibrium with a consistent predictor.",
+    "An arbitrary inconsistent frozen predictor is not a steady-state test of the full scheme.",
+    "Removing the local stability restriction does not remove accuracy restrictions.",
+    "Crank-Nicolson has weak damping of very stiff modes.",
+    "Unknown magnetic-field feedback and coupled original-energy estimates are not tested."
+  ]
+}

@@ -1,0 +1,901 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        15
+      ]
+    ],
+    "date-time": "2026-09-15T02:28:53Z",
+    "timestamp": 1789439333011,
+    "version": "build-2803163510"
+  },
+  "reference-count": 58,
+  "publisher": "Springer Science and Business Media LLC",
+  "issue": "2",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2024,
+            5,
+            6
+          ]
+        ],
+        "date-time": "2024-05-06T00:00:00Z",
+        "timestamp": 1714953600000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2024,
+            5,
+            6
+          ]
+        ],
+        "date-time": "2024-05-06T00:00:00Z",
+        "timestamp": 1714953600000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "link.springer.com"
+    ],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "Commun. Appl. Math. Comput."
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2025,
+        4
+      ]
+    ]
+  },
+  "DOI": "10.1007/s42967-023-00347-w",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2024,
+        5,
+        6
+      ]
+    ],
+    "date-time": "2024-05-06T17:01:54Z",
+    "timestamp": 1715014914000
+  },
+  "page": "485-535",
+  "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 8,
+  "title": [
+    "Error Estimates of Finite Element Method for the Incompressible Ferrohydrodynamics Equations"
+  ],
+  "prefix": "10.1007",
+  "volume": "7",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0003-4115-6039",
+      "authenticated-orcid": false,
+      "given": "Shipeng",
+      "family": "Mao",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jiaao",
+      "family": "Sun",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "297",
+  "published-online": {
+    "date-parts": [
+      [
+        2024,
+        5,
+        6
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "issue": "2",
+      "key": "347_CR1",
+      "doi-asserted-by": "crossref",
+      "first-page": "189",
+      "DOI": "10.1007/s00211-009-0251-5",
+      "volume": "114",
+      "author": "H Abboud",
+      "year": "2009",
+      "unstructured": "Abboud, H., Girault, V., Sayah, T.: A second order accuracy for a full discretized time-dependent Navier-Stokes equations by a two-grid scheme. Numer. Math. 114(2), 189–231 (2009)",
+      "journal-title": "Numer. Math."
+    },
+    {
+      "issue": "2",
+      "key": "347_CR2",
+      "doi-asserted-by": "crossref",
+      "first-page": "189",
+      "DOI": "10.1007/s002110050056",
+      "volume": "68",
+      "author": "A Ait Ou Ammi",
+      "year": "1994",
+      "unstructured": "Ait Ou Ammi, A., Marion, M.: Nonlinear Galerkin methods and mixed finite elements: two-grid algorithms for the Navier-Stokes equations. Numer. Math. 68(2), 189–213 (1994)",
+      "journal-title": "Numer. Math."
+    },
+    {
+      "issue": "2",
+      "key": "347_CR3",
+      "doi-asserted-by": "crossref",
+      "first-page": "123",
+      "DOI": "10.1002/mma.896",
+      "volume": "31",
+      "author": "Y Amirat",
+      "year": "2008",
+      "unstructured": "Amirat, Y., Hamdache, K.: Global weak solutions to a ferrofluid flow model. Math. Methods Appl. Sci. 31(2), 123–151 (2008)",
+      "journal-title": "Math. Methods Appl. Sci."
+    },
+    {
+      "issue": "1",
+      "key": "347_CR4",
+      "doi-asserted-by": "crossref",
+      "first-page": "271",
+      "DOI": "10.1016/j.jmaa.2008.11.084",
+      "volume": "353",
+      "author": "Y Amirat",
+      "year": "2009",
+      "unstructured": "Amirat, Y., Hamdache, K.: Strong solutions to the equations of a ferrofluid flow model. J. Math. Anal. Appl. 353(1), 271–294 (2009)",
+      "journal-title": "J. Math. Anal. Appl."
+    },
+    {
+      "issue": "2",
+      "key": "347_CR5",
+      "doi-asserted-by": "crossref",
+      "first-page": "471",
+      "DOI": "10.1016/j.na.2010.03.042",
+      "volume": "73",
+      "author": "Y Amirat",
+      "year": "2010",
+      "unstructured": "Amirat, Y., Hamdache, K.: Unique solvability of equations of motion for ferrofluids. Nonlinear Anal. 73(2), 471–494 (2010)",
+      "journal-title": "Nonlinear Anal."
+    },
+    {
+      "issue": "3",
+      "key": "347_CR6",
+      "doi-asserted-by": "crossref",
+      "first-page": "326",
+      "DOI": "10.1007/s00021-006-0234-6",
+      "volume": "10",
+      "author": "Y Amirat",
+      "year": "2008",
+      "unstructured": "Amirat, Y., Hamdache, K., Murat, F.: Global weak solutions to equations of motion for magnetic fluids. J. Math. Fluid Mech. 10(3), 326–351 (2008)",
+      "journal-title": "J. Math. Fluid Mech."
+    },
+    {
+      "issue": "8",
+      "key": "347_CR7",
+      "first-page": "08",
+      "volume": "99",
+      "author": "Y Bao",
+      "year": "2006",
+      "unstructured": "Bao, Y., Pakhomov, A.B., Krishnan, K.M.: Brownian magnetic relaxation of water-based cobalt nanoparticle ferrofluids. J. Appl. Phys. 99(8), 08–107 (2006)",
+      "journal-title": "J. Appl. Phys."
+    },
+    {
+      "key": "347_CR8",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1007/978-3-540-85387-9_1",
+      "volume": "763",
+      "author": "S Behrens",
+      "year": "2009",
+      "unstructured": "Behrens, S., Bönnemann, H., Modrow, H., Kempter, V., Riehemann, W., Wiedenmann, A., Odenbach, S., Will, S., Thrams, L., Hergt, R., Müller, R., Landfester, K., Schmidt, A., Schüler, D., Hempelmann, R.: Synthesis and characterization. Coll. Magn. Fluids Basics Dev. Appl. Ferrofluids 763, 1 (2009)",
+      "journal-title": "Coll. Magn. Fluids Basics Dev. Appl. Ferrofluids"
+    },
+    {
+      "key": "347_CR9",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Castellanos, A.: Electrohydrodynamics. Springer, New York (1998)",
+      "DOI": "10.1007/978-3-7091-2522-9"
+    },
+    {
+      "issue": "3",
+      "key": "347_CR10",
+      "doi-asserted-by": "crossref",
+      "first-page": "2621",
+      "DOI": "10.1093/imanum/drab046",
+      "volume": "42",
+      "author": "W Chen",
+      "year": "2022",
+      "unstructured": "Chen, W., Wang, S., Zhang, Y., Han, D., Wang, C., Wang, X.: Error estimate of a decoupled numerical scheme for the Cahn-Hilliard-Stokes-Darcy system. IMA J. Numer. Anal. 42(3), 2621–2655 (2022)",
+      "journal-title": "IMA J. Numer. Anal."
+    },
+    {
+      "issue": "3",
+      "key": "347_CR11",
+      "doi-asserted-by": "crossref",
+      "first-page": "495",
+      "DOI": "10.1007/s00211-017-0887-5",
+      "volume": "137",
+      "author": "AE Diegel",
+      "year": "2017",
+      "unstructured": "Diegel, A.E., Wang, C., Wang, X., Wise, S.M.: Convergence analysis and error estimates for a second order accurate finite element method for the Cahn-Hilliard-Navier-Stokes system. Numer. Math. 137(3), 495–534 (2017)",
+      "journal-title": "Numer. Math."
+    },
+    {
+      "issue": "2",
+      "key": "347_CR12",
+      "doi-asserted-by": "crossref",
+      "first-page": "1449",
+      "DOI": "10.1002/num.22941",
+      "volume": "39",
+      "author": "Q Ding",
+      "year": "2023",
+      "unstructured": "Ding, Q., He, X., Long, X., Mao, S.: Error analysis of a fully discrete projection method for magnetohydrodynamic system. Numer. Methods Partial Differential Equations 39(2), 1449–1477 (2023)",
+      "journal-title": "Numer. Methods Partial Differential Equations"
+    },
+    {
+      "issue": "5",
+      "key": "347_CR13",
+      "doi-asserted-by": "crossref",
+      "first-page": "2574",
+      "DOI": "10.1137/130936476",
+      "volume": "52",
+      "author": "H Gao",
+      "year": "2014",
+      "unstructured": "Gao, H.: Optimal error estimates of a linearized backward Euler FEM for the Landau-Lifshitz equation. SIAM J. Numer. Anal. 52(5), 2574–2593 (2014)",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "key": "347_CR14",
+      "doi-asserted-by": "crossref",
+      "first-page": "215",
+      "DOI": "10.1103/PhysRev.151.215",
+      "volume": "151",
+      "author": "GD Gaspari",
+      "year": "1966",
+      "unstructured": "Gaspari, G.D.: Bloch equation for conduction-electron spin resonance. Phys. Rev. 151, 215–219 (1966)",
+      "journal-title": "Phys. Rev."
+    },
+    {
+      "key": "347_CR15",
+      "volume-title": "Mathematical Methods for the Magnetohydrodynamics of Liquid Metals. Numerical Mathematics and Scientific Computation",
+      "author": "J-F Gerbeau",
+      "year": "2006",
+      "unstructured": "Gerbeau, J.-F., Le Bris, C., Lelièvre, T.: Mathematical Methods for the Magnetohydrodynamics of Liquid Metals. Numerical Mathematics and Scientific Computation. Oxford University Press, Oxford (2006)"
+    },
+    {
+      "key": "347_CR16",
+      "volume-title": "Springer Series in Computational Mathematics",
+      "author": "V Girault",
+      "year": "1986",
+      "unstructured": "Girault, V., Raviart, P.-A.: Finite element methods for Navier-Stokes equations. In: Springer Series in Computational Mathematics, vol. 5. Springer, Berlin (1986)"
+    },
+    {
+      "issue": "44/45/46/47",
+      "key": "347_CR17",
+      "doi-asserted-by": "crossref",
+      "first-page": "6011",
+      "DOI": "10.1016/j.cma.2005.10.010",
+      "volume": "195",
+      "author": "JL Guermond",
+      "year": "2006",
+      "unstructured": "Guermond, J.L., Minev, P., Shen, J.: An overview of projection methods for incompressible flows. Comput. Methods Appl. Mech. Eng. 195(44/45/46/47), 6011–6045 (2006)",
+      "journal-title": "Comput. Methods Appl. Mech. Eng."
+    },
+    {
+      "issue": "4",
+      "key": "347_CR18",
+      "doi-asserted-by": "crossref",
+      "first-page": "665",
+      "DOI": "10.1093/imanum/23.4.665",
+      "volume": "23",
+      "author": "Y He",
+      "year": "2003",
+      "unstructured": "He, Y.: A fully discrete stabilized finite-element method for the time-dependent Navier-Stokes problem. IMA J. Numer. Anal. 23(4), 665–691 (2003)",
+      "journal-title": "IMA J. Numer. Anal."
+    },
+    {
+      "issue": "2",
+      "key": "347_CR19",
+      "doi-asserted-by": "crossref",
+      "first-page": "767",
+      "DOI": "10.1093/imanum/dru015",
+      "volume": "35",
+      "author": "Y He",
+      "year": "2015",
+      "unstructured": "He, Y.: Unconditional convergence of the Euler semi-implicit scheme for the three-dimensional incompressible MHD equations. IMA J. Numer. Anal. 35(2), 767–801 (2015)",
+      "journal-title": "IMA J. Numer. Anal."
+    },
+    {
+      "issue": "1",
+      "key": "347_CR20",
+      "doi-asserted-by": "crossref",
+      "first-page": "21",
+      "DOI": "10.1007/s10915-016-0288-4",
+      "volume": "71",
+      "author": "T Heister",
+      "year": "2017",
+      "unstructured": "Heister, T., Mohebujjaman, M., Rebholz, L.G.: Decoupled, unconditionally stable, higher order discretizations for MHD flow simulation. J. Sci. Comput. 71(1), 21–43 (2017)",
+      "journal-title": "J. Sci. Comput."
+    },
+    {
+      "issue": "2",
+      "key": "347_CR21",
+      "doi-asserted-by": "crossref",
+      "first-page": "275",
+      "DOI": "10.1137/0719018",
+      "volume": "19",
+      "author": "JG Heywood",
+      "year": "1982",
+      "unstructured": "Heywood, J.G., Rannacher, R.: Finite element approximation of the nonstationary Navier-Stokes problem. I. Regularity of solutions and second-order error estimates for spatial discretization. SIAM J. Numer. Anal. 19(2), 275–311 (1982)",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "issue": "2",
+      "key": "347_CR22",
+      "doi-asserted-by": "crossref",
+      "first-page": "353",
+      "DOI": "10.1137/0727022",
+      "volume": "27",
+      "author": "JG Heywood",
+      "year": "1990",
+      "unstructured": "Heywood, J.G., Rannacher, R.: Finite-element approximation of the nonstationary Navier-Stokes problem. Part IV: error analysis for second-order time discretization. SIAM J. Numer. Anal. 27(2), 353–384 (1990)",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "issue": "4",
+      "key": "347_CR23",
+      "doi-asserted-by": "crossref",
+      "first-page": "633",
+      "DOI": "10.1093/imanum/20.4.633",
+      "volume": "20",
+      "author": "AT Hill",
+      "year": "2000",
+      "unstructured": "Hill, A.T., Süli, E.: Approximation of the global attractor for the incompressible Navier-Stokes equations. IMA J. Numer. Anal. 20(4), 633–667 (2000)",
+      "journal-title": "IMA J. Numer. Anal."
+    },
+    {
+      "issue": "04",
+      "key": "347_CR24",
+      "doi-asserted-by": "crossref",
+      "first-page": "659",
+      "DOI": "10.1142/S0218202518500173",
+      "volume": "28",
+      "author": "R Hiptmair",
+      "year": "2018",
+      "unstructured": "Hiptmair, R., Li, L., Mao, S., Zheng, W.: A fully divergence-free finite element method for magnetohydrodynamic equations. Math. Models Methods Appl. Sci. 28(04), 659–695 (2018)",
+      "journal-title": "Math. Models Methods Appl. Sci."
+    },
+    {
+      "issue": "9/10/11/12",
+      "key": "347_CR25",
+      "doi-asserted-by": "crossref",
+      "first-page": "958",
+      "DOI": "10.1016/j.cma.2008.11.004",
+      "volume": "198",
+      "author": "A Labovsky",
+      "year": "2009",
+      "unstructured": "Labovsky, A., Layton, W.J., Manica, C.C., Neda, M., Rebholz, L.G.: The stabilized extrapolated trapezoidal finite-element method for the Navier-Stokes equations. Comput. Methods Appl. Mech. Engrg. 198(9/10/11/12), 958–974 (2009)",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "347_CR26",
+      "first-page": "227",
+      "volume": "28",
+      "author": "M Latorre-Esteves",
+      "year": "2009",
+      "unstructured": "Latorre-Esteves, M., Rinaldi, C.: Applications of magnetic nanoparticles in medicine: magnetic fluid hyperthermia. P. R. Health Sci. J. 28, 227 (2009)",
+      "journal-title": "P. R. Health Sci. J."
+    },
+    {
+      "key": "347_CR27",
+      "first-page": "2657",
+      "volume": "18",
+      "author": "O Lavrova",
+      "year": "2006",
+      "unstructured": "Lavrova, O., Matthies, G., Mitkova, T., Polevikov, V., Tobiska, L.: Numerical treatment of free surface problems in ferrohydrodynamics. J. Phys.: Condens. Matter 18, 2657–2669 (2006)",
+      "journal-title": "J. Phys.: Condens. Matter"
+    },
+    {
+      "issue": "3",
+      "key": "347_CR28",
+      "first-page": "622",
+      "volume": "10",
+      "author": "B Li",
+      "year": "2013",
+      "unstructured": "Li, B., Sun, W.: Error analysis of linearized semi-implicit Galerkin finite element methods for nonlinear parabolic equations. Int. J. Numer. Anal. Model. 10(3), 622–633 (2013)",
+      "journal-title": "Int. J. Numer. Anal. Model."
+    },
+    {
+      "issue": "1",
+      "key": "347_CR29",
+      "first-page": "71",
+      "volume": "42",
+      "author": "S Mao",
+      "year": "2021",
+      "unstructured": "Mao, S., Sun, J., Xue, W.: Unconditional convergence and error estimates of a fully discrete finite element method for the micropolar Navier-Stokes equations. J. Comput. Math. 42(1),71–110 (2024)",
+      "journal-title": "J. Comput. Math."
+    },
+    {
+      "key": "347_CR30",
+      "doi-asserted-by": "crossref",
+      "first-page": "97",
+      "DOI": "10.1023/A:1024448930757",
+      "volume": "15",
+      "author": "M Miwa",
+      "year": "2003",
+      "unstructured": "Miwa, M., Harita, H., Nishigami, T., Kaneko, R., Unozawa, H.: Frequency characteristics of stiffness and damping effect of a ferrofluid bearing. Tribol. Lett. 15, 97–105 (2003)",
+      "journal-title": "Tribol. Lett."
+    },
+    {
+      "key": "347_CR31",
+      "doi-asserted-by": "crossref",
+      "first-page": "1927",
+      "DOI": "10.1063/1.1711103",
+      "volume": "7",
+      "author": "JL Neuringer",
+      "year": "1964",
+      "unstructured": "Neuringer, J.L., Rosensweig, R.E.: Ferrohydrodynamics. Phys. Fluids 7, 1927–1937 (1964)",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "issue": "13",
+      "key": "347_CR32",
+      "doi-asserted-by": "crossref",
+      "first-page": "2393",
+      "DOI": "10.1142/S0218202516500573",
+      "volume": "26",
+      "author": "RH Nochetto",
+      "year": "2016",
+      "unstructured": "Nochetto, R.H., Salgado, A.J., Tomas, I.: The equations of ferrohydrodynamics: modeling and numerical methods. Math. Models Methods Appl. Sci. 26(13), 2393–2449 (2016)",
+      "journal-title": "Math. Models Methods Appl. Sci."
+    },
+    {
+      "key": "347_CR33",
+      "doi-asserted-by": "crossref",
+      "first-page": "497",
+      "DOI": "10.1016/j.cma.2016.06.011",
+      "volume": "309",
+      "author": "RH Nochetto",
+      "year": "2016",
+      "unstructured": "Nochetto, R.H., Salgado, A.J., Tomas, I.: A diffuse interface model for two-phase ferrofluid flows. Comput. Methods Appl. Mech. Engrg. 309, 497–531 (2016)",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "issue": "6",
+      "key": "347_CR34",
+      "doi-asserted-by": "crossref",
+      "first-page": "4245",
+      "DOI": "10.1137/18M1224957",
+      "volume": "51",
+      "author": "RH Nochetto",
+      "year": "2019",
+      "unstructured": "Nochetto, R.H., Trivisa, K., Weber, F.: On the dynamics of ferrofluids: global weak solutions to the Rosensweig system and rigorous convergence to equilibrium. SIAM J. Math. Anal. 51(6), 4245–4286 (2019)",
+      "journal-title": "SIAM J. Math. Anal."
+    },
+    {
+      "key": "347_CR35",
+      "first-page": "1135",
+      "volume": "16",
+      "author": "S Odenbach",
+      "year": "2004",
+      "unstructured": "Odenbach, S.: Recent progress in magnetic fluid research. J. Phys.: Condens. Matter 16, 1135–1150 (2004)",
+      "journal-title": "J. Phys.: Condens. Matter"
+    },
+    {
+      "key": "347_CR36",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1088/0022-3727/36/13/201",
+      "volume": "36",
+      "author": "Q Pankhurst",
+      "year": "2003",
+      "unstructured": "Pankhurst, Q., Connolly, J., Jones, S., Dobson, J.: Applications of magnetic nanoparticles in biomedicine. J. Phys. D: Appl. Phys. 36, 1 (2003)",
+      "journal-title": "J. Phys. D: Appl. Phys."
+    },
+    {
+      "key": "347_CR37",
+      "doi-asserted-by": "crossref",
+      "first-page": "174",
+      "DOI": "10.1016/0304-8853(95)00365-7",
+      "volume": "149",
+      "author": "K Raj",
+      "year": "1995",
+      "unstructured": "Raj, K., Moskowitz, B., Casciari, R.: Advances in ferrofluid technology. J. Magn. Magn. Mater. 149, 174–180 (1995)",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "347_CR38",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Rannacher, R.: On Chorin’s projection method for the incompressible Navier-Stokes equations. In: The Navier-Stokes Equations II—Theory and Numerical Methods (Oberwolfach, 1991), vol. 1530, pp. 167–183. Springer, Berlin (1992)",
+      "DOI": "10.1007/BFb0090341"
+    },
+    {
+      "key": "347_CR39",
+      "doi-asserted-by": "crossref",
+      "first-page": "2847",
+      "DOI": "10.1063/1.1485762",
+      "volume": "14",
+      "author": "C Rinaldi",
+      "year": "2002",
+      "unstructured": "Rinaldi, C., Zahn, M.: Effects of spin viscosity on ferrofluid flow profiles in alternating and rotating magnetic fields. Phys. Fluids 14, 2847–2870 (2002)",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "347_CR40",
+      "volume-title": "Ferrohydrodynamics",
+      "author": "RE Rosensweig",
+      "year": "1985",
+      "unstructured": "Rosensweig, R.E.: Ferrohydrodynamics. Mineola, New York (1985)"
+    },
+    {
+      "key": "347_CR41",
+      "doi-asserted-by": "crossref",
+      "first-page": "437",
+      "DOI": "10.1146/annurev.fl.19.010187.002253",
+      "volume": "19",
+      "author": "RE Rosensweig",
+      "year": "1987",
+      "unstructured": "Rosensweig, R.E.: Magnetic fluids. Annu. Rev. Fluid Mech. 19, 437–463 (1987)",
+      "journal-title": "Annu. Rev. Fluid Mech."
+    },
+    {
+      "key": "347_CR42",
+      "doi-asserted-by": "crossref",
+      "first-page": "440",
+      "DOI": "10.1109/TMAG.2012.2221456",
+      "volume": "49",
+      "author": "A Sarwar",
+      "year": "2013",
+      "unstructured": "Sarwar, A., Lee, R., Depireux, D., Shapiro, B.: Magnetic injection of nanoparticles into rat inner ears at a human head working distance. IEEE Trans. Magn. 49, 440–452 (2013)",
+      "journal-title": "IEEE Trans. Magn."
+    },
+    {
+      "issue": "1",
+      "key": "347_CR43",
+      "doi-asserted-by": "crossref",
+      "first-page": "57",
+      "DOI": "10.1137/0729004",
+      "volume": "29",
+      "author": "J Shen",
+      "year": "1992",
+      "unstructured": "Shen, J.: On error estimates of projection methods for Navier-Stokes equations: first-order schemes. SIAM J. Numer. Anal. 29(1), 57–77 (1992)",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "key": "347_CR44",
+      "first-page": "1291",
+      "volume": "34",
+      "author": "MI Shliomis",
+      "year": "1972",
+      "unstructured": "Shliomis, M.I.: Effective viscosity of magnetic suspensions. Sov. J. Exp. Theor. Phys. 34, 1291–1294 (1972)",
+      "journal-title": "Sov. J. Exp. Theor. Phys."
+    },
+    {
+      "key": "347_CR45",
+      "doi-asserted-by": "crossref",
+      "first-page": "85",
+      "DOI": "10.1007/3-540-45646-5_5",
+      "volume-title": "Ferrofluids: Magnetically Controllable Fluids and Their Applications",
+      "author": "MI Shliomis",
+      "year": "2002",
+      "unstructured": "Shliomis, M.I.: Ferrohydrodynamics: retrospective and issues. In: Odenbach, S. (ed.) Ferrofluids: Magnetically Controllable Fluids and Their Applications. pp. 85–111. Springer, Berlin (2002)"
+    },
+    {
+      "issue": "2",
+      "key": "347_CR46",
+      "first-page": "1648",
+      "volume": "189",
+      "author": "CP Sunil",
+      "year": "2007",
+      "unstructured": "Sunil, C.P., Bharti, P.K.: Double-diffusive convection in a micropolar ferromagnetic fluid. Appl. Math. Comput. 189(2), 1648–1661 (2007)",
+      "journal-title": "Appl. Math. Comput."
+    },
+    {
+      "key": "347_CR47",
+      "volume-title": "Studies in Mathematics and Its Applications",
+      "author": "R Temam",
+      "year": "1984",
+      "unstructured": "Temam, R.: Navier-Stokes equations: theory and numerical analysis. In: Studies in Mathematics and Its Applications, vol. 2, 3rd edn. North-Holland, Amsterdam (1984)",
+      "edition": "3"
+    },
+    {
+      "key": "347_CR48",
+      "volume-title": "Springer Series in Computational Mathematics",
+      "author": "V Thomée",
+      "year": "2006",
+      "unstructured": "Thomée, V.: Galerkin finite element methods for parabolic problems. In: Springer Series in Computational Mathematics, vol. 25, 2nd edn. Springer, Berlin (2006)",
+      "edition": "2nd edn."
+    },
+    {
+      "key": "347_CR49",
+      "doi-asserted-by": "crossref",
+      "first-page": "563",
+      "DOI": "10.1103/PhysRev.104.563",
+      "volume": "104",
+      "author": "HC Torrey",
+      "year": "1956",
+      "unstructured": "Torrey, H.C.: Bloch equations with diffusion terms. Phys. Rev. 104, 563–565 (1956)",
+      "journal-title": "Phys. Rev."
+    },
+    {
+      "issue": "3",
+      "key": "347_CR50",
+      "doi-asserted-by": "crossref",
+      "first-page": "767",
+      "DOI": "10.1051/m2an/2022020",
+      "volume": "56",
+      "author": "C Wang",
+      "year": "2022",
+      "unstructured": "Wang, C., Wang, J., Xia, Z., Xu, L.: Optimal error estimates of a Crank-Nicolson finite element projection method for magnetohydrodynamic equations. ESAIM: M2AN 56(3), 767–789 (2022)",
+      "journal-title": "ESAIM: M2AN"
+    },
+    {
+      "issue": "2",
+      "key": "347_CR51",
+      "doi-asserted-by": "crossref",
+      "first-page": "489",
+      "DOI": "10.4208/nmtma.OA-2022-0163",
+      "volume": "16",
+      "author": "Y Wu",
+      "year": "2023",
+      "unstructured": "Wu, Y., Xie, X.: Mixed finite element methods for the ferrofluid model with magnetization paralleled to the magnetic field. Numer. Math. Theory Methods Appl. 16(2), 489–510 (2023)",
+      "journal-title": "Numer. Math. Theory Methods Appl."
+    },
+    {
+      "key": "347_CR52",
+      "doi-asserted-by": "crossref",
+      "first-page": "107330",
+      "DOI": "10.1016/j.cnsns.2023.107330",
+      "volume": "125",
+      "author": "Y Wu",
+      "year": "2023",
+      "unstructured": "Wu, Y., Xie, X.: Energy-stable mixed finite element methods for a ferrofluid flow model. Commun. Nonlinear Sci. Numer. Simul. 125, 107330 (2023)",
+      "journal-title": "Commun. Nonlinear Sci. Numer. Simul."
+    },
+    {
+      "key": "347_CR53",
+      "volume": "121",
+      "author": "J Yang",
+      "year": "2021",
+      "unstructured": "Yang, J., Mao, S.: Second order fully decoupled and unconditionally energy-stable finite element algorithm for the incompressible MHD equations. Appl. Math. Lett. 121, 107467 (2021)",
+      "journal-title": "Appl. Math. Lett."
+    },
+    {
+      "key": "347_CR54",
+      "doi-asserted-by": "crossref",
+      "first-page": "165",
+      "DOI": "10.1016/0304-8853(95)00363-0",
+      "volume": "149",
+      "author": "M Zahn",
+      "year": "1995",
+      "unstructured": "Zahn, M., Greer, D.: Ferrohydrodynamic pumping in spatially uniform sinusoidally time-varying magnetic fields. J. Magn. Magn. Mater. 149, 165–173 (1995)",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "issue": "1",
+      "key": "347_CR55",
+      "doi-asserted-by": "crossref",
+      "first-page": "167",
+      "DOI": "10.1137/19M1288280",
+      "volume": "43",
+      "author": "G-D Zhang",
+      "year": "2021",
+      "unstructured": "Zhang, G.-D., He, X., Yang, X.: Decoupled, linear, and unconditionally energy stable fully discrete finite element numerical scheme for a two-phase ferrohydrodynamics model. SIAM J. Sci. Comput. 43(1), 167–193 (2021)",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "issue": "1",
+      "key": "347_CR56",
+      "first-page": "65",
+      "volume": "2",
+      "author": "L-B Zhang",
+      "year": "2009",
+      "unstructured": "Zhang, L.-B.: A parallel algorithm for adaptive local refinement of tetrahedral meshes using bisection. Numer. Math. Theory Methods Appl. 2(1), 65–89 (2009)",
+      "journal-title": "Numer. Math. Theory Methods Appl."
+    },
+    {
+      "issue": "1",
+      "key": "347_CR57",
+      "first-page": "89",
+      "volume": "27",
+      "author": "L-B Zhang",
+      "year": "2009",
+      "unstructured": "Zhang, L.-B., Cui, T., Liu, H.: A set of symmetric quadrature rules on triangles and tetrahedra. J. Comput. Math. 27(1), 89–96 (2009)",
+      "journal-title": "J. Comput. Math."
+    },
+    {
+      "issue": "6",
+      "key": "347_CR58",
+      "doi-asserted-by": "crossref",
+      "first-page": "2169",
+      "DOI": "10.1002/num.21989",
+      "volume": "31",
+      "author": "Y Zhang",
+      "year": "2015",
+      "unstructured": "Zhang, Y., Hou, Y., Shan, L.: Numerical analysis of the Crank-Nicolson extrapolation time discrete scheme for magnetohydrodynamics flows. Numer. Methods Partial Differential Equations 31(6), 2169–2208 (2015)",
+      "journal-title": "Numer. Methods Partial Differential Equations"
+    }
+  ],
+  "container-title": [
+    "Communications on Applied Mathematics and Computation"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://link.springer.com/content/pdf/10.1007/s42967-023-00347-w.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://link.springer.com/article/10.1007/s42967-023-00347-w/fulltext.html",
+      "content-type": "text/html",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://link.springer.com/content/pdf/10.1007/s42967-023-00347-w.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        2,
+        17
+      ]
+    ],
+    "date-time": "2025-02-17T18:49:48Z",
+    "timestamp": 1739818188000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://link.springer.com/10.1007/s42967-023-00347-w"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2024,
+        5,
+        6
+      ]
+    ]
+  },
+  "references-count": 58,
+  "journal-issue": {
+    "issue": "2",
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          4
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "347"
+  ],
+  "URL": "https://doi.org/10.1007/s42967-023-00347-w",
+  "relation": {},
+  "ISSN": [
+    "2096-6385",
+    "2661-8893"
+  ],
+  "issn-type": [
+    {
+      "value": "2096-6385",
+      "type": "print"
+    },
+    {
+      "value": "2661-8893",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2024,
+        5,
+        6
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "21 September 2023",
+      "order": 1,
+      "name": "received",
+      "label": "Received",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "21 October 2023",
+      "order": 2,
+      "name": "revised",
+      "label": "Revised",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "28 October 2023",
+      "order": 3,
+      "name": "accepted",
+      "label": "Accepted",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "value": "6 May 2024",
+      "order": 4,
+      "name": "first_online",
+      "label": "First Online",
+      "group": {
+        "name": "ArticleHistory",
+        "label": "Article History"
+      }
+    },
+    {
+      "order": 1,
+      "name": "Ethics",
+      "group": {
+        "name": "EthicsHeading",
+        "label": "Compliance with Ethical Standards"
+      }
+    },
+    {
+      "value": "The authors have no competing interests to declare that are relevant to the content of this article.",
+      "order": 2,
+      "name": "Ethics",
+      "group": {
+        "name": "EthicsHeading",
+        "label": "Conflict of Interest"
+      }
+    }
+  ]
+}

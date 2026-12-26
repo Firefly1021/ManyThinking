@@ -1,0 +1,739 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools,booktabs,array,fancyhdr,tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={贴体 ALE--BDF2 格式中求解变量的时间误差},pdfauthor={研究笔记}}
+\setlength{\parskip}{.23em}
+\linespread{1.16}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 两相 Rosensweig 模型\quad 时间误差分析}
+\fancyhead[R]{\small 研究笔记\quad 2026 年 12 月 16 日}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=.4em,afterskip=.5em},
+  subsection={format=\large\bfseries,beforeskip=.6em,afterskip=.25em}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dt}{D_2}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\oh}{O_h}
+\DeclareMathOperator{\av}{av}
+\newcommand{\uu}{\bm u}
+\newcommand{\vv}{\bm v}
+\newcommand{\mm}{\bm m}
+\newcommand{\ww}{\bm w}
+\newcommand{\hh}{\bm h}
+\newcommand{\xx}{\bm x}
+\newcommand{\nn}{\bm\nu}
+\newcommand{\aaM}{\bm a}
+\newcommand{\XX}{\bm X}
+\newcommand{\ee}{\bm e}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bH}{\mathcal H}
+\newcommand{\mcC}{\mathcal C}
+\newcommand{\RefEq}[1]{\eqref{#1}}
+\newcommand{\flag}[1]{\par\noindent\textbf{#1}\quad}
+\newcommand{\mop}{\mathcal V}
+\newcommand{\ts}{\tau}
+\newcommand{\Dh}{\mathcal D_\tau}
+\renewcommand{\proofname}{证明}
+\theoremstyle{definition}
+\newtheorem{prop}{命题}
+\newtheorem{lem}{引理}
+\newtheorem{thm}{定理}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{E\thesection.\arabic{equation}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 贴体 ALE--BDF2 格式中求解变量的时间误差\par}
+\vspace{.55em}
+{\large 从角速度的一阶误差到耦合系统的二阶估计\par}
+\end{center}
+\medskip
+\noindent 本文以 2026 年 12 月 14 日主稿第 10、12、15、16 页为准。原式 (3.1)--(3.7) 指主稿中的方程。本文公式编号以 E 开头。记号 $s$ 表示积分界面的顶点位置或位移，不将其作为收敛目标。
+
+\section{先确定要估计的误差}
+固定空间剖分的连接关系和尺度 $h$。令
+\[
+ (\uu_h,p_h,\ww_h,\mm_h,\varphi_h,\XX_h,\kappa_h,r_h)(t)
+\]
+为原式的\textbf{时间连续、空间离散解}。其定义为保留原有限元空间、面项及求积，将外推量换成瞬时值，将时间差分换成相应的导数。对于半密度差分，导数作用在
+$\sqrt J(v\circ\Psi)$ 上。磁势方程保留原式 (3.4) 的演化形式。两种解均从同一组相容初值出发。
+
+时间上标 $n$ 表示 $t_n=n\tau$，带帽表示按各自的 ALE 映射拉回同一参考剖分。
+例如 $e_u^n=\widehat{\uu_h^n}-\widehat{\uu_h}(t_n)$。取零均值代表元或对常数取商，记
+\begin{equation}\label{goal}
+ \begin{split}
+ E^n={}&\|e_u^n\|_0+\|e_w^n\|_0+\|e_m^n\|_0
+       +\|\widehat\nabla e_\varphi^n\|_0\\
+       &+\|e_X^n\|_{0,\widehat\Gamma}+\|e_\kappa^n\|_{0,\widehat\Gamma}+|e_r^n|.
+ \end{split}
+\end{equation}
+速度和磁势在全域比较，角速度和磁化强度只在磁相比较。压力单独估计，
+因为首步采用后向欧拉。研究目标是
+\[
+ \max_{1\le n\le N}E^n+\max_{2\le n\le N}\|e_p^n\|_{L^2/\R}\le C_h\tau^2 .
+\]
+这里 $C_h$ 可以依赖 $h$，与 $\tau$ 无关。本文没有将空间误差计入时间误差。
+
+\flag{主要结论}
+原格式对一般移动界面达不到这一目标。第 2、3 节给出无外力反例，单独考察角速度就有
+$c_h\tau\le\max_n\|e_w^n\|_0\le C_h\tau$。第 6、7 节给出非零磁化下的结果，速度、压力、角速度、磁化强度、磁势和界面位置可以同时出现一阶误差。
+第 4、5 节给出正面结论。给定相同的光滑 ALE 轨迹时，原式中的耦合求解可达到时间二阶。
+由数值解驱动界面时，一种显式的二阶推进也能在下述条件下得到同一估计。
+
+\flag{适用范围}
+以下先取闭合界面。若接触线运动，主稿第 8 页的 $r'$ 含
+$\gamma\langle\bm\beta,\partial_t\XX\rangle_{\partial\Gamma}/(2Q)$，
+原式 (3.7) 未含该项。若要把 $r$ 与物理量 $Q$ 比较，须另行处理这一边界功。
+本文的反例不涉及接触线。
+
+\flag{阅读顺序}
+只看角速度时，可直接读第 2、3 节和第 6 节。
+要检查速度、磁化、磁势、压力与界面位置的误差首项，可读第 7 节。
+二阶定理及其证明在第 4、5 节，具体修订见第 8 节。
+
+\newpage
+\section{一个能消去界面未知量的离散解}
+\noindent\begin{minipage}[c]{.67\linewidth}
+在二维取同心、同向的两个等边三角形，外接圆半径分别为 $1$ 和 $2$。
+外三角形为固定区域 $\Omega$，内三角形 $K$ 为整个磁相。
+连接对应顶点并将外侧三个四边形各分成两个三角形，得到七个单元。全程取精确积分。
+速度空间为连续的 $[\mathbb P_{2,b}]^2$，压力为间断 $\mathbb P_1$ 模常数。
+磁相内 $w$ 是标量，取 $\mathbb P_1(K)$。短时间内位移小于图延拓相容性界，
+三个外壁顶点固定，不需要重构网格块。
+\end{minipage}\hfill
+\begin{minipage}[c]{.30\linewidth}\centering
+\begin{tikzpicture}[scale=1.01,baseline=(current bounding box.center),line join=round]
+\foreach \i in {0,1,2}{\coordinate (i\i) at ({120*\i}:1);
+\coordinate (o\i) at ({120*\i}:2);}
+\draw[thick] (o0)--(o1)--(o2)--cycle;
+\filldraw[fill=black!14,thick] (i0)--(i1)--(i2)--cycle;
+\foreach \i/\j in {0/1,1/2,2/0}{
+\draw (i\i)--(o\i) (i\i)--(o\j);
+\fill (i\i) circle (1.6pt) (o\i) circle (1.6pt);}
+\node at (0,0) {$K$};
+\node at (.92,.34) {\small $\Omega$};
+\end{tikzpicture}
+
+{\small 图 1\quad 初始剖分}
+\end{minipage}
+
+\subsection{弱法向条件给出了确切的平均速度}
+以下用 $K^n$ 表示第 $n$ 层的磁相，$V^n=|K^n|^{-1}\int_{K^n}\uu_h^n$。
+设 $\xi$ 为任意一次函数。取压力测试函数 $\xi\mathbf 1_{K^n}$ 减去全域均值。
+由外壁零法向通量和离散不可压缩性，
+\begin{equation}\label{flux}
+ \langle\uu_h^n\cdot\nn,\xi\rangle_{\partial K^n}
+ =\int_{K^n}\uu_h^n\cdot\nabla\xi
+ =|K^n|V^n\cdot\nabla\xi
+ =\langle V^n\cdot\nn,\xi\rangle_{\partial K^n}.
+\end{equation}
+三角形边界上的连续分片一次函数恰好是一次函数的迹。故平移速度 $V^n$
+满足原式 (3.5) 的\emph{全部}测试条件，毋须假设流体速度逐点等于 $V^n$。
+
+\subsection{曲率方程与唯一性}
+若 $K^n$ 是边长 $\ell$ 的等边三角形，令 $Y$ 为任意仿射向量场。三个单位切向量满足
+$\sum_{j=1}^3 t_jt_j^\top=\frac32 I$，故
+\[
+ \langle\nabla_s\Id,\nabla_sY\rangle_{\partial K^n}
+ =\tfrac{3\ell}{2}\nabla\cdot Y,\qquad
+ \langle\nn,Y\rangle_{\partial K^n}=|K|\nabla\cdot Y.
+\]
+取 $\kappa_0=-3\ell/(2|K|)$，则 $\XX_h^n=\Id+\text{常向量}$ 与 $\kappa_0$
+满足原式 (3.6)。两组解之差记作 $(Z,k)$。用 $k$ 检验运动方程，用 $Z$ 检验曲率方程，
+得到 $\|\nabla_s Z\|_0^2=0$。常向量 $Z$ 再由 \eqref{flux} 的两个坐标测试确定为零。
+若 $\langle k\nn,Y\rangle=0$ 对一切仿射 $Y$ 成立，先用两个常向量得 $\nabla k=0$，
+再用 $Y=\Id$ 得 $k=0$。因此解唯一。
+
+\flag{归纳结论}
+首步取 $V^0$ 为初始平移速度，初始曲率取 $\kappa_0$。按相同的顶点编号取差分，则每层
+\begin{equation}\label{translation}
+ D_t\XX_h^n=V^n,\qquad \kappa_h^n=\kappa_0,\qquad r^n=Q^0 .
+\end{equation}
+事实上，平移的历史值和 \eqref{flux} 给出一个平移解，唯一性确定该解。又因
+$\int_{\partial K^n}\nn=0$，原式 (3.7) 的右端为零。下一层积分界面仍为平移的等边三角形。
+注意 $\XX_h^n$ 的节点值与积分三角形的坐标可以相差一个常向量。
+
+\newpage
+\section{角速度本身有一阶误差}
+取 $\rho_f=\rho_n=\zeta_f=1$，$\nu_f=\nu_n>0$，
+$\nu_{r,f}=\eta_s=\eta=0$，$\hh_a=\mm_h^0=0$，$w_h^0=1$。
+这组参数在主稿第 3 页的范围内。零磁化和零磁势保持不变，常曲率力由压力跳跃吸收。
+半离散问题中令三角形以平均速度 $V(t)$ 平移。
+由于 $\nabla z$ 为常向量，对于所有 $z\in\mathbb P_1(K(t))$，
+\[
+ c_1(\uu_h,V;1,z)=-\tfrac12\int_{K(t)}(\uu_h-V)\cdot\nabla z=0 .
+\]
+磁相中的 $J=1$，故半离散解恒有 $w_h(t)=1$。
+
+\subsection{把原式 (3.2) 的误差逐步相加}
+记积分三角形的平移量为 $s^n$，$s^0=0$。令
+$D_2 g^n=(3g^n-4g^{n-1}+g^{n-2})/(2\tau)$。由主稿第 10、12 页及 \eqref{translation}，
+对于 $n\ge2$，磁相内有
+\[
+ s^n-s^{n-1}=\tau V^{n-1},\qquad
+ \aaM^{*,n}=\dt s^n=\tfrac32 V^{n-1}-\tfrac12 V^{n-2}.
+\]
+外推速度的平均值为 $2V^{n-1}-V^{n-2}$。两者的差满足精确恒等式
+\begin{equation}\label{mismatch}
+ \av_{K^n}\uu_h^{*,n}-\aaM^{*,n}=\tfrac12(V^{n-1}-V^{n-2}).
+\end{equation}
+在参考三角形上记 $e^n=\widehat w_h^n-1$。首步中两种平均速度一致，所以 $e^1=e^0=0$。
+记 $c_n=c_1(\uu_h^{*,n},\aaM^{*,n};\,\cdot\,,\,\cdot\,)$ 的拉回。由反对称对流形式，$c_n(1,z)=-|K|(V^{n-1}-V^{n-2})\cdot\widehat\nabla z/4$。原式 (3.2) 给出
+\begin{equation}\label{spin}
+ (\dt e^n,z)_K+c_n(e^n,z)=\tfrac{|K|}{4}(V^{n-1}-V^{n-2})\cdot\widehat\nabla z .
+\end{equation}
+乘 $\tau$，从 $2$ 到 $k$ 相加，得到
+\begin{equation}\label{tel}
+ \big(\tfrac32 e^k-\tfrac12 e^{k-1},z\big)_K
+ +\tau\sum_{n=2}^k c_n(e^n,z)
+ =\tfrac{\tau|K|}{4}(V^{k-1}-V^0)\cdot\widehat\nabla z .
+\end{equation}
+取 $z=b\cdot(\widehat{\xx}-\overline{\xx}_K)$，$b$ 是沿平均速度变化方向的单位向量。
+由速度有界及固定 $h$ 时的有限维范数等价，左端绝对值至多为
+$C_h\max_{j\le k}\|e^j\|_0$。故
+\begin{equation}\label{lower}
+ \boxed{\displaystyle \max_{j\le k}\|e_w^j\|_0\ \ge\ c_h\tau\,|V^{k-1}-V^0|.}
+\end{equation}
+只要平均流速收敛且在所考察时间段发生变化，角速度就不可能达到二阶。
+第 6 节将证明这样的无外力初值存在，并证明离散平均流速确实收敛。
+式 \eqref{lower} 的左端只含求解变量 $w$ 的误差。
+
+\newpage
+\section{固定空间离散后，怎样同时估计所有求解变量}
+为处理一般闭合界面，用 $s$ 表示界面顶点坐标向量或相对初始位置的位移。
+以 $\Psi(s)$ 表示固定连接的体网格映射。以下只要求它在所考察解附近关于 $s$ 为 $C^3$，
+且单元保持正向，$Q$ 有正下界。固定图延拓中最大值和截断的分支不变时满足这一条件。
+分支切换处需单独验证。第 2 节的三角形没有自由的内部网格点，映射关于平移量为仿射。
+
+\subsection{将质量项和压力约束放在同一参考空间}
+用 $d=(U,W,M,\Phi,r)$ 表示拉回后的系数，$Y$ 表示 $\XX_h$ 的节点值，$k$ 表示曲率系数。
+定义随几何变化的线性映射 $H(s)$，令
+\begin{equation}\label{zdef}
+ Z=H(s)d=
+ \big(\sqrt{J\rho}\,\widehat{\uu},\sqrt{J\zeta}\,\widehat{\ww},
+ \sqrt J\,\widehat{\mm},\sqrt J\,F^{-T}\widehat\nabla\widehat\varphi,r\big),
+ \quad F=\widehat\nabla\Psi,\quad J=\det F .
+\end{equation}
+这里 $\widehat\varphi$ 为 $\Phi$ 代表的参考势函数。$Z$ 位于固定的逐单元多项式空间与 $\R$ 的直积中，
+取各分量的参考 $L^2$ 内积及标量内积。$H^\top$ 表示相应的伴随。势取商后 $H$ 满列秩。
+在相同单元编号上，
+$\sqrt{J^n}\,(\mathcal P_h^{j\to n}v^j)\circ\Psi^n=\sqrt{J^j}\,\widehat v^j$。
+因此，原式 (3.1)--(3.4) 与用 (3.5) 消去界面速度后的 (3.7) 可精确写成
+\begin{equation}\label{bulk}
+ H_n^\top D Z^n+B_n^\top p^n=f_n,\qquad B_n d^n=0.
+\end{equation}
+这里 $D$ 为首步差商或 BDF2，$B$ 表示带负号的散度配对。$f_n$ 包含移至右端的
+全部非时间项及外场数据。特别地，标量分量等于
+$-\gamma\langle\kappa^{*,n}\nn^n,\uu^n\rangle/(2Q^n)$。
+对流项使用 $D\Psi^n$，磁势的反对称面项也使用同一速度。
+磁化的外推直接作用在 $M$ 上，外场差分在固定物理点计算。
+
+\subsection{界面位置和曲率的代数恢复}
+写 $N(s)Y$ 为法向配对 $\langle Y\cdot\nn,\xi\rangle$，
+$C(s)d$ 为速度的对应配对，$S(s)$ 为界面刚度矩阵。设
+\begin{equation}\label{surface}
+ B(s)\text{ 满行秩},\qquad
+ L(s)=\begin{pmatrix}S(s)&N(s)^\top\\N(s)&0\end{pmatrix}
+ \text{ 可逆}.
+\end{equation}
+取 $b^n=N_nY^n$，则原式 (3.5)、(3.6) 等价于
+\[
+ N_nD Y^n=C_n d^n,\qquad
+ \binom{Y^n}{k^n}=L_n^{-1}\binom{0}{b^n}.
+\]
+由此不用对外推曲率作时间差分。在固定 $h$ 的紧邻域内，上述矩阵及所用的逆映射一致有界。
+初值要求满足散度和曲率约束。外场及半离散解的正则性取到足以使各被差分的量为 $C^3$、
+各被外推的量为 $C^2$，涉及空间求值的载荷在该邻域内光滑。
+
+\newpage
+\section{全局时间误差估计}
+\begin{thm}[固定 $h$ 的时间二阶]\label{thm:pos}
+在第 4 节的条件下，以下两种情形均有
+\begin{equation}\label{rate}
+ \max_{1\le n\le N}E^n+
+ \max_{2\le n\le N}\|e_p^n\|_{L^2/\R}\le C_h\tau^2,\qquad
+ \|e_p^1\|_{L^2/\R}\le C_h\tau
+\end{equation}
+对充分小的 $\tau$ 成立。首步的体方程和界面方程沿用主稿。
+\begin{enumerate}
+ \item 两种解使用同一给定的光滑轨迹，即 $s^n=s(t_n)$。
+ \item 半离散界面满足 $\dot s=\mop(t,s,d,Y,k)$，其中 $\mop$ 是与该解相容的光滑速度函数。
+ 首步 $s^1=s^0+\tau \mop^0$，随后在求解本层未知量之前采用
+ \begin{equation}\label{pred}
+ \boxed{\displaystyle \dt s^n=2\mop^{n-1}-\mop^{n-2},\qquad
+ \mop^j=\mop(t_j,s^j,d^j,Y^j,k^j).}
+ \end{equation}
+ 主稿的图延拓、历史传递和原式 (3.1)--(3.7) 保持原样。
+\end{enumerate}
+\end{thm}
+第二种情形是修订方案。三角形上 $\mop=V$，由 \eqref{translation} 即为求得的 $D_t\XX_h$。
+一般曲面上需要给出相容的切向速度选取，并验证该函数的光滑性。第 8.1 节给出一种可检验的构造。仅凭法向条件不能假定
+任意多步差商都是这样的函数。
+
+\subsection{消去压力并恢复完整时间差分}
+记 $P(s)$ 为到 $H(s)\ker B(s)$ 的正交投影。令
+$R(s)f=H(s)v$，其中 $(v,\pi)$ 解
+\[
+ H^\top H v+B^\top\pi=f,\qquad Bv=0 .
+\]
+由 \eqref{surface} 和 $H$ 满列秩，鞍点矩阵可逆。
+令 $f=H^\top x$，则 $Hv\in H\ker B$ 且对每个 $\xi\in\ker B$，
+$(x-Hv,H\xi)=0$。这就验证了 $P=RH^\top$。于是 $R$ 和 $P=RH^\top$ 随 $s$ 光滑变化，
+且 $d=(H^\top H)^{-1}H^\top Z$。定义
+\[
+ \mcC_n(G;s,q)=D(G(s^n)q^n)-G(s^n)Dq^n .
+\]
+由 $P_n Z^n=Z^n$，$P_n D Z^n=R_n f_n$ 和 $b^n=N_nY^n$ 得
+\begin{equation}\label{two}
+ D Z^n=R_n f_n+\mcC_n(P;s,Z),\qquad
+ D b^n=C_n d^n+\mcC_n(N;s,Y).
+\end{equation}
+例如 $n\ge2$ 时
+\[
+ \mcC_n(G;s,q)=
+ \frac{4(G_n-G_{n-1})q^{n-1}-(G_n-G_{n-2})q^{n-2}}{2\tau}.
+\]
+这一步保留了随网格变化的无散子空间，保证以后由动量方程恢复压力时能估计完整的 $D Z^n$。
+
+\newpage
+\subsection{控制几何系数差分中的时间步长分母}
+用上横线标记半离散解的采样值。令 $e_s^n=s^n-\bar s^n$，
+$\delta e_s^n=(e_s^n-e_s^{n-1})/\tau$，并记
+\[
+ A_n=\max_{j\le n}\big(|e_s^j|+\|Z^j-\bar Z^j\|+|b^j-\bar b^j|\big).
+\]
+由代数恢复公式，$d,Y,k$ 的系数误差均不超过 $C_h A_n$。在两条轨迹的一阶差商有界时，
+对 $n\ge2$ 有
+\begin{equation}\label{comm}
+ \|\mcC_n(G;s,q)-\mcC_n(G;\bar s,\bar q)\|
+ \le C_h\big(A_n+|\dt e_s^n|
+       +\tau(|\delta e_s^n|+|\delta e_s^{n-1}|)\big)
+\end{equation}
+其中 $(G,q)$ 取 $(P,Z)$ 或 $(N,Y)$。同一上界适用于 $\dt\Psi(s^n)-\dt\Psi(\bar s^n)$。
+
+\flag{证明}
+先用 $\bar q^j$ 代替 $q^j$。因 $G_n-G_j=O_h(\tau)$，所费不超过 $C_h A_n$。
+再写 $\bar q^j=\bar q^n+(\bar q^j-\bar q^n)$，后一个括号为 $\oh(\tau)$。
+令 $\Delta_j=s^j-s^n$，$j=n-1,n-2$。对 $G$ 使用带积分余项的 Taylor 公式
+\[
+ G(s^j)=G(s^n)+G'(s^n)\Delta_j+
+ \int_0^1(1-\theta)G''(s^n+\theta\Delta_j)[\Delta_j,\Delta_j]\,\dd\theta .
+\]
+两条轨迹均有 $|\Delta_j|\le C_h\tau$，增量之差至多为
+$\tau(|\delta e_s^n|+|\delta e_s^{n-1}|)$。两余项相减再除以 $\tau$，
+所得上界为 $C_h\tau(A_n+|\delta e_s^n|+|\delta e_s^{n-1}|)$。
+一次项与 $\bar q^n$ 的组合给出 $G'(s^n)\dt s^n\,\bar q^n$，其误差由
+$C_h(A_n+|\dt e_s^n|)$ 控制。乘 $\bar q^j-\bar q^n$ 的部分同理由
+$C_h\tau(A_n+|\delta e_s^n|+|\delta e_s^{n-1}|)$ 控制。取 $G=\Psi$ 和 $q\equiv 1$ 即得网格速度估计。
+\hfill$\square$
+
+\flag{对两种推进的应用}
+给定同轨迹时 $e_s=0$。对 \eqref{pred}，首步 $|e_s^1|\le C_h\tau^2$。其后
+\begin{equation}\label{geomerr}
+ |\dt e_s^n|\le C_h(A_{n-1}+\tau^2),\qquad
+ \delta e_s^n=\tfrac13\delta e_s^{n-1}+\tfrac23\dt e_s^n .
+\end{equation}
+因而 $|\delta e_s^n|\le C_h(\tau+A_{n-1})$。这也给出证明 \eqref{comm} 所需的有界一阶差商。
+代入后 \eqref{comm} 的右端至多为 $C_h(A_n+\tau^2)$。
+用单层位置误差直接除以 $\tau$ 会损失一阶，式 \eqref{comm} 避免了这一损失。
+
+\newpage
+\subsection{局部残量、起步及全局求和}
+记 $\mathcal E^n=(e_s^n,Z^n-\bar Z^n,b^n-\bar b^n)$。半离散解满足
+\eqref{two} 的微分形式，两个交换项分别为 $\dot P\,Z$ 和 $\dot N\,Y$。
+对任意足够光滑的参考系数 $g$，有
+\[
+ \|\dt \bar g^n-\dot g(t_n)\|\le C\tau^2\max\|g^{(3)}\|,\qquad
+ \|2\bar g^{n-1}-\bar g^{n-2}-\bar g^n\|\le\tau^2\max\|g''\|.
+\]
+对 $Gq$ 和 $q$ 分别使用第一个估计，得到交换项的二阶一致性。
+固定 $h$ 时，$f_n$ 仅含有限个单元、面的积分及光滑系数。其局部 Lipschitz 常数可依赖 $h$。
+例如，磁力项中外推 $M$ 的误差至多为 $C_h(A_{n-1}+\tau^2)$，
+当前磁场由 \eqref{zdef} 恢复，误差至多为 $C_hA_n$。面项的速度误差由 \eqref{comm} 控制。
+外场差分用固定物理点的 Taylor 公式，拉回产生的系数误差由 $C_h A_n$ 控制。
+故将 \eqref{two} 与采样式相减，得到
+\begin{equation}\label{increment}
+ \|\delta\mathcal E^1\|\le C_h(A_1+\tau),\qquad
+ \|\dt\mathcal E^n\|\le C_h(A_n+\tau^2),\quad n\ge2 .
+\end{equation}
+首式中首步交换项使用 $|\delta e_s^1|=O_h(\tau)$。同初值下，
+$A_1\le C_h\tau(A_1+\tau)$，从而 $A_1\le C_h\tau^2$。
+
+写 $\Delta\mathcal E^n=\mathcal E^n-\mathcal E^{n-1}$。由
+$\Delta\mathcal E^n=\frac13\Delta\mathcal E^{n-1}+\frac{2\tau}3\dt\mathcal E^n$
+和几何级数求和得
+\[
+ A_k\le C_h\tau^2+C_h\tau\sum_{n=2}^k A_n .
+\]
+吸收末项后逐步迭代得 $A_k\le C_h\tau^2\exp(C_ht_k)$。
+这里估计先在光滑解的固定小邻域内进行。由首步和 \eqref{geomerr} 可先确定本层几何。
+在该几何上，\eqref{two} 的交换项只含已知历史值，当前项乘以 $2\tau/3$ 后的
+Lipschitz 常数为 $O_h(\tau)$。由投影式可知更新的 $Z^n$ 自动满足 $P_nZ^n=Z^n$。
+将已知历史代入，在精确采样值附近的映射偏差为 $O_h(A_{n-1}+\tau)$，故小步长下
+局部压缩映射给出本层解。上述界保证解持续留在该邻域，归纳至 $T$。
+
+\flag{压力}
+由 \eqref{bulk}，
+$p^n=(B_nB_n^\top)^{-1} B_n(f_n-H_n^\top DZ^n)$。
+将 \eqref{increment} 及一致性估计代入，得到 \eqref{rate} 的两条压力界。
+由 \eqref{zdef}、\eqref{surface} 恢复其余求解量，定理得证。\hfill$\square$
+
+\newpage
+\section{原格式的反例为何成立}
+\subsection{构造平均流速发生变化的无外力解}
+先说明第 2 节的有限元空间满足所需秩条件。若压力 $q$ 与全部速度的散度正交，
+用单元泡函数乘任意常向量检验，得到各单元 $\nabla q=0$。再用内边二次基函数
+乘边法向量，得到相邻单元上的常值相同。因此压力模常数后 $B$ 满行秩。
+界面矩阵的可逆性已在第 2 节验证。
+
+记 $\mathcal U_0$ 为初始网格的离散无散速度空间，$L_0:\mathcal U_0\to\R^2$ 为磁相平均值。
+该映射满射。否则存在非零 $a\in\R^2$ 使 $(a,\vv)_K$ 在 $\mathcal U_0$ 上恒为零，
+从而有分片一次压力 $q$ 满足
+\[
+ (a,\vv)_K=(q,\nabla\cdot\vv)_\Omega\qquad\text{对所有离散速度 }\vv .
+\]
+单元泡函数给出 $\nabla q|_K=-a$，其余单元 $\nabla q=0$。逐单元分部积分后只余内边跳跃。
+边二次基函数沿边中点对称，故每条内边上仿射跳跃的中点值为零。外部连通，
+于是 $q|_K$ 在三条边的中点取同一常数，矛盾。
+
+这里的初值只需满足固定有限元空间中的离散散度约束。
+沿用第 3 节参数，在 $\mathcal U_0$ 上以 $M_0$ 表示质量矩阵，$A_0$ 表示黏性矩阵。
+二者均正定。事实上，分片刚体速度由连续性拼成同一刚体速度，而三条外边上的零法向
+迹迫使它为零。故可选 $v\in\mathcal U_0$ 使 $L_0M_0^{-1}A_0v\ne0$。
+取初速 $U(0)=\lambda v$，$\lambda>0$ 足够小。则
+\begin{equation}\label{acc}
+ \dot V(0)=-\lambda L_0 M_0^{-1} A_0v+O(\lambda^2)\ne0 .
+\end{equation}
+理由是常曲率项被压力吸收，平移速度为 $O(\lambda)$，对流、质量的几何导数与
+速度的乘积均为 $O(\lambda^2)$。约束求导给出
+$B(0)\dot U(0)=-\dot B(0)U(0)=O(\lambda^2)$，有界右逆将 $\dot U(0)$ 的非无散部分
+控制在同阶。投影到 $\mathcal U_0$ 就给出 \eqref{acc}。三角形平移下平均算子在参考系数中不变。
+
+\flag{短时间解存在}
+设 $\dot s=V=L_0U$，按同一积分公式把 $L_0$ 延伸到所有速度系数。
+在 \eqref{bulk} 的微分式中展开 $\dot Z=H\dot d+\dot H d$，再联立
+$B\dot d=-\dot B d$。系数矩阵为
+$\left(\begin{smallmatrix}H^\top H&B^\top\\ B&0\end{smallmatrix}\right)$，
+局部可逆。由 \eqref{translation} 的连续版本恢复界面量，得到光滑常微分方程。
+取充分小但与 $\tau$ 无关的 $T>0$，使图约束严格成立且 $V(T)\ne V(0)$。
+
+\newpage
+\subsection{原格式相对于半离散解的首项展开}
+下面证明原格式的速度收敛，并给出对非零磁化也适用的误差首项。
+在三角形情形，把其余系数的微分方程写成
+\[
+ \dot d=\mathcal F(t,s,d,\dot s),\qquad V=L_0U .
+\]
+式中包括半密度的导数、磁势的面项和压力约束的导数。令 $L$ 从 $d$ 中取出 $L_0U$，
+$G(t,s,d)=L\mathcal F(t,s,d,Ld)$。定义依赖小参数 $\epsilon$ 的比较解
+\begin{equation}\label{shadow}
+ \dot s_\epsilon=Ld_\epsilon-\tfrac{\epsilon}{2}G(t,s_\epsilon,d_\epsilon),\qquad
+ \dot d_\epsilon=\mathcal F(t,s_\epsilon,d_\epsilon,\dot s_\epsilon).
+\end{equation}
+所有初值与 $\epsilon$ 无关。$\epsilon=0$ 给出原半离散解。
+比较解的 $Y_\epsilon$ 仍满足 $\dot Y_\epsilon=Ld_\epsilon$（所有顶点同速），
+$k_\epsilon=\kappa_0$，$r_\epsilon=Q^0$。因此它满足在 $s_\epsilon$ 上的全部时间连续求解方程。
+小参数下解光滑且导数一致有界。
+
+\begin{lem}\label{lemma:exp}
+ 对上述三角形，令 $d^n$ 为原格式的计算结果。对所有 $n\ge1$，
+ \begin{equation}\label{asym}
+ d^n=d_0(t_n)+\tau d_{[1]}(t_n)+\oh(\tau^2),\qquad
+ d_{[1]}(t)=\left.\partial_\epsilon d_\epsilon(t)\right|_{\epsilon=0}.
+ \end{equation}
+ 对 $Y$ 也有同样的展开。以上估计对 $n$ 一致。
+\end{lem}
+\begin{proof}
+ 取 $\epsilon=\tau$。由 \eqref{shadow}，
+ $\ddot s_\tau=G(t,s_\tau,d_\tau)+\oh(\tau)$。在 $t_{n-1}$ 处作 Taylor 展开得
+ \[
+ \frac{s_\tau(t_n)-s_\tau(t_{n-1})}{\tau}
+   =Ld_\tau(t_{n-1})+\oh(\tau^2).
+ \]
+ 主稿的积分界面推进恰为 $(s^n-s^{n-1})/\tau=Ld^{n-1}$。
+ 以比较解为上横线，便有 $|\delta e_s^n|\le C_h(A_{n-1}+\tau^2)$，
+ 从而 $|\dt e_s^n|\le C_h(A_{n-1}+\tau^2)$。这正是第 5 节证明所用的几何界。
+ 其余方程不变，\eqref{comm}--\eqref{increment} 和求和证明给出
+ $\max_n|d^n-d_\tau(t_n)|\le C_h\tau^2$。最后对 $\epsilon$ 作 Taylor 展开即得 \eqref{asym}。
+\end{proof}
+
+\flag{角速度下界的闭合}
+由 \eqref{asym}，$V^{N-1}\to V(T)\ne V(0)$，于是 \eqref{lower} 和 \eqref{asym} 分别给出
+$\max_n\|e_w^n\|_0\ge c_h\tau$ 及 $\max_n\|e_w^n\|_0\le C_h\tau$。
+这一结论使用原格式的实际数值速度，未将它替换为精确速度。
+
+\newpage
+\section{磁化强度、角速度和速度的首项}
+\begin{thm}[原格式在移动磁相中的时间误差]\label{thm:negative}
+在第 2 节的固定空间离散上，存在相容初值、正的磁相物性参数和光滑外场，使原格式在
+某个固定短时间区间内，对 $q=u,w,m$ 分别满足
+\begin{equation}\label{lowerall}
+  c_{h,q}\tau\le\max_{1\le n\le N}\|e_q^n\|_0\le C_{h,q}\tau .
+\end{equation}
+三项可以同时成立。比较采用本文第 1 节的参考域拉回。
+\end{thm}
+
+\subsection{从初始加速度直接读出两个首项}
+先取 $w_h^0=1$，$\mm_h^0=m_0$ 为非零常向量，磁势由初始磁静力方程求出。
+令 $\nu_{r,f}>0$，$\eta_s,\eta>0$。初始磁化、旋转黏性和外场可取充分小的非零值。
+解和 $\dot V(0)$ 对这些数据连续，因而仍可保证 \eqref{acc} 中的非零性。
+原式 (3.5)、(3.6) 的平移结论不依赖于磁场，故引理 \ref{lemma:exp} 依然成立。
+
+由 \eqref{shadow} 及共同初值，
+\[
+ s_{[1]}(0)=0,\quad d_{[1]}(0)=0,\qquad
+ \dot s_{[1]}(0)=-\tfrac12\dot V(0).
+\]
+磁相作平移，故 $J|_K=1$。在 $t=0$ 对比较解的角速度和磁化方程关于 $\epsilon$ 求导。
+所有只依赖当前几何、当前解的项的变分都为零。只留下质量项和相对对流速度的变分。
+对任意一次标量 $z$ 和一次向量 $\bm l$，有
+\begin{equation}\label{spinvar}
+ \begin{aligned}
+ (\dot w_{[1]}(0),z)_K
+   &=\tfrac{|K|}{4}\dot V(0)\cdot\widehat\nabla z,\\
+ (\dot{\mm}_{[1]}(0),\bm l)_K
+   &=\tfrac{|K|}{4}m_0\cdot\big((\dot V(0)\cdot\widehat\nabla)\bm l\big).
+ \end{aligned}
+\end{equation}
+例如，第一式中取 $z=\dot V(0)\cdot\widehat{\xx}$，第二式取 $\bm l=m_0z$，
+则两式右端均严格为正。这里角速度方程中的常数 $\zeta_f$ 已约去。
+因此对充分小的固定 $T>0$，$w_{[1]}(T)$ 和 $\mm_{[1]}(T)$ 均不为零。
+由 \eqref{asym} 和三角不等式即得这两个量的上下界。
+这个论证同时保留了原式中的松弛、磁矩和旋转耦合项。
+
+\newpage
+\subsection{选择使速度首项也不为零的初值}
+将 $B$ 限制到速度分量，仍记为 $B$。对比较解的约束 $B(s_\epsilon)U_\epsilon=0$
+先对 $\epsilon$ 求导，再在 $t=0$ 对时间求导，有
+\begin{equation}\label{velvar}
+ B(0)\dot U_{[1]}(0)=\tfrac12 B'(0)[\dot V(0)]\,U(0).
+\end{equation}
+以下直接构造右端非零的初值。
+
+令 $D=L_0 M_0^{-1}A_0$。选与内外三对对应顶点之间的三条连线均不平行的向量 $a$，
+利用 $D$ 满射取 $Dv=a$。在每条这样的内边 $e_i$ 上取单位切向量 $t_i$。
+在含 $e_i$ 的两个外侧三角形上，用边端点的局部重心坐标 $\lambda_1,\lambda_2$
+和对顶点坐标 $\lambda_3$ 构造
+\[
+ \xi_i=t_i\lambda_1\lambda_2(1-5\lambda_3),
+\]
+在别处置零。它属于主稿的速度空间，沿公共边连续，沿其余边为零。
+在每个支撑单元 $E$ 上，
+$\int_E\lambda_1\lambda_2=|E|/12$，
+$\int_E\lambda_1\lambda_2\lambda_3=|E|/60$。
+因此单元均值为零。又因初始时公共边上只有切向分量，分部积分知
+$\xi_i\in\mathcal U_0$。
+
+令内三角形沿 $a$ 作微小平移，保持函数的参考系数不变。
+在一个相邻单元上积分 $\nabla\cdot\xi_i$，只余公共边通量。沿边参数 $r\in[0,1]$
+有 $\xi_i=t_i r(1-r)$。带线元的法向等于有向边向量旋转 $90^\circ$ 后乘 $\dd r$。
+故该通量对平移参数的导数为
+$\pm t_i\cdot R_{\pi/2}a/6\ne0$。
+三个支撑单元对互不重叠（指内部），故 $B'(0)[a]\xi_i$ 线性无关。
+这里可以用每个单元的常数测试，扣除全域均值不改变通量。
+
+从这三个函数的张成空间中选非零 $\xi$ 使 $D\xi=0$。由上面的线性无关性，
+$B'(0)[a]\xi\ne0$。可取 $v_*=v+c\xi$ 使
+$Dv_*=a$ 且 $B'(0)[a]v_*\ne0$。
+在第 3 节参数下令 $U(0)=\lambda v_*$，则
+\[
+ B'(0)[\dot V(0)]U(0)
+ =-\lambda^2 B'(0)[a]v_*+O(\lambda^3)\ne0 .
+\]
+先固定充分小的 $\lambda>0$，再按上一页作充分小的物理参数和初值扰动，两个非零条件
+同时保持。由 \eqref{velvar}，$\dot U_{[1]}(0)\ne0$，所以小的固定 $T>0$ 时
+$U_{[1]}(T)\ne0$。用引理 \ref{lemma:exp} 即得速度上下界，定理 \ref{thm:negative} 得证。
+\hfill$\square$
+
+\flag{比较方式}
+速度结论针对按相同顶点编号拉回后的有限元函数。
+若改在固定物理点比较速度，需另加坐标变换项。第 3 节常数角速度的反例不受该选择影响。
+
+\newpage
+\subsection{磁势的比较及其与磁场的区别}
+对势函数，还可给出参考域梯度半范数中的下界。先用第 3 节的参数和上一节构造的 $v_*$，
+将外场取为足够小的非零常向量 $h_*$，满足 $h_*\cdot\dot V(0)\ne0$。
+初始 $\mm_h^0=0$，于是 $\varphi_h^0=h_*\cdot\xx$ 模常数。初始磁力为零，
+对初始加速度的计算没有影响。记
+$\delta\aaM=\partial_\epsilon\aaM_\epsilon(0)|_{\epsilon=0}$。
+它在磁相中为 $-\dot V(0)/2$，在外壁顶点处为零。
+
+在 $t=0$ 对比较解的磁势方程关于 $\epsilon$ 求导。由于 $F=I$，$J=1$，
+历史项的变分与 $\nabla\psi$ 配对的向量为
+\[
+ \widehat\nabla\dot{\widehat\varphi}_{[1]}(0)
+ -(\nabla\delta\aaM)^\top h_*+\tfrac12(\nabla\cdot\delta\aaM)h_* .
+\]
+主稿第 14 页的网格面项在 $h_*$ 为常向量时等于
+$-\frac12\sum_E((\nabla\cdot\delta\aaM)h_*,\nabla\psi)_E$，
+因为 $[h_*]=0$。其余各项的变分均为零。相加后
+\[
+ \big(\widehat\nabla(\dot{\widehat\varphi}_{[1]}(0)-h_*\cdot\delta\aaM),
+        \widehat\nabla\psi\big)=0 \qquad\text{对任意连续分片一次势测试函数}.
+\]
+两项均属同一势空间模常数。因此
+\[
+ \widehat\nabla\dot{\widehat\varphi}_{[1]}(0)
+ =\widehat\nabla(h_*\cdot\delta\aaM)\ne0.
+\]
+由连续依赖性，保留此常外场，再选充分小的非零 $m_0$ 和正的旋转黏性，
+上式的非零性及定理 \ref{thm:negative} 的条件可同时成立。于是
+\[
+ c_h\tau\le\max_n\|\widehat\nabla e_\varphi^n\|_0\le C_h\tau .
+\]
+这里比较的是先拉回势再取参考梯度。对先取物理梯度再拉回的磁场，
+表达式中多出 $F^{-T}$，不能直接从这个势函数下界推出磁场下界。具体地，记 $F_n$ 和 $\bar F_n$ 为两种映射的梯度，则
+\[
+ \widehat{\hh_h^n}-\widehat{\hh_h}(t_n)
+ =F_n^{-T}\widehat\nabla e_\varphi^n+
+ (F_n^{-T}-\bar F_n^{-T})\widehat\nabla\widehat\varphi_h(t_n).
+\]
+第二项可能抵消第一项的首阶贡献。势在固定参考域上模常数的 $L^2$ 误差，
+则由有限维范数等价，同样有一阶上下界。
+
+\newpage
+\subsection{压力和界面位置的精确代数检验}
+本节给出一个可复核的有限维证明。令 $\rho=\nu=1$，先取第 3 节的其余参数。
+令内三角形顶点为 $(1,0),(-1/2,\sqrt3/2),(-1/2,-\sqrt3/2)$，外顶点坐标为相应内顶点的两倍。
+从每个内顶点向逆时针下一个外顶点作对角线。记 $M,A$ 为全速度空间的质量、黏性矩阵，
+$B$ 为负散度矩阵，$L$ 为内三角形上的平均算子。用 $\mathcal T$ 表示如下鞍点逆算子
+\[
+ \mathcal T(f,g)=
+ \begin{pmatrix}M&B^\top\\B&0\end{pmatrix}^{-1}\binom{f}{g}.
+\]
+依次计算
+\begin{equation}\label{cert}
+ \begin{gathered}
+ (v,*)=\mathcal T(L^\top\ee_1,0),\qquad
+ (b,*)=\mathcal T(Av,0),\qquad a=Lb,\\
+ (z,\pi)=\mathcal T(C(a)v,-B'(0)[a]v).
+ \end{gathered}
+\end{equation}
+这里 $\ee_1=(1,0)^\top$，$C(a)$ 的配对为 $((\mathcal I a\cdot\nabla)\uu,\vv)$，
+$\mathcal I a$ 在内顶点取 $a$，在外顶点取零，逐单元线性插值。所用导数为
+\[
+ (B'(0)[a]\uu,q)=-\int_\Omega q\big((\nabla\cdot\mathcal I a)(\nabla\cdot\uu)
+       -\operatorname{tr}(\nabla\uu\,\nabla\mathcal I a)\big).
+\]
+\flag{为什么只需检验三个向量}
+令 $U(0)=\lambda v$。由 \eqref{acc}，$\dot s_{[1]}(0)=\lambda a/2+O(\lambda^2)$。
+密度相同且速度连续时，分部积分给出
+\[
+ \tfrac12((\nabla\cdot\aaM)\uu,\vv)+c_1(0,\aaM;\uu,\vv)
+ =-((\aaM\cdot\nabla)\uu,\vv).
+\]
+因此对比较解的初始动量方程求变分，再用 \eqref{velvar}，得到
+\[
+ (\dot U_{[1]}(0),p_{[1]}(0))=\tfrac{\lambda^2}2(z,\pi)+O(\lambda^3),\qquad
+ \ddot Y_{[1]}(0)=L\dot U_{[1]}(0)
+\]
+第二式逐顶点成立。由第 5 节的压力恢复，$p^n=p_\tau(t_n)+\oh(\tau^2)$ 对 $n\ge2$ 成立。
+故 $a,Lz,\pi$ 均非零即保证小的固定正时刻 $U,Y,p$ 都有非零一阶项。
+
+\flag{检验结果}
+附带的 \texttt{check\_coefficients.py} 使用整数模 $1009$ 运算，取
+$\sqrt3\mapsto149$，因 $149^2\equiv3$。单元积分用
+$\int_E\prod_i\lambda_i^{j_i}=2|E|\prod_i j_i!/(2+\sum_i j_i)!$。
+速度外边中点以未归一化的边向量为基，压力取逐单元重心坐标并删去末个基函数。
+三个线性系统均有非零主元，所得余数为
+\[
+ a=(65,0),\qquad Lz=(18,722),\qquad(\pi_1,\pi_2,\pi_3)=(439,627,447).
+\]
+计算中所有分母在该域内可逆，故余数非零保证原代数数非零。再按第 7.3 节选常外场及小的
+非零磁化和旋转黏性，非零性保持。由此六个量 $\uu,p,w,\mm,\varphi,\XX$ 可同时出现一阶项。
+本例 $\kappa,r$ 始终为常数。
+
+\newpage
+\section{如何使求解变量达到二阶}
+在第 2 节的移动磁相中，起步仍取 $s^1=s^0+\tau V^0$，其后只改为
+\[
+ s^n=\tfrac43s^{n-1}-\tfrac13s^{n-2}
+             +\tfrac{2\tau}3(2V^{n-1}-V^{n-2}),\qquad n\ge2 .
+\]
+这个推进所需的 $V^j$ 已在第 $j$ 层求得。它使式 \eqref{mismatch} 的左端严格为零，
+故第 3 节的 $w_h^n$ 各层恒为 $1$。对非零磁化情形，定理 \ref{thm:pos} 也给出
+\eqref{rate}。几何量一旦确定，原式的配对、半密度等距性和能量证明不变。
+
+
+\subsection{一般闭合界面上一种可检验的充分条件}
+在本小节中令 $s$ 为所有界面顶点的绝对坐标。若希望半离散解中 $Y=s$，则几何约束为
+\[
+ \mathcal G(s,k)=S(s)s+N(s)^\top k=0.
+\]
+假设初值满足此式，且在解附近下列矩阵可逆。每层根据已经求出的 $s,d,k$ 解
+\begin{equation}\label{vlift}
+ \begin{pmatrix}
+ N(s)&0\\
+ \partial_s\mathcal G(s,k)&N(s)^\top
+ \end{pmatrix}
+ \binom{\mop}{\ell}=\binom{C(s)d}{0}.
+\end{equation}
+矩阵首行给出弱法向速度，次行是曲率约束的时间导数。
+$\partial_s\mathcal G$ 包括刚度矩阵、坐标和法向配对三处对几何的依赖。
+令 $\dot s=\mop$，$\dot k=\ell$，即得
+$\dd\mathcal G(s(t),k(t))/\dd t=0$。结合初值便有 $\mathcal G=0$。
+再取 $Y=s$ 即满足时间连续的两条界面方程。因此 \eqref{vlift} 直接给出
+定理 \ref{thm:pos} 所需的相容速度函数。在离散层上，仅将算得的 $\mop^j$ 用于
+\eqref{pred}，仍由原式 (3.5)、(3.6) 求 $Y^n,k^n$。
+
+这个可逆性要求强于 \eqref{surface}。存在自由切向重参数化时它可能失效，
+此时须另给相容的选取。第 2 节直接取平移速度，不使用 \eqref{vlift}。
+主稿中基于最大值及正部的内部延拓还要求核实第 4 节的光滑性。
+
+\subsection{首步压力}
+若需要连同 $t_1$ 一起展示压力的二阶时间精度，对 $N\ge3$ 且参考压力二阶光滑的情形，
+可用参考域上的 $2p^2-p^3$ 后处理首步压力，再按首层体积元恢复零均值。
+由 \eqref{rate} 及 $2p(t_2)-p(t_3)=p(t_1)+O_h(\tau^2)$，
+所得压力误差为 $O_h(\tau^2)$。这项后处理不参与时间推进，原始首步压力仍只有一阶保证。
+
+\newpage
+\section{独立复算与结论范围}
+\subsection{七个三角形上的时间加密}
+附带的 \texttt{verify\_spin.py} 计算第 3 节的无外力情形，取
+$T=0.2$，$\nu=0.05$，$\theta=0.8$。在离散无散空间中解
+$(z,\vv)_\Omega=(\av_K\vv)_1$，将 $z$ 缩放到初始平均速度第一分量为 $0.05$。
+此初值与第 7 节用来同时验证多个下界的初值分开选取。
+程序使用 41 个自由速度系数、20 个压力系数和 3 个角速度系数。
+压力吸收常值表面张力跳跃，界面方程由 \eqref{translation} 精确消去，
+磁化和磁势取精确零解。各单元使用 $5\times5$ 的 Duffy 变换积分。
+
+令 $E_w=\max_n |K|^{-1/2}\|w_h^n-1\|_{0,K^n}$。表中 $p_w$ 为相邻两次计算
+$\log_2(E_w(\tau)/E_w(\tau/2))$，列在细时间步一行。
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+步数 & 时间步长 & 原格式 $E_w$ & $p_w$ & 式 \eqref{pred} 的 $E_w$\\
+\midrule
+16  & $1.25\times10^{-2}$     & $1.27778\times10^{-4}$ & --- & $2.00\times10^{-15}$\\
+32  & $6.25\times10^{-3}$     & $6.62993\times10^{-5}$ & 0.947 & $4.67\times10^{-15}$\\
+64  & $3.125\times10^{-3}$    & $3.37307\times10^{-5}$ & 0.975 & $8.53\times10^{-15}$\\
+128 & $1.5625\times10^{-3}$   & $1.70082\times10^{-5}$ & 0.988 & $1.59\times10^{-14}$\\
+256 & $7.8125\times10^{-4}$   & $8.53949\times10^{-6}$ & 0.994 & $3.55\times10^{-14}$\\
+512 & $3.90625\times10^{-4}$  & $4.27856\times10^{-6}$ & 0.997 & $6.80\times10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+原格式最细一步的末时刻平均速度第一分量约为 $0.0344781$。
+最大平移量小于 $0.00836$，小于该图的充分相容界 $0.09258$。
+式 \eqref{mismatch} 及修订后的相应零差值，复算偏差均小于 $6\times10^{-13}$。
+修订后角速度误差处于舍入量级，不能据此读取二阶斜率。
+对同一修订方案，参考域末时刻速度的相邻步长解差
+$\|\widehat{\uu}_\tau(T)-\widehat{\uu}_{\tau/2}(T)\|_0$
+最后两个实测阶为 $2.011$、$2.005$。解差仅作交叉检查。
+
+\subsection{哪些结论可以写入论文}
+原格式存在非平稳解，使多个求解变量只能达到时间一阶。主稿第 21 页的算例若严格固定界面和网格，就不触发这一机制。修订方案的正面结论为固定 $h$ 的时间误差，常数和允许步长可依赖 $h$。
+推广到一般曲面时，须验证切向速度选取、曲率约束可解性及局部图延拓在活动分支切换处的时间正则性。
+若要得到 $C(\tau^2+h^q)$，还需独立建立对 $h$ 一致的几何、投影和磁场界面项估计。
+
+\flag{相关工作}
+关于预测界面在 BGN/BDF 方法中的作用，可参阅
+\href{https://doi.org/10.1137/23M1625597}{Jiang、Su 与 Zhang 的 BGN/BDF 论文}第 3 节。
+关于两相 ALE 的空间半离散误差，可参阅
+\href{https://arxiv.org/abs/2501.07117}{Li、Ma 与 Qiu 的无表面张力问题研究}。
+本文的误差下界与二阶定理均由前述离散方程直接推导。
+\end{document}

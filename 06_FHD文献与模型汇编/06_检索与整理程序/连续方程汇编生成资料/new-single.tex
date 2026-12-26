@@ -1,0 +1,88 @@
+\section{Wu--Xie（2023）：定常 Langevin 平行磁化模型}
+文献\cite{E01}实际采用定常单相模型。未知量为速度 $\uu$、压力 $p$、磁场 $\vct H$、磁化 $\vct M$，磁感应为 $\vct B$。在有界单连通域 $\Omega\subset\R^d$（$d=2,3$）内，原文第 2.2 节式（1）--（7）为
+\begin{subequations}\label{eq:new-wx-parallel}
+\begin{align}
+ &\rho(\uu\cdot\nabla)\uu-\eta\Delta\uu+\nabla p
+   =\vct f+\mu_0(\vct M\cdot\nabla)\vct H,\\
+ &\Div\uu=0,\qquad\Curl\vct H=0,\\
+ &\Div\vct B=\Div\vct H_e,\qquad
+   \vct B=\mu_0(\vct H+\vct M),\\
+ &\vct M=M_s\left(\coth(\gamma H)-\frac1{\gamma H}\right)
+   \frac{\vct H}{H},\qquad H=|\vct H|,\quad
+   \gamma=\frac{3\chi_0}{M_s}.
+\end{align}
+\end{subequations}
+$\rho,\eta,\mu_0,M_s,\chi_0>0$，$\vct f$ 和 $\vct H_e$ 为给定输入。此处保留原文 $\Div\vct B=\Div\vct H_e$ 的磁源约定，不换成其他文章的总场约定。
+边界条件为
+\begin{equation}
+ \uu=0,\qquad\vct H\times\nn=0,\qquad
+ \vct H_e\cdot\nn=0\quad\text{于 }\partial\Omega.
+\end{equation}
+这是定常问题，无时间初值，也没有独立磁化演化方程。$H=0$ 处取 Langevin 函数的连续极限。
+
+原文还给出同一连续系统的磁势及压力表示：
+\begin{subequations}
+\begin{align}
+ &\vct H=\nabla\phi,\quad\phi|_{\partial\Omega}=0,\\
+ &\Div\bigl(\alpha(|\nabla\phi|)\nabla\phi\bigr)
+   =\mu_0^{-1}\Div\vct H_e,\\
+ &\alpha(s)=1+\frac{M_s}{s}\left(\coth(\gamma s)-\frac1{\gamma s}\right),\\
+ &\Psi(H)=\frac{M_s}{\gamma}\log\frac{\sinh(\gamma H)}{H},
+ \qquad\widetilde p=p-\mu_0\Psi(H),\\
+ &\rho(\uu\cdot\nabla)\uu-\eta\Delta\uu+\nabla\widetilde p=\vct f,
+ \qquad\Div\uu=0.
+\end{align}
+\end{subequations}
+这里 $\Psi$ 的加法常数可吸收进压力；$\Psi(0)$ 也按连续极限解释。上述压力变换依赖本节特定平行本构，不能移植到一般非平行磁化模型。
+
+\section{Wu--Xie（2023）：带磁化扩散的 Shliomis 模型}
+文献\cite{E02}的原始连续未知量为 $\uu,p,\mm,\vct H$。按作者公开全文第 2.2 节式（1）--（3），在 $\Omega_T=\Omega\times(0,T]$ 内为
+\begin{subequations}\label{eq:new-wx-shliomis}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-\eta\Delta\uu+\nabla p
+ =\mu_0(\mm\cdot\nabla)\vct H+\frac{\mu_0}{2}\Curl(\mm\times\vct H),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\sigma\Delta\mm
+ -\tfrac12(\Curl\uu)\times\mm
+ +\tau^{-1}(\mm-\chi_0\vct H)
+ +\beta\mm\times(\mm\times\vct H)=0,\\
+ &\Curl\vct H=0,\qquad\Div(\vct H+\mm)=-\Div\vct H_e.
+\end{align}
+\end{subequations}
+磁场和源场记号按该文保留。$\eta,\mu_0,\sigma,\tau,\chi_0,\beta$ 为给定正常数，$\sigma>0$。源场满足 $\vct H_e\cdot\nn=0$。初边值为
+\begin{subequations}
+\begin{align}
+ &(\uu,\mm)|_{t=0}=(\uu_0,\mm_0),\\
+ &\uu=0,\quad(\Curl\mm)\times\nn=0,\quad
+ \mm\cdot\nn=0,\quad\vct H\cdot\nn=0
+ \quad\text{于 }\partial\Omega.
+\end{align}
+\end{subequations}
+无独立微旋转未知量；磁化涡量旋转项和双叉积项均保留。磁场是与磁化联立约束的未知量，不是预先给定的有效磁场。连续模型不需要增加离散辅助量。
+
+\section{Mao--Sun（2025）：给定有效磁场的简化 Shliomis 系统}
+文献\cite{E07}第 2.1 节实际求解的是给定 $\hh$ 的简化系统，未知量只有 $\uu,p,\mm$。在 $\Omega\subset\R^3$ 上，原文式（1）--（3）、（6）--（7）及第 2.1 节给出
+\begin{subequations}\label{eq:new-mao-sun}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-\mu\Delta\uu+\nabla p
+ =\mu_0(\mm\cdot\nabla)\hh+\frac{\mu_0}{2}\Curl(\mm\times\hh),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\sigma\Delta\mm
+ -\tfrac12(\Curl\uu)\times\mm
+ =-\mathcal T^{-1}(\mm-\kappa_0\hh)
+   -\beta\mm\times(\mm\times\hh),\\
+ &(\uu,\mm)|_{t=0}=(\uu_0,\mm_0),\\
+ &\uu=0,\quad(\Curl\mm)\times\nn=0,\quad\mm\cdot\nn=0
+ \quad\text{于 }\partial\Omega.
+\end{align}
+\end{subequations}
+本节压力采用常见 $+\nabla p$ 约定，相当于将原文引言强式中 $-\nabla p$ 的压力取相反数；其余项不变。
+$\mu,\mu_0,\sigma,\mathcal T,\kappa_0,\beta>0$，其中
+$\beta=(6\mu\vartheta)^{-1}$，$\vartheta$ 为分散颗粒体积分数。
+原文将有效场作为满足相应正则性的给定函数，例如
+\begin{equation}
+ \hh\in L^\infty(0,T;H^2(\Omega)^3),\qquad
+ \partial_t\hh\in L^\infty(0,T;H^1(\Omega)^3).
+\end{equation}
+忽略退磁场时取 $\hh\simeq\ha$，并使用给定外场的无旋、无散性质。实际简化系统不再把
+$\Div(\mm+\hh)=0$ 当作同时求解的磁场方程；它仅出现在论文开头所介绍的完整系统中。磁场不另设待求的初边值问题。

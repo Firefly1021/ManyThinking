@@ -1,0 +1,11 @@
+{
+  "mode": "global",
+  "steps": 80,
+  "nx": 8,
+  "dt": 0.1,
+  "amplitude": 0.26,
+  "old_grid_extrapolation": true,
+  "validation": false,
+  "initial_seconds": 0.30564229999436066,
+  "setup_seconds": 6.999471224844456e-07
+}

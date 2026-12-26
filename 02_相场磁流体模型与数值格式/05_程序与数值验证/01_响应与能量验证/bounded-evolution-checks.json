@@ -1,0 +1,712 @@
+{
+  "scope": "2D unit square, no-slip divergence-free velocity, fixed phase, beta=0, anisotropic two-rate saturation model. Polynomial/Gauss weak spatial ODE; complete time evolution, not sparse FE or spatial convergence.",
+  "comparison": "Same spatial ODE and independent RK4 reference; candidate uses BE startup, split midpoint, extrapolation and shift; baseline solves full nonlinear midpoint with checked analytic Newton Jacobian.",
+  "cost_limitations": "Small dense prototypes; spatial setup/reference/diagnostics excluded from timing; stage assembly and solves included. Candidate builds a dense Cayley transport map with a matrix right-hand side, shared by both halves. Preassembled magnetic response applications are counted, not production Poisson solves. No scalable-solver speed claim.",
+  "geometry": {
+    "quadrature_nodes_per_direction": 7,
+    "velocity_dofs": 6,
+    "magnetization_dofs": 98,
+    "potential_dofs": 20
+  },
+  "parameters": {
+    "viscosity": 0.3,
+    "parallel_rate": 1.1,
+    "perpendicular_rate": 1.7,
+    "regularization": 0.2,
+    "chi0": 0.4,
+    "saturation_scale": 1.0,
+    "field_amplitude": 0.5,
+    "field_frequency": 1.2
+  },
+  "boundary_checks": {
+    "max_basis_wall_trace": 0.0,
+    "max_basis_divergence": 0.0,
+    "velocity_mass_orthogonality_residual": 6.022882034733229e-15,
+    "magnetic_projector_idempotence_residual": 2.0327151543587138e-15
+  },
+  "analytic_jacobian_checks": [
+    {
+      "time": 0.0,
+      "relative_directional_derivative_error": 1.642815319529597e-16
+    },
+    {
+      "time": 0.19,
+      "relative_directional_derivative_error": 4.36807849969995e-16
+    }
+  ],
+  "reference_2048_vs_4096_difference": 3.9567467226964327e-16,
+  "temporal_convergence": [
+    {
+      "steps": 16,
+      "transport_factorizations": 16,
+      "transport_matrix_rhs_columns": 784,
+      "velocity_solves": 16,
+      "local_response_blocks_per_solve": 49,
+      "new_magnetic_constraint_applications": 16,
+      "max_stage_energy_identity_residual": 8.239936510889834e-18,
+      "max_transport_energy_residual": 6.938893903907228e-18,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_magnetic_constraint_residual": 5.715211357505219e-17,
+      "max_shift": 1.051525515666594,
+      "min_velocity_schur_symmetric_eigenvalue": 48.78157812405887,
+      "rhs_evaluations": 0,
+      "jacobian_evaluations": 0,
+      "magnetic_response_applications": 17,
+      "method": "local_response",
+      "L2_state_error": 9.703125740419723e-05
+    },
+    {
+      "steps": 32,
+      "transport_factorizations": 32,
+      "transport_matrix_rhs_columns": 1568,
+      "velocity_solves": 32,
+      "local_response_blocks_per_solve": 49,
+      "new_magnetic_constraint_applications": 32,
+      "max_stage_energy_identity_residual": 8.483881999699072e-18,
+      "max_transport_energy_residual": 1.0408340855860843e-17,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_magnetic_constraint_residual": 7.299905300834856e-17,
+      "max_shift": 1.0563032352392663,
+      "min_velocity_schur_symmetric_eigenvalue": 80.78632000490514,
+      "rhs_evaluations": 0,
+      "jacobian_evaluations": 0,
+      "magnetic_response_applications": 33,
+      "method": "local_response",
+      "L2_state_error": 2.514478123130461e-05,
+      "observed_order": 1.9481905668063044
+    },
+    {
+      "steps": 64,
+      "transport_factorizations": 64,
+      "transport_matrix_rhs_columns": 3136,
+      "velocity_solves": 64,
+      "local_response_blocks_per_solve": 49,
+      "new_magnetic_constraint_applications": 64,
+      "max_stage_energy_identity_residual": 1.555830117516699e-17,
+      "max_transport_energy_residual": 1.3877787807814457e-17,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_magnetic_constraint_residual": 8.149225216114008e-17,
+      "max_shift": 1.0587074000048005,
+      "min_velocity_schur_symmetric_eigenvalue": 144.78870456755658,
+      "rhs_evaluations": 0,
+      "jacobian_evaluations": 0,
+      "magnetic_response_applications": 65,
+      "method": "local_response",
+      "L2_state_error": 6.404983630169971e-06,
+      "observed_order": 1.9729922130520057
+    },
+    {
+      "steps": 128,
+      "transport_factorizations": 128,
+      "transport_matrix_rhs_columns": 6272,
+      "velocity_solves": 128,
+      "local_response_blocks_per_solve": 49,
+      "new_magnetic_constraint_applications": 128,
+      "max_stage_energy_identity_residual": 1.2265037076242269e-17,
+      "max_transport_energy_residual": 1.3877787807814457e-17,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_magnetic_constraint_residual": 8.482628592897609e-17,
+      "max_shift": 1.0599132812252614,
+      "min_velocity_schur_symmetric_eigenvalue": 272.789900204473,
+      "rhs_evaluations": 0,
+      "jacobian_evaluations": 0,
+      "magnetic_response_applications": 129,
+      "method": "local_response",
+      "L2_state_error": 1.6166371380816478e-06,
+      "observed_order": 1.9861989879749629
+    },
+    {
+      "steps": 16,
+      "newton_linear_solves": 32,
+      "max_newton_iterations": 2,
+      "max_midpoint_equation_residual": 5.580831635017337e-15,
+      "max_magnetic_constraint_residual": 5.726741523767225e-17,
+      "rhs_evaluations": 48,
+      "jacobian_evaluations": 32,
+      "magnetic_response_applications": 96,
+      "method": "coupled_midpoint",
+      "L2_state_error": 1.7346209698810748e-05
+    },
+    {
+      "steps": 32,
+      "newton_linear_solves": 64,
+      "max_newton_iterations": 2,
+      "max_midpoint_equation_residual": 5.889943192325563e-17,
+      "max_magnetic_constraint_residual": 6.130814898606403e-17,
+      "rhs_evaluations": 96,
+      "jacobian_evaluations": 64,
+      "magnetic_response_applications": 192,
+      "method": "coupled_midpoint",
+      "L2_state_error": 4.334496779702271e-06,
+      "observed_order": 2.000684039228374
+    },
+    {
+      "steps": 64,
+      "newton_linear_solves": 128,
+      "max_newton_iterations": 2,
+      "max_midpoint_equation_residual": 1.0327336933936666e-17,
+      "max_magnetic_constraint_residual": 7.403702029144344e-17,
+      "rhs_evaluations": 192,
+      "jacobian_evaluations": 128,
+      "magnetic_response_applications": 384,
+      "method": "coupled_midpoint",
+      "L2_state_error": 1.0834958115986334e-06,
+      "observed_order": 2.000170934686367
+    },
+    {
+      "steps": 128,
+      "newton_linear_solves": 256,
+      "max_newton_iterations": 2,
+      "max_midpoint_equation_residual": 1.0015843305608312e-17,
+      "max_magnetic_constraint_residual": 7.473137994709749e-17,
+      "rhs_evaluations": 384,
+      "jacobian_evaluations": 256,
+      "magnetic_response_applications": 768,
+      "method": "coupled_midpoint",
+      "L2_state_error": 2.7086593040648735e-07,
+      "observed_order": 2.000042729034619
+    }
+  ],
+  "matched_accuracy_dense_benchmark": {
+    "candidate_step_grid": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "error_sweep": {
+      "local_response": [
+        {
+          "steps": 8,
+          "L2_state_error": 0.00036333593759318474
+        },
+        {
+          "steps": 16,
+          "L2_state_error": 9.703125740419723e-05
+        },
+        {
+          "steps": 32,
+          "L2_state_error": 2.514478123130461e-05
+        },
+        {
+          "steps": 64,
+          "L2_state_error": 6.404983630169971e-06
+        },
+        {
+          "steps": 128,
+          "L2_state_error": 1.6166371380816478e-06
+        },
+        {
+          "steps": 256,
+          "L2_state_error": 4.0612063516147763e-07
+        }
+      ],
+      "coupled_midpoint": [
+        {
+          "steps": 8,
+          "L2_state_error": 6.951684728186345e-05
+        },
+        {
+          "steps": 16,
+          "L2_state_error": 1.7346209698810748e-05
+        },
+        {
+          "steps": 32,
+          "L2_state_error": 4.334496779702271e-06
+        },
+        {
+          "steps": 64,
+          "L2_state_error": 1.0834958115986334e-06
+        },
+        {
+          "steps": 128,
+          "L2_state_error": 2.7086593040648735e-07
+        },
+        {
+          "steps": 256,
+          "L2_state_error": 6.771598121721876e-08
+        }
+      ]
+    },
+    "matched_targets": [
+      {
+        "target": 1e-05,
+        "status": "both_pass",
+        "selection": {
+          "local_response": {
+            "steps": 64,
+            "L2_state_error": 6.404983630169971e-06
+          },
+          "coupled_midpoint": {
+            "steps": 32,
+            "L2_state_error": 4.334496779702271e-06
+          }
+        },
+        "median_seconds": {
+          "local_response": 0.012323700007982552,
+          "coupled_midpoint": 0.03670850000344217
+        },
+        "all_seconds": {
+          "local_response": [
+            0.01193760009482503,
+            0.013466599979437888,
+            0.012323700007982552
+          ],
+          "coupled_midpoint": [
+            0.038269200013019145,
+            0.03670850000344217,
+            0.03644439997151494
+          ]
+        },
+        "work": {
+          "local_response": {
+            "steps": 64,
+            "transport_factorizations": 64,
+            "transport_matrix_rhs_columns": 3136,
+            "velocity_solves": 64,
+            "local_response_blocks_per_solve": 49,
+            "new_magnetic_constraint_applications": 64,
+            "rhs_evaluations": 0,
+            "jacobian_evaluations": 0,
+            "magnetic_response_applications": 65
+          },
+          "coupled_midpoint": {
+            "steps": 32,
+            "newton_linear_solves": 64,
+            "max_newton_iterations": 2,
+            "rhs_evaluations": 96,
+            "jacobian_evaluations": 64,
+            "magnetic_response_applications": 160
+          }
+        },
+        "local_over_coupled_elapsed_ratio": 0.335717885689335
+      },
+      {
+        "target": 3e-06,
+        "status": "both_pass",
+        "selection": {
+          "local_response": {
+            "steps": 128,
+            "L2_state_error": 1.6166371380816478e-06
+          },
+          "coupled_midpoint": {
+            "steps": 64,
+            "L2_state_error": 1.0834958115986334e-06
+          }
+        },
+        "median_seconds": {
+          "local_response": 0.024992099963128567,
+          "coupled_midpoint": 0.07589480001479387
+        },
+        "all_seconds": {
+          "local_response": [
+            0.025235800072550774,
+            0.024992099963128567,
+            0.023949700058437884
+          ],
+          "coupled_midpoint": [
+            0.073816999909468,
+            0.07589480001479387,
+            0.07810769998468459
+          ]
+        },
+        "work": {
+          "local_response": {
+            "steps": 128,
+            "transport_factorizations": 128,
+            "transport_matrix_rhs_columns": 6272,
+            "velocity_solves": 128,
+            "local_response_blocks_per_solve": 49,
+            "new_magnetic_constraint_applications": 128,
+            "rhs_evaluations": 0,
+            "jacobian_evaluations": 0,
+            "magnetic_response_applications": 129
+          },
+          "coupled_midpoint": {
+            "steps": 64,
+            "newton_linear_solves": 128,
+            "max_newton_iterations": 2,
+            "rhs_evaluations": 192,
+            "jacobian_evaluations": 128,
+            "magnetic_response_applications": 320
+          }
+        },
+        "local_over_coupled_elapsed_ratio": 0.32929923997766586
+      },
+      {
+        "target": 1e-06,
+        "status": "both_pass",
+        "selection": {
+          "local_response": {
+            "steps": 256,
+            "L2_state_error": 4.0612063516147763e-07
+          },
+          "coupled_midpoint": {
+            "steps": 128,
+            "L2_state_error": 2.7086593040648735e-07
+          }
+        },
+        "median_seconds": {
+          "local_response": 0.05393749999348074,
+          "coupled_midpoint": 0.16001640004105866
+        },
+        "all_seconds": {
+          "local_response": [
+            0.05393749999348074,
+            0.05028289998881519,
+            0.0674583000363782
+          ],
+          "coupled_midpoint": [
+            0.16001640004105866,
+            0.15607909997925162,
+            0.19702339998912066
+          ]
+        },
+        "work": {
+          "local_response": {
+            "steps": 256,
+            "transport_factorizations": 256,
+            "transport_matrix_rhs_columns": 12544,
+            "velocity_solves": 256,
+            "local_response_blocks_per_solve": 49,
+            "new_magnetic_constraint_applications": 256,
+            "rhs_evaluations": 0,
+            "jacobian_evaluations": 0,
+            "magnetic_response_applications": 257
+          },
+          "coupled_midpoint": {
+            "steps": 128,
+            "newton_linear_solves": 256,
+            "max_newton_iterations": 2,
+            "rhs_evaluations": 384,
+            "jacobian_evaluations": 256,
+            "magnetic_response_applications": 640
+          }
+        },
+        "local_over_coupled_elapsed_ratio": 0.33707482470322353
+      }
+    ]
+  },
+  "large_step_candidate_checks": [
+    {
+      "steps": 4,
+      "transport_factorizations": 4,
+      "transport_matrix_rhs_columns": 196,
+      "velocity_solves": 4,
+      "local_response_blocks_per_solve": 49,
+      "new_magnetic_constraint_applications": 4,
+      "max_stage_energy_identity_residual": 4.336808689942018e-18,
+      "max_transport_energy_residual": 3.469446951953614e-18,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_magnetic_constraint_residual": 4.23950468773152e-17,
+      "max_shift": 0.9307062962361962,
+      "min_velocity_schur_symmetric_eigenvalue": 18.660768714100836,
+      "rhs_evaluations": 0,
+      "jacobian_evaluations": 0,
+      "magnetic_response_applications": 5,
+      "dt": 0.5
+    },
+    {
+      "steps": 4,
+      "transport_factorizations": 4,
+      "transport_matrix_rhs_columns": 196,
+      "velocity_solves": 4,
+      "local_response_blocks_per_solve": 49,
+      "new_magnetic_constraint_applications": 4,
+      "max_stage_energy_identity_residual": 7.806255641895632e-18,
+      "max_transport_energy_residual": 3.469446951953614e-18,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_magnetic_constraint_residual": 6.375151393927656e-17,
+      "max_shift": 1.0775223515359116,
+      "min_velocity_schur_symmetric_eigenvalue": 17.649617412376227,
+      "rhs_evaluations": 0,
+      "jacobian_evaluations": 0,
+      "magnetic_response_applications": 5,
+      "dt": 1.0
+    },
+    {
+      "steps": 4,
+      "transport_factorizations": 4,
+      "transport_matrix_rhs_columns": 196,
+      "velocity_solves": 4,
+      "local_response_blocks_per_solve": 49,
+      "new_magnetic_constraint_applications": 4,
+      "max_stage_energy_identity_residual": 6.071532165918825e-18,
+      "max_transport_energy_residual": 1.734723475976807e-18,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_magnetic_constraint_residual": 4.838063633782033e-17,
+      "max_shift": 1.8738349121822617,
+      "min_velocity_schur_symmetric_eigenvalue": 17.70612082778564,
+      "rhs_evaluations": 0,
+      "jacobian_evaluations": 0,
+      "magnetic_response_applications": 5,
+      "dt": 3.0
+    }
+  ],
+  "additional_spatial_models": [
+    {
+      "quadrature_nodes_per_direction": 5,
+      "velocity_dofs": 3,
+      "magnetization_dofs": 50,
+      "potential_dofs": 9,
+      "boundary_checks": {
+        "max_basis_wall_trace": 0.0,
+        "max_basis_divergence": 0.0,
+        "velocity_mass_orthogonality_residual": 6.178602910859035e-16,
+        "magnetic_projector_idempotence_residual": 1.2031250569822619e-15
+      },
+      "reference_2048_vs_4096_difference": 3.6064305377537304e-16,
+      "costs": {
+        "candidate_step_grid": [
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "error_sweep": {
+          "local_response": [
+            {
+              "steps": 8,
+              "L2_state_error": 0.00038178511131449586
+            },
+            {
+              "steps": 16,
+              "L2_state_error": 0.00010191928170062096
+            },
+            {
+              "steps": 32,
+              "L2_state_error": 2.6409461039556325e-05
+            },
+            {
+              "steps": 64,
+              "L2_state_error": 6.726759096171168e-06
+            },
+            {
+              "steps": 128,
+              "L2_state_error": 1.697779447339438e-06
+            },
+            {
+              "steps": 256,
+              "L2_state_error": 4.264910008840229e-07
+            }
+          ],
+          "coupled_midpoint": [
+            {
+              "steps": 8,
+              "L2_state_error": 6.928537721157969e-05
+            },
+            {
+              "steps": 16,
+              "L2_state_error": 1.7288424728752136e-05
+            },
+            {
+              "steps": 32,
+              "L2_state_error": 4.3200543311367255e-06
+            },
+            {
+              "steps": 64,
+              "L2_state_error": 1.0798854277261095e-06
+            },
+            {
+              "steps": 128,
+              "L2_state_error": 2.6996334860375835e-07
+            },
+            {
+              "steps": 256,
+              "L2_state_error": 6.749033668201615e-08
+            }
+          ]
+        },
+        "matched_targets": [
+          {
+            "target": 1e-05,
+            "status": "both_pass",
+            "selection": {
+              "local_response": {
+                "steps": 64,
+                "L2_state_error": 6.726759096171168e-06
+              },
+              "coupled_midpoint": {
+                "steps": 32,
+                "L2_state_error": 4.3200543311367255e-06
+              }
+            },
+            "median_seconds": {
+              "local_response": 0.009454099927097559,
+              "coupled_midpoint": 0.0213663000613451
+            },
+            "all_seconds": {
+              "local_response": [
+                0.009380699950270355,
+                0.0094939999980852,
+                0.009454099927097559
+              ],
+              "coupled_midpoint": [
+                0.0213897000066936,
+                0.02125830005388707,
+                0.0213663000613451
+              ]
+            },
+            "work": {
+              "local_response": {
+                "steps": 64,
+                "transport_factorizations": 64,
+                "transport_matrix_rhs_columns": 1600,
+                "velocity_solves": 64,
+                "local_response_blocks_per_solve": 25,
+                "new_magnetic_constraint_applications": 64,
+                "rhs_evaluations": 0,
+                "jacobian_evaluations": 0,
+                "magnetic_response_applications": 65
+              },
+              "coupled_midpoint": {
+                "steps": 32,
+                "newton_linear_solves": 64,
+                "max_newton_iterations": 2,
+                "rhs_evaluations": 96,
+                "jacobian_evaluations": 64,
+                "magnetic_response_applications": 160
+              }
+            },
+            "local_over_coupled_elapsed_ratio": 0.44247716731271924
+          }
+        ]
+      }
+    },
+    {
+      "quadrature_nodes_per_direction": 9,
+      "velocity_dofs": 10,
+      "magnetization_dofs": 162,
+      "potential_dofs": 35,
+      "boundary_checks": {
+        "max_basis_wall_trace": 1.5820879034832676e-13,
+        "max_basis_divergence": 0.0,
+        "velocity_mass_orthogonality_residual": 1.0835939290039374e-14,
+        "magnetic_projector_idempotence_residual": 2.3900739445014583e-15
+      },
+      "reference_2048_vs_4096_difference": 4.661700209321692e-16,
+      "costs": {
+        "candidate_step_grid": [
+          8,
+          16,
+          32,
+          64,
+          128,
+          256
+        ],
+        "error_sweep": {
+          "local_response": [
+            {
+              "steps": 8,
+              "L2_state_error": 0.0003623833933585279
+            },
+            {
+              "steps": 16,
+              "L2_state_error": 9.674184552675053e-05
+            },
+            {
+              "steps": 32,
+              "L2_state_error": 2.5068282527958325e-05
+            },
+            {
+              "steps": 64,
+              "L2_state_error": 6.386879804861672e-06
+            },
+            {
+              "steps": 128,
+              "L2_state_error": 1.6123776862307853e-06
+            },
+            {
+              "steps": 256,
+              "L2_state_error": 4.0510982827728414e-07
+            }
+          ],
+          "coupled_midpoint": [
+            {
+              "steps": 8,
+              "L2_state_error": 6.968253268351098e-05
+            },
+            {
+              "steps": 16,
+              "L2_state_error": 1.734976813411413e-05
+            },
+            {
+              "steps": 32,
+              "L2_state_error": 4.335375327749713e-06
+            },
+            {
+              "steps": 64,
+              "L2_state_error": 1.083714747535671e-06
+            },
+            {
+              "steps": 128,
+              "L2_state_error": 2.709206204155667e-07
+            },
+            {
+              "steps": 256,
+              "L2_state_error": 6.7729650969409e-08
+            }
+          ]
+        },
+        "matched_targets": [
+          {
+            "target": 1e-05,
+            "status": "both_pass",
+            "selection": {
+              "local_response": {
+                "steps": 64,
+                "L2_state_error": 6.386879804861672e-06
+              },
+              "coupled_midpoint": {
+                "steps": 32,
+                "L2_state_error": 4.335375327749713e-06
+              }
+            },
+            "median_seconds": {
+              "local_response": 0.02026979997754097,
+              "coupled_midpoint": 0.09228819992858917
+            },
+            "all_seconds": {
+              "local_response": [
+                0.019134500063955784,
+                0.02026979997754097,
+                0.020310099935159087
+              ],
+              "coupled_midpoint": [
+                0.09228819992858917,
+                0.08638600003905594,
+                0.09973420004826039
+              ]
+            },
+            "work": {
+              "local_response": {
+                "steps": 64,
+                "transport_factorizations": 64,
+                "transport_matrix_rhs_columns": 5184,
+                "velocity_solves": 64,
+                "local_response_blocks_per_solve": 81,
+                "new_magnetic_constraint_applications": 64,
+                "rhs_evaluations": 0,
+                "jacobian_evaluations": 0,
+                "magnetic_response_applications": 65
+              },
+              "coupled_midpoint": {
+                "steps": 32,
+                "newton_linear_solves": 64,
+                "max_newton_iterations": 2,
+                "rhs_evaluations": 96,
+                "jacobian_evaluations": 64,
+                "magnetic_response_applications": 160
+              }
+            },
+            "local_over_coupled_elapsed_ratio": 0.2196358797032053
+          }
+        ]
+      }
+    }
+  ]
+}

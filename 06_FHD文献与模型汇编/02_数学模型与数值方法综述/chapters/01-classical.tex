@@ -1,0 +1,66 @@
+\chapter{经典连续介质与准平衡 FHD 模型}
+
+\section{Rosensweig（1985）：连续平衡框架与准平衡模型}
+\label{sec:classic}
+
+Rosensweig 的期刊综述\cite{rosensweig1985}从质量、线动量、内部角动量及磁化关系出发，讨论一般连续介质框架及其准平衡子模型。原文不是针对一个固定容器给出唯一初边值问题，因此本节将一般平衡关系与其明确使用的准平衡闭合分开列出。依据为本地 PDF 第 2--3 页、原文式（1）--（21）。
+
+\subsection{一般平衡关系和磁化动力学}
+原文以 $\vct v$ 表示流速，以 $\vct s=I_s\ww$ 表示单位质量内部角动量，$\vct T$ 为应力、$\vct C$ 为偶应力，$\vct A$ 为轨道角动量向自旋的转换项。其守恒关系为
+\begin{subequations}\label{eq:classic-balance}
+\begin{align}
+ &\partial_t\rho+\Div(\rho\vct v)=0,\\
+ &\partial_t(\rho\vct v)+\Div(\rho\vct v\otimes\vct v)
+   =\Div\vct T+\rho\vct F,\\
+ &\partial_t(\rho\vct s)+\Div(\rho\vct s\otimes\vct v)
+   =\Div\vct C+\vct A+\rho\vct G.
+\end{align}
+\end{subequations}
+其中 $\vct F$ 为体力（例如重力），$\vct G$ 为单位质量体偶力。磁化和磁静力关系为
+\begin{subequations}\label{eq:classic-mag}
+\begin{align}
+ &\Dt\vct M=\ww\times\vct M-\tau^{-1}(\vct M-\vct M_0),\\
+ &\vct M_0=M_0(H,\rho,T)\frac{\vct H}{H},\qquad H=|\vct H|,\\
+ &\vct B=\mu_0(\vct H+\vct M),\qquad
+   \Curl\vct H=0,\quad\Div\vct B=0.
+\end{align}
+\end{subequations}
+构成关系还包括自旋与涡量差 $\vct A=\zeta(\Curl\vct v-2\ww)$、磁偶力 $\rho\vct G=\mu_0\vct M\times\vct H$，以及剪切、体积、自旋黏性组成的应力和偶应力。平衡磁化函数 $M_0(H,\rho,T)$ 与状态方程 $p=p(\rho,T)$ 是材料输入。这组一般平衡关系本身不能代替尚待指定的本构与初边值问题。
+
+\subsection{文章明确讨论的闭合准平衡子模型}
+对磁场相对流体方向缓慢变化的过程，原文采用
+\begin{equation}
+ \vct M=\vct M_0,\qquad\vct M\times\vct H=0,
+ \qquad\vct A=0,\quad\vct C=0.
+\end{equation}
+在等温、常密度不可压情形，其准平衡方程按有量纲动量平衡写为
+\begin{subequations}\label{eq:classic-quasi}
+\begin{align}
+ &\Div\vct v=0,\\
+ &\rho\bigl(\partial_t\vct v+(\vct v\cdot\nabla)\vct v\bigr)
+  =-\nabla p^*+\mu_0M_0(H)\nabla H+\eta\Delta\vct v+\rho\vct g,\\
+ &\vct M=M_0(H)\vct H/H,\qquad
+ \Curl\vct H=0,\quad\Div\{\mu_0(\vct H+\vct M)\}=0.
+\end{align}
+\end{subequations}
+这里将原文准平衡动量关系按质量守恒与线动量守恒的常规单位还原，$p^*$ 是包含磁致伸缩修正的压力：
+\begin{equation}
+ p^*=p-\mu_0\int_0^H\rho^2
+ \left(\frac{\partial(M/\rho)}{\partial\rho}\right)_{H,T}\dd H.
+\end{equation}
+在论文讨论的非磁外部环境和无显著黏性法向应力的准平衡自由表面上，法向应力关系为
+\begin{equation}\label{eq:classic-surface}
+ p^*+\frac{\mu_0}{2}M_n^2=p_0+2\mathcal H\gamma,
+ \qquad M_n=\nn\cdot\vct M,\quad
+ \mathcal H=\tfrac12\Div\nn.
+\end{equation}
+磁场界面还满足无自由面电流时的 $\nn\times[\vct H]=0$、$\nn\cdot[\vct B]=0$，外域由给定远场或磁源闭合。自由表面的法向运动由流体速度确定。
+
+稳态、无黏、无旋、等温条件下，沿流线有
+\begin{equation}
+ p^*+\tfrac12\rho|\vct v|^2+\rho gz
+ -\mu_0\int_0^HM_0(H')\dd H'=\text{常数}.
+\end{equation}
+原文没有为所有应用统一规定初始速度、界面形状与外域磁边界；这些必须依具体问题给定。式\eqref{eq:classic-surface}的压力和曲率约定不能直接换成后文其他论文的压力和曲率。
+
+\modelnote{本节的可直接闭合模型是式\eqref{eq:classic-quasi}加材料函数、磁传输/远场、界面应力和运动学条件。一般平衡框架\eqref{eq:classic-balance}仅说明其来源，不把综述中未统一指定的温度、应力和边界问题虚构成一个完整瞬态定解问题。}

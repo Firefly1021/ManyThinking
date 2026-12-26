@@ -1,0 +1,20 @@
+% !TEX root = ../研究生开题报告.tex
+% 取两相区域几何示意图中闭合界面的画法，补上外磁场及两相的中文标注。
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,line width=.65pt,
+  >={Stealth[length=1.9mm,width=1.35mm]},
+  phase/.style={fill=njupt!11},
+  interface/.style={draw=njupt,line width=.95pt}]
+  \draw[black!75] (0,0) rectangle (5.6,3.22);
+  \draw[phase,interface] (2.8,1.5) ellipse [x radius=1.5,y radius=.9];
+  \node at (2.8,1.50) {磁性液滴};
+  \node[anchor=west] at (.10,2.78) {非磁性液体};
+  \node (Ga) at (4.88,.47) {$\Gamma(t)$};
+  \draw[thin] (Ga) -- (4.0,.96);
+  % 椭圆在 (4,2.04) 的外法向与 (4,5) 平行。
+  \draw[->] (4,2.04) -- ++(.44,.55) node[right] {$\bm\nu$};
+  \draw[->,njupt,line width=1.05pt] (2.92,3.67) -- (5.4,3.67)
+    node[at start,left] {外加磁场 $\bm h_a$};
+\end{tikzpicture}%
+}

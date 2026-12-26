@@ -1,0 +1,218 @@
+{
+  "scope": "Independent power-paired linear magnetic stage with beta>0, anisotropic saturation, bounded weak spaces. Temporal check uses fixed phase=1; no full two-phase evolution or spatial convergence claim.",
+  "energy_scope": "Exact signed balance of E_c in original variables. No assertion that E_c is the physical free energy or that the reaction balance is nonnegative.",
+  "model_parameters": {
+    "viscosity": 0.3,
+    "parallel_rate": 1.1,
+    "perpendicular_rate": 1.7,
+    "regularization": 0.2,
+    "chi0": 0.4,
+    "saturation_scale": 1.0,
+    "field_amplitude": 0.5,
+    "field_frequency": 1.2,
+    "beta": 0.35,
+    "c": 2.5,
+    "mu": 1.0
+  },
+  "frozen_stage_phase_range": [
+    0.5,
+    0.7980869064235854
+  ],
+  "stage_checks": [
+    {
+      "mode": "coupled",
+      "dt": 0.01,
+      "energy_balance_residual_signed": -2.3310346708438345e-18,
+      "momentum_residual_norm": 3.008632702511227e-16,
+      "magnetic_equation_residual_norm": 6.491482943463421e-15,
+      "midpoint_constraint_residual_norm": 8.7131437934026e-17,
+      "velocity_first_defect_prediction": -5.166900023604798e-21,
+      "potential_first_constraint_prediction_error": 2.245238389969099e-07,
+      "reaction_balance_signed": 0.06583348598589034,
+      "beta_dissipation": 0.0006141242930479963,
+      "B_adjoint_a_residual": 5.835287864735288e-18,
+      "full_vs_local_elimination_difference": 1.0295202134764467e-16,
+      "full_unknowns": 124,
+      "reduced_unknowns": 26
+    },
+    {
+      "mode": "velocity_first",
+      "dt": 0.01,
+      "energy_balance_residual_signed": -2.7680449376848645e-10,
+      "momentum_residual_norm": 1.629652174865644e-05,
+      "magnetic_equation_residual_norm": 5.695321772595312e-15,
+      "midpoint_constraint_residual_norm": 3.8322040073477896e-17,
+      "velocity_first_defect_prediction": -2.7680450316678193e-10,
+      "potential_first_constraint_prediction_error": 2.245327020912215e-07,
+      "reaction_balance_signed": 0.06583348598945953,
+      "beta_dissipation": 0.0006141242932274969,
+      "B_adjoint_a_residual": 5.835287864735288e-18
+    },
+    {
+      "mode": "potential_first",
+      "dt": 0.01,
+      "energy_balance_residual_signed": -1.3279043012751068e-11,
+      "momentum_residual_norm": 3.3993498887762956e-17,
+      "magnetic_equation_residual_norm": 5.731196890393369e-15,
+      "midpoint_constraint_residual_norm": 2.245254830164213e-07,
+      "velocity_first_defect_prediction": -3.9182322137263986e-22,
+      "potential_first_constraint_prediction_error": 7.613813230469633e-17,
+      "reaction_balance_signed": 0.0658334848445961,
+      "beta_dissipation": 0.0006141242565414715,
+      "B_adjoint_a_residual": 5.835287864735288e-18
+    },
+    {
+      "mode": "coupled",
+      "dt": 0.2,
+      "energy_balance_residual_signed": 1.8214596497756474e-17,
+      "momentum_residual_norm": 1.2296974964997655e-17,
+      "magnetic_equation_residual_norm": 2.8197290936070435e-16,
+      "midpoint_constraint_residual_norm": 4.20749453685943e-17,
+      "velocity_first_defect_prediction": -1.6308987274776777e-21,
+      "potential_first_constraint_prediction_error": 0.0003114837178481283,
+      "reaction_balance_signed": 0.033892141369775926,
+      "beta_dissipation": 0.0002725462320033673,
+      "B_adjoint_a_residual": 7.130819196177234e-18,
+      "full_vs_local_elimination_difference": 8.810106361064127e-17,
+      "full_unknowns": 124,
+      "reduced_unknowns": 26
+    },
+    {
+      "mode": "velocity_first",
+      "dt": 0.2,
+      "energy_balance_residual_signed": -4.6834279443346005e-08,
+      "momentum_residual_norm": 0.00027150112888473074,
+      "magnetic_equation_residual_norm": 2.926038665242728e-16,
+      "midpoint_constraint_residual_norm": 2.323685669577421e-17,
+      "velocity_first_defect_prediction": -4.683427946153139e-08,
+      "potential_first_constraint_prediction_error": 0.0003114998217105257,
+      "reaction_balance_signed": 0.03389214392954116,
+      "beta_dissipation": 0.0002725463694497395,
+      "B_adjoint_a_residual": 7.130819196177234e-18
+    },
+    {
+      "mode": "potential_first",
+      "dt": 0.2,
+      "energy_balance_residual_signed": -2.5978171112883697e-07,
+      "momentum_residual_norm": 1.1005586668084919e-17,
+      "magnetic_equation_residual_norm": 3.078408391967603e-16,
+      "midpoint_constraint_residual_norm": 0.00031164475352171104,
+      "velocity_first_defect_prediction": -8.28671078913633e-22,
+      "potential_first_constraint_prediction_error": 2.012359002357231e-17,
+      "reaction_balance_signed": 0.0338905811625232,
+      "beta_dissipation": 0.0002725038226256437,
+      "B_adjoint_a_residual": 7.130819196177234e-18
+    },
+    {
+      "mode": "coupled",
+      "dt": 1.0,
+      "energy_balance_residual_signed": 3.903127820947816e-17,
+      "momentum_residual_norm": 1.1056736068366554e-18,
+      "magnetic_equation_residual_norm": 6.945927252821634e-17,
+      "midpoint_constraint_residual_norm": 6.128703815112316e-17,
+      "velocity_first_defect_prediction": -3.4836953441160103e-23,
+      "potential_first_constraint_prediction_error": 0.0041022427319109545,
+      "reaction_balance_signed": 0.00864889799560093,
+      "beta_dissipation": 8.174367152424325e-06,
+      "B_adjoint_a_residual": 2.3902219498733817e-18,
+      "full_vs_local_elimination_difference": 7.412458347285652e-17,
+      "full_unknowns": 124,
+      "reduced_unknowns": 26
+    },
+    {
+      "mode": "velocity_first",
+      "dt": 1.0,
+      "energy_balance_residual_signed": -2.08440861728873e-07,
+      "momentum_residual_norm": 0.0011629381860828972,
+      "magnetic_equation_residual_norm": 5.810655400353252e-17,
+      "midpoint_constraint_residual_norm": 3.348751577576027e-17,
+      "velocity_first_defect_prediction": -2.0844086174722222e-07,
+      "potential_first_constraint_prediction_error": 0.004101853239290433,
+      "reaction_balance_signed": 0.008649014437572709,
+      "beta_dissipation": 8.17467666082557e-06,
+      "B_adjoint_a_residual": 2.3902219498733817e-18
+    },
+    {
+      "mode": "potential_first",
+      "dt": 1.0,
+      "energy_balance_residual_signed": 4.646842209406893e-06,
+      "momentum_residual_norm": 1.3884562417838567e-18,
+      "magnetic_equation_residual_norm": 6.323867108942467e-17,
+      "midpoint_constraint_residual_norm": 0.0041059345079837665,
+      "velocity_first_defect_prediction": 1.806577977580147e-22,
+      "potential_first_constraint_prediction_error": 6.46116359062339e-17,
+      "reaction_balance_signed": 0.008656564784098564,
+      "beta_dissipation": 8.080853630980998e-06,
+      "B_adjoint_a_residual": 2.3902219498733817e-18
+    },
+    {
+      "mode": "coupled",
+      "dt": 3.0,
+      "energy_balance_residual_signed": 3.469446951953614e-17,
+      "momentum_residual_norm": 3.711710359340719e-18,
+      "magnetic_equation_residual_norm": 2.2482558803770145e-17,
+      "midpoint_constraint_residual_norm": 4.475911505503734e-18,
+      "velocity_first_defect_prediction": -1.9922568670828904e-21,
+      "potential_first_constraint_prediction_error": 0.04303328461153834,
+      "reaction_balance_signed": 0.017849695576180914,
+      "beta_dissipation": 0.0001965157896809508,
+      "B_adjoint_a_residual": 5.5506037365158115e-18,
+      "full_vs_local_elimination_difference": 2.6637661178465633e-17,
+      "full_unknowns": 124,
+      "reduced_unknowns": 26
+    },
+    {
+      "mode": "velocity_first",
+      "dt": 3.0,
+      "energy_balance_residual_signed": 1.9415377433967818e-06,
+      "momentum_residual_norm": 0.006713441893877193,
+      "magnetic_equation_residual_norm": 2.3781239287972877e-17,
+      "midpoint_constraint_residual_norm": 1.0186298142705021e-17,
+      "velocity_first_defect_prediction": 1.9415377433765038e-06,
+      "potential_first_constraint_prediction_error": 0.0430098810147366,
+      "reaction_balance_signed": 0.017850868683121118,
+      "beta_dissipation": 0.00019638254461644308,
+      "B_adjoint_a_residual": 5.5506037365158115e-18
+    },
+    {
+      "mode": "potential_first",
+      "dt": 3.0,
+      "energy_balance_residual_signed": 9.013362718319345e-05,
+      "momentum_residual_norm": 3.1721020858476136e-18,
+      "magnetic_equation_residual_norm": 2.259186706343986e-17,
+      "midpoint_constraint_residual_norm": 0.043230097865789796,
+      "velocity_first_defect_prediction": -6.700662026482773e-21,
+      "potential_first_constraint_prediction_error": 2.1331522758661827e-17,
+      "reaction_balance_signed": 0.018017426435092448,
+      "beta_dissipation": 0.0002120839589127452,
+      "B_adjoint_a_residual": 5.5506037365158115e-18
+    }
+  ],
+  "reference_1024_vs_2048_difference": 5.120006819745662e-16,
+  "fixed_phase_temporal_convergence": [
+    {
+      "steps": 8,
+      "state_L2_error": 7.918791553091281e-06
+    },
+    {
+      "steps": 16,
+      "state_L2_error": 1.9746411858412095e-06,
+      "observed_order": 2.0036897612274363
+    },
+    {
+      "steps": 32,
+      "state_L2_error": 4.933306041214504e-07,
+      "observed_order": 2.000963829594967
+    },
+    {
+      "steps": 64,
+      "state_L2_error": 1.233100409686279e-07,
+      "observed_order": 2.0002645075251637
+    },
+    {
+      "steps": 128,
+      "state_L2_error": 3.082583861960986e-08,
+      "observed_order": 2.0000782322973234
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Solenoidal velocity from closed discrete Whitney fluxes; torus includes non-exact circulation; scalar advection-diffusion structure checks; no arbitrary-velocity or advection-dominated accuracy theorem.",
+  "cases": [
+    {
+      "surface": "ellipsoid",
+      "vertices": 804,
+      "edges": 2406,
+      "faces": 1604,
+      "discrete_flux_closed_max_abs": 2.7755575615628914e-17,
+      "spanning_tree_potential_exactness_defect": 2.220446049250313e-16,
+      "advection_skew_max_abs": 2.7755575615628914e-17,
+      "advection_constant_max_abs": 2.0816681711721685e-17,
+      "advection_mass_conservation_max_abs": 3.8163916471489756e-17,
+      "contraction_factorization_relative_residual": 1.9989354186415512e-16,
+      "cn_energy_identity_relative_residual": 5.850540646046771e-13,
+      "cn_mass_change": 3.772355725592622e-13,
+      "cn_energy_ratio": 0.6555972424311645,
+      "gmres_iterations": 43,
+      "epsilon": 0.03,
+      "dt": 0.01,
+      "scalar_advection_nonzeros": 5616
+    },
+    {
+      "surface": "torus",
+      "vertices": 1306,
+      "edges": 3918,
+      "faces": 2612,
+      "discrete_flux_closed_max_abs": 5.551115123125783e-17,
+      "spanning_tree_potential_exactness_defect": 1.2566370614359177,
+      "advection_skew_max_abs": 3.122502256758253e-17,
+      "advection_constant_max_abs": 2.2551405187698492e-17,
+      "advection_mass_conservation_max_abs": 4.163336342344337e-17,
+      "contraction_factorization_relative_residual": 2.1094964288638816e-16,
+      "cn_energy_identity_relative_residual": 2.648006390678259e-13,
+      "cn_mass_change": 6.504282789449034e-13,
+      "cn_energy_ratio": 0.5234409697487301,
+      "gmres_iterations": 76,
+      "epsilon": 0.03,
+      "dt": 0.01,
+      "scalar_advection_nonzeros": 9142
+    }
+  ]
+}

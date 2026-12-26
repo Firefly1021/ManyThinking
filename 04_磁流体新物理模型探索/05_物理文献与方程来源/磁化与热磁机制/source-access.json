@@ -1,0 +1,36 @@
+[
+  {
+    "paper": "ivanov-camp-2023-polydisperse",
+    "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/334515620/20230322CampPhysRevE.107.034604VoR.pdf",
+    "doi": "10.1103/PhysRevE.107.034604",
+    "status": "source downloaded and extracted; reading depth recorded separately",
+    "pages": 11,
+    "bytes": 948357,
+    "sha256": "e54914dbccd91cd11feb878e47468c112b3cdfc16e374223f6b0d78ecd2c7e90"
+  },
+  {
+    "paper": "ilg-2019-diffusion-jump",
+    "url": "https://centaur.reading.ac.uk/85701/1/Ilg_ferroEggMC.pdf",
+    "doi": "10.1103/PhysRevE.100.022608",
+    "status": "source downloaded and extracted; reading depth recorded separately",
+    "pages": 20,
+    "bytes": 854704,
+    "sha256": "273620a54a8263dbb371ce4f722c9433201aa944dbf852bcc4c0a2aca20c545e"
+  },
+  {
+    "paper": "hardy-2024-particle-interface",
+    "url": "https://oro.open.ac.uk/100177/9/100177VOR.pdf",
+    "doi": "10.1103/PhysRevE.110.044606",
+    "status": "access_failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "paper": "hardy-2024-particle-interface-preprint",
+    "url": "https://arxiv.org/pdf/2407.18850",
+    "doi": "10.1103/PhysRevE.110.044606",
+    "status": "source downloaded and extracted; reading depth recorded separately",
+    "pages": 13,
+    "bytes": 1911863,
+    "sha256": "505155a9799dd2dbbb1134fcc48727dc2c13d3f8c2aa3aef4b18320cb71de6f7"
+  }
+]

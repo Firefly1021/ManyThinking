@@ -1,0 +1,15 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol,heading=true]{ctexart}
+\usepackage[margin=22mm,top=21mm,bottom=21mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 两相铁磁流体的拟合 ALE 离散}\fancyhead[R]{\small 固定连接的网格更新}\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{15pt}
+\ctexset{section={format=\Large\bfseries\raggedright},subsection={format=\large\bfseries\raggedright}}
+\setcounter{secnumdepth}{2}
+\setlength{\parskip}{1pt}
+\allowdisplaybreaks[2]
+\AddToHook{cmd/subsection/before}{\ifnum\value{subsection}>0\relax\clearpage\fi}
+\begin{document}
+\input{../固定连接的局部ALE网格更新_v3}
+\end{document}

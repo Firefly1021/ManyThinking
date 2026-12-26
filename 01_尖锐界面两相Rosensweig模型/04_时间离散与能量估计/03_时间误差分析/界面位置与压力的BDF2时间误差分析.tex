@@ -1,0 +1,529 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={界面位置与压力的 BDF2 时间误差分析},pdfauthor={两相 Rosensweig 模型研究笔记}}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\parskip}{.3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 两相 Rosensweig 模型\quad 时间半离散误差估计}
+\fancyhead[R]{\small 界面位置与压力}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=.15em,afterskip=.48em},
+subsection={format=\large\bfseries,beforeskip=.55em,afterskip=.15em}}
+\raggedbottom
+\newcommand{\A}{\bm A}
+\newcommand{\U}{\bm U}
+\newcommand{\W}{\bm W}
+\newcommand{\M}{\bm M}
+\newcommand{\HH}{\bm H}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\Ss}{\bm S}
+\newcommand{\RR}{\bm R}
+\newcommand{\CC}{\bm C}
+\newcommand{\GG}{\bm G}
+\newcommand{\N}{\bm\nu}
+\newcommand{\bd}{\bm d}
+\newcommand{\B}{\bm B}
+\newcommand{\Y}{\bm Y}
+\newcommand{\V}{\bm V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dt}{D_2}
+\newcommand{\Dh}{\mathcal D_\tau}
+\newcommand{\LL}{\mathcal L_\tau}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\en}{\mathcal E}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\{#1\}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\inn}[2]{\left(#1,#2\right)}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\newcommand{\pder}{\partial}
+\newcommand{\pr}{\mathfrak D_\tau}
+\newcommand{\eqn}[1]{\tag{#1}}
+\newcommand{\uu}{\bm u}
+\newcommand{\vv}{\bm v}
+\newcommand{\ww}{\bm w}
+\newcommand{\mm}{\bm m}
+\newcommand{\hh}{\bm h}
+\newcommand{\aaV}{\bm a}
+\newcommand{\ee}{\bm e}
+\newcommand{\xx}{\bm x}
+\newcommand{\XX}{\bm X}
+\newcommand{\ZZ}{\bm Z}
+\newcommand{\bC}{\bm C}
+\newcommand{\EU}{\bm e_u}
+\newcommand{\EX}{\bm e_X}
+\newcommand{\EW}{\bm e_w}
+\newcommand{\EM}{\bm e_m}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\gv}{\nabla}
+\newcommand{\G}{\Gamma}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\eeX}{\mathcal E_X}
+\newcommand{\eeU}{\mathcal E_u}
+\newcommand{\rme}{\mathrm e}
+\newcommand{\pd}{\partial}
+\newcommand{\Qt}{\mathcal Q}
+\newcommand{\stab}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ttau}{\bm t}
+\newcommand{\Cpar}{\mathscr C}
+\newcommand{\vel}{\bm V}
+\newcommand{\eeXn}{E_X}
+\allowdisplaybreaks[1]
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 界面位置与压力的 BDF2 时间误差分析\par}
+\vspace{.35em}
+{\large 两相 Rosensweig 模型的时间半离散分析\par}
+\end{center}
+\noindent
+考察 $\uu,p,\ww,\mm,\varphi,\XX$ 六个量，误差一律取精确解减时间离散解。
+网格速度按同一 ALE 标号作二阶外推，其余保留主稿第 3.2 节和式 (3.1)--(3.7)。
+全文取光滑闭界面，空间连续。
+
+\noindent\textbf{主要结果。}第 2--4 节给出一个圆形平衡解。给定非零初始切向速度时，压力跳跃和求解出的界面参数化均出现一阶误差。第 5、6 节给出一般平面闭曲线的必要条件。第 7--11 节在共同移动积分面上推导表面张力估计及压力不等式。
+
+\section{只用求解出的界面位置写面积约束}
+先取二维单条逆时针闭曲线。令 $\theta\in[0,2\pi)$ 为固定标号，
+$\xx^k=\xx(\theta,t_k)$ 为精确参数化，$\XX^k$ 为第 $k$ 层解出的参数化。
+写 $\EX^k=\xx^k-\XX^k$，$\vel=\pd_t\xx$。取 $\XX^0=\xx^0$，初始界面速度为 $\vel^0=\vel(0)$。记
+\[
+ \delta z^k=z^k-z^{k-1},\quad
+ D_2z^k=\frac{3\delta z^k-\delta z^{k-1}}{2\tau},\quad
+ (Ez)^k=2z^{k-1}-z^{k-2},\quad \delta^2z^k=z^k-(Ez)^k .
+\]
+所有历史值均按原标号拉回。界面用普通 BDF2，首步用 $\delta z^1/\tau$。
+
+\subsection{把积分位置完全代回}
+为说明式 (3.5) 的积分面，记由历史值算出的坐标为 $\bC^k[\XX]$。主稿第 10 页给出
+$\bC^1=\XX^0+\tau\vel^0$，$\bC^k=\bC^{k-1}+\tau D_t\XX^{k-1}$。
+对 $j\ge2$，$\tau D_2\XX^j=\delta\XX^j+\tfrac12(\delta\XX^j-\delta\XX^{j-1})$。求和得
+\begin{equation}
+ \boxed{\bC^k[\XX]=\XX^{k-1}+
+ \tfrac12(\delta\XX^{k-1}-\delta\XX^1)+\tau\vel^0,\qquad k\ge2.}\label{carrier}
+\end{equation}
+下文只估计 $\EX$。式 \eqref{carrier} 的右端全由 $\XX$ 与已知数据给定。
+
+\subsection{用常数检验界面运动方程}
+对周期向量函数定义对称双线性型
+\[
+ B(Z,Y)=\int_0^{2\pi}(Z_1\pd_\theta Y_2-Z_2\pd_\theta Y_1)\,\dd\theta
+       =B(Y,Z),\qquad \operatorname{Area}(Z)=\tfrac12 B(Z,Z).
+\]
+取式 (3.5) 的 $\xi=1$。因 $\U^k$ 在磁相内散度为零，且
+$\N\,\dd s=(\pd_\theta C_2,-\pd_\theta C_1)\dd\theta$，故
+\begin{equation}
+ \boxed{B(\bC^k[\XX],D_2\XX^k)=0.}\qquad
+ \text{连续方程给出}\quad B(\xx(t),\vel(t))=0 .\label{area}
+\end{equation}
+两式不含压力、曲率和对流项中的网格速度。这里尚未使用磁力及黏性项。
+\newpage
+\section{圆形平衡解与时间离散方程的精确解}
+取 $\Omega=(-3,3)^2$，磁相为单位圆盘。外场为零，连续解取
+\[
+ \uu=\ww=\mm=\bm 0,\qquad \varphi=0,\qquad
+ p^+-p^-=\gamma,\qquad \int_\Omega p=0 ,
+\]
+其中 $p^\pm$ 在各相为常数。因外法向下 $\kappa=-1$，主稿中 $-[p]\N=\gamma\kappa\N$，体方程、外壁条件、磁静力约束及其余界面条件都成立。
+
+将平面识别为复平面，点积为 $v\cdot w=\operatorname{Re}(\bar v w)$。用
+\[
+ \xx(\theta,t)=z(t)\rme^{i\theta},\qquad
+ z(t)=\operatorname{sech}t+i\tanh t,\qquad |z(t)|=1
+\]
+参数化同一个圆。按第 3.2 节给定初速度 $\vel^0=i\rme^{i\theta}$。界面法向速度为零，符合式 (2.6)。切向转动可光滑延拓并在外壁附近截断。第 3 节将证明 $z(t)$ 正是离散轨迹的极限，故比较时两者的切向运动在主阶上一致。
+
+\subsection{每层只需正交投影}
+写 $\bC^k=c_k\rme^{i\theta}$，$\XX^k=z_k\rme^{i\theta}$，$R_k=|c_k|$，
+$P_k v=(v\cdot c_k)c_k/R_k^2$。取 $z_0=c_0=1$，$K^0=-1$。
+若 $\U^k=0$，式 (3.5) 给定 $z_k$ 的法向分量，式 (3.6) 要求
+$-z_k/R_k^2=K^kc_k/R_k$。故
+\begin{align}
+ c_1&=1+i\tau,\quad z_1=P_1 z_0=\frac{1+i\tau}{1+\tau^2},\notag\\
+ c_k&=z_{k-1}+\tfrac12\delta z_{k-1}+d,\qquad
+ d=i\tau-\tfrac12\delta z_1,\notag\\
+ z_k&=P_k(z_{k-1}+\tfrac13\delta z_{k-1}),\qquad
+ K^k=-|z_k|/R_k^2 .\label{circle}
+\end{align}
+其中 $\delta z_k=z_k-z_{k-1}$，后两行取 $k\ge2$，曲率公式也适用于首步。下页保证 $z_k,c_k$ 同向。两解相减时，界面位置差处处相切，以此差检验曲率式得到梯度为零，故解唯一。
+
+\subsection{代回全部体方程}
+各层取 $\U^k=\W^k=\M^k=\bm0,\ \Phi^k=0$。网格速度按要求外推，所有含它的体积分和磁界面项均为零。由式 (3.7)，$r^k=Q^0$。取分相常数压力 $P^{k,\pm}$，令
+\begin{equation}
+ J_p^k=P^{k,+}-P^{k,-}=-\gamma\frac{Q^0}{Q^k}(EK)^k,\quad
+ Q^k=\sqrt{2\pi\gamma R_k+C_0} .\label{jump}
+\end{equation}
+首步以 $K^0$ 代替外推量。压力取全域零均值。由散度定理，式 (3.1) 的压力与表面张力对任意测试函数精确相消，故确实得到原时间半离散方程的一组解。
+\newpage
+\section{压力跳跃的首阶系数}
+取固定 $0<T=N\tau\le 1/5$。下文 $O(\cdot)$ 对 $1\le k\le N$ 一致。写 $v_k=\delta z_k$。由 $(I-P_k)c_k=0$ 及式 \eqref{circle}，
+\begin{equation}
+ v_k=A_k v_{k-1}+(I-P_k)d,\qquad
+ A_k=\tfrac13 P_k+\tfrac12(I-P_k),\qquad\|A_k\|=\tfrac12 .\label{contr}
+\end{equation}
+因 $|d|\le\tau$、$|v_1|\le\tau$，归纳得 $|v_k|\le2\tau$，
+$|z_k-1|,|c_k-1|\le2t_k$。归纳时先由历史值估计 $c_k$，再定义 $P_k$。故投影良定，$z_k$ 与 $c_k$ 同向。圆的缩放和转动可逐层在外壁内延拓为双射。
+
+\subsection{位置模长和积分半径}
+有 $P_k-P_{k-1}=O(\tau)$，$d=i\tau/2+O(\tau^2)$。由式 \eqref{contr}，
+$v_2=v_1+O(\tau^2)$，后续相邻两式相减得到
+\[
+ |v_k-v_{k-1}|\le\tfrac12|v_{k-1}-v_{k-2}|+C\tau^2,\qquad
+                     \delta^2 z_k=O(\tau^2).
+\]
+式 (3.5) 给出 $z_k\cdot D_2z_k=0$。因此 $z_k\cdot v_k=O(\tau^2)$，
+且 $G_k=|z_k|^2+|z_k+v_k|^2$ 满足
+$G_k-G_{k-1}=-|\delta^2z_k|^2$。由 $G_1=2+O(\tau^2)$ 得
+\[
+ |z_k|=1+O(\tau^2),\qquad
+ R_k^2=|z_{k-1}+\tfrac12v_{k-1}+d|^2
+      =1+\tau\operatorname{Im}z_k+O(\tau^2)\quad(k\ge2).
+\]
+再由式 \eqref{contr} 以 $v_k$ 代替 $v_{k-1}$ 得
+$v_k=\tau(I-P_k)i+O(\tau^2)$。记 $P(z)$ 为沿 $z$ 的投影，因 $P_k=P(z_k)$，该式与 $z'=(I-P(z))i,\ z(0)=1$ 相容。右端在所用邻域 Lipschitz，由离散 Gronwall 得 $z_k=z(t_k)+O(\tau)$。代入可核对第 2 节的显式解。
+
+\subsection{压力的误差下界}
+于是 $R_k=1+\tfrac{\tau}{2}\tanh t_k+O(\tau^2)$，$K^k=-1+\tau\tanh t_k+O(\tau^2)$，首步亦成立。二阶外推保留这个首阶项。将它和 $Q^k$ 一并代入式 \eqref{jump}，
+\begin{equation}
+ \boxed{\gamma-J_p^k=
+ \gamma\left(1+\frac{\pi\gamma}{2(2\pi\gamma+C_0)}\right)\tau\tanh t_k+O(\tau^2).}\label{pressurelead}
+\end{equation}
+取两个固定区域 $A=\{|x|<1/2\}$，$B=\{2<|x|<5/2\}$，两者始终分处两相。压力误差在 $A,B$ 的常值之差就是 $\gamma-J_p^k$，所以
+\[
+ \|e_p^k\|_{L^2(A\cup B)}\ge
+ (|A|^{-1}+|B|^{-1})^{-1/2}|\gamma-J_p^k|\ge c_T\tau,\qquad T/2\le t_k\le T .
+\]
+上式针对充分小的 $\tau$。因此压力的离散 $L^2$ 时间误差也不能达到二阶。
+\newpage
+\section{同一组解中，求解出的界面位置也恰为一阶}
+上页证明了上界。由于 $\|\EX^k\|_{L^2(0,2\pi)}=\sqrt{2\pi}\,|z(t_k)-z_k|$，
+下面只需证明 $\max_k|z(t_k)-z_k|\ge c_T\tau$。
+
+写 $[a,b]_{\det}=a_1b_2-a_2b_1$，$Z_k=z(t_k)$，$e_k=Z_k-z_k$。为保留首步的实际贡献，对任意序列 $Y$ 定义
+\[
+ W_k(Y)=\delta Y_k-\tfrac12\delta Y_{k-1}
+                  +\tfrac12\delta z_1-i\tau,\qquad k\ge2.
+\]
+最后两项固定，两个序列都用数值首步 $\delta z_1=i\tau-\tau^2+O(\tau^3)$。
+式 \eqref{circle} 给出 $W_k(z)=z_k-c_k$，故 $[z_k,W_k(z)]_{\det}=0$。另一方面，
+\[
+ W_k(Z)=\tfrac{\tau}{2}(z'(t_k)-i)+\tfrac{\tau^2}{4}(z''(t_k)-2)+O(\tau^3).
+\]
+这里常数 $2$ 表示向量 $(2,0)$。由 $z'-i$ 与 $z$ 平行及
+$[z,z'']_{\det}=-\operatorname{sech}t\tanh t$，有
+\begin{equation}
+ \sum_{k=2}^N[Z_k,W_k(Z)]_{\det}
+ =\frac{\tau}{4}\int_0^T\tanh t\,(2-\operatorname{sech}t)\,\dd t+O(\tau^2).\label{xlower}
+\end{equation}
+逐项减去数值等式，左侧变为
+\[
+ \sum_{k=2}^N[Z_k,\delta e_k-\tfrac12\delta e_{k-1}]_{\det}
+             +\sum_{k=2}^N[e_k,W_k(z)]_{\det}.
+\]
+第一和式作时间分部求和，利用 $\sum|\delta Z_k|\le C_T$。第二和式用
+$|W_k(z)|\le C\tau$。合计绝对值至多 $C_T\max_k|e_k|$。式 \eqref{xlower} 的积分严格为正，下界得证。
+
+\subsection{压力与位置的数值复核}
+取 $T=0.2$，$\gamma=C_0=1$，依次更新 $c_k,z_k,K^k$，按式 \eqref{jump} 计算跳跃。式 \eqref{pressurelead} 的末时刻系数为 $0.2399441$。
+\begin{center}
+\begin{tabular}{rccccc}
+\toprule
+$N$ & $\gamma-J_p^N$ & 阶 & $(\gamma-J_p^N)/\tau$ & $\max_k|e_k|$ & 阶\\ \midrule
+400  & $1.201417\times10^{-4}$ & 1.002 & 0.2402833 & $4.952\times10^{-6}$ & 0.998\\
+800  & $6.002842\times10^{-5}$ & 1.001 & 0.2401137 & $2.479\times10^{-6}$ & 0.998\\
+1600 & $3.000361\times10^{-5}$ & 1.001 & 0.2400289 & $1.241\times10^{-6}$ & 0.999\\
+3200 & $1.499916\times10^{-5}$ & 1.000 & 0.2399865 & $6.206\times10^{-7}$ & 0.999\\
+\bottomrule
+\end{tabular}
+\end{center}
+给定初始切向速度是本例的关键。改取零初始速度并保持静止标号时，有 $c_k=z_k=1$、$J_p^k=\gamma$。上述反例不适用于强制初始界面速度等于流体速度的实现。
+\newpage
+\section{二阶位置误差必须满足的条件}
+回到第 1 节的一般曲线。设 $\xx\in C^3([0,T];H^2_{\rm per})$，$\sup_j\|\XX^j\|_{H^2}\le C$。以下范数用初始标号，
+若弧长密度一致有上下界，则与相应的曲线 $L^2$ 范数一致等价。令
+\[
+ E_X=\max_{0\le j\le N}\|\EX^j\|_{L^2},\qquad
+ I(t)=\int_0^t B(\vel(s)-\vel^0,\vel(s))\,\dd s .
+\]
+\noindent\textbf{命题 1.}\quad 对所有 $2\le m\le N$ 和 $N\tau\le T$，有
+\begin{equation}
+ \boxed{\frac{\tau}{2}|I(t_m)|\le
+       C_T\bigl(\tau^2+E_X+\tau^{-1}E_X^{3/2}\bigr).}\label{obstruction}
+\end{equation}
+因此，若 $E_X=O(\tau^2)$，则沿整个时间区间必须有
+\begin{equation}
+                 B(\vel(t)-\vel^0,\vel(t))=0 .\label{necessary}
+\end{equation}
+
+\subsection{精确解代入面积约束}
+由 Taylor 展开及 $\tau D_2\xx^k=\tfrac32\delta\xx^k-\tfrac12\delta\xx^{k-1}$ 得
+\[
+ \bC^k[\xx]=\xx^k-\tfrac{\tau}{2}(\vel^k-\vel^0)+O_{H^1}(\tau^2),
+ \qquad D_2\xx^k=\vel^k+O_{H^1}(\tau^2).
+\]
+故 $\tau\sum_{k=2}^m B(\bC^k[\xx],D_2\xx^k)=-\tau I(t_m)/2+O(\tau^2)$。
+这里仅用一阶求积近似 $I$，它前面已有一个 $\tau$。
+
+\subsection{把同一和式用位置误差估计}
+写 $Z^k=\bC^k[\xx]$，$F^k=\tfrac32\EX^{k-1}-\tfrac12\EX^{k-2}-\tfrac12\delta\EX^1$。
+由式 \eqref{carrier} 和 \eqref{area}，逐层有
+\begin{equation}
+ B(Z^k,D_2\xx^k)=B(Z^k,D_2\EX^k)+B(F^k,D_2\XX^k).\label{twoB}
+\end{equation}
+第一项写作 $B(Z^k,\delta(\tfrac32\EX^k-\tfrac12\EX^{k-1}))/\tau$。
+时间求和分部后，两端点贡献至多 $CE_X$，中间项至多
+$CE_X\sum_{k=2}^{m-1}\|Z^{k+1}-Z^k\|_{H^1}\le C_T E_X$。
+第二项中 $\|F^k\|_0\le3E_X$。用 $\|D_2\EX^k\|_{H^1}\le
+ C\tau^{-1}E_X^{1/2}$（逐层 $L^2$ 与 $H^2$ 插值），得到式 \eqref{obstruction}。
+
+固定 $T=N\tau$。若 $I(t_*)\ne0$，取 $t_m\to t_*$ 即得 $E_X\ge c\tau^{4/3}$。
+若还知道
+\[\tau\sum_{k=2}^N\|D_2\XX^k\|_{H^1}\le C_T,\]
+直接估计式 \eqref{twoB} 末项即可删去式 \eqref{obstruction} 中的 $\tau^{-1}E_X^{3/2}$，此时 $E_X\ge c\tau$。
+这两个下界均以 $I(t_*)\ne0$ 为前提。
+\newpage
+\section{圆形界面初速度为零时的必要条件}
+式 \eqref{necessary} 对平移速度自动成立。对形变，需考虑连续参数化的切向自由度。
+本节在命题 1 的基础上另设 $\sup_j\|\XX^j\|_{H^{7/2}}\le C$，精确参数化光滑正则，
+且 $\xx^0=(\cos\theta,\sin\theta)$，$\vel^0=0$。
+
+\subsection{式 (3.6) 给出的第二条必要条件}
+令 $P_C=I-\N_C\otimes\N_C$，$\Delta_C$ 为参数曲线 $C$ 的弧长二阶导数。
+用任意光滑向量 $Y$ 的切向部分 $P_CY$ 检验式 (3.6)，再减去该积分曲线的恒等映射满足的同一切向等式。分部积分得
+\[
+ \int_{\G_C}(\XX^k-C)\cdot\Delta_C(P_CY)\,\dd s=0,\qquad C=\bC^k[\XX].
+\]
+假设 $E_X=O(\tau^2)$，由式 \eqref{carrier} 有
+$(\XX^k-C)/\tau=\tfrac12(\vel^k-\vel^0)+O_{L^2}(\tau)$。
+当 $t_k\to t$ 时，$C\to\xx(t)$ 在 $H^3$ 中成立（插值）。
+故 $\Delta_C(P_CY)|C_\theta|$ 在 $L^2$ 中收敛。除以 $\tau$，取极限并把导数移回，有
+\begin{equation}
+ P_{\xx(t)}\Delta_{\xx(t)}(\vel(t)-\vel^0)=0 .\label{tgt}
+\end{equation}
+这里 $\vel^0$ 始终按初始标号取值。该条件针对固定标号下的参数化误差。
+
+\subsection{法向加速度的傅里叶分量}
+写 $a=\pd_{tt}\xx(0)=f\N+g\ttau$，其中 $\ttau$ 为逆时针单位切向。
+由保面积、式 \eqref{necessary} 与 \eqref{tgt} 在 $t=0$ 附近的首个非平凡阶，分别得
+\[
+ \int f\,\dd\theta=0,\qquad B(a,a)=0,\qquad
+                 g''-g+2f'=0 .
+\]
+事实上 $a'=(f'-g)\N+(g'+f)\ttau$。将 $f$ 按频率 $\ell$ 分解为实正交分量
+$f_\ell$，有 $g_\ell=2f'_\ell/(1+\ell^2)$，从而
+\[
+ B(a,a)=\int_0^{2\pi}(f^2+g^2-2gf')\,\dd\theta
+ =\sum_{\ell\ge1}\frac{(1-\ell^2)(1+3\ell^2)}{(1+\ell^2)^2}\,\|f_\ell\|_0^2.
+\]
+每个 $\ell\ge2$ 的系数都严格为负。故\textbf{二阶精度要求初始法向加速度只含平移分量，或为零}。这一判据已计入切向方程。
+
+例如 $\xx(t)=(\rme^{t^2/2}\cos\theta,\rme^{-t^2/2}\sin\theta)$ 保面积，
+$f=\cos 2\theta$，直接算得 $I(t)=-2\pi t^3/3$。此例仅检验界面运动学。
+尚未证明该椭圆运动满足完整 Rosensweig 方程，故不能据此断言所有物理解都会降阶。
+\newpage
+\section{动量方程中的表面张力如何给出位置能量}
+第 7--11 节分离另一个问题。取 $d=2,3$，在同一族光滑、连通、闭合的移动积分面 $\G^k$ 上比较两组方程。各层曲面可以不同。假设在同一标号下，两组弱式使用相同的度量、面积元和法向。这个条件便于单独检验外推项，第 1--6 节的实际前向更新没有保证它成立。
+
+设参考映射与逆一致光滑（例如 $C^3_t C^5_x$），精确场及曲率有下文 Taylor 展开所需的导数。记 $K^k$ 为式 (3.6) 中的数值曲率，
+$\kappa^k$ 为精确曲率，$\EU^k=\uu^k-\U^k$。记
+\[
+ a_k(Y,Z)=\ip{\gv_{\G^k}Y}{\gv_{\G^k}Z}_k,\qquad
+ L_kY=\N^k\cdot\Delta_{\G^k}Y,\qquad Q^k=\sqrt{\gamma|\G^k|+C_0}>0 .
+\]
+下标 $k$ 的配对在 $\G^k$ 上取。若算子跨层相减，先拉回同一参考面。假设 $Q$ 一致远离零，$\gamma>0$。
+
+\subsection{先处理当层曲率}
+式 (2.5)、(2.6) 减式 (3.6)、(3.5)，在空间连续时给出
+\begin{align}
+ (D_2\EX^k)\cdot\N^k&=\EU^k\cdot\N^k+d^k,
+ &d^k&=(D_2\xx^k-\vel^k)\cdot\N^k,\quad\|d^k\|_{H^1}\le C\tau^2,\label{kin}\\
+ a_k(\EX^k,Y)&=-\ip{(\kappa^k-K^k)\N^k}{Y}_k,
+ &\kappa^k-K^k&=L_k\EX^k .\label{curv}
+\end{align}
+取 $Y=D_2\EX^k$，用式 \eqref{kin} 代回，得到
+\begin{equation}
+ \boxed{-\ip{\kappa^k-K^k}{\EU^k\cdot\N^k}_k
+ =a_k(\EX^k,D_2\EX^k)+\ip{L_k\EX^k}{d^k}_k .}\label{key}
+\end{equation}
+末项为 $-a_k(\EX^k,d^k\N^k)$，故绝对值至多 $C\tau^2\|\EX^k\|_{H^1}$。
+左侧只出现法向速度，右侧第一项却涉及 $\EX^k$ 的全部分量。
+
+\subsection{精确拆开主稿的外推}
+将式 (2.1) 减式 (3.1) 的表面张力部分记为
+\[
+ \cs_k(\vv)=-\gamma\ip{\kappa^k-(r^k/Q^k)(EK)^k}{\vv\cdot\N^k}_k .
+\]
+主稿外推标量曲率，法向取当层。因而有恒等式
+\begin{equation}
+ \kappa^k-\frac{r^k}{Q^k}(EK)^k
+ =L_k\EX^k+\delta^2\kappa^k-\delta^2(L\EX)^k
+       +(1-r^k/Q^k)(EK)^k .\label{split}
+\end{equation}
+这里 $(L\EX)^j=L_j\EX^j$。下两节依次估计差分项和标量系数。
+\newpage
+\section{用 BDF2 的正项吸收曲率外推剩项}
+记 $|Y|_{a_k}^2=a_k(Y,Y)$，$G_k(Y,Z)=|Y|_{a_k}^2+|2Y-Z|_{a_k}^2$，并令
+$G^k=G_k(\EX^k,\EX^{k-1})$。由 BDF2 恒等式，
+\begin{equation}
+ 4\tau a_k(\EX^k,D_2\EX^k)=
+ G^k-G_k(\EX^{k-1},\EX^{k-2})+|\delta^2\EX^k|_{a_k}^2 .\label{G}
+\end{equation}
+由度量和面积元对时间的 Lipschitz 连续性，
+$G_k(\EX^{k-1},\EX^{k-2})\le(1+C\tau)G^{k-1}$。
+
+\subsection{先把曲面算子的时间变化取出}
+\begin{align}
+ \delta^2(L\EX)^k
+   &=L_k\delta^2\EX^k+R^k,\notag\\
+ R^k&=2(L_k-L_{k-1})\EX^{k-1}+(L_{k-2}-L_k)\EX^{k-2}.\label{comm}
+\end{align}
+在参考面坐标中 $L_k$ 是系数光滑的二阶算子，故
+$\|R^k\|_{H^{-1/2}}\le C\tau\sum_{j=k-2}^{k-1}\|\EX^j\|_{H^{3/2}}$。
+以下增加一个\textbf{数值解的空间正则性假设}
+\begin{equation}
+                      \sup_j\|\XX^j\|_{H^{7/2}}\le C .\label{reg}
+\end{equation}
+它不指定收敛速度，目前尚需从离散方程另证。由 $H^1$、$H^2$ 插值与 Young 不等式，
+\begin{equation}
+ \|R^k\|_{H^{-1/2}}^2\le C\tau^2\sum_{j=k-2}^{k-1}\|\EX^j\|_{H^1}
+ \le C\sum_{j=k-2}^{k-1}\|\EX^j\|_{H^1}^2+C\tau^4 .\label{Rbound}
+\end{equation}
+
+\subsection{最难的一项保留二阶差分}
+写 $Z=\delta^2\EX^k$。因 $L_k$ 消去常向量，可先减去 $Z$ 的曲面均值。由迹定理、Poincaré 不等式及 $3/2=(4/5)\cdot1+(1/5)\cdot(7/2)$，
+\[
+ \|\EU^k\cdot\N^k\|_{H^{1/2}}\le C\|\EU^k\|_{H^1(\Omega)},\qquad
+ \|L_k Z\|_{H^{-1/2}}\le C|Z|_{a_k}^{4/5}\|Z\|_{H^{7/2}}^{1/5}.
+\]
+先对速度用 Young 不等式，再以指数 $5/4$ 与 $5$ 处理 $\tau |Z|_{a_k}^{8/5}$。得
+\begin{equation}
+ \boxed{\begin{aligned}
+ 4\gamma\tau|\ip{L_k Z}{\EU^k\cdot\N^k}_k|
+ &\le\ep\tau\|\EU^k\|_{H^1(\Omega)}^2
+ +\tfrac{\gamma}{2}|Z|_{a_k}^2+C_\ep\tau^5 .
+ \end{aligned}}\label{interp}
+\end{equation}
+式 \eqref{G} 吸收第二项。最后一项累加为 $O(\tau^4)$。这里没有假设曲率误差二阶。
+\newpage
+\section{消去表面能系数，得到位置和速度的联合估计}
+闭曲面的面积变分及式 (3.5)、(3.7) 给出
+\[
+ Q'(t_k)=-\frac{\gamma}{2Q^k}\ip{\kappa^k}{\uu^k\cdot\N^k}_k,\qquad
+ D_2 r^k=-\frac{\gamma}{2Q^k}\ip{(EK)^k}{\U^k\cdot\N^k}_k .
+\]
+对任意光滑标量 $f$，记 $J_j$ 为参考面到 $\G^j$ 的面积密度。将 $f$ 按同一标号取回第 $j$ 层，两次分部积分得
+\begin{equation}
+ \ip{L_j\EX^j}{f}_k
+ =\ip{\EX^j}{\Delta_{\G^j}((J_k/J_j)f\N^j)}_j .\label{transfer}
+\end{equation}
+因此 $|\ip{\kappa^k-(EK)^k}{f}_k|\le
+ C\|f\|_{H^2}(\tau^2+\sum_{j=k-2}^{k-1}\|\EX^j\|_0)$。取 $f=\uu^k\cdot\N^k$，并用 $\|(EK)^k\|_0\le C$。
+
+\subsection{标量递推只保留历史和}
+初值准确，首步 $\|\EU^1\|_{L^2(\G^1)}\le C\tau$ 时，由后向 Euler 起步得
+$|r^1-Q^1|\le C\tau^2$。由 $\delta z^k=\tfrac13\delta z^{k-1}+\tfrac{2\tau}3D_2z^k$ 及几何级数，
+\begin{equation}
+ |1-r^k/Q^k|\le C_T\left[\tau^2+
+ \tau\sum_{j=2}^k\left(\|\EU^j\|_{L^2(\G^j)}
+           +\|\EX^{j-1}\|_0+\|\EX^{j-2}\|_0\right)\right].\label{history}
+\end{equation}
+平方求和后，用 $\|v\|_{L^2(\G^k)}^2\le\ep\|v\|_1^2+C_\ep\|v\|_0^2$。
+故式 \eqref{split} 最后一项与速度配对的时间和可由下式右端的负项控制。
+
+\subsection{补足向量的零阶范数}
+令 $h^j=\EX^j\cdot\N^j$。由式 \eqref{kin}，
+\[
+ D_2h^k=\EU^k\cdot\N^k+d^k+
+ \frac{-4\EX^{k-1}\cdot(\N^{k-1}-\N^k)+\EX^{k-2}\cdot(\N^{k-2}-\N^k)}{2\tau}.
+\]
+乘 $4\tau h^k$ 并积分，照式 \eqref{G} 处理。令
+$\stab^k= \gamma G^k+\|h^k\|_k^2+\|2h^k-h^{k-1}\|_k^2$，其中 $\|\cdot\|_k$ 为当层曲面 $L^2$ 范数。
+闭曲面上 $\|Y\|_{H^1}\le C(|Y|_{a_k}+\|Y\cdot\N^k\|_k)$，因为没有处处相切的非零常向量。结合式 \eqref{key}--\eqref{history}，对任意 $\ep>0$ 有
+\begin{equation}
+\boxed{\begin{aligned}
+ 4\tau\sum_{k=2}^m\cs_k(\EU^k)\ \ge\ &
+ \stab^m-\stab^1+\tfrac{\gamma}{2}\sum_{k=2}^m|\delta^2\EX^k|_{a_k}^2
+ -\ep\tau\sum_{k=2}^m\|\EU^k\|_1^2\\
+ &-C_{\ep,T}\left[\tau^4+\tau\sum_{j=0}^m
+        (\|\EX^j\|_{H^1}^2+\|\EU^j\|_0^2)\right].
+\end{aligned}}\label{lower}
+\end{equation}
+\newpage
+\section{恢复压力时，表面张力只需位置的零阶误差}
+式 \eqref{lower} 控制完整的 $\EX$。若 $\|\EX^1\|_{H^1}=O(\tau^2)$，则 $\stab^1=O(\tau^4)$。
+一个充分的起步条件为 $\|\EU^1\|_{H^1(\G^1)}=O(\tau)$。事实上，首步运动方程先给出 $\|h^1\|_{H^1}=O(\tau^2)$。在曲率差式中取切向向量 $Y=\EX^1-h^1\N^1$，得到 $|Y|_{a_1}^2=-a_1(h^1\N^1,Y)$，再用第 9 节末的闭曲面不等式即可。
+
+\subsection{构造界面迹光滑的散度右逆}
+设两相 $\Omega^\pm$ 各自连通，$\G=\G^k$ 与外壁一致分离，$\N$ 从正相指向负相。
+对 $q\in L^2_0(\Omega)$ 记 $b=\int_{\Omega^+}q$。取 $W\in H_0^1(\Omega)^d$，在界面上
+$W=\N/|\G|$。可沿法线延拓再乘光滑截断，使 $\|W\|_1\le C$。由散度定理，
+\[
+ \int_{\Omega^+}\dv W=1,\qquad \int_{\Omega^-}\dv W=-1 .
+\]
+因此 $q-b\,\dv W$ 在每相均为零均值。分别在两相用零边界的 Bogovskiĭ 算子 $\mathcal B_\pm$，再作零延拓，令
+\[
+ \vv_q=bW+\sum_{\pm}\mathcal B_\pm\bigl((q-b\,\dv W)|_{\Omega^\pm}\bigr).
+\]
+则
+\begin{equation}
+ \boxed{\dv\vv_q=q,\qquad \|\vv_q\|_1\le C\|q\|_0,\qquad
+             \vv_q|_\G=\frac{b}{|\G|}\N .}\label{test}
+\end{equation}
+两相有一致光滑的参考映射时，可用 Piola 变换使右逆常数一致。固定 Lipschitz 区域上的结论见
+\href{https://arxiv.org/pdf/0906.2050\#page=2}{Durán、Muschietti、Russ 与 Tchamitchian，第 2 页}。
+
+\subsection{对压力误差检验}
+取零均值 $q=e_p^k=p^k-P^k$，动量误差式的压力配对为 $-\|e_p^k\|_0^2$。若只检验各相零均值的部分，$b=0$，所有显式界面积分同时消失。
+对完整压力，利用式 \eqref{transfer} 并取 $f=1$，有
+\begin{equation}
+ |\cs_k(\vv_q)|\le C\|e_p^k\|_0\left(
+ \tau^2+\|\EX^{k-1}\|_0+\|\EX^{k-2}\|_0+
+ |1-r^k/Q^k|\right).\label{presscap}
+\end{equation}
+末项按式 \eqref{history} 代入。尤其这里无需将 $\EX$ 的 $H^{3/2}$ 二阶界作为恢复压力的前提。
+\newpage
+\section{压力估计还剩哪些项}
+沿用主稿的 $[H]=H^+-H^-$、$\av H=(H^++H^-)/2$。本页省略时间上标。记
+\[
+ \bd=\mm-\M^*=\delta^2\mm+(E\EM),\qquad
+ \hh=\gv\varphi,\qquad \ee=\gv e_\varphi=\hh-\gv\Phi .
+\]
+$\M^*$ 为外推数值磁化。令 $v_\nu=\vv\cdot\N$，其余法向分量同理。
+磁力相减后先固定精确磁场对 $\bd$ 分部积分，再用 $[\hh]=-m_\nu\N$。去掉公因子 $\mu$，恰好得到
+\begin{align*}
+ &-((\vv\cdot\gv)\hh,\bd)_{\Omega^+}
+ +((\vv\cdot\gv)\M^*+(\dv\vv)\M^*,\ee)_{\Omega^+}\\
+ &\quad-\int_\G v_\nu\left(
+      \tfrac12m_\nu d_\nu+M^*_\nu\av{e_\nu}
+      +\M_\parallel^*\cdot\gv_\G e_\varphi\right)\dd s .
+\end{align*}
+设 $\|\M^*\|_{H^2(\Omega^+)}\le C$。对式 \eqref{test} 中的 $\vv_q$，最后一个切向项可在闭曲面上分部积分，得到上界 $C\|q\|_0\|\gv e_\varphi\|_0$。其余法向部分只剩一个加权积分。
+
+\subsection{六个误差量的压力不等式}
+下式中 $S_k$ 为式 \eqref{history} 中方括号的已知表达式。假设网格速度在同一光滑轨迹上由准确历史值外推，$\|\U^*-\A^*\|_{L^3}\le C$，且体方程的精确解满足二阶截断误差所需的正则性。记 $\Dh$ 为主稿的半密度 BDF2。由式 \eqref{test}、\eqref{presscap} 与上式，对 $k\ge2$ 有
+\begin{equation}
+\boxed{\begin{aligned}
+ \|e_p^k\|_0\le C\Big(&\|\sqrt\rho\,\Dh(\sqrt\rho\,\EU)^k\|_{H^{-1}(\Omega)}
+ +\|\EU^k\|_1+\|\EW^k\|_0+\|\gv e_\varphi^k\|_0\\
+ &+\sum_{j=k-2}^{k-1}(\|\EU^j\|_0+\|\EM^j\|_0+\|\EX^j\|_0)+S_k\\
+ &+\Big|\int_{\G^k}\big(\tfrac12m_\nu d_\nu
+                       + M^*_\nu\av{e_\nu}\big)\dd s\Big|\Big).
+\end{aligned}}\label{press}
+\end{equation}
+这里黏性和自旋项直接用 Cauchy 不等式。反对称对流型中，作用在精确速度上的系数差用 $L^2$，作用在速度误差上的已知系数用 $L^3$，检验函数用 $H^1\hookrightarrow L^6$。
+
+\subsection{结论的范围}
+实际前向更新须先通过式 \eqref{necessary} 的检验。同一积分面下，式 \eqref{lower} 处理了表面张力的外推，式 \eqref{press} 降低了压力对位置的正则性要求。仍须控制速度时间差分、磁力法向积分及压力首步。第 2--4 节表明，只要允许所给的初始切向速度，就不能对原更新给出普遍的六变量二阶定理。
+\end{document}

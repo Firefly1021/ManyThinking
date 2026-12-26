@@ -1,0 +1,45 @@
+{
+  "constrained": {
+    "samples": 1000,
+    "max_scaled_identity_residual": 1.0031977344302596e-14,
+    "max_scaled_force_difference": 1.014830728797346e-14,
+    "max_scaled_expected_constraint_defect": 6.421059753239863e-16
+  },
+  "unconstrained": {
+    "samples": 1000,
+    "max_scaled_identity_residual": 1.276666169412567e-14,
+    "max_scaled_force_difference": 1.8750400096443598,
+    "max_scaled_expected_constraint_defect": 1.87504000964436
+  },
+  "affine_polarization": {
+    "samples": 1000,
+    "max_scaled_remainder_residual": 3.1255338514877623e-15
+  },
+  "quadratic_predictor_defect": {
+    "samples": [
+      {
+        "tau": 0.4,
+        "stress_error": 0.06513420799727145
+      },
+      {
+        "tau": 0.2,
+        "stress_error": 0.004070887999829446
+      },
+      {
+        "tau": 0.1,
+        "stress_error": 0.000254430499989295
+      },
+      {
+        "tau": 0.05,
+        "stress_error": 1.5901906249300096e-05
+      }
+    ],
+    "observed_powers": [
+      4.000000000000007,
+      4.000000000000258,
+      4.000000000002798
+    ],
+    "meaning": "O(tau^4) stress polarization remainder only; not scheme time order"
+  },
+  "scope": "Pointwise continuous algebra and affine stress remainder. No discrete energy theorem, decoupled solve, FEM equivalence, PDE convergence, or performance is established."
+}

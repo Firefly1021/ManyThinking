@@ -1,0 +1,43 @@
+% !TEX root = ../研究生开题报告_10页版.tex
+% 固定图幅，沿两个方向等比例加密初始的 10 × 6 剖分。
+% 在参考网格上取 x=i/N_x、y=j/N_y，再将 y 映至
+% y + a(1-|2y-1|) sin(2 pi x)。外边界固定，中央一行边构成离散界面。
+\newcommand{\fittedmesh}[1]{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=0.55cm,y=0.45cm]
+  \def\meshRefinement{3}% 每条原始网格边等分为三段
+  \pgfmathtruncatemacro{\meshCols}{10*\meshRefinement}
+  \pgfmathtruncatemacro{\meshRows}{6*\meshRefinement}
+  \pgfmathtruncatemacro{\meshMid}{\meshRows/2}
+  \pgfmathtruncatemacro{\meshLastCol}{\meshCols-1}
+  \pgfmathtruncatemacro{\meshLastRow}{\meshRows-1}
+  \foreach \i in {0,...,\meshCols}{
+    \pgfmathsetmacro{\meshX}{\i/\meshRefinement}
+    \pgfmathsetmacro{\meshShift}{6*(#1)*sin(36*\meshX)}
+    \foreach \j in {0,...,\meshRows}{
+      \coordinate (n-\i-\j) at
+        (\meshX,{\j/\meshRefinement+\meshShift*(1-abs(\j-\meshMid)/\meshMid)});
+    }
+  }
+  \fill[meshBlue] (0,0) rectangle (10,6);
+  \fill[meshRed] (0,0)--(n-0-\meshMid)
+    \foreach \k in {1,...,\meshCols}{--(n-\k-\meshMid)} -- (10,0) -- cycle;
+  \begin{scope}[draw=meshEdge,line width=.32pt]
+    \foreach \i [evaluate=\i as \nexti using int(\i+1)] in {0,...,\meshLastCol}{
+      \draw \foreach \j [evaluate=\j as \nextj using int(\j+1)] in {0,...,\meshLastRow}{
+        (n-\i-\j)--(n-\nexti-\nextj)
+      };
+    }
+    \foreach \i in {1,...,\meshLastCol}{
+      \draw (n-\i-0)--(n-\i-\meshRows);
+    }
+    \foreach \j in {1,...,\meshLastRow}{
+      \ifnum\j=\meshMid\relax\else
+        \draw (n-0-\j) \foreach \k in {1,...,\meshCols}{--(n-\k-\j)};
+      \fi
+    }
+  \end{scope}
+  \draw[meshEdge,line width=.60pt] (n-0-\meshMid)
+    \foreach \k in {1,...,\meshCols}{--(n-\k-\meshMid)};
+  \draw[meshEdge,line width=.52pt] (0,0) rectangle (10,6);
+\end{tikzpicture}}}

@@ -1,0 +1,32 @@
+from pathlib import Path
+base=Path(__file__).parent
+p=base/'build_author_expansion.py'
+s=p.read_text(encoding='utf-8')
+start=s.index("add('P01'")
+end=s.index('manifest=json.loads',start)
+s=s[:start]+s[end:]
+s=s.replace("==25","==23")
+s=s.replace('，另列 **1 篇日期待核验的期刊条目、1 篇预印本**。不将预印本与期刊版重复计数。','，仅纳入截至检索日已核实正式发表的期刊论文。预印本、仅接收稿及正式发表状态未核实的条目均不纳入清单或参考文献。')
+s=s.replace('例如 E12 已于 9 月 10 日在线；P01 的 12 月卷期尚不足以证明截至检索日已在线。','例如 E12 已于 9 月 10 日由期刊正式在线发表，因此纳入。仅有未来卷期信息而无法核实正式在线发表的条目排除。')
+s=s.replace('5. **不同密度一致性重点跟进：P01。**摘要明确补入组分相对通量，值得针对原综述中的质量连续性问题逐式核查，但发表日期状态仍单列。\n','')
+s=s.replace('6. **几何和约化模型扩充','5. **几何和约化模型扩充')
+s=s.replace('## 全部新增期刊论文与补充线索','## 全部新增正式期刊论文')
+s=s.replace('E02 的 arXiv:2206.03129、E01 的 arXiv:2208.05118、E12 的 arXiv:2507.03099 只作为对应期刊论文的可读版本线索。','参考文献统一引用正式期刊版本，不另列预印本。')
+s=s.replace('已对 25 条题名','已对 23 条题名')
+s=s.replace('，另列 1 篇日期待核验期刊条目与 1 篇预印本。','，全部为截至检索日已核实正式发表的期刊论文。预印本、仅接收稿及正式发表状态未核实的条目均排除。')
+s=s.replace('预印本和正式版合并计数。','参考文献仅引用正式期刊版本。')
+s=s.replace('P01 直接关系不同密度模型的相对通量，但其首次在线时间仍待确认。','')
+s=s.replace('E01、E02、E12 各自的 arXiv 版与期刊版合并处理。','参考文献仅收录正式期刊版本。')
+s=s.replace('25 个候选条目','23 篇正式期刊论文')
+s=s.replace('23 篇确认期刊论文 + 1 篇日期待核期刊条目 + 1 篇预印本。','23 篇已核实正式发表的期刊论文。')
+s=s.replace("'date_pending':1,'preprints':1","'date_pending':0,'preprints':0")
+s=s.replace('arXiv:2206.03129 的预印本题名使用 Energy-preserving，作为同一工作的版本线索，不另计数。','参考文献采用正式期刊题名。')
+s=s.replace('arXiv:2507.03099 与期刊版合并计一次；','')
+p.write_text(s,encoding='utf-8')
+q=base.parent/'03_作者与研究方向'/'verify_report.py'
+t=q.read_text(encoding='utf-8')
+t=t.replace("raw=[json.loads(p.read_text(encoding='utf-8')) for p in sorted(root.glob('10.*.json'))]", "included_dois={r['doi'].lower() for r in papers}\nraw=[json.loads(p.read_text(encoding='utf-8')) for p in sorted(root.glob('10.*.json')) if json.loads(p.read_text(encoding='utf-8'))['DOI'].lower() in included_dois]")
+t=t.replace('date_pending=1,preprint=1','date_pending=0,preprint=0').replace("==25","==23")
+t=t.replace("images=sorted(pages.glob('page-*.png'))", "images=sorted(p for p in pages.glob('page-*.png') if int(p.stem.split('-')[-1])<=len(reader.pages))")
+t=t.replace("if p.is_file() and p.suffix in ('.tex','.bib','.md','.json','.csv','.py'):","if p.is_file() and p.name!='10.1016_j.cma.2026.119323.json' and p.suffix in ('.tex','.bib','.md','.json','.csv','.py'):")
+q.write_text(t,encoding='utf-8')

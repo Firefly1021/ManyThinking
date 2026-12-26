@@ -1,0 +1,112 @@
+{
+  "random_checks": {
+    "cases": 450,
+    "dt_range": [
+      1e-05,
+      100.0
+    ],
+    "max_bound_excess": -0.0003184548971170868,
+    "max_mass_residual": 2.831407947607229e-13,
+    "max_energy_inequality_excess": -9.106227947363449e-11,
+    "max_balance_residual": 2.8244073746463982e-12,
+    "max_linear_equation_residual": 2.4424906541753444e-14
+  },
+  "previous_failure": {
+    "rho": 0.5728654315982438,
+    "S": 0.9573209753595396,
+    "max_increment": 0.12924142597913196,
+    "mass_residual": 2.7755575615628914e-17,
+    "energy_change": -0.18188625417404247,
+    "energy_inequality_excess": -0.1484795617958036,
+    "balance_residual": 0.0,
+    "phase_chain_defect": -0.1484795617958036,
+    "linear_equation_residual": 1.1102230246251565e-16,
+    "bound_excess": -0.4436240056191118,
+    "denominator_lower": 6.573209753595396,
+    "phase_old": [
+      0.6,
+      0.4
+    ],
+    "phase_new": [
+      0.729241425979132,
+      0.2707585740208681
+    ]
+  },
+  "uniform_equilibrium": {
+    "rho": 6.222578008419078e-14,
+    "S": 0.496666666666699,
+    "max_increment": 4.838261423145935e-15,
+    "mass_residual": 4.758098676965018e-15,
+    "energy_change": -2.7755575615628914e-15,
+    "energy_inequality_excess": -2.775557561562882e-15,
+    "balance_residual": 2.7696971700257793e-15,
+    "phase_chain_defect": -5.86039153710238e-18,
+    "linear_equation_residual": 2.9903797353864286e-16,
+    "bound_excess": -5.738751866104484e-14,
+    "denominator_lower": 0.005000000000048513
+  },
+  "convergence": {
+    "reference_refinement_difference": 2.141140733258647e-15,
+    "rows": [
+      {
+        "steps": 16,
+        "error": 1.0719230363155113e-06,
+        "order": null,
+        "max_energy_change": -0.0002711744227180679
+      },
+      {
+        "steps": 32,
+        "error": 2.673739130923807e-07,
+        "order": 2.0032707067512088,
+        "max_energy_change": -0.00013514531557312637
+      },
+      {
+        "steps": 64,
+        "error": 6.676661837028392e-08,
+        "order": 2.001659835830466,
+        "max_energy_change": -6.746197200230286e-05
+      },
+      {
+        "steps": 128,
+        "error": 1.668200924988351e-08,
+        "order": 2.0008339083485716,
+        "max_energy_change": -3.3703290616637904e-05
+      },
+      {
+        "steps": 256,
+        "error": 4.16929300666003e-09,
+        "order": 2.000418393843421,
+        "max_energy_change": -1.684471862972714e-05
+      },
+      {
+        "steps": 512,
+        "error": 1.0421719645650084e-09,
+        "order": 2.0002094139123976,
+        "max_energy_change": -8.420627300886885e-06
+      }
+    ],
+    "note": "Fixed graph temporal convergence only; no full PDE or coupled-flow convergence theorem."
+  },
+  "full_sequential_balance": {
+    "mass_residual": 0.0,
+    "constraint_residual": 2.0766023972114993e-16,
+    "energy_balance_residual": 1.97758476261356e-15,
+    "phase_chain_defect": -0.48877686600467457,
+    "exchange_lag_work": 0.041373399993203296,
+    "external_work": 0.022417652690424613,
+    "phase_majorization_details": {
+      "rho": 0.9393774760510438,
+      "S": 2.1819926112951675,
+      "max_increment": 0.16380174024469335,
+      "mass_residual": 1.5265566588595904e-17,
+      "energy_change": -0.19218045095702296,
+      "energy_inequality_excess": -0.09775537320093508,
+      "balance_residual": 1.8041124150158794e-16,
+      "phase_chain_defect": -0.0977553732009349,
+      "linear_equation_residual": 5.551115123125783e-16,
+      "bound_excess": -0.7755757358063504,
+      "denominator_lower": 11.729089959416093
+    },
+    "note": "Random finite-dimensional weak-form identity only; no full PDE convergence or energy theorem."
+  }
+}

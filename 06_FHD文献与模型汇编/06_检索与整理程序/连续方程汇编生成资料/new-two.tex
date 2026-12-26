@@ -1,0 +1,71 @@
+\section{Lanthaler--Weber（2026）：含磁能化学势的两相磁化弛豫模型}
+文献\cite{E12}已经正式发表。此处依据作者公开全文式（1.1）--（1.9）转写；实际阅读版本见附录。未知量为 $\uu,p,\mm,\hh,\theta,\psi$，$\theta=1$ 和 $\theta=-1$ 分别标记铁磁流体和另一相；另一相也可以具有磁性。密度已归一，$\psi$ 为化学势，$\varphi$ 为磁势。定义
+\begin{equation}
+ \D(\uu)=\frac{\nabla\uu+\nabla\uu^{\mathsf T}}2.
+\end{equation}
+在有界光滑单连通域 $D$ 上，原文连续系统为
+\begin{subequations}\label{eq:new-lw}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu+\nabla p
+ =\Div\bigl(\nu(\theta)\D(\uu)\bigr)
+ +\mu_0(\mm\cdot\nabla)\hh-\epsilon\lambda\Delta\theta\nabla\theta,\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm=-\tau^{-1}(\mm-\chi(\theta)\hh),\\
+ &\Curl\hh=0,\qquad\Div(\mm+\hh)=0,\\
+ &\theta_t+\uu\cdot\nabla\theta=\kappa\Delta\psi,\\
+ &\psi=-\epsilon\lambda\Delta\theta+\frac\lambda\epsilon F'(\theta)
+ -\frac{\mu_0\chi'(\theta)}{2\chi(\theta)^2}|\mm|^2.
+\end{align}
+\end{subequations}
+特别保留最后的磁能项，不将化学势改成只有双阱势和梯度能的写法。该文不保留微旋转、磁化涡量旋转和磁化双叉积项；磁化也无空间扩散。
+
+材料函数按原文为 Lipschitz 连续函数，满足
+\begin{equation}
+ 0<\min(\nu_f,\nu_w)\le\nu(\theta)\le\max(\nu_f,\nu_w),
+ \qquad0\le\chi(\theta)\le\chi_0.
+\end{equation}
+文中具体选用的平滑插值及截断势为
+\begin{subequations}
+\begin{align}
+ &\nu(\theta)=\nu_w+(\nu_f-\nu_w)\mathcal H(\theta/\epsilon),
+ \quad\chi(\theta)=\chi_0\mathcal H(\theta/\epsilon),\\
+ &\mathcal H(s)=\frac1\pi\arctan s+\frac12,\\
+ &F(\theta)=\begin{cases}
+ (\theta+1)^2,&\theta<-1,\\
+ \frac14(1-\theta^2)^2,&-1\le\theta\le1,\\
+ (\theta-1)^2,&\theta>1.
+ \end{cases}
+\end{align}
+\end{subequations}
+$\mu_0,\tau,\epsilon,\lambda,\kappa>0$ 分别为磁耦合常数、磁化弛豫时间、界面厚度、表面张力系数和迁移率。$\chi$ 退化时含 $1/\chi$ 的表达按原文模型的加权可积设定解释，不擅自替换为常磁化率。
+
+有效场由 $\hh=\ha+\vct h_d=\nabla\varphi$ 给出，$\ha$ 是给定光滑调和外场。在 $\partial D$ 上，
+\begin{subequations}\label{eq:new-lw-data}
+\begin{align}
+ &\uu=0,\qquad\partial_n\theta=\partial_n\psi=0,\\
+ &-\Delta\varphi=\Div\mm\quad\text{于 }D,\qquad
+ \partial_n\varphi=(\ha-\mm)\cdot\nn\quad\text{于 }\partial D,\\
+ &\int_D\varphi\dd x=0,\qquad
+ (\uu,\mm,\theta)|_{t=0}=(\uu_0,\mm_0,\theta_0).
+\end{align}
+\end{subequations}
+磁化没有另外的空间边界条件；磁场初态由 $\mm_0$、$\ha(0)$ 和磁势约束确定。
+
+\subsection{同文实际研究的零弛豫时间连续系统}
+原文式（4.1）的准平衡系统以 $\vct U,P,\vct M,\vct H,\Theta,\Psi$ 为未知量，完整写为
+\begin{subequations}\label{eq:new-lw-limit}
+\begin{align}
+ &\vct U_t+(\vct U\cdot\nabla)\vct U+\nabla P
+ =\Div\bigl(\nu(\Theta)\D(\vct U)\bigr)
+ +\mu_0(\vct M\cdot\nabla)\vct H
+ -\epsilon\lambda\Delta\Theta\nabla\Theta,\\
+ &\Div\vct U=0,\qquad\vct M=\chi(\Theta)\vct H,\\
+ &\Curl\vct H=0,\qquad\Div((1+\chi(\Theta))\vct H)=0,\\
+ &\Theta_t+\vct U\cdot\nabla\Theta=\kappa\Delta\Psi,\\
+ &\Psi=-\epsilon\lambda\Delta\Theta+\frac\lambda\epsilon F'(\Theta)
+ -\frac{\mu_0}2\chi'(\Theta)|\vct H|^2.
+\end{align}
+\end{subequations}
+材料函数不变。边界相应为 $\vct U=0$、$\partial_n\Theta=\partial_n\Psi=0$，磁场满足
+$(1+\chi(\Theta))\vct H\cdot\nn=\ha\cdot\nn$。
+给定极限初始速度与相场后，初始磁场由上述椭圆约束确定；磁化由代数本构确定，不另给独立磁化初值。

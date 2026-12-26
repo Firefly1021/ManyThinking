@@ -1,0 +1,524 @@
+% !TEX program = xelatex
+% Standalone source. Compile twice with XeLaTeX.
+\documentclass[a4paper,11pt,UTF8,fontset=fandol]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=21mm,headheight=23pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xcolor,tikz,fancyhdr,booktabs,tabularx}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{172D3A}
+\definecolor{teal}{HTML}{006963}
+\definecolor{muted}{HTML}{526975}
+\definecolor{light}{HTML}{D6E8E5}
+\definecolor{rust}{HTML}{9B4425}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={磁流体与非磁性流体的尖锐界面 Rosensweig 模型},
+ pdfsubject={界面磁应力、角动量与连续自由能律}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\sffamily 两相流体力学\quad / \quad 尖锐界面}
+\fancyhead[R]{\small\color{teal}\sffamily Rosensweig 模型}
+\fancyfoot[L]{\small\color{muted}界面磁应力与连续能量律}
+\fancyfoot[R]{\small\color{ink}\sffamily\thepage\enspace / \enspace 8}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .7pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\linespread{1.23}
+\raggedbottom
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\pagehead}[2]{\clearpage\pdfbookmark[1]{#2}{part#1}%
+  {\sffamily\bfseries\color{teal}\large #1\quad}{\LARGE\bfseries #2}\par\vspace{4pt}}
+\newcommand{\subt}[1]{\par\addvspace{7pt}{\color{teal}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\note}[1]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{8pt}%
+\noindent\colorbox{light!49}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Dt}{D_t}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\uu}{\bm u}
+\newcommand{\ww}{\bm w}
+\newcommand{\om}{\bm\omega}
+\newcommand{\mm}{\bm m}
+\newcommand{\mt}{\widetilde{\bm m}}
+\newcommand{\hh}{\bm h}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\BB}{\bm B}
+\newcommand{\bbf}{\bm b}
+\newcommand{\nn}{\bm n}
+\newcommand{\nv}{\bm\nu}
+\newcommand{\vv}{\bm v}
+\newcommand{\ff}{\bm f_K}
+\newcommand{\qq}{\bm q}
+\newcommand{\ee}{\bm e}
+\newcommand{\xx}{\bm x}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\SSS}{\mathsf S}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\CC}{\mathsf C}
+\newcommand{\TM}{\mathsf T_{\!M}}
+\newcommand{\OF}{\Omega_f}
+\newcommand{\ON}{\Omega_n}
+\newcommand{\mv}{m_\nu}
+\newcommand{\Pn}{P_{\nn}}
+\newcommand{\Ein}{\mathcal E}
+\newcommand{\Dis}{\mathcal D}
+\newcommand{\Pow}{\mathcal P_a}
+\newcommand{\mi}{\mu_0}
+\newcommand{\av}[1]{\{#1\}}
+\newcommand{\norm}[2]{\left\|#1\right\|_{#2}}
+\newcommand{\ip}[3]{\left(#1,#2\right)_{#3}}
+\newcommand{\lab}[1]{\tag{#1}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\pdfbookmark[1]{物理场景与符号}{part01}
+{\sffamily\bfseries\color{teal}01\quad 连续模型\quad / \quad 等温、不可压缩、有限磁化弛豫}\par
+\vspace{2mm}
+{\fontsize{21}{30}\selectfont\bfseries 磁流体与非磁性流体的尖锐界面\par}
+{\fontsize{18}{26}\selectfont\bfseries Rosensweig 模型的磁应力与能量律\par}
+\vspace{2mm}
+设一层磁流体与另一种普通流体直接接触。磁性颗粒随磁相平移，可以相对载液旋转。
+界面没有质量、独立自旋或磁性薄层，两相无质量交换。本文推导光滑分相解的自由能平衡，保留退磁场和有限弛豫时间。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\fill[ink!4] (0,0) rectangle (7.35,3.82);
+\fill[teal!12] (0,0) -- (0,1.69) .. controls (1.7,1.69) and (2.1,2.10) .. (3.60,2.10)
+ .. controls (5.0,2.10) and (5.8,1.53) .. (7.35,1.53) -- (7.35,0) -- cycle;
+\draw[thick,muted] (0,0) rectangle (7.35,3.82);
+\draw[very thick,teal] (0,1.69) .. controls (1.7,1.69) and (2.1,2.10) .. (3.60,2.10)
+ .. controls (5.0,2.10) and (5.8,1.53) .. (7.35,1.53);
+\draw[->,ink,thick] (3.6,2.1) -- (3.6,3.02) node[right] {$\nv$};
+\fill[ink] (3.6,2.1) circle (1.4pt);
+\node[teal] at (1.0,2.02) {$\Gamma(t)$};
+\node[anchor=west] at (.18,3.20) {$\ON(t)$\quad 非磁相};
+\node[anchor=west] at (.18,.53) {$\OF(t)$\quad 磁相};
+\draw[->,teal,very thick] (5.9,.44) -- (6.45,1.26) node[right] {$\mm$};
+\draw[->,rust,very thick] (5.9,.44) -- (5.78,1.4) node[left] {$\hh_f$};
+\draw[->,rust,very thick] (5.9,2.14) -- (5.78,3.35) node[left] {$\hh_n$};
+\node[anchor=west,text width=7.85cm,inner sep=0] at (7.94,1.93) {%
+\key{磁相内的载液与颗粒}\\[2pt]
+速度 $\uu_f$，压力 $p_f$，磁化 $\mm$，颗粒角速度 $\ww$。\\[7pt]
+\key{非磁相内的普通流体}\\[2pt]
+速度 $\uu_n$，压力 $p_n$。取 $\mm_n\equiv0$。\\[7pt]
+\key{两相共享的磁静力场}\\[2pt]
+总磁势 $\varphi$，有效场 $\hh=\nabla\varphi$。};
+\end{tikzpicture}
+\end{center}
+\subt{方向与几何约定}
+固定单连通容器 $\Omega\subset\mathbb R^3$ 的外法向为 $\nn$。界面法向 $\nv$ 从磁相指向非磁相。下标 $f,n$ 表示相别，下标 $\nu$ 表示向 $\nv$ 投影。
+\[
+ [a]=a_f-a_n,\qquad \av a=\tfrac12(a_f+a_n),\qquad
+ \kappa=-\divg_\Gamma\nv,\qquad \mv=\mm\cdot\nv .
+ \lab{1}
+\]
+两相在界面上无相对滑移。界面法向速度为 $V$。用零延拓 $\mt$ 表示整个区域中的磁化分布。
+\[
+ [\uu]=0,\qquad V=\uu\cdot\nv,\qquad
+ \mt=\mathbf1_{\OF(t)}\mm,\qquad D_t=\partial_t+\uu\cdot\nabla .
+ \lab{2}
+\]
+随流运动给出 $D_t\mathbf1_{\OF(t)}=0$（分布意义）。即使 $\mm$ 的磁相侧迹非零，跨界面跳跃也不会在物质导数中产生额外的界面源。
+\subt{两个需要同时成立的结果}
+采用相内 Kelvin 体力对应的压力，记 $\SSS$ 为含反对称黏性部分的机械应力，$\gamma$ 为常表面张力。给定外壁法向磁通、机械自由滑移且无接触线功时，本文证明
+\[
+ \boxed{[\SSS]\nv=\left(\gamma\kappa+\tfrac{\mi}{2}\mv^2\right)\nv},
+ \qquad
+ \boxed{\dot{\Ein}+\Dis=\mi\ip{\partial_t\ha}{\hh}{\Omega}} .
+ \lab{3}
+\]
+下文先由虚功和界面平衡推导牵引，再独立计算移动界面的磁能导数。两次计算中的 $\mi\mv^2/2$ 必须大小相同、功率符号相反。
+
+\note{\key{二维情形。} 将平面向量补零，取 $\ww=(0,0,w)$，所有量与第三个坐标无关。此时 $\ww\times\mm=w(-m_2,m_1,0)$，$\curl\uu$ 仅有垂直于平面的分量。即使普通流体有涡量，它也没有磁性颗粒的独立自旋自由度。}
+
+\pagehead{02}{磁静力约束与磁化弛豫}
+\subt{在固定外壁给定法向磁通}
+两相均不导电。忽略位移电流、涡流与磁滞，容器内无自由电流，界面无自由面电流。$\mi$ 为真空磁导率。以 $\BB$ 为磁感应强度，给定光滑、无散、无旋的外场 $\ha$，令
+\[
+ \divg\BB=0,\qquad
+ \BB\cdot\nn=\mi b_a,\quad b_a=\ha\cdot\nn
+ \quad\text{于 }\partial\Omega,\qquad
+ \int_{\partial\Omega} b_a\dd S=0.
+ \lab{4}
+\]
+这是对外部磁源的一种有界域建模。外壁磁通可随时间改变，内场还受到磁化的影响。其他外部供能方式需要相应调整能量及外功。
+\subt{自由能对磁通的变分}
+在等温、小场线性平衡磁化近似下，取磁相磁化率 $\chi>0$ 为常数。用 $\BB$ 和 $\mm$ 作独立变量，将磁自由能写为
+\[
+ E_{\mathrm{mag}}=
+ \int_\Omega\frac{|\BB-\mi\mt|^2}{2\mi}\dd x
+ +\int_{\OF(t)}\frac{\mi}{2\chi}|\mm|^2\dd x
+ = E_h+E_m .
+ \lab{5}
+\]
+第一项是整个容器的场能。第二项是磁性颗粒的磁化自由能，只在 $\OF(t)$ 上积分，无须在非磁相计算零磁化率的倒数。
+ 
+保持 $\mm$、界面和给定时刻的外壁磁通不变，对所有无散且外法向分量为零的 $\delta\BB$，能量在实际场处取约束极小值，因而
+\[
+ 0=\int_\Omega \hh\cdot\delta\BB\dd x,\qquad
+ \hh=\frac{\BB}{\mi}-\mt .
+\]
+因此 $E_h=\frac{\mi}{2}\int_\Omega|\hh|^2\dd x$，且 $\hh$ 是梯度场。取 $\hh=\nabla\varphi$、$\int_\Omega\varphi\dd x=0$，由式 (4) 得
+\[
+ (\nabla\varphi,\nabla\psi)_\Omega+(\mm,\nabla\psi)_{\OF}
+   =(\ha,\nabla\psi)_\Omega,\qquad \psi\in H^1(\Omega).
+ \lab{6}
+\]
+相内有 $-\Delta\varphi_f=\divg\mm$、$\Delta\varphi_n=0$。在界面用一个小闭合回路及一个薄柱体分别考察 $\curl\hh=0$ 和 $\divg\BB=0$，得
+\[
+ [\varphi]=0,\quad (I-\nv\otimes\nv)[\hh]=0,\quad
+ [\BB]\cdot\nv=0,\quad
+ \boxed{[\hh]=-\mv\nv}.
+ \lab{7}
+\]
+因而 $[\partial_\nu\varphi]=-\mv$。非磁相的 $\hh_n$ 可以非零。磁化的切向分量也可以有跳跃。
+\subt{自由能对磁化的变分}
+固定 $\BB$ 时，磁相内对 $\mm$ 的导数为 $\bm G=\mi(\mm/\chi-\hh_f)$。若颗粒仅作微小转动，$\delta\mm=\delta\bm\theta\times\mm$，则
+\[
+ \bm G\cdot\delta\mm
+ =-\mi(\mm\times\hh_f)\cdot\delta\bm\theta .
+\]
+这给出磁力矩密度 $\mi\mm\times\hh_f$。对随颗粒旋转观察到的磁化变化，选择正迁移率 $\chi/(\mi\tau)$，得到弛豫时间 $\tau>0$ 的本构式
+\[
+ \boxed{D_t\mm-\ww\times\mm
+ =-\frac{\chi}{\mi\tau}\bm G
+ =-\frac1\tau(\mm-\chi\hh_f)}
+ \quad\text{于 }\OF(t).
+ \lab{8}
+\]
+磁化方程没有扩散项，流体相对界面的法向速度为零。因而无须另给 $\mm$ 的界面入流值。非磁相没有磁化演化方程，也没有可独立指定的磁化初值。
+
+\pagehead{03}{由虚功确定磁应力}
+\subt{磁性介质平移时，磁场如何做功}
+令 $\vv$ 为远离外壁、跨界面连续的光滑无散虚速度，$F_\epsilon$ 为它生成的保体积流映射。先让颗粒平移，保持磁矩在空间中的方向不变。取一族满足磁通约束的试探场
+\[
+ \mm_\epsilon\circ F_\epsilon=\mm,\qquad
+ \BB_\epsilon\circ F_\epsilon=DF_\epsilon\,\BB,
+ \qquad \det DF_\epsilon=1 .
+ \lab{9}
+\]
+第二式是保持通量的 Piola 变换。它只用来构造可容许的变分。实际磁场在每个时刻由式 (6) 决定。实际极小场与试探场的一阶差无散且外法向通量为零，依第 2 页的驻值条件，该差对能量一阶变化的贡献为零。
+ 
+用式 (9) 将式 (5) 拉回原区域。由 $\partial_\epsilon DF_\epsilon|_0=\nabla\vv$，磁化内能的平移变分为零，其余部分给出
+\[
+ \delta_x E_{\mathrm{mag}}
+ =\int_\Omega \hh\cdot(\nabla\vv)\BB\dd x
+ =\int_\Omega(\hh\otimes\BB):\nabla\vv\dd x .
+ \lab{10}
+\]
+磁力所做的虚功是 $-\delta_x E_{\mathrm{mag}}$。采用 $(\nabla\vv)_{ij}=\partial_jv_i$、$(\divg\TT)_i=\partial_jT_{ij}$ 和 $\TT\nn$ 的牵引约定，下文所有张量的次序均按此解释。
+\subt{选择使体力呈 Kelvin 形式的压力}
+对保体积虚速度，$qI:\nabla\vv=0$。因此磁应力的各向同性部分与压力可以配套调整。选择
+\[
+ \boxed{\TM=\hh\otimes\BB-\frac{\mi}{2}|\hh|^2 I
+ =\mi\left(\hh\otimes(\hh+\mt)-\tfrac12|\hh|^2I\right)} .
+ \lab{11}
+\]
+用 $\divg\BB=0$ 及 $\curl\hh=0$，在各相内部有
+\[
+ \begin{aligned}
+ \divg\TM
+ &=(\BB\cdot\nabla)\hh+\hh\,\divg\BB-\tfrac{\mi}{2}\nabla|\hh|^2\\
+ &=\mi(\mt\cdot\nabla)\hh
+ =\begin{cases}
+ \ff:=\mi(\mm\cdot\nabla)\hh_f &\text{于 }\OF(t),\\
+ 0 &\text{于 }\ON(t).
+ \end{cases}
+ \end{aligned}
+ \lab{12}
+\]
+把式 (10) 的负值分相积分，$\vv$ 在外壁附近为零，故
+\[
+ -\delta_x E_{\mathrm{mag}}
+ =\int_{\OF}\ff\cdot\vv\dd x-\int_\Gamma [\TM]\nv\cdot\vv\dd S.
+\]
+体力和界面力来自同一份能量。单位面积界面所受磁力 $-[\TM]\nv$ 与磁牵引跳跃反号。
+\subt{用磁力矩核对张量的次序}
+设 $\ee_j$ 为标准正交基。由总角动量守恒，局部自旋从应力 $\TT$ 接收的力矩密度为 $\sum_j\ee_j\times\TT\ee_j$。这是由展开 $\divg(\xx\times\TT)$ 减去轨道角动量方程得到的，叉积按列作用。于是
+\[
+ \sum_j\ee_j\times\TM\ee_j
+ =\BB\times\hh=\mi\mm\times\hh_f
+ \quad\text{于 }\OF(t).
+ \lab{13}
+\]
+\note{\key{两种检验。} 式 (12) 恢复 Kelvin 力，式 (13) 恢复由磁矩转动得到的力矩。有限弛豫时 $\mm$ 与 $\hh_f$ 可不平行，磁应力可不对称。转置式 (11) 的张量会改变力矩符号。}
+
+\pagehead{04}{相内动力学与界面牵引}
+\subt{平动与颗粒自旋}
+两相密度 $\rho_i$、动力黏度 $\nu_i$ 为正常数，$\zeta>0$ 为磁相单位体积的颗粒转动惯量。设 $D(\vv)=(\nabla\vv+\nabla\vv^\top)/2$，$\om=\frac12\curl\uu_f$，$\qq=\ww-\om$。取非负黏性系数 $\nu_r,\eta_s,\eta$，定义机械应力和自旋偶应力
+\[
+ \begin{aligned}
+ \SSS_f&=-p_f I+2\nu_fD(\uu_f)+\RR,
+ &\RR\bm a&=2\nu_r\bm a\times\qq,\\
+ \SSS_n&=-p_n I+2\nu_nD(\uu_n),
+ &\CC&=2\eta_sD(\ww)+\eta(\divg\ww)I .
+ \end{aligned}
+ \lab{14}
+\]
+反对称应力把角动量从流体传给颗粒，符号由相对转动方向决定。直接计算得
+\[
+ \divg\RR=\curl(2\nu_r\qq),\qquad
+ \sum_j\ee_j\times\RR\ee_j
+ =2\nu_r\sum_j(\ee_jq_j-\qq)=-4\nu_r\qq .
+\]
+取竖直向上为 $z$ 轴，重力加速度为 $-g\ee_z$。平动和内角动量方程为
+\[
+ \begin{aligned}
+ \rho_f D_t\uu_f&=\divg\SSS_f+\mi(\mm\cdot\nabla)\hh_f-\rho_f g\ee_z,
+ &\divg\uu_f&=0,\\
+ \rho_n D_t\uu_n&=\divg\SSS_n-\rho_n g\ee_z,
+ &\divg\uu_n&=0,\\
+ \zeta D_t\ww&=\divg\CC-4\nu_r\qq+\mi\mm\times\hh_f
+ &&\text{于 }\OF(t).
+ \end{aligned}
+ \lab{15}
+\]
+两相平动方程也可统一写成 $\rho_iD_t\uu_i=\divg(\SSS_i+\mathsf T_{M,i})-\rho_i g\ee_z$，其中已含式 (12) 的体力。
+\subt{取一个跨过界面的薄柱体}
+令 $P_\Gamma=I-\nv\otimes\nv$。柱体两端的总牵引之和趋于 $-[\SSS+\TM]\nv$，边缘张力的单位面积合力趋于 $\divg_\Gamma(\gamma P_\Gamma)=\gamma\kappa\nv$。无表面惯性、无表面偶力时得到
+\[
+ [\SSS+\TM]\nv=\gamma\kappa\nv,\qquad
+ \CC\nv=0\quad\text{（磁相侧）}.
+ \lab{16}
+\]
+记 $b=(\hh_f+\mm)\cdot\nv=\hh_n\cdot\nv$。两侧的切向磁牵引同为 $\mi b\,P_\Gamma\hh$。将 $\hh_f\cdot\nv=b-\mv$ 代入式 (11)，逐项计算得
+\[
+ \begin{aligned}
+ [\TM]\nv
+ &=\mi\left(b[\hh]-\tfrac12[|\hh|^2]\nv\right)\\
+ &=\mi\left(-b\mv-\tfrac12\big((b-\mv)^2-b^2\big)\right)\nv
+ =-\tfrac{\mi}{2}\mv^2\nv .
+ \end{aligned}
+ \lab{17}
+\]
+\[
+ \boxed{\ [\SSS]\nv=\left(\gamma\kappa+\frac{\mi}{2}\mv^2\right)\nv\ } .
+ \lab{18}
+\]
+由于 $\RR\nv$ 是切向量，法向条件和切向条件分别为
+\[
+ \begin{aligned}
+ -[p]+2[\nu\,\nv\cdot D(\uu)\nv]&=\gamma\kappa+\tfrac{\mi}{2}\mv^2,\\
+ P_\Gamma[2\nu D(\uu)]\nv+2\nu_r\nv\times(\ww-\om)&=0 .
+ \end{aligned}
+ \lab{19}
+\]
+式 (17) 未使用磁平衡或共线假设。磁牵引的切向跳跃为零，颗粒自旋仍能通过 $\RR\nv$ 改变界面两侧的黏性剪切。
+
+\pagehead{05}{移动界面的磁场能导数}
+\subt{先处理磁势的时间导数}
+以下计算独立于式 (11) 的应力选择。写 $\bbf=\BB/\mi=\hh+\mt$，故 $\divg\bbf_i=0$，$\bbf\cdot\nn=b_a$，界面两侧的 $\bbf\cdot\nv$ 同为 $b$。由式 (6) 取 $\psi=\varphi$ 可将场能改写成
+\[
+ \frac{E_h}{\mi}=\frac12\int_\Omega|\hh|^2\dd x
+ =\int_{\partial\Omega} b_a\varphi\dd S
+ -\int_{\OF(t)}\mm\cdot\hh_f\dd x
+ -\frac12\int_\Omega|\hh|^2\dd x .
+ \lab{20}
+\]
+取界面上的运动点，沿其轨迹对 $[\varphi]=0$ 求导。任一切向速度的贡献都由切向场连续性消掉，所以
+\[
+ [\partial_t\varphi]=-V[\partial_\nu\varphi]=V\mv .
+ \lab{21}
+\]
+方括号内取两侧欧拉导数的迹。$\partial_t\varphi$ 一般不属于全域 $H^1$。分相积分给出
+\[
+ \sum_{i=f,n}\int_{\Omega_i}\bbf_i\cdot\nabla\partial_t\varphi_i\dd x
+ =\int_{\partial\Omega}b_a\partial_t\varphi\dd S
+  +\int_\Gamma bV\mv\dd S .
+ \lab{22}
+\]
+\subt{界面上的平均场从何而来}
+对任一分相光滑的标量 $a$，移动区域上的输运公式给出
+\[
+ \frac{\mathrm d}{\mathrm dt}\sum_{i=f,n}\int_{\Omega_i(t)}a_i\dd x
+ =\sum_{i=f,n}\int_{\Omega_i(t)}\partial_t a_i\dd x+\int_\Gamma V[a]\dd S .
+\]
+将上式用于式 (20) 右端。所有含 $\partial_t\hh_i$ 的体积分正好是式 (22) 左端的负值，故外壁的 $b_a\partial_t\varphi$ 抵消。记 $\Pow=\mi\int_{\partial\Omega}\varphi\,\partial_t b_a\dd S$，则
+\[
+ \begin{aligned}
+ \frac{\dot E_h-\Pow}{\mi}
+ ={}&-\int_{\OF}\partial_t\mm\cdot\hh_f\dd x\\
+ &-\int_\Gamma V\left(\mm\cdot\hh_f+
+             \tfrac12[|\hh|^2]+b\mv\right)\dd S .
+ \end{aligned}
+ \lab{23}
+\]
+因为 $\tfrac12[|\hh|^2]+b\mv=\tfrac12\mv^2$，又有 $\av{\hh}=\hh_f+\tfrac12\mv\nv$，括号内恰为 $\mm\cdot\av{\hh}$。这给出与界面动力学无关的场能恒等式
+\[
+ \dot E_h=\Pow-\mi\int_{\OF}\hh_f\cdot\partial_t\mm\dd x
+               -\mi\int_\Gamma V\,\mm\cdot\av{\hh}\dd S .
+ \lab{24}
+\]
+\subt{再换成沿磁相质点的导数}
+用 $\divg\uu_f=0$、$\uu\cdot\nn=0$ 和 $\curl\hh_f=0$，磁化对流的分部积分给出
+\[
+ \mi\!\int_{\OF} \hh_f\cdot(\uu_f\cdot\nabla)\mm\dd x
+ =\mi\!\int_\Gamma V\,\mm\cdot\hh_f\dd S
+ -\int_{\OF}\ff\cdot\uu_f\dd x .
+ \lab{25}
+\]
+因此
+\[
+ \boxed{\dot E_h=\Pow-\mi\ip{\hh_f}{D_t\mm}{\OF}
+    -\ip{\ff}{\uu_f}{\OF}
+    -\frac{\mi}{2}\int_\Gamma \mv^2 V\dd S .}
+ \lab{26}
+\]
+最后一项正是式 (17) 的牵引跳跃对界面速度的功率。整个推导只用单侧迹，没有将不连续的磁场与界面上的奇异分布直接相乘。
+
+\pagehead{06}{平动、自旋与磁化之间的能量交换}
+\subt{边界条件及几何功}
+固定外壁取机械自由滑移，在磁相接触的固壁上取无自旋条件。令 $\Pn=I-\nn\otimes\nn$，
+\[
+ \uu\cdot\nn=0,\qquad \Pn\SSS\nn=0,\qquad
+ \ww=0\quad\text{于 }\partial\OF\cap\partial\Omega .
+ \lab{27}
+\]
+前两式用于整个外壁。这里取 $\eta_s>0$。若 $\eta_s=\eta=0$，自旋无空间扩散，便无需给定自旋边界条件。界面可闭合，或以直角接触光滑固壁并沿壁面移动，取两相壁面能相同、无接触线摩擦。以 $\bm\beta$ 表示界面的外余法向，有
+\[
+ \frac{\mathrm d}{\mathrm dt}|\Gamma|
+ =-\int_\Gamma\kappa V\dd S+
+ \int_{\partial\Gamma}\bm\beta\cdot\uu\dd\ell
+ =-\int_\Gamma\kappa V\dd S .
+ \lab{28}
+\]
+第二步使用 $\partial\Gamma=\varnothing$ 或 $\bm\beta\parallel\nn$。若接触角和壁面能另有规定，还需计入接触线功与润湿能。
+\subt{平动与自旋的动能}
+记 $K_u=\frac12\sum_i\int_{\Omega_i}\rho_i|\uu_i|^2\dd x$，$K_w=\frac{\zeta}{2}\int_{\OF}|\ww|^2\dd x$，$U_g=\sum_i\int_{\Omega_i}\rho_i gz\dd x$。用 $\uu_i$ 乘式 (15) 的平动方程并分相积分。压力的体功为零，外壁机械功为零，两侧的界面功之和为 $\int_\Gamma [\SSS]\nv\cdot\uu\dd S$。由式 (18)、(28) 和 $\RR:\nabla\uu_f=-4\nu_r\qq\cdot\om$，
+\[
+ \begin{aligned}
+ \frac{\mathrm d}{\mathrm dt}(K_u+U_g+\gamma|\Gamma|)
+     +\sum_i 2\nu_i\norm{D(\uu_i)}{\Omega_i}^2
+  ={}&4\nu_r\ip{\qq}{\om}{\OF}+\ip{\ff}{\uu_f}{\OF}\\[-2pt]
+  &+\frac{\mi}{2}\int_\Gamma \mv^2 V\dd S .
+ \end{aligned}
+ \lab{29}
+\]
+以下均用 $L^2$ 内积和范数。用 $\ww$ 乘自旋方程。界面上 $\CC\nv=0$，壁面上 $\ww=0$，无偶应力边界功。记 $P_{\mathrm{rot}}=\mi\ip{\mm\times\hh_f}{\ww}{\OF}$，得到
+\[
+ \dot K_w+2\eta_s\norm{D(\ww)}{\OF}^2+\eta\norm{\divg\ww}{\OF}^2
+ =-4\nu_r\ip{\qq}{\ww}{\OF}+P_{\mathrm{rot}} .
+ \lab{30}
+\]
+把上面两式的转动黏性功相加，可直接看出相对旋转的耗散
+\[
+ 4\nu_r\ip{\qq}{\om}{\OF}-4\nu_r\ip{\qq}{\ww}{\OF}
+ =-4\nu_r\norm{\ww-\om}{\OF}^2 .
+\]
+\subt{磁化内能与场能}
+将 $\dot E_m=(\mi/\chi)\ip{\mm}{D_t\mm}{\OF}$ 加到式 (26)。由式 (8) 及标量三重积，
+\[
+ \bm G\cdot(\ww\times\mm)=-\mi\,\ww\cdot(\mm\times\hh_f),\qquad
+ \frac{\chi}{\mi\tau}|\bm G|^2=\frac{\mi}{\chi\tau}|\mm-\chi\hh_f|^2 .
+\]
+因此
+\[
+ \ip{\bm G}{D_t\mm}{\OF}
+ =-P_{\mathrm{rot}}-\frac{\mi}{\chi\tau}\norm{\mm-\chi\hh_f}{\OF}^2 .
+ \lab{31}
+\]
+于是
+\[
+ \dot E_{\mathrm{mag}}+\frac{\mi}{\chi\tau}\norm{\mm-\chi\hh_f}{\OF}^2
+ =\Pow-P_{\mathrm{rot}}-\ip{\ff}{\uu_f}{\OF}
+    -\frac{\mi}{2}\int_\Gamma \mv^2 V\dd S .
+ \lab{32}
+\]
+
+\pagehead{07}{连续能量律与外部磁源}
+\subt{等温系统的自由能平衡}
+给定光滑的初始界面、两相相容的无散速度以及仅定义在 $\OF(0)$ 上的 $\ww_0,\mm_0$。由式 (6) 确定初始磁势。假设界面和分相解在考察时间内足够光滑，接触处的迹与积分有意义。定义
+\[
+ \begin{aligned}
+ \Ein={}&\sum_{i=f,n}\int_{\Omega_i(t)}
+ \left(\frac{\rho_i}{2}|\uu_i|^2+\rho_i gz\right)\dd x+\gamma|\Gamma(t)|\\
+ &+\int_{\OF(t)}\left(\frac{\zeta}{2}|\ww|^2+
+                  \frac{\mi}{2\chi}|\mm|^2\right)\dd x
+       +\frac{\mi}{2}\int_\Omega|\hh|^2\dd x ,
+ \end{aligned}
+ \lab{33}
+\]
+\[
+ \begin{aligned}
+ \Dis={}&\sum_{i=f,n}2\nu_i\norm{D(\uu_i)}{\Omega_i}^2
+        +4\nu_r\norm{\ww-\tfrac12\curl\uu_f}{\OF}^2\\
+ &+2\eta_s\norm{D(\ww)}{\OF}^2+\eta\norm{\divg\ww}{\OF}^2
+       +\frac{\mi}{\chi\tau}\norm{\mm-\chi\hh_f}{\OF}^2\ \geq 0 .
+ \end{aligned}
+ \lab{34}
+\]
+从式 (29)、(30)、(32) 可逐项读出能量的去向。表中每一行的功率之和都为零。
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\key{耦合功} & 平动部分 & 颗粒自旋 & 磁自由能\\
+\midrule
+Kelvin 体力 & $+P_K$ & $0$ & $-P_K$\\
+界面法向磁力 & $+P_\Gamma^{M}$ & $0$ & $-P_\Gamma^{M}$\\
+颗粒磁力矩 & $0$ & $+P_{\mathrm{rot}}$ & $-P_{\mathrm{rot}}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+这里 $P_K=\ip{\ff}{\uu_f}{\OF}$，$P_\Gamma^{M}=\frac{\mi}{2}\int_\Gamma\mv^2V\dd S$。利用 $\divg\partial_t\ha=0$ 和 $\hh=\nabla\varphi$，
+\[
+ \boxed{\displaystyle
+ \dot{\Ein}+\Dis=\Pow
+ =\mi\int_{\partial\Omega}\varphi\,\partial_t b_a\dd S
+ =\mi\int_\Omega\partial_t\ha\cdot\hh\dd x .}
+ \lab{35}
+\]
+恒定外场下 $\Ein(t)+\int_0^t\Dis(s)\dd s=\Ein(0)$。这允许界面能和重力势能上升，只要其他储能相应减少。时变外场下，外功可正可负。
+\note{\key{遗漏磁牵引的后果。} 若保留相内 Kelvin 力，却将式 (18) 改为 $[\SSS]\nv=\gamma\kappa\nv$，式 (35) 右端将多出 $-P_\Gamma^M$。它可以取任一符号，无法充当耗散。}
+\subt{外壁的切向牵引}
+式 (27) 只对机械应力施加自由滑移。若改为 $\Pn(\SSS+\TM)\nn=0$，则机械边界功为 $-\mi\int_{\partial\Omega} b_a\,\hh\cdot\uu\dd S$，应加在式 (35) 的右端。即使外场恒定，这项也未必为零。
+\subt{扣除背景磁场能}
+写 $\hh=\ha+\hh_d$。式 (6) 对 $\ha$ 的势和其时间导数分别测试，得到
+\[
+ \begin{aligned}
+ \Ein_{\mathrm{rel}}&=\Ein-\tfrac{\mi}{2}\norm{\ha}{\Omega}^2
+ =\Ein-E_h+\tfrac{\mi}{2}\norm{\hh_d}{\Omega}^2-\mi\ip{\mm}{\ha}{\OF},\\
+ \dot{\Ein}_{\mathrm{rel}}+\Dis&=-\mi\ip{\mm}{\partial_t\ha}{\OF}.
+ \end{aligned}
+ \lab{36}
+\]
+两种外功形式相差已知背景能的时间导数。边界式 (4) 适用于本有界域。若要显式描述容器外的真空、磁铁或线圈，还需确定外域场和供能方式。
+
+\pagehead{08}{压力的含义与物理检验}
+\subt{法向磁压为何有两种写法}
+本文的 $p$ 采用 Kelvin 体力约定，包含吸收入不可压缩压力的各向同性项。若对任一相内标量 $q$ 同步改写 $\widehat{\TM}=\TM-qI$ 及 $\widehat p=p-q$，则总应力不变。相内磁体力和磁牵引跳跃同时改变为
+\[
+ \divg\widehat{\TM}=\divg\TM-\nabla q,\qquad
+ [\widehat{\TM}]\nv=[\TM]\nv-[q]\nv .
+ \lab{37}
+\]
+例如，取 $q_f=\mi\mm\cdot\hh_f/2$、$q_n=0$，得 $\widehat{\TM}=\hh\otimes\BB-\frac12(\hh\cdot\BB)I$。这时机械牵引中的磁压为 $\mi(\mv^2+\mm\cdot\hh_f)/2$。在线性平衡 $\mm=\chi\hh_f$ 下，$\ff=\nabla q_f$，磁体力可完全吸收到压力里。有限弛豫时一般没有 $\ff=\nabla q_f$。
+\subt{静止界面与法向磁场}
+静止平衡下 $\uu=\ww=0$，$\mm=\chi\hh_f$。此处的 $p_f$ 对应 Rosensweig 文献 [1] 式 (21) 的 $p^*$。由式 (19) 得到磁相侧的压力条件
+\[
+ \boxed{p_f+\frac{\mi}{2}\mv^2=p_n-\gamma\kappa.}
+ \lab{38}
+\]
+无磁场时，半径 $R$ 的球形磁滴满足 $\kappa=-2/R$，故 $p_f-p_n=2\gamma/R$。这同时核对了压力和曲率符号。对平界面，若 $\hh_n=H_0\nv$，则
+\[
+ \hh_f=\frac{H_0}{1+\chi}\nv,\qquad
+ \mv=\frac{\chi H_0}{1+\chi},\qquad
+ [p]=-\frac{\mi}{2}\left(\frac{\chi H_0}{1+\chi}\right)^2.
+ \lab{39}
+\]
+再由静态体方程积分得到 $p_f=C_f-\rho_f gz+\mi\chi|\hh_f|^2/2$ 和 $p_n=C_n-\rho_n gz$。代回式 (38)，自由面形状满足
+\[
+ \gamma\kappa-(\rho_f-\rho_n)gz
+       +\frac{\mi}{2}\big(\chi|\hh_f|^2+\mv^2\big)=C_n-C_f .
+ \lab{40}
+\]
+两个磁项分别来自 Kelvin 体力的积分和磁牵引的跳跃。式 (40) 在场强不均匀时仍然成立，只要求静止、线性平衡及相内 $\chi$ 为常数。强场饱和时须配套修改式 (5)、(8)。
+\subt{物理依据与适用范围}
+{\small
+\key{[1]}\enspace R. E. Rosensweig，\href{https://doi.org/10.1063/1.334579}{\emph{Directions in ferrohydrodynamics (invited)}}，J. Appl. Phys. 57 (1985), 4259--4264。式 (1)--(10) 给出连续介质框架。式 (21) 可核对本文式 (38) 的准平衡极限。\par
+\key{[2]}\enspace K. R. Schumacher, J. J. Riley, B. A. Finlayson，\href{https://doi.org/10.1017/S0022112007009640}{\emph{Homogeneous turbulence in ferrofluids with a steady magnetic field}}，J. Fluid Mech.，§2.1。式 (2.3)--(2.4) 展示了涡旋黏性与磁力矩的配对。\par
+\key{[3]}\enspace R. H. Nochetto, K. Trivisa, F. Weber，\href{https://doi.org/10.1137/18M1224957}{\emph{On the Dynamics of Ferrofluids}}，SIAM J. Math. Anal. 51 (2019), 4245--4286。对照\href{https://arxiv.org/pdf/1810.10691}{预印本}式 (1.7)--(1.10) 的单相外功和耗散项。移动界面的式 (20)--(26) 在本文另行推导。\par
+\key{[4]}\enspace \href{https://doi.org/10.1017/jfm.2019.277}{\emph{The 2-3-4 spike competition in the Rosensweig instability}}，J. Fluid Mech. 870 (2019), 389--404。§2 给出了磁流体与空气的静态自由面条件，可对照式 (40)。}
+\end{document}

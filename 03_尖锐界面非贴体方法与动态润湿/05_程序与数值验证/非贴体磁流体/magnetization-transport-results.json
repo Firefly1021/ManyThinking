@@ -1,0 +1,76 @@
+{
+  "ordinary_two_phase_upwind_face": {
+    "relative_speed": 1.0,
+    "chi1": 2.0,
+    "chi2": 1.0,
+    "m1": 2.0,
+    "m2": 1.0,
+    "weighted_face_contribution": -0.5,
+    "unweighted_face_contribution": 0.5,
+    "scope": "Single face quadratic-form counterexample; not a full PDE counterexample."
+  },
+  "candidate_quadratic_identity": [
+    {
+      "dimension": 2,
+      "volume_transport": 0.06056304408081703,
+      "centered_internal_face_term": -0.09878768200036596,
+      "upwind_dissipation": 0.09237870536247425,
+      "geometric_interface_correction": 0.007033582905637114,
+      "shape_energy_rate": -0.03119105501391181,
+      "weighted_quadratic_identity_residual": 0.0,
+      "shape_energy_rate_fd_error": 2.676553423341943e-12,
+      "rotation_self_test_error": 0.0,
+      "scope": "Polynomial fields on moving phase boxes; verifies the transport quadratic identity, not a finite-element solution or full magnetic-energy theorem."
+    },
+    {
+      "dimension": 3,
+      "volume_transport": -0.08696147251431313,
+      "centered_internal_face_term": 0.10168672150431006,
+      "upwind_dissipation": 0.4772016141525593,
+      "geometric_interface_correction": -0.0027095419398158313,
+      "shape_energy_rate": 0.012015707050181065,
+      "weighted_quadratic_identity_residual": 5.551115123125783e-17,
+      "shape_energy_rate_fd_error": 4.5788154517945046e-11,
+      "rotation_self_test_error": 1.1102230246251565e-16,
+      "scope": "Polynomial fields on moving phase boxes; verifies the transport quadratic identity, not a finite-element solution or full magnetic-energy theorem."
+    }
+  ],
+  "weak_interface_and_constant_state_audit": [
+    {
+      "interface_segments": 2,
+      "P2_velocity_divergence_and_wall_constraint_error": 1.4210854715202004e-14,
+      "lumped_kinematic_equation_residual": 0.0,
+      "integrated_relative_normal_speed": 2.2551405187698492e-17,
+      "relative_speed_moment_against_x": 0.01126815731482535,
+      "constant_transport_candidate_residual_for_test_x": -0.005634078657412675,
+      "scope": "Flat-interface projection of an admissible continuous P2, elementwise divergence-free bulk velocity. Not a coupled PDE solve. Demonstrates that weak kinematics is not pointwise material motion and the candidate does not exactly preserve every constant transport state."
+    },
+    {
+      "interface_segments": 4,
+      "P2_velocity_divergence_and_wall_constraint_error": 1.4210854715202004e-14,
+      "lumped_kinematic_equation_residual": 0.0,
+      "integrated_relative_normal_speed": 3.469446951953614e-17,
+      "relative_speed_moment_against_x": 0.0017606749950366332,
+      "constant_transport_candidate_residual_for_test_x": -0.0008803374975183166,
+      "scope": "Flat-interface projection of an admissible continuous P2, elementwise divergence-free bulk velocity. Not a coupled PDE solve. Demonstrates that weak kinematics is not pointwise material motion and the candidate does not exactly preserve every constant transport state."
+    },
+    {
+      "interface_segments": 8,
+      "P2_velocity_divergence_and_wall_constraint_error": 1.4210854715202004e-14,
+      "lumped_kinematic_equation_residual": 0.0,
+      "integrated_relative_normal_speed": 2.42861286636753e-17,
+      "relative_speed_moment_against_x": 1.093330104228081e-05,
+      "constant_transport_candidate_residual_for_test_x": -5.466650521140405e-06,
+      "scope": "Flat-interface projection of an admissible continuous P2, elementwise divergence-free bulk velocity. Not a coupled PDE solve. Demonstrates that weak kinematics is not pointwise material motion and the candidate does not exactly preserve every constant transport state."
+    },
+    {
+      "interface_segments": 16,
+      "P2_velocity_divergence_and_wall_constraint_error": 1.4210854715202004e-14,
+      "lumped_kinematic_equation_residual": 0.0,
+      "integrated_relative_normal_speed": 3.0140820395097023e-17,
+      "relative_speed_moment_against_x": -4.644027169519718e-05,
+      "constant_transport_candidate_residual_for_test_x": 2.322013584759859e-05,
+      "scope": "Flat-interface projection of an admissible continuous P2, elementwise divergence-free bulk velocity. Not a coupled PDE solve. Demonstrates that weak kinematics is not pointwise material motion and the candidate does not exactly preserve every constant transport state."
+    }
+  ]
+}

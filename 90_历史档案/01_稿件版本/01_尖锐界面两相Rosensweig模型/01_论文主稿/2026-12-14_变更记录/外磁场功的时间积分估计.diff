@@ -1,0 +1,173 @@
+--- a/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
++++ b/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
+@@ -999,13 +999,9 @@
+ &+\mu\tau\langle(\bm u_h^{n+1}\cdot\bm\nu_h^{n+1})\bm m_h^{*,n+1},
+                 \{\nabla\varphi_h^{n+1}\}\rangle_{\Gamma_h^{n+1}}\\
+ &+\mu\tau(\bm w_h^{n+1}\times\bm m_h^{*,n+1},
+-\nabla\varphi_h^{n+1})=\mu\tau\left(
+-\frac{
+-3\bm h_a^{n+1}
+--4\bm h_a^n
+-+\bm h_a^{n-1}
+-}{2\tau}
+-+\frac1{\varsigma}\bm h_a^{n+1},
++\nabla\varphi_h^{n+1})=\mu\left(
++ \tfrac12(3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1})
++ +\frac{\tau}{\varsigma}\bm h_a^{n+1},
+ \nabla\varphi_h^{n+1}
+ \right).
+ \end{aligned}
+@@ -1046,9 +1042,9 @@
+ &+\frac{\mu\tau}{\varsigma }\left\|\nabla\varphi_h^{n+1}\right\|^2
+ +\frac{\mu\tau}{\varsigma }
+ \left\|\sqrt{\chi_h^{n+1}}\nabla\varphi_h^{n+1}\right\|^2\\
+-&=\mu\tau\left(
+-\frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}{2\tau}
+-+\frac{1}{\varsigma }\bm h_a^{n+1},
++&=\mu\left(
++ \tfrac12(3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1})
++ +\frac{\tau}{\varsigma}\bm h_a^{n+1},
+ \nabla\varphi_h^{n+1}
+  \right).
+ \end{aligned}
+@@ -1090,55 +1086,6 @@
+ \right\|^2.
+ \end{aligned}
+ $$
+-此外
+-$$
+-\begin{aligned}
+-\mu\tau\left(
+-\frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}{2\tau},
+-\nabla\varphi_h^{n+1}
+-\right)
+-&\leq \mu\tau
+-\left\|
+-\frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}{2\tau}
+-\right\|
+-\left\|\nabla\varphi_h^{n+1}\right\|\\
+-&\leq \mu\varsigma \tau
+-\left\|
+-\frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}{2\tau}
+-\right\|^2
+-+\frac{\mu\tau}{4\varsigma}
+-\left\|\nabla\varphi_h^{n+1}\right\|^2,\\
+-\frac{\mu\tau}{\varsigma}
+-\left(
+-\bm h_a^{n+1},
+-\nabla\varphi_h^{n+1}
+-\right)
+-&\leq \frac{\mu\tau}{\varsigma}
+-\left\|\bm h_a^{n+1}\right\|
+-\left\|\nabla\varphi_h^{n+1}\right\|\\
+-&\leq \frac{\mu\tau}{\varsigma}
+-\left\|\bm h_a^{n+1}\right\|^2
+-+\frac{\mu\tau}{4\varsigma}
+-\left\|\nabla\varphi_h^{n+1}\right\|^2.
+-\end{aligned}
+-$$
+-那么
+-$$
+-\begin{aligned}
+-&\mu\tau\left(
+-\frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}{2\tau}
+-+\frac{1}{\varsigma}\bm h_a^{n+1},
+-\nabla\varphi_h^{n+1}
+-\right)\\
+-&\leq \mu\varsigma\tau
+-\left\|
+-\frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}{2\tau}
+-\right\|^2+\frac{\mu\tau}{\varsigma}
+-\left\|\bm h_a^{n+1}\right\|^2
+-+\frac{\mu\tau}{2\varsigma}
+-\left\|\nabla\varphi_h^{n+1}\right\|^2.
+-\end{aligned}
+-$$
+ 
+ 为处理时间差分项,对同一内积空间中的$x,y,z$应用恒等式
+ $$
+@@ -1215,7 +1162,6 @@
+ \right\|^2.
+ \end{aligned}
+ $$
+-\newpage
+ \begin{Theorem}{修正离散能量的无条件稳定性}
+ 设$\bm h_a\in H^1(0,T;\bm L^2(\Omega))$.对任意$\tau>0$,全离散格式\eqref{eq:discrete_momentum}--\eqref{eq:discrete_auxiliary_variable}的解满足
+ \[
+@@ -1228,7 +1174,31 @@
+ \]
+ 其中$2\leq k\leq N_T$.特别地,当$\bm h_a=\bm0$时,对$1\leq n<N_T$有$\mathcal E_h^{n+1}\leq\mathcal E_h^n$.
+ \end{Theorem}
+-\noindent\textbf{证明.} 在上述等式中应用BDF2恒等式及磁化项与外磁场项的估计,略去非负的二阶差分平方项,得到
++\newpage
++\noindent\textbf{证明.} 先估计外磁场项.由Cauchy--Schwarz不等式和Young不等式,对几乎处处的$t\in(t^{n-1},t^{n+1})$有
++$$
++ \frac{\mu}{2}\left|(\partial_t\bm h_a(t),\nabla\varphi_h^{n+1})\right|
++ \leq \mu\varsigma\|\partial_t\bm h_a(t)\|^2
++     +\frac{\mu}{16\varsigma}\|\nabla\varphi_h^{n+1}\|^2 .
++$$
++外磁场的时间差分在同一物理点计算.将相邻两层的外磁场之差写成时间导数的积分,利用上式得到
++$$
++\begin{aligned}
++ &\frac{\mu}{2}\left(3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1},\nabla\varphi_h^{n+1}\right)\\
++ &=\frac{3\mu}{2}\int_{t^n}^{t^{n+1}}(\partial_t\bm h_a(t),\nabla\varphi_h^{n+1})\,\mathrm dt
++   -\frac{\mu}{2}\int_{t^{n-1}}^{t^n}(\partial_t\bm h_a(t),\nabla\varphi_h^{n+1})\,\mathrm dt\\
++ &\leq 3\mu\varsigma\int_{t^n}^{t^{n+1}}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt
++    +\mu\varsigma\int_{t^{n-1}}^{t^n}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt
++    +\frac{\mu\tau}{4\varsigma}\|\nabla\varphi_h^{n+1}\|^2 .
++\end{aligned}
++$$
++另一方面,
++$$
++ \frac{\mu\tau}{\varsigma}(\bm h_a^{n+1},\nabla\varphi_h^{n+1})
++ \leq\frac{\mu\tau}{\varsigma}\|\bm h_a^{n+1}\|^2
++     +\frac{\mu\tau}{4\varsigma}\|\nabla\varphi_h^{n+1}\|^2 .
++$$
++将上面两式代入各方程相加所得的等式,把$\frac{\mu\tau}{2\varsigma}\|\nabla\varphi_h^{n+1}\|^2$移至左端.再利用磁化项的估计及BDF2恒等式,略去非负的二阶差分平方项,得到
+ $$
+ \begin{aligned}
+  \mathcal E_h^{n+1}-\mathcal E_h^n
+@@ -1254,43 +1224,6 @@
+ % +\mathcal P_h^{n-1\to n+1}(\nabla\varphi_h^{n-1})
+ % \right\|^2\\
+ % &+\frac12|r^{n+1}-2r^n+r^{n-1}|^2\\
+-&\leq\mu\varsigma\tau\left\|
+-\frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}
+-{2\tau}
+-\right\|^2
+-+\frac{\mu\tau}{\varsigma}\|\bm h_a^{n+1}\|^2.
+-\end{aligned}
+-$$
+-
+-注意到
+-$$
+-\|\bm h_a(t^k,\cdot)-\bm h_a(t^{k-1},\cdot)\|^2=\left\|\int_{t^{k-1}}^{t^k}\partial_{t}\bm h_a(t)\mathrm{d}t\right\|^2\leq \tau \int_{t^{k-1}}^{t^k}\|\partial_{t}\bm h_a(t)\|^2\mathrm{d}t
+-$$
+-又因为
+-$$
+-3\bm h_a^{n+1}-4\bm h_a^{n}+\bm h^{n-1}_a=3(\bm h_a^{n+1}-\bm h^n_a)-(\bm h_a^n-\bm h^{n-1}_a)
+-$$
+-利用$\|3\bm a-\bm b\|^2\leq 12\|\bm a\|^2+4\|\bm b\|^2$,得到
+-$$
+-\begin{aligned}
+-\tau\left\|
+-\frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}
+-{2\tau}
+-\right\|^2
+-&\leq \frac{3}{\tau}
+-\left\|\bm h_a^{n+1}-\bm h_a^n\right\|^2
+-+\frac{1}{\tau}
+-\left\|\bm h_a^n-\bm h_a^{n-1}\right\|^2\\
+-&\leq 3\int_{t^n}^{t^{n+1}}
+-\left\|\partial_t\bm h_a(t)\right\|^2\,dt
+-+\int_{t^{n-1}}^{t^n}
+-\left\|\partial_t\bm h_a(t)\right\|^2\,dt.
+-\end{aligned}
+-$$
+-于是
+-$$
+-\begin{aligned}
+- \mathcal E_h^{n+1}-\mathcal E_h^n+\tau\mathcal D_h^{n+1}
+  &\leq 3\mu\varsigma\int_{t^n}^{t^{n+1}}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt
+     +\mu\varsigma\int_{t^{n-1}}^{t^n}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt\\
+  &\quad+\frac{\mu\tau}{\varsigma}\|\bm h_a^{n+1}\|^2.

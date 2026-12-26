@@ -1,0 +1,36 @@
+% !TEX root = ../研究生开题报告_10页版.tex
+% 采用同一条局部界面曲线，红色为磁相，蓝色为非磁相。
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\normalsize,line width=.65pt]
+  \begin{scope}
+    \clip (0,0) rectangle (5.6,3.05);
+    \def\wave{plot[domain=0:5.6,samples=101,smooth,variable=\x]
+      (\x,{1.5+.32*sin(360*\x/5.6)})}
+    \fill[phaseBlue] (0,0) rectangle (5.6,3.05);
+    \ifdiffuse
+      % 过渡层中两相的颜色经中性浅色平滑过渡。
+      \foreach \i in {0,...,40}{
+        \pgfmathsetmacro{\dy}{.40-.80*\i/40}
+        \pgfmathsetmacro{\tint}{100*abs(cos(180*\i/40))}
+        \ifnum\i<20 \colorlet{bandcolor}{phaseBlue!\tint!white}%
+        \else \colorlet{bandcolor}{phaseRed!\tint!white}\fi
+        \path[fill=bandcolor,yshift=\dy cm] \wave -- (5.6,-.55) -- (0,-.55) -- cycle;
+      }
+      \node[text=white] at (1.20,2.48) {$\phi\approx-1$};
+      \node[text=white] at (1.20,.65) {$\phi\approx 1$};
+      \draw[white,thin,|<->|,preaction={draw=black!53,line width=.95pt}] (4.2,.78) -- (4.2,1.58);
+      \node[text=white] (tag) at (4.20,2.33) {过渡层};
+      \draw[thin,white] (tag) -- (4.2,1.66);
+    \else
+      \path[fill=phaseRed] \wave -- (5.6,0) -- (0,0) -- cycle;
+      \draw[white,line width=.85pt] \wave;
+      \node[text=white] at (1.20,2.48) {$\Omega_2(t)$};
+      \node[text=white] at (1.20,.65) {$\Omega_1(t)$};
+      \node[text=white] (tag) at (4.52,2.13) {$\Gamma(t)$};
+      \draw[thin,white] (tag) -- (4.2,1.18);
+      \draw[->,white] (2.8,1.50) -- ++({.72*.32*pi/2.8},.72)
+        node[above,text=white] {$\boldsymbol{\nu}$};
+    \fi
+  \end{scope}
+\end{tikzpicture}%
+}

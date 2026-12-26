@@ -1,0 +1,221 @@
+--- a/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
++++ b/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
+@@ -7,7 +7,7 @@
+ \thispagestyle{empty}
+ \maketitle
+ \begin{abstract}
+-    This note records a fitted ALE finite element method for a sharp-interface two-phase Rosensweig model. The magnetization and particle angular velocity are defined in the magnetic phase. We use a continuous piecewise linear magnetic potential on the whole domain and update the fitted mesh locally. The BDF2 scheme uses a scalar auxiliary variable for the surface energy. The energy estimate accounts for the work at the moving boundary of the interface.
++    This note records a fitted ALE finite element method for a sharp-interface two-phase Rosensweig model. The magnetization and particle angular velocity are defined in the magnetic phase. We use a continuous piecewise linear magnetic potential on the whole domain and update the fitted mesh locally. We retain the boundary integral in the weak curvature equation and prove unconditional stability of the modified BDF2 energy using a scalar auxiliary variable (SAV).
+     
+     \keywords{Ferrofluid, Rosensweig model, Sharp interface, ALE variational formulation, Finite element method}
+ \end{abstract}
+@@ -905,13 +905,10 @@
+ \right\rangle_{\Gamma_h^{n+1}}
+ =\langle\bm\beta_h^{n+1},\bm Y_h\rangle_{\partial\Gamma_h^{n+1}}.
+ \label{eq:discrete_curvature}\\
+-&\begin{aligned}
+- D_t r^{n+1}
+- &=-\frac{\gamma}{2Q_h^{n+1}}
+-       \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}\\
+- &\quad+\frac{\gamma}{2Q_h^{n+1}}
+-       \langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
+-\end{aligned}
++&D_{t}r^{n+1}=-\frac{\gamma}{2Q^{n+1}_h}\left\langle
++\kappa_h^{*,n+1}\boldsymbol\nu_h^{n+1},
++D_{t}\bm X^{n+1}_h
++\right\rangle_{\Gamma_h^{n+1}}.
+ \label{eq:discrete_auxiliary_variable}
+ \end{align}
+ 对任意
+@@ -923,22 +920,36 @@
+  &(\bm Y_h,\xi_h)\in\mathcal X_{0,h}^{n+1}\times\mathcal K_h^{n+1}
+ \end{aligned}
+ $$
+-成立.在\eqref{eq:discrete_curvature}和\eqref{eq:discrete_auxiliary_variable}中,$\bm\beta_h^{n+1}$为本步已知界面$\Gamma_h^{n+1}$在其边界上的外单位余法向量,按相邻的界面单元计算.两式采用同一边界积分.其中$D_t\bm X_h^{n+1}$为本步待求的界面速度,与由网格顶点坐标计算的$\bm a_h^{*,n+1}$相区别.
++成立.在\eqref{eq:discrete_curvature}中,$\bm\beta_h^{n+1}$为$\Gamma_h^{n+1}$在其边界上的外单位余法向量,按相邻的界面单元计算.由于接触点或接触线沿同一平直壁面移动,$D_t\bm X_h^{n+1}\in\mathcal X_{0,h}^{n+1}$.取$\bm Y_h=D_t\bm X_h^{n+1}$,得到
++$$
++\begin{aligned}
++ &\langle\nabla_{s,h}\bm X_h^{n+1},\nabla_{s,h}D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}
++   +\langle\kappa_h^{n+1}\bm\nu_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}\\
++ &\qquad=\langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
++\end{aligned}
++$$
++这里的边界积分用本步未知的界面速度$D_t\bm X_h^{n+1}$计算,不要求其为零.式\eqref{eq:discrete_auxiliary_variable}以\eqref{eq:discrete_momentum}中的外推曲率$\kappa_h^{*,n+1}$定义$r^{n+1}$.它只对连续辅助变量方程中的曲率项作离散.当边界积分非零时,该项与$Q'(t)$并不相等.
+ 
+ 起步时给定初始界面、速度、角速度、磁化强度及曲率.在第一个时间步,格式中的$\mathcal D_\tau$取$(v_h^1-\mathcal P_h^{0\to1}v_h^0)/\tau$,$D_t$取相应的一阶差分,外推量取初值在新网格上的拉回,网格速度取相邻两层节点坐标的差商.外加磁场的时间差分始终在同一物理点计算.
+ 
+-在\eqref{eq:discrete_interface_motion}中取$\xi_h=\kappa_h^{*,n+1}\in\mathcal K_h^{n+1}$,代入\eqref{eq:discrete_auxiliary_variable},有
+-$$
+-\begin{aligned}
+- r^{n+1}
+-  &=\frac{4r^n-r^{n-1}}3
+-    -\frac{\gamma\tau}{3Q_h^{n+1}}
+-       \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},\bm u_h^{n+1}\rangle_{\Gamma_h^{n+1}}\\
+-  &\quad+\frac{\gamma\tau}{3Q_h^{n+1}}
+-       \langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
+-\end{aligned}
+-$$
+-这里\eqref{eq:discrete_interface_motion}只给出了界面法向速度的弱等式,不能据此将边界积分中的$D_t\bm X_h^{n+1}$换成$\bm u_h^{n+1}$.将上式代入\eqref{eq:discrete_momentum}后,动量方程中仍含有$\bm X_h^{n+1}$.故在给定的$\mathcal T_h^{n+1}$上,将速度、压力、角速度、磁势与界面位置、曲率联立求解.也可将$r^{n+1}$一并保留在该线性方程组中.随后由\eqref{eq:discrete_magnetization}求磁化强度,由$D_t\bm X_h^{n+1}$进行下一步局部ALE更新.
++在\eqref{eq:discrete_interface_motion}中取$\xi_h=\kappa_h^{*,n+1}\in\mathcal K_h^{n+1}$,得到
++$$
++ \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}
++ =\langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},\bm u_h^{n+1}\rangle_{\Gamma_h^{n+1}} .
++$$
++代入\eqref{eq:discrete_auxiliary_variable},有
++$$
++ r^{n+1}=\frac{4r^n-r^{n-1}}3
++   -\frac{\gamma\tau}{3Q_h^{n+1}}
++        \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},\bm u_h^{n+1}\rangle_{\Gamma_h^{n+1}} .
++$$
++将上式代入\eqref{eq:discrete_momentum},把已知项移至右端,左端增加的双线性项为
++$$
++ \frac{\gamma^2\tau}{3(Q_h^{n+1})^2}
++ \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},\bm u_h^{n+1}\rangle_{\Gamma_h^{n+1}}
++ \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},\bm v_h\rangle_{\Gamma_h^{n+1}} .
++$$
++该项对应的矩阵半正定,秩至多为一.在给定的$\mathcal T_h^{n+1}$上联立求解速度、压力、角速度和磁势后,将所得速度代入$r^{n+1}$的表达式.再由\eqref{eq:discrete_magnetization}求磁化强度,由\eqref{eq:discrete_interface_motion}和\eqref{eq:discrete_curvature}求界面位置与曲率,用$D_t\bm X_h^{n+1}$进行下一步局部ALE更新.
+ 
+ \paragraph{离散能量估计.}
+ 以下设各层网格满足上述逐相保向双射条件,历史内积按定义计算,成对的体积分和界面积分取相同的求积公式.
+@@ -1002,29 +1013,18 @@
+ 
+ 在\eqref{eq:discrete_interface_motion}中取$\xi_h=-\gamma\tau\frac{r^{n+1}}{Q^{n+1}_h}\kappa^{*,n+1}_h$,得到
+ $$
+--\gamma\tau\frac{r^{n+1}}{Q^{n+1}_h}\left\langle\kappa^{*,n+1}_h\bm \nu^{n+1}_h,D_{t}\bm X^{n+1}_h\right\rangle_{\Gamma_h^{n+1}}+\gamma\tau\frac{r^{n+1}}{Q^{n+1}_h}\left\langle\kappa^{*,n+1}_h\bm \nu^{n+1}_h,\bm u^{n+1}_h\right\rangle_{\Gamma_h^{n+1}}=0,
+-$$
+-
+-由于接触点或接触线在同一平直壁面上移动,$D_t\bm X_h^{n+1}\in\mathcal X_{0,h}^{n+1}$.在\eqref{eq:discrete_curvature}中取$\bm Y_h=D_t\bm X_h^{n+1}$,得到
+-$$
+-\begin{aligned}
+- &\langle\nabla_{s,h}\bm X_h^{n+1},\nabla_{s,h}D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}
+-   +\langle\kappa_h^{n+1}\bm\nu_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}\\
+- &\qquad=\langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
+-\end{aligned}
+-$$
+-注意上式中的曲率为$\kappa_h^{n+1}$,而动量方程与辅助变量方程中取相同的外推曲率$\kappa_h^{*,n+1}$.将\eqref{eq:discrete_auxiliary_variable}乘以$2\tau r^{n+1}$,得
+-$$
+-\begin{aligned}
+- &2\tau r^{n+1}D_t r^{n+1}
++-\gamma\tau\frac{r^{n+1}}{Q^{n+1}_h}\left\langle\kappa^{*,n+1}_h\bm \nu^{n+1}_h,D_{t}\bm X^{n+1}_h\right\rangle_{\Gamma_h^{n+1}}+\gamma\tau\frac{r^{n+1}}{Q^{n+1}_h}\left\langle\kappa^{*,n+1}_h\bm \nu^{n+1}_h,\bm u^{n+1}_h\right\rangle_{\Gamma_h^{n+1}}=0.
++$$
++
++将\eqref{eq:discrete_auxiliary_variable}乘以$2\tau r^{n+1}$,得
++$$
++ 2\tau r^{n+1}D_t r^{n+1}
+  +\gamma\tau\frac{r^{n+1}}{Q_h^{n+1}}
+-  \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}\\
+- &\qquad=\gamma\tau\frac{r^{n+1}}{Q_h^{n+1}}
+-    \langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
+-\end{aligned}
+-$$
+-
+-将四个体方程的测试结果与界面运动方程及辅助变量方程的测试结果相加.动量和磁势方程中的磁力体积分及界面积分分别相消,角速度方程中的磁矩项也与磁势方程中的相应项相消.界面运动方程使曲率功相消,辅助变量方程右端的边界功保留.于是得到
++   \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}=0.
++$$
++将以上两式相加,含$D_t\bm X_h^{n+1}$的两项相消.剩下的曲率项与\eqref{eq:discrete_momentum}中取$\bm v_h=\tau\bm u_h^{n+1}$所得的曲率项相消.这一步只用到了\eqref{eq:discrete_interface_motion}中的法向速度关系,没有令\eqref{eq:discrete_curvature}中的边界积分为零.
++
++将四个体方程和上述两式相加,动量和磁势方程中的磁力体积分及界面积分分别相消,角速度方程中的磁矩项与磁势方程中的相应项相消.由$\nabla\times\bm u_h^{n+1}=2\bm\omega_h^{n+1}$,得到
+ $$
+ \begin{aligned}
+ &\tau\left(\mathcal{D}_\tau\bm\zeta_{u,h}^{n+1},\bm\zeta_{u,h}^{n+1}\right)
+@@ -1050,9 +1050,7 @@
+ \frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}{2\tau}
+ +\frac{1}{\varsigma }\bm h_a^{n+1},
+ \nabla\varphi_h^{n+1}
+-\right)\\
+-&\quad+\gamma\tau\frac{r^{n+1}}{Q_h^{n+1}}
+-    \langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
++ \right).
+ \end{aligned}
+ $$
+ 
+@@ -1155,7 +1153,15 @@
+  \|y\|=\|v_h^n\|,\qquad
+  \|2y-z\|=\|2v_h^n-\mathcal P_h^{n-1\to n}v_h^{n-1}\|.
+ $$
+-分别取$v_h=\bm\zeta_{u,h},\bm\zeta_{w,h},\bm m_h,\nabla\varphi_h$,对$r$取恒等传递.定义离散能量
++分别取$v_h=\bm\zeta_{u,h},\bm\zeta_{w,h},\bm m_h,\nabla\varphi_h$,对$r$取恒等传递.特别地,
++$$
++\begin{aligned}
++ 2\tau r^{n+1}D_t r^{n+1}
++ &=\frac12\left[|r^{n+1}|^2+|2r^{n+1}-r^n|^2-|r^n|^2-|2r^n-r^{n-1}|^2\right]\\
++ &\quad+\frac12|r^{n+1}-2r^n+r^{n-1}|^2 .
++\end{aligned}
++$$
++定义修正离散能量
+ $$
+ \begin{aligned}
+ \mathcal E_h^n
+@@ -1209,7 +1215,20 @@
+ \right\|^2.
+ \end{aligned}
+ $$
+-将上述恒等式代入并略去非负的二阶差分平方项,得到
++\newpage
++\begin{Theorem}{修正离散能量的无条件稳定性}
++设$\bm h_a\in H^1(0,T;\bm L^2(\Omega))$.对任意$\tau>0$,全离散格式\eqref{eq:discrete_momentum}--\eqref{eq:discrete_auxiliary_variable}的解满足
++\[
++\begin{aligned}
++ \mathcal E_h^k+\tau\sum_{n=1}^{k-1}\mathcal D_h^{n+1}
++ &\leq\mathcal E_h^1+\frac{\mu\tau}{\varsigma}\sum_{n=1}^{k-1}\|\bm h_a^{n+1}\|^2\\
++ &\quad+\mu\varsigma\left(3\int_{t^1}^{t^k}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt
++    +\int_{t^0}^{t^{k-1}}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt\right),
++\end{aligned}
++\]
++其中$2\leq k\leq N_T$.特别地,当$\bm h_a=\bm0$时,对$1\leq n<N_T$有$\mathcal E_h^{n+1}\leq\mathcal E_h^n$.
++\end{Theorem}
++\noindent\textbf{证明.} 在上述等式中应用BDF2恒等式及磁化项与外磁场项的估计,略去非负的二阶差分平方项,得到
+ $$
+ \begin{aligned}
+  \mathcal E_h^{n+1}-\mathcal E_h^n
+@@ -1239,9 +1258,7 @@
+ \frac{3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1}}
+ {2\tau}
+ \right\|^2
+-+\frac{\mu\tau}{\varsigma}\|\bm h_a^{n+1}\|^2\\
+-&\quad+\gamma\tau\frac{r^{n+1}}{Q_h^{n+1}}
+-   \langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
+++\frac{\mu\tau}{\varsigma}\|\bm h_a^{n+1}\|^2.
+ \end{aligned}
+ $$
+ 
+@@ -1276,28 +1293,17 @@
+  \mathcal E_h^{n+1}-\mathcal E_h^n+\tau\mathcal D_h^{n+1}
+  &\leq 3\mu\varsigma\int_{t^n}^{t^{n+1}}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt
+     +\mu\varsigma\int_{t^{n-1}}^{t^n}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt\\
+- &\quad+\frac{\mu\tau}{\varsigma}\|\bm h_a^{n+1}\|^2
+-    +\gamma\tau\frac{r^{n+1}}{Q_h^{n+1}}
+-      \langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
+-\end{aligned}
+-$$
+-
+-对$n=1,\ldots,k-1$求和,每个时间小区间上的积分系数至多为$4\mu\varsigma$,于是对$2\le k\le N_T$有
+-$$
+-\begin{aligned}
+- \mathcal E_h^k+\tau\sum_{n=1}^{k-1}\mathcal D_h^{n+1}
+- &\leq\mathcal E_h^1+4\mu\varsigma\int_0^{t^k}\|\partial_t\bm h_a(t)\|^2\,\mathrm dt
+-      +\frac{\mu\tau}{\varsigma}\sum_{n=1}^{k-1}\|\bm h_a^{n+1}\|^2\\
+- &\quad+\gamma\tau\sum_{n=1}^{k-1}\frac{r^{n+1}}{Q_h^{n+1}}
+-  \langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
+-\end{aligned}
+-$$
+-当$\bm h_a=\bm0$时,若本步的离散边界功
+-$$
+- \gamma\tau\frac{r^{n+1}}{Q_h^{n+1}}
+-  \langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}}\leq0,
+-$$
+-则$\mathcal E_h^{n+1}\leq\mathcal E_h^n$.闭合界面的边界功为零.对于沿外壁移动的接触点或接触线,壁面上的法向约束不能确定该项的符号.此时累积能量估计须保留边界功,仅由$\bm h_a=\bm0$不能推出离散能量单调不增.这里表面项为$\frac12(|r^n|^2+|2r^n-r^{n-1}|^2)$,上述推导没有使用离散等式$(r^n)^2=\gamma|\Gamma_h^n|+C_0$.
++ &\quad+\frac{\mu\tau}{\varsigma}\|\bm h_a^{n+1}\|^2.
++\end{aligned}
++$$
++
++对$n=1,\ldots,k-1$求和即得所述估计.当$\bm h_a=\bm0$时,由上式直接得到
++$$
++ \mathcal E_h^{n+1}+\tau\mathcal D_h^{n+1}\leq\mathcal E_h^n .
++$$
++由于$\mathcal D_h^{n+1}\geq0$,故修正离散能量逐步不增.\hfill$\blacksquare$
++
++定理中界面对应的能量为$\frac12\big(|r^n|^2+|2r^n-r^{n-1}|^2\big)$.证明未使用$(r^n)^2=\gamma|\Gamma_h^n|+C_0$,也未对接触角作限制.
+ 
+ \newpage
+ \section{Numerical experiments}

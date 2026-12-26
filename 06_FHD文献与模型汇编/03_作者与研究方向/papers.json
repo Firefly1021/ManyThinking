@@ -1,0 +1,784 @@
+[
+  {
+    "key": "E01",
+    "doi": "10.4208/nmtma.OA-2022-0163",
+    "title": "Mixed Finite Element Methods for the Ferrofluid Model with Magnetization Paralleled to the Magnetic Field",
+    "authors": [
+      "Yongke Wu",
+      "Xiaoping Xie"
+    ],
+    "year": 2023,
+    "journal": "Numerical Mathematics: Theory, Methods and Applications",
+    "volume": "16",
+    "issue": "2",
+    "pages": "489-510",
+    "online": [
+      [
+        2023,
+        4,
+        10
+      ]
+    ],
+    "group": "单相 FHD",
+    "seed": "R16",
+    "overlap": "Yongke Wu; Xiaoping Xie",
+    "topic": "磁化平行于磁场的约化模型；Maxwell–Navier–Stokes 混合有限元。",
+    "assessment": "可补充一种独立的磁化闭合：先明确平行磁化假设，再比较它与包含磁化输运、松弛和旋转项的动力学模型。论文引入辅助未知量以分成可分别求解的子系统，并在相应假设下分析离散可解性和最优阶误差。",
+    "limit": "已核对出版社摘要及元数据。平行假设不自动等价于所有准平衡极限，需全文核对具体本构关系。",
+    "url": "https://www.global-sci.com/nmtma/article/view/14442",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.4208/nmtma.OA-2022-0163",
+    "abstract_from_crossref": true,
+    "model_branch": "单相 FHD：Shliomis、平行磁化与待核分支",
+    "seed_files": [
+      {
+        "key": "R16",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2024 - Energy-stable mixed finite element methods for the Rosensweig ferrofluid flow model.pdf",
+        "title": "Energy-stable mixed finite element methods for the Rosensweig ferrofluid flow model"
+      }
+    ]
+  },
+  {
+    "key": "E02",
+    "doi": "10.1016/j.cnsns.2023.107330",
+    "title": "Energy-stable mixed finite element methods for a ferrofluid flow model",
+    "authors": [
+      "Yongke Wu",
+      "Xiaoping Xie"
+    ],
+    "year": 2023,
+    "journal": "Communications in Nonlinear Science and Numerical Simulation",
+    "volume": "125",
+    "issue": "",
+    "pages": "107330",
+    "online": null,
+    "group": "单相 FHD",
+    "seed": "R16",
+    "overlap": "Yongke Wu; Xiaoping Xie",
+    "topic": "Shliomis 模型的能量稳定混合有限元。",
+    "assessment": "与本地同作者的 Rosensweig 混合有限元论文形成直接对照。出版社引言明确针对 Shliomis 系统，通过等价重写与适当空间选择继承能量结构，适合比较磁化及磁静力学未知量的离散配对。",
+    "limit": "已核对出版社摘要/引言节选；离散唯一性、误差估计和正则性条件须以全文定理为准。参考文献采用正式期刊题名。",
+    "url": "https://doi.org/10.1016/j.cnsns.2023.107330",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.cnsns.2023.107330",
+    "abstract_from_crossref": false,
+    "model_branch": "单相 FHD：Shliomis、平行磁化与待核分支",
+    "seed_files": [
+      {
+        "key": "R16",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2024 - Energy-stable mixed finite element methods for the Rosensweig ferrofluid flow model.pdf",
+        "title": "Energy-stable mixed finite element methods for the Rosensweig ferrofluid flow model"
+      }
+    ]
+  },
+  {
+    "key": "E03",
+    "doi": "10.4208/jcm.2402-m2023-0181",
+    "title": "A First-Order, Semi-Implicit, and Unconditionally Energy-Stable Scheme for an Incompressible Ferrohydrodynamics Flow",
+    "authors": [
+      "Xiaojing Dong",
+      "Huayi Huang",
+      "Yunqing Huang"
+    ],
+    "year": 2025,
+    "journal": "Journal of Computational Mathematics",
+    "volume": "43",
+    "issue": "4",
+    "pages": "866-897",
+    "online": [
+      [
+        2025,
+        7,
+        12
+      ]
+    ],
+    "group": "单相 FHD",
+    "seed": "R03",
+    "overlap": "Xiaojing Dong; Huayi Huang; Yunqing Huang",
+    "topic": "正则化 Shliomis；一阶半隐式无条件能量稳定格式。",
+    "assessment": "模型由不可压 Navier–Stokes、磁化演化和磁静力学组成。可补入正则化项对先验估计和时间离散的作用，并与该组 Rosensweig 工作比较。摘要明确给出时间半离散的严格误差分析。",
+    "limit": "当前证据为出版社摘要。不能据此将时间半离散误差结论推广为任意全离散空间格式的误差定理。",
+    "url": "https://www.global-sci.com/JCM/article/view/12653",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.4208/jcm.2402-m2023-0181",
+    "abstract_from_crossref": true,
+    "model_branch": "单相 FHD：Shliomis、平行磁化与待核分支",
+    "seed_files": [
+      {
+        "key": "R03",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2026 - A fully discrete finite element method with second-order temporal accuracy for the Rosensweig model.pdf",
+        "title": "A fully discrete finite element method with second-order temporal accuracy for the Rosensweig model"
+      }
+    ]
+  },
+  {
+    "key": "E04",
+    "doi": "10.1007/s10444-025-10249-5",
+    "title": "Energy-stable and efficient finite element schemes for the Shliomis model of ferrofluid flows",
+    "authors": [
+      "Guo-Dong Zhang",
+      "Kejia Pan",
+      "Xiaoming He",
+      "Xiaofeng Yang"
+    ],
+    "year": 2025,
+    "journal": "Advances in Computational Mathematics",
+    "volume": "51",
+    "issue": "4",
+    "pages": "36",
+    "online": [
+      [
+        2025,
+        7,
+        16
+      ]
+    ],
+    "group": "单相 FHD",
+    "seed": "R10; R14; R15; R17",
+    "overlap": "Guo-Dong Zhang; Xiaoming He; Xiaofeng Yang",
+    "topic": "Shliomis 的两类线性能量稳定有限元算法。",
+    "assessment": "出版社摘要区分连续/间断混合处理与解耦连续有限元方案，并以预测校正和稳定化处理耦合项。可用来扩充单相 Shliomis 的弱形式与求解方式比较，避免只依赖两相论文反推单相模型。",
+    "limit": "已核对 Springer 论文页；两个算法的实际未知量、全局磁耦合和能量定义须逐式阅读全文。",
+    "url": "https://link.springer.com/article/10.1007/s10444-025-10249-5",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1007/s10444-025-10249-5",
+    "abstract_from_crossref": false,
+    "model_branch": "单相 FHD：Shliomis、平行磁化与待核分支",
+    "seed_files": [
+      {
+        "key": "R10",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2021 - Decoupled, Linear, and Unconditionally Energy Stable Fully Discrete Finite Element Numerical Scheme for a Two-Phase Ferrohydrodynamics Model.pdf",
+        "title": "Decoupled, Linear, and Unconditionally Energy Stable Fully Discrete Finite Element Numerical Scheme for a Two-Phase Ferrohydrodynamics Model"
+      },
+      {
+        "key": "R14",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2023 - Reformulated Weak Formulation and Efficient Fully Discrete Finite Element Method for a Two-Phase Ferrohydrodynamics Shliomis Model.pdf",
+        "title": "Reformulated Weak Formulation and Efficient Fully Discrete Finite Element Method for a Two-Phase Ferrohydrodynamics Shliomis Model"
+      },
+      {
+        "key": "R15",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2024 - A Unified Framework of the SAV-ZEC Method for a Mass-Conserved Allen-Cahn Type Two-Phase Ferrofluid Flow Model.pdf",
+        "title": "A Unified Framework of the SAV-ZEC Method for a Mass-Conserved Allen-Cahn Type Two-Phase Ferrofluid Flow Model"
+      },
+      {
+        "key": "R17",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2025 - Efficient Fully Discrete Finite Element Scheme for the Ferrohydrodynamic Rosensweig Model and Simulations of Ferrofluid Rotational Flow Problems.pdf",
+        "title": "Efficient Fully Discrete Finite Element Scheme for the Ferrohydrodynamic Rosensweig Model and Simulations of Ferrofluid Rotational Flow Problems"
+      }
+    ]
+  },
+  {
+    "key": "E05",
+    "doi": "10.1002/zamm.202400025",
+    "title": "Numerical simulation of the ferrohydrodynamics flow using an unconditionally stable second‐order scheme",
+    "authors": [
+      "Aytura Keram",
+      "Pengzhan Huang"
+    ],
+    "year": 2024,
+    "journal": "ZAMM - Journal of Applied Mathematics and Mechanics / Zeitschrift für Angewandte Mathematik und Mechanik",
+    "volume": "104",
+    "issue": "7",
+    "pages": "e202400025",
+    "online": [
+      [
+        2024,
+        4,
+        19
+      ]
+    ],
+    "group": "单相 FHD",
+    "seed": "R06",
+    "overlap": "Aytura Keram; Pengzhan Huang",
+    "topic": "单相 FHD；二阶后向差分、外推线性化和解耦。",
+    "assessment": "可补充固定时间步下二阶时间离散的对照。出版社登记摘要声称全离散方案无条件稳定，方法使用 BDF2 与非线性外推，产生依次求解的线性方程。",
+    "limit": "当前摘要未充分给出所用磁化正则化及全部边界条件；暂列单相 FHD，模型分支待全文复核，不能由题名直接判为完整 Rosensweig。",
+    "url": "https://doi.org/10.1002/zamm.202400025",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1002/zamm.202400025",
+    "abstract_from_crossref": true,
+    "model_branch": "单相 FHD：Shliomis、平行磁化与待核分支",
+    "seed_files": [
+      {
+        "key": "R06",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2025 - Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows.pdf",
+        "title": "Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E06",
+    "doi": "10.1007/s10473-026-0223-1",
+    "title": "On the stability of a variable time step scheme for the ferrohydrodynamics flow",
+    "authors": [
+      "Aytura Keram",
+      "Pengzhan Huang",
+      "Yinnian He"
+    ],
+    "year": 2026,
+    "journal": "Acta Mathematica Scientia",
+    "volume": "46",
+    "issue": "2",
+    "pages": "971-992",
+    "online": [
+      [
+        2025,
+        12,
+        22
+      ]
+    ],
+    "group": "单相 FHD",
+    "seed": "R06",
+    "overlap": "Aytura Keram; Pengzhan Huang; Yinnian He",
+    "topic": "单相 FHD；可变时间步的线性解耦格式。",
+    "assessment": "可补充非均匀时间网格的处理。出版社摘要介绍可变步长后向 Euler、显式非线性项和稳定性分析，应与二阶固定步长工作区分。",
+    "limit": "正式卷期为 2026 年，首次在线为 2025-12-22。标题和已读摘要不足以支持任意步长下的无条件能量稳定结论；条件及模型分支待全文核验。",
+    "url": "https://link.springer.com/article/10.1007/s10473-026-0223-1",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1007/s10473-026-0223-1",
+    "abstract_from_crossref": false,
+    "model_branch": "单相 FHD：Shliomis、平行磁化与待核分支",
+    "seed_files": [
+      {
+        "key": "R06",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2025 - Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows.pdf",
+        "title": "Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E07",
+    "doi": "10.1007/s42967-023-00347-w",
+    "title": "Error Estimates of Finite Element Method for the Incompressible Ferrohydrodynamics Equations",
+    "authors": [
+      "Shipeng Mao",
+      "Jiaao Sun"
+    ],
+    "year": 2025,
+    "journal": "Communications on Applied Mathematics and Computation",
+    "volume": "7",
+    "issue": "2",
+    "pages": "485-535",
+    "online": [
+      [
+        2024,
+        5,
+        6
+      ]
+    ],
+    "group": "单相 FHD",
+    "seed": "R12; R13",
+    "overlap": "Shipeng Mao",
+    "topic": "简化不可压 FHD/Shliomis；有限元误差分析。",
+    "assessment": "此条由本地 MHD 论文作者 Shipeng Mao 直接扩展得到，说明检索并非只使用原有 FHD 核心作者。研究一阶半隐式有限元的可解性、稳定性及误差，可作为模型简化与数值分析对象是否一致的检查样本。",
+    "limit": "已核对官方期刊摘要；采用简化模型，不能替代自洽磁场下完整 Rosensweig 的分析。2024-05-06 首次在线，2025 年归卷。",
+    "url": "https://www.camc.shu.edu.cn/EN/10.1007/s42967-023-00347-w",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1007/s42967-023-00347-w",
+    "abstract_from_crossref": false,
+    "model_branch": "单相 FHD：Shliomis、平行磁化与待核分支",
+    "seed_files": [
+      {
+        "key": "R12",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\06_磁流体力学_MHD\\2025 - An incompressibility, div B = 0 preserving, current density, helicity, energy-conserving finite element method for incompressible MHD systems.pdf",
+        "title": "An incompressibility, div B = 0 preserving, current density, helicity, energy-conserving finite element method for incompressible MHD systems"
+      },
+      {
+        "key": "R13",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\06_磁流体力学_MHD\\2026 - A Structure-Preserving, Helicity-Conserving High-Order ALE Finite Element Method for Compressible Ideal MHD Systems.pdf",
+        "title": "A Structure-Preserving, Helicity-Conserving High-Order ALE Finite Element Method for Compressible Ideal MHD Systems"
+      }
+    ]
+  },
+  {
+    "key": "E08",
+    "doi": "10.1007/s11425-024-2393-y",
+    "title": "On the Rosensweig model: A linear, energy-stable, and convergent finite element method",
+    "authors": [
+      "Xiaojing Dong",
+      "Huayi Huang",
+      "Yunqing Huang",
+      "Qili Tang"
+    ],
+    "year": 2025,
+    "journal": "Science China Mathematics",
+    "volume": "68",
+    "issue": "11",
+    "pages": "2753-2772",
+    "online": [
+      [
+        2025,
+        7,
+        24
+      ]
+    ],
+    "group": "单相 FHD",
+    "seed": "R03",
+    "overlap": "Xiaojing Dong; Huayi Huang; Yunqing Huang",
+    "topic": "Rosensweig；线性能量稳定且收敛的有限元。",
+    "assessment": "可与本地 2026 年同组二阶 Rosensweig 论文并列，构成模型和时间离散层次的前后关系。出版社摘要报告半隐式能量稳定构造以及利用紧性工具证明无条件收敛。",
+    "limit": "已核对 Springer 摘要与书目信息；收敛的函数空间、正则化、维数及解的唯一性范围需查全文，不将摘要表述提升为完整模型强解的普遍定理。",
+    "url": "https://link.springer.com/article/10.1007/s11425-024-2393-y",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1007/s11425-024-2393-y",
+    "abstract_from_crossref": false,
+    "model_branch": "含微旋转的 Rosensweig 模型",
+    "seed_files": [
+      {
+        "key": "R03",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2026 - A fully discrete finite element method with second-order temporal accuracy for the Rosensweig model.pdf",
+        "title": "A fully discrete finite element method with second-order temporal accuracy for the Rosensweig model"
+      }
+    ]
+  },
+  {
+    "key": "E09",
+    "doi": "10.1016/j.cnsns.2025.109271",
+    "title": "Stability and convergence of a variable time step scheme for Rosensweig’s ferrohydrodynamics equations",
+    "authors": [
+      "Aytura Keram",
+      "Pengzhan Huang",
+      "Yinnian He"
+    ],
+    "year": 2026,
+    "journal": "Communications in Nonlinear Science and Numerical Simulation",
+    "volume": "152",
+    "issue": "",
+    "pages": "109271",
+    "online": null,
+    "group": "单相 FHD",
+    "seed": "R06",
+    "overlap": "Aytura Keram; Pengzhan Huang; Yinnian He",
+    "topic": "正则化 Rosensweig；可变步长格式的稳定与收敛。",
+    "assessment": "补充微旋转、磁化和流体共同演化时的可变步长处理。可重点比较磁化扩散及其边界条件，以及辅助变量如何参与能量抵消。",
+    "limit": "已核对出版社摘要及模型节选。卷期为 2026 年，DOI 中的 2025 不是卷期年份；收敛假设不能从标题省略。",
+    "url": "https://doi.org/10.1016/j.cnsns.2025.109271",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.cnsns.2025.109271",
+    "abstract_from_crossref": false,
+    "model_branch": "含微旋转的 Rosensweig 模型",
+    "seed_files": [
+      {
+        "key": "R06",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2025 - Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows.pdf",
+        "title": "Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E10",
+    "doi": "10.1016/j.jcp.2025.114561",
+    "title": "A diffuse interface model and fully decoupled, energy-stable scheme for the two-phase ferrofluid flows in porous media",
+    "authors": [
+      "Guo-Dong Zhang",
+      "Shuai Zhou",
+      "Yunqing Huang",
+      "Xiaoming He",
+      "Xiaofeng Yang"
+    ],
+    "year": 2026,
+    "journal": "Journal of Computational Physics",
+    "volume": "548",
+    "issue": "",
+    "pages": "114561",
+    "online": null,
+    "group": "两相 FHD",
+    "seed": "R03; R10; R14; R15; R17",
+    "overlap": "Guo-Dong Zhang; Yunqing Huang; Xiaoming He; Xiaofeng Yang",
+    "topic": "Cahn–Hilliard–Darcy–磁化–磁静力学。",
+    "assessment": "这是两相 FHD 的多孔介质分支：动量层由自由流体演化转为多孔介质 Darcy 耦合。机构库摘要报告热力学一致模型及二阶、线性、完全解耦的 SAV–ZEC 方案，归入两相 FHD，注明 Darcy 耦合分支。",
+    "limit": "已核对作者机构库摘要和 Crossref。二阶、解耦、唯一可解及能量稳定均为论文报告的结论，尚未逐式审计全部求解块。",
+    "url": "https://scholarsmine.mst.edu/math_stat_facwork/1733/",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.jcp.2025.114561",
+    "abstract_from_crossref": false,
+    "model_branch": "两相多孔介质与 Darcy–磁化耦合",
+    "seed_files": [
+      {
+        "key": "R03",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2026 - A fully discrete finite element method with second-order temporal accuracy for the Rosensweig model.pdf",
+        "title": "A fully discrete finite element method with second-order temporal accuracy for the Rosensweig model"
+      },
+      {
+        "key": "R10",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2021 - Decoupled, Linear, and Unconditionally Energy Stable Fully Discrete Finite Element Numerical Scheme for a Two-Phase Ferrohydrodynamics Model.pdf",
+        "title": "Decoupled, Linear, and Unconditionally Energy Stable Fully Discrete Finite Element Numerical Scheme for a Two-Phase Ferrohydrodynamics Model"
+      },
+      {
+        "key": "R14",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2023 - Reformulated Weak Formulation and Efficient Fully Discrete Finite Element Method for a Two-Phase Ferrohydrodynamics Shliomis Model.pdf",
+        "title": "Reformulated Weak Formulation and Efficient Fully Discrete Finite Element Method for a Two-Phase Ferrohydrodynamics Shliomis Model"
+      },
+      {
+        "key": "R15",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2024 - A Unified Framework of the SAV-ZEC Method for a Mass-Conserved Allen-Cahn Type Two-Phase Ferrofluid Flow Model.pdf",
+        "title": "A Unified Framework of the SAV-ZEC Method for a Mass-Conserved Allen-Cahn Type Two-Phase Ferrofluid Flow Model"
+      },
+      {
+        "key": "R17",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2025 - Efficient Fully Discrete Finite Element Scheme for the Ferrohydrodynamic Rosensweig Model and Simulations of Ferrofluid Rotational Flow Problems.pdf",
+        "title": "Efficient Fully Discrete Finite Element Scheme for the Ferrohydrodynamic Rosensweig Model and Simulations of Ferrofluid Rotational Flow Problems"
+      }
+    ]
+  },
+  {
+    "key": "E11",
+    "doi": "10.1016/j.cma.2025.118018",
+    "title": "An unconditionally stable variable time step scheme for two-phase ferrofluid flows",
+    "authors": [
+      "Aytura Keram",
+      "Pengzhan Huang",
+      "Yinnian He"
+    ],
+    "year": 2025,
+    "journal": "Computer Methods in Applied Mechanics and Engineering",
+    "volume": "442",
+    "issue": "",
+    "pages": "118018",
+    "online": null,
+    "group": "两相 FHD",
+    "seed": "R06",
+    "overlap": "Aytura Keram; Pengzhan Huang; Yinnian He",
+    "topic": "两相 FHD；可变时间步、一阶后向 Euler 与辅助变量。",
+    "assessment": "可在现有 Cahn–Hilliard–Shliomis 章节补入非均匀时间网格样本。出版社摘要报告两个标量辅助变量、显式处理耦合非线性，以及不施加时间步限制的稳定性。",
+    "limit": "已核对出版社摘要与书目，不能把一阶可变步长稳定性等同于二阶可变 BDF2 的相同步长范围。",
+    "url": "https://doi.org/10.1016/j.cma.2025.118018",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.cma.2025.118018",
+    "abstract_from_crossref": false,
+    "model_branch": "两相磁化动力学与准平衡极限",
+    "seed_files": [
+      {
+        "key": "R06",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2025 - Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows.pdf",
+        "title": "Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E12",
+    "doi": "10.1137/25M1772769",
+    "title": "Global Existence of Weak Solutions to a Two-Phase Diffuse Interface Model of Ferrofluids Dynamics",
+    "authors": [
+      "Samuel Lanthaler",
+      "Franziska Weber"
+    ],
+    "year": 2026,
+    "journal": "SIAM Journal on Mathematical Analysis",
+    "volume": "58",
+    "issue": "5",
+    "pages": "4723-4771",
+    "online": [
+      [
+        2026,
+        9,
+        10
+      ]
+    ],
+    "group": "两相 FHD",
+    "seed": "R08",
+    "overlap": "Franziska Weber",
+    "topic": "两相扩散界面 FHD；全局弱解和磁化准平衡极限。",
+    "assessment": "模型耦合 Navier–Stokes、磁化、磁静力学与 Cahn–Hilliard，另一相可磁性也可非磁性。论文构造零松弛时间极限仍有意义的能量关系，证明全局弱解存在并严格证明趋于准平衡系统。此条能补强模型层的数学依据。",
+    "limit": "SIAM 已于 2026-09-10 在线发表；卷期日期为 2026-10-31，在线日期已在本次截止日前。尚未逐条核验弱解定理的全部假设。",
+    "url": "https://epubs.siam.org/doi/abs/10.1137/25M1772769",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1137/25M1772769",
+    "abstract_from_crossref": true,
+    "model_branch": "两相磁化动力学与准平衡极限",
+    "seed_files": [
+      {
+        "key": "R08",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\01_铁磁流体基础与数学理论\\2019 - On the dynamics of ferrofluids - global weak solutions to the Rosensweig system and rigorous convergence to equilibrium.pdf",
+        "title": "On the dynamics of ferrofluids: global weak solutions to the Rosensweig system and rigorous convergence to equilibrium"
+      }
+    ]
+  },
+  {
+    "key": "E13",
+    "doi": "10.1016/j.compfluid.2023.105821",
+    "title": "A hybrid immersed interface and phase-field-based lattice Boltzmann method for multiphase ferrofluid flow",
+    "authors": [
+      "Qiang He",
+      "Weifeng Huang",
+      "Jianjun Xu",
+      "Yang Hu",
+      "Decai Li"
+    ],
+    "year": 2023,
+    "journal": "Computers &amp; Fluids",
+    "volume": "255",
+    "issue": "",
+    "pages": "105821",
+    "online": null,
+    "group": "两相 FHD",
+    "seed": "R36; R37",
+    "overlap": "Qiang He; Weifeng Huang; Yang Hu; Decai Li",
+    "topic": "浸入界面磁势求解与相场 LBM 混合模型。",
+    "assessment": "磁标势的尖锐界面跳跃与流体相场在同一算法中结合，磁应力跳跃以界面力处理。适合与本地尖锐界面论文的界面条件并列核查，特别是磁牵引如何进入应力平衡。",
+    "limit": "已核对出版社摘要及 Crossref。它采用混合界面处理，不能简单归为全部未知量均为尖锐界面的完整 sharp-interface 模型。",
+    "url": "https://doi.org/10.1016/j.compfluid.2023.105821",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.compfluid.2023.105821",
+    "abstract_from_crossref": false,
+    "model_branch": "磁静力闭合的两相界面模型",
+    "seed_files": [
+      {
+        "key": "R36",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2024 - Phase-field-based finite element model for two-phase ferrofluid flows.pdf",
+        "title": "Phase-field-based finite element model for two-phase ferrofluid flows"
+      },
+      {
+        "key": "R37",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2018 - Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows.pdf",
+        "title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E14",
+    "doi": "10.1016/j.matcom.2025.04.034",
+    "title": "Phase field-lattice Boltzmann model for axisymmetric two-phase ferrofluid flows",
+    "authors": [
+      "Yuqi Zhu",
+      "Shiting Zhang",
+      "Yang Hu",
+      "Xiaoqiang Yue",
+      "Shi Shu",
+      "Qiang He",
+      "Decai Li"
+    ],
+    "year": 2025,
+    "journal": "Mathematics and Computers in Simulation",
+    "volume": "237",
+    "issue": "",
+    "pages": "281-315",
+    "online": null,
+    "group": "两相 FHD",
+    "seed": "R36; R37",
+    "overlap": "Yang Hu; Qiang He; Decai Li",
+    "topic": "轴对称两相相场 LBM；保守 Allen–Cahn。",
+    "assessment": "以轴对称框架联立界面、流场和磁标势，并加入相应几何源项，可补入柱坐标/轴对称模型。出版社摘要包含 Chapman–Enskog 一致性推导及数值验证。",
+    "limit": "已核对出版社摘要。文中测试的密度和黏度比范围属于算例证据，不能当作对所有参数的稳定性定理。",
+    "url": "https://doi.org/10.1016/j.matcom.2025.04.034",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.matcom.2025.04.034",
+    "abstract_from_crossref": false,
+    "model_branch": "磁静力闭合的两相界面模型",
+    "seed_files": [
+      {
+        "key": "R36",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2024 - Phase-field-based finite element model for two-phase ferrofluid flows.pdf",
+        "title": "Phase-field-based finite element model for two-phase ferrofluid flows"
+      },
+      {
+        "key": "R37",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2018 - Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows.pdf",
+        "title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E15",
+    "doi": "10.1063/5.0256574",
+    "title": "Phase-field lattice Boltzmann model with adaptive mesh refinement for ferrofluid interfacial dynamics",
+    "authors": [
+      "Zhenchao Guo",
+      "Shiting Zhang",
+      "Yuqi Zhu",
+      "Yang Hu",
+      "Qiang He",
+      "Xiaolong Yang",
+      "Decai Li"
+    ],
+    "year": 2025,
+    "journal": "Physics of Fluids",
+    "volume": "37",
+    "issue": "2",
+    "pages": "022148",
+    "online": [
+      [
+        2025,
+        2,
+        25
+      ]
+    ],
+    "group": "两相 FHD",
+    "seed": "R36; R37",
+    "overlap": "Yang Hu; Qiang He; Decai Li",
+    "topic": "保守 Allen–Cahn、速度型流动方程与带伪时间磁势；AMR。",
+    "assessment": "这篇能将同一相场模型的空间实现扩展至块结构自适应网格。磁势伪时间求解与界面演化必须区分物理时间；适合检查计算磁场的方式是否改变所用连续模型。",
+    "limit": "已核对出版社通过 Crossref 登记的完整摘要和元数据。自适应效率及不稳定性抑制属于数值实验结果；未宣称一般能量稳定定理。第一作者按 Crossref 登记为 Zhenchao Guo，二级索引存在异名。",
+    "url": "https://doi.org/10.1063/5.0256574",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1063/5.0256574",
+    "abstract_from_crossref": true,
+    "model_branch": "磁静力闭合的两相界面模型",
+    "seed_files": [
+      {
+        "key": "R36",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2024 - Phase-field-based finite element model for two-phase ferrofluid flows.pdf",
+        "title": "Phase-field-based finite element model for two-phase ferrofluid flows"
+      },
+      {
+        "key": "R37",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2018 - Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows.pdf",
+        "title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E16",
+    "doi": "10.1063/5.0302541",
+    "title": "Ferrofluid dynamics with a free energy magnetic model in the simplified lattice Boltzmann method",
+    "authors": [
+      "Xing-Bin Zhang",
+      "Ting Hu",
+      "Yuan Gao",
+      "Shi-Jia Zhang",
+      "Adnan Khan",
+      "Xiao-Dong Niu"
+    ],
+    "year": 2025,
+    "journal": "Physics of Fluids",
+    "volume": "37",
+    "issue": "12",
+    "pages": "123362",
+    "online": [
+      [
+        2025,
+        12,
+        22
+      ]
+    ],
+    "group": "两相 FHD",
+    "seed": "R37",
+    "overlap": "Xiaodong Niu",
+    "topic": "将磁贡献写入总自由能的相场–简化 LBM。",
+    "assessment": "可补充磁场通过自由能进入界面动力学的构造，与直接加入磁体力的处理作来源清楚的比较。摘要报告液滴变形、合并及实验对比；该条对能量一致的连续模型汇编比单纯算例扩展更有价值。",
+    "limit": "证据为出版社登记到 Crossref 的完整摘要；自由能耦合不自动等于已经证明离散能量衰减，完整本构和变分导数须阅读全文。",
+    "url": "https://doi.org/10.1063/5.0302541",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1063/5.0302541",
+    "abstract_from_crossref": true,
+    "model_branch": "磁静力闭合的两相界面模型",
+    "seed_files": [
+      {
+        "key": "R37",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2018 - Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows.pdf",
+        "title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E17",
+    "doi": "10.1016/j.amc.2020.125769",
+    "title": "A magnetic field coupling lattice Boltzmann model and its application on the merging process of multiple-ferrofluid-droplet system",
+    "authors": [
+      "Xiang Li",
+      "Peng Yu",
+      "Xiao-Dong Niu",
+      "De-Cai Li",
+      "Hiroshi Yamaguchi"
+    ],
+    "year": 2021,
+    "journal": "Applied Mathematics and Computation",
+    "volume": "393",
+    "issue": "",
+    "pages": "125769",
+    "online": null,
+    "group": "两相 FHD",
+    "seed": "R37",
+    "overlap": "Xiaodong Niu; Decai Li",
+    "topic": "Navier–Stokes–Cahn–Hilliard 与自校正磁势；液滴合并。",
+    "assessment": "补入磁偶极体力转写为磁表面力、Cahn–Hilliard 质量修正以及磁静力学自校正求解这一支模型。适合与本地 2018 年相场 LBM 比较界面磁力和质量守恒处理。",
+    "limit": "正式卷期为 2021 年，虽 DOI 含 2020，仍按卷期年份纳入。已核对出版社摘要，未把质量修正的数值效果泛化成任意网格上的严格守恒结论。",
+    "url": "https://doi.org/10.1016/j.amc.2020.125769",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.amc.2020.125769",
+    "abstract_from_crossref": false,
+    "model_branch": "磁静力闭合的两相界面模型",
+    "seed_files": [
+      {
+        "key": "R37",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2018 - Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows.pdf",
+        "title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E18",
+    "doi": "10.1016/j.apm.2022.12.025",
+    "title": "A magnetic field coupling fractional step lattice Boltzmann model for the complex interfacial behavior in magnetic multiphase flows",
+    "authors": [
+      "Xiang Li",
+      "Zhi-Qiang Dong",
+      "Lian-Ping Wang",
+      "Xiao-Dong Niu",
+      "Hiroshi Yamaguchi",
+      "De-Cai Li",
+      "Peng Yu"
+    ],
+    "year": 2023,
+    "journal": "Applied Mathematical Modelling",
+    "volume": "117",
+    "issue": "",
+    "pages": "219-250",
+    "online": null,
+    "group": "两相 FHD",
+    "seed": "R37",
+    "overlap": "Xiaodong Niu; Decai Li",
+    "topic": "磁场耦合分步 LBM；复杂界面和大密度比。",
+    "assessment": "可补充磁势自校正与预测校正流动求解的连接方式。出版社摘要报告宏观方程的二阶一致性，以及 Rosensweig 尖峰和液滴撞壁等算例。",
+    "limit": "2023 年归卷；不能因 DOI 含 2022 另列一篇。二阶 Chapman–Enskog 一致性与网格误差定理、无条件能量稳定性分别是不同结论。",
+    "url": "https://doi.org/10.1016/j.apm.2022.12.025",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.apm.2022.12.025",
+    "abstract_from_crossref": false,
+    "model_branch": "磁静力闭合的两相界面模型",
+    "seed_files": [
+      {
+        "key": "R37",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2018 - Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows.pdf",
+        "title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows"
+      }
+    ]
+  },
+  {
+    "key": "E19",
+    "doi": "10.1016/j.amc.2022.127503",
+    "title": "A simplified phase-field lattice Boltzmann method with a self-corrected magnetic field for the evolution of spike structures in ferrofluids",
+    "authors": [
+      "Xiao-Dong Niu",
+      "Adnan Khan",
+      "Yi Ouyang",
+      "Mu-Feng Chen",
+      "De-Cai Li",
+      "Hiroshi Yamaguchi"
+    ],
+    "year": 2023,
+    "journal": "Applied Mathematics and Computation",
+    "volume": "436",
+    "issue": "",
+    "pages": "127503",
+    "online": null,
+    "group": "两相 FHD",
+    "seed": "R37",
+    "overlap": "Xiaodong Niu; Decai Li",
+    "topic": "相场简化 LBM、自校正磁场和尖峰结构。",
+    "assessment": "为不另外求解磁化演化方程的磁静力闭合分支补充样本。研究永磁体和不同外场下的尖峰、磁通分布及能量估计，可与保留独立磁化未知量的模型明确区分。",
+    "limit": "已核对出版社摘要及元数据；尖峰算例中的 Rosensweig instability 是现象名称，不能据此认定使用了含微旋转的 Rosensweig PDE。",
+    "url": "https://doi.org/10.1016/j.amc.2022.127503",
+    "status": "confirmed",
+    "metadata_source": "https://api.crossref.org/works/10.1016/j.amc.2022.127503",
+    "abstract_from_crossref": false,
+    "model_branch": "两相 FHD：磁静力闭合的相场数值方法",
+    "seed_files": [
+      {
+        "key": "R37",
+        "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2018 - Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows.pdf",
+        "title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows"
+      }
+    ]
+  }
+]

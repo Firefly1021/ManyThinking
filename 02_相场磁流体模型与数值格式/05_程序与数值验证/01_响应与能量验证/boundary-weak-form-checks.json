@@ -1,0 +1,41 @@
+{
+  "scope": "Nonperiodic frozen weak response-stage checks; no full time/spatial convergence claim.",
+  "checks": [
+    {
+      "quadrature_nodes_per_direction": 5,
+      "boundary_type": "unit-square no-slip; weak Neumann magnetic response",
+      "max_velocity_wall_trace": 0.0,
+      "max_velocity_divergence": 0.0,
+      "magnetic_weak_constraint_residual": 8.397420984064117e-17,
+      "magnetic_response_operator_norm": 1.000000000000038,
+      "coercivity_margin": 0.2965647213323828,
+      "local_elimination_vs_monolithic_residual": 5.54973343547282e-17,
+      "energy_identity_residual": 0.0,
+      "velocity_schur_symmetric_min": 21.482404394569066
+    },
+    {
+      "quadrature_nodes_per_direction": 7,
+      "boundary_type": "unit-square no-slip; weak Neumann magnetic response",
+      "max_velocity_wall_trace": 0.0,
+      "max_velocity_divergence": 0.0,
+      "magnetic_weak_constraint_residual": 5.876337173796686e-17,
+      "magnetic_response_operator_norm": 1.000000000000015,
+      "coercivity_margin": 0.30344919687377864,
+      "local_elimination_vs_monolithic_residual": 6.09035129846643e-17,
+      "energy_identity_residual": 8.673617379884035e-18,
+      "velocity_schur_symmetric_min": 21.469618762043226
+    },
+    {
+      "quadrature_nodes_per_direction": 9,
+      "boundary_type": "unit-square no-slip; weak Neumann magnetic response",
+      "max_velocity_wall_trace": 0.0,
+      "max_velocity_divergence": 0.0,
+      "magnetic_weak_constraint_residual": 1.7630008785308197e-16,
+      "magnetic_response_operator_norm": 1.0000000000000682,
+      "coercivity_margin": 0.3061870710269238,
+      "local_elimination_vs_monolithic_residual": 7.542090463668574e-17,
+      "energy_identity_residual": 3.469446951953614e-18,
+      "velocity_schur_symmetric_min": 21.475094898041025
+    }
+  ]
+}

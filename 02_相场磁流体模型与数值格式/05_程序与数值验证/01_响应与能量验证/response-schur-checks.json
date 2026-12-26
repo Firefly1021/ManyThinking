@@ -1,0 +1,206 @@
+{
+  "scope": "Original kinetic+field energy and original magnetic constraint, two-rate saturation and beta. Phase is fixed; full phase/capillary energy still open.",
+  "stage": [
+    {
+      "dt": 0.01,
+      "minimum_kappa": 1.580132561786469,
+      "endpoint_constraint_residual": 6.771469042037068e-17,
+      "energy_change": -0.000568822373523955,
+      "extra_response_dissipation": 3.35854013270246e-11,
+      "energy_balance_residual": -9.709439852142239e-18,
+      "external_work": 0.0,
+      "fluid_rhs_solves": 2,
+      "potential_solves": 1,
+      "reaction_correction_norm": 1.5702666229083025e-06,
+      "response_vs_endpoint_system_difference": 1.6142694481521722e-17,
+      "field_amplitude": 0.0
+    },
+    {
+      "dt": 0.2,
+      "minimum_kappa": 1.580132561786469,
+      "endpoint_constraint_residual": 1.8568505236313872e-16,
+      "energy_change": -0.008477414915806836,
+      "extra_response_dissipation": 5.871653128121564e-08,
+      "energy_balance_residual": 2.778518206411341e-17,
+      "external_work": 0.0,
+      "fluid_rhs_solves": 2,
+      "potential_solves": 1,
+      "reaction_correction_norm": 0.00014132930166819985,
+      "response_vs_endpoint_system_difference": 3.2147791508472765e-17,
+      "field_amplitude": 0.0
+    },
+    {
+      "dt": 1.0,
+      "minimum_kappa": 1.580132561786469,
+      "endpoint_constraint_residual": 2.301845684580696e-17,
+      "energy_change": -0.017198793936602487,
+      "extra_response_dissipation": 7.920985523676344e-07,
+      "energy_balance_residual": -2.9504275135235417e-18,
+      "external_work": 0.0,
+      "fluid_rhs_solves": 2,
+      "potential_solves": 1,
+      "reaction_correction_norm": 0.000566402548401516,
+      "response_vs_endpoint_system_difference": 1.4002446484328007e-17,
+      "field_amplitude": 0.0
+    },
+    {
+      "dt": 3.0,
+      "minimum_kappa": 1.580132561786469,
+      "endpoint_constraint_residual": 1.67468033667882e-17,
+      "energy_change": -0.01419013978266398,
+      "extra_response_dissipation": 1.8682493580334572e-06,
+      "energy_balance_residual": -1.1193540397965579e-18,
+      "external_work": 0.0,
+      "fluid_rhs_solves": 2,
+      "potential_solves": 1,
+      "reaction_correction_norm": 0.0008881266820587833,
+      "response_vs_endpoint_system_difference": 7.477215042585919e-18,
+      "field_amplitude": 0.0
+    },
+    {
+      "dt": 0.01,
+      "minimum_kappa": 1.991100350692541,
+      "endpoint_constraint_residual": 3.5787950364976276e-17,
+      "energy_change": -0.00015765153478731176,
+      "extra_response_dissipation": 1.1583277492980293e-09,
+      "energy_balance_residual": -1.214306433183765e-17,
+      "external_work": 0.0023993957179646104,
+      "fluid_rhs_solves": 2,
+      "potential_solves": 1,
+      "reaction_correction_norm": 7.977293739966023e-06,
+      "response_vs_endpoint_system_difference": 4.318517021470471e-18,
+      "field_amplitude": 0.5
+    },
+    {
+      "dt": 0.2,
+      "minimum_kappa": 2.0246629509306495,
+      "endpoint_constraint_residual": 5.4281104825690973e-17,
+      "energy_change": 0.0010372651289924319,
+      "extra_response_dissipation": 2.73539494951515e-06,
+      "energy_balance_residual": 0.0,
+      "external_work": 0.05109591815288464,
+      "fluid_rhs_solves": 2,
+      "potential_solves": 1,
+      "reaction_correction_norm": 0.0009435936756822756,
+      "response_vs_endpoint_system_difference": 4.0326750144140634e-17,
+      "field_amplitude": 0.5
+    },
+    {
+      "dt": 1.0,
+      "minimum_kappa": 2.0380312573076074,
+      "endpoint_constraint_residual": 4.696408059538676e-17,
+      "energy_change": 0.03260879099795351,
+      "extra_response_dissipation": 5.329311508026669e-05,
+      "energy_balance_residual": 0.0,
+      "external_work": 0.20409547175433887,
+      "fluid_rhs_solves": 2,
+      "potential_solves": 1,
+      "reaction_correction_norm": 0.004811708861293675,
+      "response_vs_endpoint_system_difference": 2.812390789117991e-17,
+      "field_amplitude": 0.5
+    },
+    {
+      "dt": 3.0,
+      "minimum_kappa": 1.788709901885312,
+      "endpoint_constraint_residual": 3.261220236554219e-17,
+      "energy_change": 0.02354856101810239,
+      "extra_response_dissipation": 1.5191705320007732e-05,
+      "energy_balance_residual": 0.0,
+      "external_work": 0.11237303327715624,
+      "fluid_rhs_solves": 2,
+      "potential_solves": 1,
+      "reaction_correction_norm": 0.0029131634979381793,
+      "response_vs_endpoint_system_difference": 5.89565014795068e-18,
+      "field_amplitude": 0.5
+    }
+  ],
+  "general_matrix_lemma": {
+    "cases": 200,
+    "minimum_symmetric_response_eigenvalue": 5.8620861574546886e-08,
+    "maximum_inverse_norm": 0.9999999680713836
+  },
+  "no_input_trajectory": {
+    "steps": 64,
+    "minimum_kappa": 1.7106994644784506,
+    "maximum_energy_change": -2.2879907090730402e-05,
+    "max_balance_residual": 2.5130361707953684e-17
+  },
+  "fixed_phase_temporal_convergence": [
+    {
+      "steps": 8,
+      "state_error": 0.0001344702037662175
+    },
+    {
+      "steps": 16,
+      "state_error": 3.3289123915164275e-05,
+      "order": 2.014163724292262
+    },
+    {
+      "steps": 32,
+      "state_error": 8.37502644570669e-06,
+      "order": 1.9908852517679336
+    },
+    {
+      "steps": 64,
+      "state_error": 2.1119121254374543e-06,
+      "order": 1.9875439392036107
+    },
+    {
+      "steps": 128,
+      "state_error": 5.313391560475286e-07,
+      "order": 1.9908448682798683
+    }
+  ],
+  "reference_refinement_difference": 7.570719879606129e-16,
+  "dropping_pressure_projection_probe": [
+    {
+      "steps": 8,
+      "projected_error": 0.001047319509043864,
+      "unprojected_error": 0.03895828377280745
+    },
+    {
+      "steps": 16,
+      "projected_error": 0.00026228961674151427,
+      "unprojected_error": 0.019641279290153874,
+      "projected_order": 1.9974690350334725,
+      "unprojected_order": 0.9880412244721699
+    },
+    {
+      "steps": 32,
+      "projected_error": 6.560121221692808e-05,
+      "unprojected_error": 0.009857604669547323,
+      "projected_order": 1.9993663176168752,
+      "unprojected_order": 0.9945798700977475
+    },
+    {
+      "steps": 64,
+      "projected_error": 1.640210471960664e-05,
+      "unprojected_error": 0.004937576209719117,
+      "projected_order": 1.9998415205541107,
+      "unprojected_order": 0.9974341083402042
+    },
+    {
+      "steps": 128,
+      "projected_error": 4.100638800967973e-06,
+      "unprojected_error": 0.002470921923781049,
+      "projected_order": 1.9999603768844405,
+      "unprojected_order": 0.9987535907371808
+    },
+    {
+      "steps": 256,
+      "projected_error": 1.0251667404722969e-06,
+      "unprojected_error": 0.0012359868870651857,
+      "projected_order": 1.9999900924017324,
+      "unprojected_order": 0.9993859877293094
+    }
+  ],
+  "full_phase_balance": {
+    "energy_balance_residual": 8.881784197001252e-16,
+    "mass_residual": 4.440892098500626e-16,
+    "magnetic_constraint_residual": 5.064917260848195e-16,
+    "phase_chain_defect": -3.622833008043242,
+    "extra_magnetic_response_dissipation": 0.013697061603467564,
+    "remaining_capillary_lag_work": 5.143146946857649,
+    "note": "Full finite-dimensional phase+magnetic+flow balance, not a full PDE stability theorem."
+  }
+}

@@ -1,0 +1,45 @@
+% !TEX root = ../研究生开题报告_10页版.tex
+% 贴体 ALE 示意。两幅图使用相同的节点编号与三角形连接关系。
+% 参考层距 d 从界面 (0) 增至外边界 (1)，每层的边数从 64 降至 15。
+% 归一化纵坐标 y = 1/2 ± d/2 + (1-d) a sin(2 pi x)，振幅 a 仅用于示意。
+\newcommand{\fittedmesh}[1]{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=0.55cm,y=0.45cm]
+  \def\interfaceEdges{64}
+  \foreach \i in {0,...,\interfaceEdges}{
+    \pgfmathsetmacro{\meshX}{10*\i/\interfaceEdges}
+    \coordinate (row-0-\i) at (\meshX,{3+6*(#1)*sin(36*\meshX)});
+  }
+  \fill[meshBlue] (0,0) rectangle (10,6);
+  \fill[meshRed] (0,0)--(row-0-0)
+    \foreach \i in {1,...,\interfaceEdges}{--(row-0-\i)} --(10,0)--cycle;
+  \begin{scope}[draw=meshEdge,line width=.28pt,line join=round]
+    \foreach \side in {-1,1}{
+      % 层号 / 沿该层的边数 / 相对层距。两相共用第 0 层的界面节点。
+      \foreach \layer/\nnew/\layerDist [remember=\nnew as \nold (initially \interfaceEdges)] in
+        {1/62/.054,2/58/.111,3/51/.174,4/43/.247,5/35/.335,
+         6/28/.446,7/22/.586,8/18/.768,9/15/1}{
+        \edef\prevLayer{\the\numexpr\layer-1\relax}
+        \foreach \i in {0,...,\nnew}{
+          \pgfmathsetmacro{\meshX}{10*\i/\nnew}
+          \coordinate (row-\layer-\i) at
+            (\meshX,{3+3*\side*\layerDist+(1-\layerDist)*6*(#1)*sin(36*\meshX)});
+        }
+        \ifnum\layer<9\relax
+          \draw (row-\layer-0) \foreach \i in {1,...,\nnew}{--(row-\layer-\i)};
+        \fi
+        % 连接相邻两层。第 s 步取 i=round(s*m/(m+n))、j=s-i。
+        % 每步仅有一侧前进一个节点，恰好生成一个三角形，不留悬挂节点。
+        \edef\lastStep{\the\numexpr\nold+\nnew-1\relax}
+        \def\innerIndex{\the\numexpr\meshStep*\nold/(\nold+\nnew)\relax}
+        \def\outerIndex{\the\numexpr\meshStep-\innerIndex\relax}
+        \draw \foreach \meshStep in {1,...,\lastStep}{
+          (row-\prevLayer-\innerIndex)--(row-\layer-\outerIndex)
+        };
+      }
+    }
+  \end{scope}
+  \draw[meshEdge,line width=.55pt] (row-0-0)
+    \foreach \i in {1,...,\interfaceEdges}{--(row-0-\i)};
+  \draw[meshEdge,line width=.52pt] (0,0) rectangle (10,6);
+\end{tikzpicture}}}

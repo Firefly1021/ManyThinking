@@ -1,0 +1,63 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,openany,oneside,fontset=windows]{ctexbook}
+\usepackage[a4paper,margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,longtable,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newcommand{\vct}[1]{\bm{#1}}
+\newcommand{\uu}{\vct u}
+\newcommand{\ww}{\vct\omega}
+\newcommand{\mm}{\vct m}
+\newcommand{\hh}{\vct h}
+\newcommand{\ha}{\vct h_a}
+\newcommand{\nn}{\vct n}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Dt}{\mathrm D_t}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Curl}{\operatorname{curl}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathbb I}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left(#1,#2\right)}
+\newcommand{\modelnote}[1]{\par\smallskip\noindent\textbf{模型说明：}#1\par\smallskip}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small FHD 文献模型汇编}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{铁磁流体动力学模型汇编\\[5mm]\large 按模型大类组织的期刊文献逐篇整理}
+\author{基于本地 FHD 期刊文献整理}
+\date{2026 年 10 月 28 日}
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\maketitle
+\clearpage
+\hypersetup{pageanchor=true}
+\input{frontmatter}
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\mainmatter
+\input{chapters/01-classical}
+\input{chapters/02-rosensweig}
+\input{chapters/03-ch-shliomis}
+\input{chapters/04-ac-shliomis}
+\input{chapters/05-equilibrium}
+\input{chapters/06-sharp-interface}
+\input{chapters/07-rotating-drops}
+\appendix
+\input{appendices/source-notes}
+\backmatter
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

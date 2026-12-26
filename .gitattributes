@@ -1,0 +1,7 @@
+# 保留稿件和归档文件的原始换行，换机后仍可按原校验值核对。
+* -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary

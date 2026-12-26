@@ -1,0 +1,232 @@
+\chapter{Cahn--Hilliard--Shliomis 两相模型}
+
+本章包含匹配密度完整 Shliomis、带磁化扩散的正则化分支，以及不同密度的简化磁化分支。所有节均分别给出自己的相场标记、材料函数、磁势和初边值条件。$\Phi\nabla W$、$W\nabla\Phi$ 的变换必须同时调整压力；本章保留各文原式。
+
+\section{Zhang--He--Yang（2021）：匹配密度的 CH--Shliomis 模型}
+文献\cite{zhang2021}的未知量为 $\Phi,W,\uu,p,\mm,\varphi$；$\Phi=1$ 表示铁磁流体，$\Phi=0$ 表示非磁黏性介质，界面为 $\Phi=1/2$。两相密度匹配，密度已归一化。依据 PDF 第 3--6 页、原文式（2.4）--（2.11）。
+
+\subsection{控制方程}
+\begin{subequations}\label{eq:zhang21-model}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)=M\Delta W,\\
+ &W=-\lambda\epsilon\Delta\Phi+\lambda f(\Phi),\\
+ &\uu_t-\Div\bigl(\nu(\Phi)\D(\uu)\bigr)
+ +(\uu\cdot\nabla)\uu+\nabla p+\Phi\nabla W\notag\\[-1mm]
+ &\hspace{20mm}=\mu(\mm\cdot\nabla)\hh
+ +\frac\mu2\Curl(\mm\times\hh),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\tfrac12(\Curl\uu)\times\mm
+ +\beta\mm\times(\mm\times\hh)
+ =-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+$M>0$ 为迁移率，$\lambda$ 为混合能系数，$\epsilon$ 为界面尺度，$\tau$ 为磁弛豫时间；$\beta\ge0$ 为双叉积系数。原文给出 $\beta=(6\nu\vartheta)^{-1}$ 的材料关系，其中 $\vartheta$ 是分散固相体积分数；涉及变黏性时应按作者的参考参数解释这一构成关系，不能不加说明地令其随相场变化。
+
+\subsection{材料函数和相场势}
+令
+\begin{equation}
+ s_\epsilon(\Phi)=\frac1{1+e^{-(2\Phi-1)/\epsilon}},\qquad
+ \nu(\Phi)=\nu_w+(\nu_f-\nu_w)s_\epsilon(\Phi),
+ \qquad\chi(\Phi)=\chi_0s_\epsilon(\Phi).
+\end{equation}
+原文也提及 $\chi(\Phi)=\chi_0\Phi^2$ 的替代选择。$f=F'$，为控制二阶导数，采用截断双阱势
+\begin{equation}
+ F(\Phi)=\begin{cases}
+ \Phi^2/(4\epsilon),&\Phi<0,\\
+ \Phi^2(\Phi-1)^2/(4\epsilon),&0\le\Phi\le1,\\
+ (\Phi-1)^2/(4\epsilon),&\Phi>1.
+ \end{cases}
+\end{equation}
+混合能为 $\lambda\int_\Omega(\epsilon|\nabla\Phi|^2/2+F(\Phi))\dd x$。Logistic 函数在有限 $\epsilon$ 下是平滑近似，$\Phi=0$ 时并非严格零磁化率；$\chi_0\Phi^2$ 满足上界还需要控制 $\Phi$ 的范围。
+
+\subsection{初边值条件和能量控制}
+\begin{subequations}\label{eq:zhang21-data}
+\begin{align}
+ &\partial_n\Phi=0,\quad\partial_nW=0,\quad\uu=0,
+ \quad\partial_n\varphi=(\ha-\mm)\cdot\nn
+ \quad\text{于 }\partial\Omega,\\
+ &(\Phi,\uu,\mm)|_{t=0}=(\Phi_0,\uu_0,\mm_0),
+ \quad\int_\Omega\varphi\dd x=0,\\
+ &\Curl\ha=0,\quad\Div\ha=0.
+\end{align}
+\end{subequations}
+磁化方程没有空间扩散，封闭边界不另加 $\mm$ 边界条件。$0\le\chi(\Phi)\le\chi_0$ 时，文章使用
+\begin{equation}
+ E=\lambda\left(\tfrac\epsilon2\norm{\nabla\Phi}^2+(F(\Phi),1)\right)
+ +\tfrac12\norm{\uu}^2+\tfrac\mu2\norm{\hh}^2
+ +\frac\mu{2\chi_0}\norm{\mm}^2,
+\end{equation}
+并控制 CH 耗散、黏性耗散、$\mu\beta\norm{\mm\times\hh}^2$ 以及磁场/磁化的平方范数；右端由 $\ha,\partial_t\ha$ 给定。
+
+\section{Zhang--He--Yang（2023）：磁势弱式重构的 CH--Shliomis 模型}
+文献\cite{zhang2023}的连续模型与上一节属于同一大类，主要变化是为数值解耦构造磁势重构。这里仍单独列出其实际方程。依据 PDF 第 4--6 页、原文式（2.3）--（2.16）。
+
+\subsection{完整连续模型}
+\begin{subequations}\label{eq:zhang23-model}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)=M\Delta W,\\
+ &W=-\lambda\epsilon\Delta\Phi+\lambda f(\Phi),\\
+ &\uu_t-\Div\bigl(\nu(\Phi)\D(\uu)\bigr)
+ +(\uu\cdot\nabla)\uu+\nabla p+\Phi\nabla W\notag\\[-1mm]
+ &\hspace{20mm}=\mu(\mm\cdot\nabla)\hh+\tfrac\mu2\Curl(\mm\times\hh),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\tfrac12(\Curl\uu)\times\mm
+ +\beta\mm\times(\mm\times\hh)
+ =-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+本节 $\Phi=1/0$ 分别标记磁性/非磁性相，$\D(\uu)=\tfrac12(\nabla\uu+\nabla\uu^{\mathsf T})$。本构为
+\begin{subequations}
+\begin{align}
+ &F(\Phi)=\frac{\Phi^2(\Phi-1)^2}{4\epsilon},\qquad f=F',\\
+ &\nu(\Phi)=\nu_w+(\nu_f-\nu_w)
+ \frac1{1+e^{-(2\Phi-1)/\epsilon}},\\
+ &\chi(\Phi)=\chi_0\frac1{1+e^{-(2\Phi-1)/\epsilon}}.
+\end{align}
+\end{subequations}
+原文同时提及 $\chi_0\Phi^2$ 的简化插值；此处与 2021 年文献的截断双阱势写法分别保留。
+
+\begin{subequations}\label{eq:zhang23-data}
+\begin{align}
+ &\partial_n\Phi=\partial_nW=0,\quad\uu=0,\quad
+ \partial_n\varphi=(\ha-\mm)\cdot\nn\quad\text{于 }\partial\Omega,\\
+ &(\Phi,\uu,\mm)|_{t=0}=(\Phi_0,\uu_0,\mm_0),\quad
+ \int_\Omega\varphi\dd x=0,\\
+ &\Curl\ha=0,\quad\Div\ha=0.
+\end{align}
+\end{subequations}
+
+\subsection{实际用于构造格式的磁势弱方程}
+设 $\vct h_b=\partial_t\ha$。原磁势关系与磁化方程组合后，对 $\psi\in H^1(\Omega)\cap L^2_0(\Omega)$ 有
+\begin{align}\label{eq:zhang23-reform}
+ &(\nabla\varphi_t,\nabla\psi)
+ +\tau^{-1}(\nabla\varphi,\nabla\psi)
+ +\tau^{-1}(\chi(\Phi)\nabla\varphi,\nabla\psi)\notag\\
+ &\quad+\beta(\mm\times\nabla\varphi,\mm\times\nabla\psi)
+ -((\uu\cdot\nabla)\mm,\nabla\psi)\notag\\
+ &\quad+\tfrac12((\Curl\uu)\times\mm,\nabla\psi)
+ =\tau^{-1}(\ha,\nabla\psi)+(\vct h_b,\nabla\psi).
+\end{align}
+初始磁势必须满足原始约束，边界沿用\eqref{eq:zhang23-data}；不能以任意磁势初值替代。IEQ 和非局部标量在此基础上服务于离散处理。重构没有添加新的物理磁场自由度。
+
+\section{Keram--Huang--He（2025）：带磁化扩散的 CH--Shliomis 模型}
+文献\cite{keram2025}采用 $\Phi\in[-1,1]$，其中 $\Phi=1$ 为铁磁流体、$\Phi=-1$ 为非磁黏性介质。未知量为 $\Phi,w,\uu,p,\mm,\hh,\vct z,\varphi$，其中 $\vct z$ 与 $\hh$ 具有下列代数/势约束。依据 PDF 第 3--4 页、原文式（2.5）、（2.10）。
+
+\subsection{论文列出的强形式}
+\begin{subequations}\label{eq:keram-model}
+\begin{align}
+ &\Phi_t+\uu\cdot\nabla\Phi=M\Delta w,\\
+ &w=-\epsilon\Delta\Phi+f(\Phi),\\
+ &\uu_t-\Div(2\nu(\Phi)\D(\uu))+(\uu\cdot\nabla)\uu+\nabla p
+ -\lambda w\nabla\Phi\notag\\[-1mm]
+ &\hspace{20mm}-\mu(\mm\cdot\nabla)\hh
+ -\tfrac\mu2\Curl(\mm\times\hh)=0,\\
+ &\Div\uu=0,\\
+ &\mm_t-\Div(\sigma(\Phi)\nabla\mm)+(\uu\cdot\nabla)\mm
+ -\tfrac12(\Curl\uu)\times\mm\notag\\[-1mm]
+ &\hspace{20mm}+\tau_0^{-1}(\mm-\chi(\Phi)\hh)
+ +\beta\mm\times\vct z=0,\\
+ &\vct z=\mm\times\hh,\qquad\hh=\nabla\varphi,
+ \qquad-\Delta\varphi=\Div(\mm-\ha).
+\end{align}
+\end{subequations}
+其中
+\begin{equation}
+ F(\Phi)=\frac{(\Phi^2-1)^2}{4\epsilon},\quad f=F',\quad
+ \D(\uu)=\tfrac12(\nabla\uu+\nabla\uu^{\mathsf T}).
+\end{equation}
+$\nu(\Phi),\sigma(\Phi),\chi(\Phi)$ 分别为黏性、磁化扩散、磁化率函数；模型段以给定材料函数表示，不能假定它们与前两篇的 Logistic 插值完全相同。$M,\lambda,\tau_0,\beta$ 为模型参数，$\ha$ 给定且无旋无散。
+
+\subsection{初边值及磁化弱式}
+\begin{subequations}\label{eq:keram-data}
+\begin{align}
+ &\partial_n\Phi=0,\quad\partial_nw=0,\quad\uu=0,\\
+ &\mm\cdot\nn=0,\quad(\Curl\mm)\times\nn=0,
+ \quad\partial_n\varphi=(\ha-\mm)\cdot\nn
+ \quad\text{于 }\partial\Omega,\\
+ &(\Phi,\uu,\mm)|_{t=0}=(\Phi_0,\uu_0,\mm_0),\qquad
+ \int_\Omega\varphi\dd x=0.
+\end{align}
+\end{subequations}
+论文磁化弱式的扩散部分实际写为
+\begin{equation}\label{eq:keram-diffweak}
+ (\sigma(\Phi)\Curl\mm,\Curl\vct s)
+ +(\sigma(\Phi)\Div\mm,\Div\vct s),
+\end{equation}
+并使用反对称对流形式及 $\vct z=\mm\times\hh$ 的弱约束。
+
+\modelnote{式\eqref{eq:keram-model}保留论文强式，式\eqref{eq:keram-diffweak}保留其实际弱式。对常系数，可借向量 Laplace 恒等式和适当边界联系二者；对一般变系数，不能省略系数梯度与边界项就直接宣称等价。这里不改写原模型来掩盖该区别。磁化扩散还使其边界与无扩散模型明显不同。}
+
+\section{Chen--Li--Li--He（2025）：不同密度与黏度的简化 CH--FHD 模型}
+文献\cite{chen2025}采用 $\Phi=1/0$ 的两相标记和磁化对流--弛豫模型，省略磁化涡量旋转、双叉积及动量中的磁力矩旋度。依据 PDF 第 3--6 页、原文式（5）、（13）--（15）。
+
+\subsection{作者首先提出的变密度模型}
+\begin{subequations}\label{eq:chen-original}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)=M\Delta W,\\
+ &W=-\epsilon\Delta\Phi+f(\Phi),\\
+ &\rho(\Phi)\bigl(\uu_t+(\uu\cdot\nabla)\uu\bigr)
+ -\Div(\nu(\Phi)\D(\uu))+\nabla p
+ +\frac\lambda\epsilon\Phi\nabla W
+ =\mu(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm=-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+原文采用
+\begin{equation}
+ \rho(\Phi)=\rho_w+(\rho_f-\rho_w)\Phi,\quad
+ \nu(\Phi)=\nu_w+(\nu_f-\nu_w)\Phi,\quad
+ \chi(\Phi)=\chi_0\Phi,
+\end{equation}
+并要求密度、黏度为正且磁化率满足相应上界。势函数为
+\begin{equation}
+ F(\Phi)=\begin{cases}
+ \Phi^2/(4\epsilon),&\Phi<0,\\
+ \Phi^2(\Phi-1)^2/(4\epsilon),&0\le\Phi\le1,\\
+ (\Phi-1)^2/(4\epsilon),&\Phi>1,
+ \end{cases}\qquad f=F'.
+\end{equation}
+这里保留原文 $W$ 与 $\lambda/\epsilon$ 的系数位置，不用前两篇的尺度替换。
+
+\subsection{实际用于能量分析的平方根密度形式}
+令 $s(\Phi)=\sqrt{\rho(\Phi)}$，原文最终采用的系统是
+\begin{subequations}\label{eq:chen-final}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)=M\Delta W,\qquad
+ W=-\epsilon\Delta\Phi+f(\Phi),\\
+ &s\partial_t(s\uu)+\tfrac12\Div(\rho\uu)\uu
+ +(\rho\uu\cdot\nabla)\uu-\Div(\nu\D(\uu))
+ +\nabla p+\frac\lambda\epsilon\Phi\nabla W
+ =\mu(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm=-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+两套式子在原文中使用同样数据：
+\begin{subequations}\label{eq:chen-data}
+\begin{align}
+ &\partial_n\Phi=\partial_nW=0,\quad\uu=0,\quad
+ \partial_n\varphi=(\ha-\mm)\cdot\nn\quad\text{于 }\partial\Omega,\\
+ &(\Phi,\uu,\mm)|_{t=0}=(\Phi_0,\uu_0,\mm_0),\quad
+ \int_\Omega\varphi\dd x=0,\\
+ &\Curl\ha=0,\quad\Div\ha=0.
+\end{align}
+\end{subequations}
+磁化无扩散，不另加磁化边界。密度和黏度插值的正性要求需与相场取值控制配套。
+
+\subsection{独立的改写一致性说明}
+作者从 $\rho_t+\Div(\rho\uu)=0$ 推出平方根密度形式；但本节 CH 方程及仿射密度直接给出
+\begin{equation}
+ \rho_t+\Div(\rho\uu)=(\rho_f-\rho_w)M\Delta W.
+\end{equation}
+因此\eqref{eq:chen-final}与\eqref{eq:chen-original}的惯性部分一般相差
+\begin{equation}
+ \tfrac12\bigl(\rho_t+\Div(\rho\uu)\bigr)\uu
+ =\tfrac12(\rho_f-\rho_w)M\Delta W\,\uu.
+\end{equation}
+这里将两套原文方程分别列出，而不把本汇编推导的一致通量直接替作者写进模型。这个说明涉及改写等价性，不否定作者为最终所用形式建立的格式稳定估计。

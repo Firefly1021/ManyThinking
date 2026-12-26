@@ -1,0 +1,165 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=22mm,top=17mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.14em}
+\newcommand{\ip}[2]{\left(#1,#2\right)}
+\newcommand{\Hh}{\bm H}
+\newcommand{\Gg}{\bm G}
+\newcommand{\Mm}{\bm M}
+\newcommand{\mm}{\bm m}
+\newcommand{\aaV}{\bm a}
+\newcommand{\uu}{\bm u}
+\newcommand{\vv}{\bm v}
+\newcommand{\ww}{\bm w}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\nn}{\bm n}
+\newcommand{\jn}[1]{[#1]}
+\newcommand{\av}[1]{\{#1\}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\nf}{\Omega_f}
+\begin{document}
+\begin{center}
+{\LARGE 连续一次磁势的 ALE--BDF2 格式}\\[3pt]
+{\large 历史传递、界面磁功与全离散能量}
+\end{center}
+\section*{1.\quad 采用原来的历史传递}
+设时间步长 $\tau$ 固定，当前层为 $n+1$。采用固定连接的贴体仿射单纯形网格，
+磁势空间为连续分片一次函数模去常数。$\Hh=\nabla\varphi_h^{n+1}$，
+$\Gg=\nabla\psi_h$ 均为逐单元常向量。$\Mm=\mm_h^{*,n+1}$ 是原格式的磁化外推，
+在非磁相取零；$\uu,\ww$ 表示本步未知量，$\aaV$ 取原格式本步的网格速度。
+设 $\lambda=1/\varsigma$、$\chi=\chi_f\mathbf1_{\nf}$，外壁 $\uu\cdot\nn=\aaV\cdot\nn=0$。
+
+直接对随动内积做 BDF2 时，历史内积在当前网格上等价于传递
+$((F/J)\Hh^k)\circ T^{-1}$，其中 $T$ 是从历史网格到当前网格的映射，
+$F=\nabla T$，$J=\det F$。这是因为随动标量检验函数的旧梯度为
+$F^T(\Gg\circ T)$。即使 $J=1$，形变 $F=\operatorname{diag}(2,1/2)$
+也会改变向量的范数。因而原等距历史证明不能直接用于这个差分。
+
+改在连续重构式的等价输运形式上离散。原历史传递
+$P_{k,j}b=(b/\sqrt{J_{k,j}})\circ T_{k,j}^{-1}$ 作用于磁场向量，不要求
+$P_{k,j}\Hh^k$ 是新空间中某个势的梯度。写成
+\[
+ D_P\Hh=\frac{3\Hh-4P_{n,n+1}\Hh^n+P_{n-1,n+1}\Hh^{n-1}}{2\tau}.
+\]
+内部面 $F$ 的法向从 $K^-$ 指向 $K^+$，$\jn b=b^+-b^-$、$\av b=(b^-+b^+)/2$；
+物理界面上的 $K^-$ 为铁磁相。下标 $\nu$ 表示沿同一法向的分量。
+定义几何项和机械磁功
+\begin{align}
+ S_{\aaV}(\Hh,\Gg)
+ &=\tfrac12\sum_{F}\int_F a_\nu
+     (H_\nu^-G_\nu^+-H_\nu^+G_\nu^-)\dd s ,\label{s}\\
+ W_{\Mm}(\vv,\Gg)
+ &=-\sum_{K\subset\nf}\ip{\Div(\Mm\otimes\vv)}{\Gg}_K
+   -\sum_F\int_F v_\nu\jn{\Mm}\cdot\av{\Gg}\dd s .\label{w}
+\end{align}
+面和均取所有内部面。相内连续的磁化在相内面上的跳跃为零；分片磁化使用同一公式。
+张量按行取散度。面法向及其两侧编号同时反向不影响这两式。
+
+取 $s^{n+1}=\delta_{\rm BDF2}^{\,x}\ha+\lambda\ha^{n+1}$，
+其中光滑给定外场在同一物理点取时间差分。磁势方程为
+\begin{equation}\label{scheme}
+\begin{aligned}
+ &(D_P\Hh,\Gg)+S_{\aaV}(\Hh,\Gg)
+ +\lambda((1+\chi)\Hh,\Gg)\\
+ &\qquad+W_{\Mm}(\uu,\Gg)+(\ww\times\Mm,\Gg)_{\nf}
+ =(s^{n+1},\Gg).
+\end{aligned}
+\end{equation}
+动量方程右端用 $\mu_0 W_{\Mm}(\vv,\Hh)$，自旋方程右端用
+$\mu_0(\Mm\times\Hh,\bm z)_{\nf}$。这两个方程与 \eqref{scheme} 共享外推值、
+面迹和积分规则。初始磁势由给定初始磁化和外场的静力弱约束确定，BDF2 使用已有起步层。
+
+\newpage
+\section*{2.\quad 为什么这些面项对应同一个连续方程}
+令 $D^\circ_{\aaV}\Hh=\partial_t^\bullet\Hh+\frac12(\Div\aaV)\Hh$。
+$D_P$ 是原稿给这个导数的历史相容差分。分相光滑向量场的中心输运弱式为
+\begin{equation}\label{central}
+ -\sum_K\ip{(\aaV\cdot\nabla)\Hh+\tfrac12(\Div\aaV)\Hh}{\Gg}_K
+ -\sum_F\int_F a_\nu\jn{\Hh}\cdot\av{\Gg}\dd s .
+\end{equation}
+对连续一次势，单元内 $\Hh,\Gg$ 为常数。把散度项用高斯公式写到面上，
+同侧乘积消去，所余交叉乘积的切向部分也因两侧切向斜率相等而消去，
+得到 \eqref{s}。故 $S_{\aaV}(\Hh,\Hh)=0$ 在每个面上分别成立。
+
+\paragraph{连续弱式的一致性。}
+在此段令所有场取分相光滑的精确值，$\Mm=\mm$。设
+$\bm R=\Hh+\mm-\ha$。静力约束给出各相 $\Div\bm R=0$、
+$\jn{R_\nu}=0$、外壁 $R_\nu=0$。物理界面有 $a_\nu=u_\nu=V_\nu$，
+$\jn{\Hh_\tau}=0$。用 $D^\circ_{\aaV}$ 代替 $D_P$，
+用 \eqref{central} 处理几何项，再与随动积分重构式比较。
+随动式减去此式的体积分为
+\[
+ \sum_K\ip{\Div(\bm R\otimes\aaV-\aaV\otimes\bm R)}{\nabla\psi}_K .
+\]
+另外还要加回 $\sum_F\int_F(a_\nu\jn{\Hh}+u_\nu\jn{\mm})\cdot\av{\nabla\psi}$。
+体积分中张量反对称，分部积分后只余边界通量
+$a_\nu\bm R-R_\nu\aaV$。它与面法向正交，因此只与 $\nabla_\Gamma\psi$ 配对。
+普通内部面的两侧贡献相消，外壁通量为零。在物理界面上，分部积分留下
+$-V_\nu\jn{\bm R}\cdot\nabla_\Gamma\psi$。加回的面通量为
+$V_\nu\jn{\Hh+\mm}\cdot\av{\nabla\psi}
+=V_\nu\jn{\bm R}\cdot\nabla_\Gamma\psi$，两者严格相消。
+这验证了两种连续弱式在这些解上的等价，也适用于分片光滑连续的势测试。
+
+\paragraph{检查实际采用的牵引。}
+按 \eqref{w}，物理界面上的机械磁功为
+$+\mu_0\int_\Gamma v_\nu\Mm_f\cdot\av{\Hh}$。连续传输条件
+$H_{n,\nu}-H_{f,\nu}=m_\nu$ 给出
+\[
+ \mm_f\cdot\av{\Hh}=\mm_f\cdot\Hh_f+\tfrac12 m_\nu^2 .
+\]
+第一项来自 Kelvin 体力分部积分，第二项为法向磁牵引。用平均迹可将两项
+共同离散，同时保证力学和磁势使用同一份功。若力学一侧另取点值形式
+$\Mm_f\cdot\Hh_f+\tfrac12 M_\nu^2$，两种载荷之差在该面为
+\[
+ \tfrac{\mu_0}{2}\int_{\Gamma_h}v_\nu M_\nu\bigl(M_\nu-\jn{H_\nu}\bigr)\dd s .
+\]
+连续一次磁势一般不逐面强制这个残量为零。式 \eqref{scheme} 中两侧共同使用
+\eqref{w}，相消靠同一个双线性形式的转置配对，无须以离散静力跳跃或点态法向
+速度相等为前提。
+
+\newpage
+\section*{3.\quad 全离散磁能恒等式}
+令 $x=\Hh^{n+1}$、$y=P_{n,n+1}\Hh^n$、$z=P_{n-1,n+1}\Hh^{n-1}$，定义
+\[
+ E_H^j=\tfrac{\mu_0}{4}\Big(\|\Hh^j\|^2+
+              \|2\Hh^j-P_{j-1,j}\Hh^{j-1}\|^2\Big).
+\]
+等距性和传递的复合性给出 $\|2y-z\|=\|2\Hh^n-P_{n-1,n}\Hh^{n-1}\|$。
+故原 BDF2 恒等式逐项成立，
+\begin{equation}\label{id}
+ \mu_0(D_P\Hh,x)
+ =\frac{E_H^{n+1}-E_H^n}{\tau}+
+       \frac{\mu_0}{4\tau}\|x-2y+z\|^2 .
+\end{equation}
+在 \eqref{scheme} 取 $\psi_h=\mu_0\varphi_h^{n+1}$。
+几何项逐面为零；磁功 $+\mu_0 W_{\Mm}(\uu,\Hh)$ 与动量右端相消，
+自旋功由 $(\ww\times\Mm,\Hh)=(\Mm\times\Hh,\ww)$ 相消。
+以上均为代数恒等式。历史质量内积需满足上述等距性（例如精确积分），
+功项在两个方程中采用相同求积，反对称面项采用一致的两侧迹。
+
+保留原磁化方程及其测试 $\mu_0\mm^{n+1}/\chi_f$。两个磁场的松弛之和为
+\begin{align*}
+ D_{\rm mag}
+ &=\mu_0\lambda\left(\|\Hh\|^2+\chi_f\|\Hh_f\|^2+
+         \chi_f^{-1}\|\mm^{n+1}\|_{\nf}^2-(\mm^{n+1},\Hh_f)_{\nf}\right)\\
+ &\ge \mu_0\lambda\left(\|\Hh\|^2+
+          \tfrac12\chi_f\|\Hh_f\|^2+
+          \tfrac1{2\chi_f}\|\mm^{n+1}\|_{\nf}^2\right).
+\end{align*}
+把上述等式同原格式的速度、自旋、磁化和表面能测试相加，在这些模块满足原能量
+恒等式的假设下，有
+\begin{equation}\label{all}
+ E_G^{n+1}-E_G^n+\mathcal R_t^{n+1}
+   +\tau D_{\rm other}^{n+1}+\tau D_{\rm mag}
+ \ \le\ \tau\mu_0(s^{n+1},\Hh)+\mathcal W_{\rm other}^{n+1}.
+\end{equation}
+其中 $E_G$ 为原 BDF2 两层能量（含 $E_H$ 及原表面辅助变量能量），
+$\mathcal R_t\ge0$ 为各时间二阶差分的余项，$D_{\rm other}\ge0$ 收集原格式
+的黏性、相对自旋等耗散，$\mathcal W_{\rm other}$ 是该步其他给定外功。
+例如 $\tau\mu_0(s,\Hh)\le \tau\mu_0\lambda\|\Hh\|^2/2
++\tau\mu_0\|s\|^2/(2\lambda)$ 可由松弛吸收。对各个合法的贴体网格步，
+连续一次磁势与原历史传递给出式 \eqref{all} 的 BDF2 两层能量估计。
+\end{document}

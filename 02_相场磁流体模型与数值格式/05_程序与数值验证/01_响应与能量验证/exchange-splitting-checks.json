@@ -1,0 +1,623 @@
+{
+  "scope": "Full fixed bounded-domain quadrature model. Algebra/energy/constraints only; no error or efficiency tests.",
+  "stages": [
+    {
+      "energy_change": -0.00054604012949655,
+      "balance_residual": 6.229264405458648e-18,
+      "total_dissipation": 0.0005460401292936708,
+      "phase_defect": -2.028729338575996e-13,
+      "external_work": 0.0,
+      "minimum_kappa": 1.5654856620149227,
+      "mass_residual": 2.3992208230978057e-18,
+      "maximum_stage_balance_residual": 1.565630661594194e-17,
+      "magnetic_constraint_residual": 2.873715965679656e-17,
+      "magnetic_midpoint_residual": 5.0701726656261364e-17,
+      "maximum_phase_stabilizer": 0.0002667408227828942,
+      "maximum_phase_step_parameter": 0.0007506341791049279,
+      "maximum_coupled_vs_reduced_difference": 4.235943346125158e-17,
+      "principal_rhs_counts": {
+        "phase": 2,
+        "viscous": 2,
+        "magnetic": 1
+      },
+      "stages": [
+        {
+          "kind": "phase",
+          "energy_change": -5.389856480367272e-07,
+          "dissipation": 5.389855457614987e-07,
+          "phase_defect": -1.022802018225954e-13,
+          "balance_residual": 4.973342973807559e-18,
+          "step_parameter": 0.0007506341791049279,
+          "stabilizer": 0.0002667408227828942,
+          "increment_bound": 0.0005180626136835848,
+          "increment_maximum": 5.5404250213460127e-05,
+          "original_vs_reduced_difference": 4.4080637634660606e-18
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -8.142479115407819e-07,
+          "dissipation": 8.142479115407828e-07,
+          "phase_defect": 0.0,
+          "balance_residual": 9.529120656610879e-22
+        },
+        {
+          "kind": "magnetic",
+          "energy_change": -0.0005434930575207789,
+          "dissipation": 0.0005434930575207821,
+          "external_work": 0.0,
+          "phase_defect": 0.0,
+          "balance_residual": 3.2526065174565133e-18,
+          "midpoint_constraint_residual": 5.0701726656261364e-17,
+          "endpoint_constraint_residual": 2.873715965679656e-17,
+          "original_vs_reduced_difference": 4.235943346125158e-17,
+          "minimum_kappa": 1.5654856620149227
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -6.54463654295459e-07,
+          "dissipation": 6.544636542954604e-07,
+          "phase_defect": 0.0,
+          "balance_residual": 1.376428539288238e-21
+        },
+        {
+          "kind": "phase",
+          "energy_change": -5.39374761899386e-07,
+          "dissipation": 5.393746612909977e-07,
+          "phase_defect": -1.0059273203500417e-13,
+          "balance_residual": 1.565630661594194e-17,
+          "step_parameter": 0.0007506341791049279,
+          "stabilizer": 0.0002630468401996633,
+          "increment_bound": 0.0005106757000901798,
+          "increment_maximum": 5.5386691724570555e-05,
+          "original_vs_reduced_difference": 6.7214176845428456e-18
+        }
+      ],
+      "field_amplitude": 0.0,
+      "dt": 0.01
+    },
+    {
+      "energy_change": -0.004750911549146086,
+      "balance_residual": 2.6092838411338934e-17,
+      "total_dissipation": 0.004750911345598737,
+      "phase_defect": -2.035473230218138e-10,
+      "external_work": 0.0,
+      "minimum_kappa": 1.5654856620149227,
+      "mass_residual": 6.2680438096818225e-19,
+      "maximum_stage_balance_residual": 1.8424023416486448e-17,
+      "magnetic_constraint_residual": 2.2143413285717285e-17,
+      "magnetic_midpoint_residual": 2.959216571304931e-17,
+      "maximum_phase_stabilizer": 0.002731430693200128,
+      "maximum_phase_step_parameter": 0.007563417910492788,
+      "maximum_coupled_vs_reduced_difference": 1.3992513490374617e-17,
+      "principal_rhs_counts": {
+        "phase": 2,
+        "viscous": 2,
+        "magnetic": 1
+      },
+      "stages": [
+        {
+          "kind": "phase",
+          "energy_change": -5.4073166961994545e-06,
+          "dissipation": 5.407211498613564e-06,
+          "phase_defect": -1.0519756746645585e-10,
+          "balance_residual": 1.8424023416486448e-17,
+          "step_parameter": 0.007563417910492788,
+          "stabilizer": 0.002731430693200128,
+          "increment_bound": 0.005256593022999932,
+          "increment_maximum": 0.0005542368714106624,
+          "original_vs_reduced_difference": 4.2731001311665736e-18
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -3.597558971971664e-06,
+          "dissipation": 3.5975589719716637e-06,
+          "phase_defect": 0.0,
+          "balance_residual": 4.235164736271502e-22
+        },
+        {
+          "kind": "magnetic",
+          "energy_change": -0.004735947878843443,
+          "dissipation": 0.004735947878843448,
+          "external_work": 0.0,
+          "phase_defect": 0.0,
+          "balance_residual": 4.336808689942018e-18,
+          "midpoint_constraint_residual": 2.959216571304931e-17,
+          "endpoint_constraint_residual": 2.2143413285717285e-17,
+          "original_vs_reduced_difference": 1.3992513490374617e-17,
+          "minimum_kappa": 1.5654856620149227
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -5.122710409733891e-07,
+          "dissipation": 5.122710409733892e-07,
+          "phase_defect": 0.0,
+          "balance_residual": 1.0587911840678754e-22
+        },
+        {
+          "kind": "phase",
+          "energy_change": -5.446523593497649e-06,
+          "dissipation": 5.446425243731127e-06,
+          "phase_defect": -9.834975555535796e-11,
+          "balance_residual": 1.0966314258513477e-17,
+          "step_parameter": 0.007563417910492788,
+          "stabilizer": 0.002564517652323331,
+          "increment_bound": 0.0049175990001924874,
+          "increment_maximum": 0.0005540857738731726,
+          "original_vs_reduced_difference": 4.7548328599307694e-18
+        }
+      ],
+      "field_amplitude": 0.0,
+      "dt": 0.1
+    },
+    {
+      "energy_change": -0.014166328857861482,
+      "balance_residual": 3.1514390198188278e-18,
+      "total_dissipation": 0.014166298939125799,
+      "phase_defect": -2.9918735686516666e-08,
+      "external_work": 0.0,
+      "minimum_kappa": 1.5654856620149227,
+      "mass_residual": 5.922454367202068e-18,
+      "maximum_stage_balance_residual": 1.3415185395882951e-17,
+      "magnetic_constraint_residual": 1.1572075303463483e-17,
+      "magnetic_midpoint_residual": 3.314184547378654e-17,
+      "maximum_phase_stabilizer": 0.015188747683025444,
+      "maximum_phase_step_parameter": 0.039085447762319675,
+      "maximum_coupled_vs_reduced_difference": 7.15932690967994e-18,
+      "principal_rhs_counts": {
+        "phase": 2,
+        "viscous": 2,
+        "magnetic": 1
+      },
+      "stages": [
+        {
+          "kind": "phase",
+          "energy_change": -2.7418811088114614e-05,
+          "dissipation": 2.740391268515457e-05,
+          "phase_defect": -1.4898402946629303e-08,
+          "balance_residual": 1.3415185395882951e-17,
+          "step_parameter": 0.039085447762319675,
+          "stabilizer": 0.015188747683025444,
+          "increment_bound": 0.02800451149413235,
+          "increment_maximum": 0.0027755379911783788,
+          "original_vs_reduced_difference": 5.748402685372537e-18
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -3.1021352461060825e-06,
+          "dissipation": 3.102135246106082e-06,
+          "phase_defect": 0.0,
+          "balance_residual": 4.235164736271502e-22
+        },
+        {
+          "kind": "magnetic",
+          "energy_change": -0.014106626790043788,
+          "dissipation": 0.014106626790043797,
+          "external_work": 0.0,
+          "phase_defect": 0.0,
+          "balance_residual": 8.673617379884035e-18,
+          "midpoint_constraint_residual": 3.314184547378654e-17,
+          "endpoint_constraint_residual": 1.1572075303463483e-17,
+          "original_vs_reduced_difference": 7.15932690967994e-18,
+          "minimum_kappa": 1.5654856620149227
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -7.534003283852487e-07,
+          "dissipation": 7.534003283852488e-07,
+          "phase_defect": 0.0,
+          "balance_residual": 1.0587911840678754e-22
+        },
+        {
+          "kind": "phase",
+          "energy_change": -2.8427721155088043e-05,
+          "dissipation": 2.8412700822357068e-05,
+          "phase_defect": -1.502033273988736e-08,
+          "balance_residual": 8.91283139558947e-18,
+          "step_parameter": 0.039085447762319675,
+          "stabilizer": 0.014903156397673872,
+          "increment_bound": 0.02697685222284794,
+          "increment_maximum": 0.002796952958680469,
+          "original_vs_reduced_difference": 4.204010798903156e-18
+        }
+      ],
+      "field_amplitude": 0.0,
+      "dt": 0.5
+    },
+    {
+      "energy_change": -0.017199250440948128,
+      "balance_residual": 2.1054221513867313e-17,
+      "total_dissipation": 0.017198954600154054,
+      "phase_defect": -2.9584079405304946e-07,
+      "external_work": 0.0,
+      "minimum_kappa": 1.5654856620149227,
+      "mass_residual": 4.553649124439119e-18,
+      "maximum_stage_balance_residual": 1.4989147974171302e-17,
+      "magnetic_constraint_residual": 2.628403635733852e-18,
+      "magnetic_midpoint_residual": 2.6550338082614114e-17,
+      "maximum_phase_stabilizer": 0.03657368460653604,
+      "maximum_phase_step_parameter": 0.0813417910492787,
+      "maximum_coupled_vs_reduced_difference": 1.55197443891107e-17,
+      "principal_rhs_counts": {
+        "phase": 2,
+        "viscous": 2,
+        "magnetic": 1
+      },
+      "stages": [
+        {
+          "kind": "phase",
+          "energy_change": -5.574279612431676e-05,
+          "dissipation": 5.560363565526089e-05,
+          "phase_defect": -1.3916046904088024e-07,
+          "balance_residual": 1.4989147974171302e-17,
+          "step_parameter": 0.0813417910492787,
+          "stabilizer": 0.034757776353344615,
+          "increment_bound": 0.06046622576230936,
+          "increment_maximum": 0.00556145662952092,
+          "original_vs_reduced_difference": 7.97275214991801e-18
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -2.0943750940068625e-06,
+          "dissipation": 2.094375094006862e-06,
+          "phase_defect": 0.0,
+          "balance_residual": 4.235164736271502e-22
+        },
+        {
+          "kind": "magnetic",
+          "energy_change": -0.017080105469651014,
+          "dissipation": 0.017080105469651025,
+          "external_work": 0.0,
+          "phase_defect": 0.0,
+          "balance_residual": 1.0408340855860843e-17,
+          "midpoint_constraint_residual": 2.6550338082614114e-17,
+          "endpoint_constraint_residual": 2.628403635733852e-18,
+          "original_vs_reduced_difference": 1.55197443891107e-17,
+          "minimum_kappa": 1.5654856620149227
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -1.4218374526364354e-06,
+          "dissipation": 1.421837452636435e-06,
+          "phase_defect": 0.0,
+          "balance_residual": 4.235164736271502e-22
+        },
+        {
+          "kind": "phase",
+          "energy_change": -5.988596262614804e-05,
+          "dissipation": 5.972928230112434e-05,
+          "phase_defect": -1.5668032501216923e-07,
+          "balance_residual": 1.152674198359174e-17,
+          "step_parameter": 0.0813417910492787,
+          "stabilizer": 0.03657368460653604,
+          "increment_bound": 0.06118142846971952,
+          "increment_maximum": 0.005672182931213902,
+          "original_vs_reduced_difference": 9.346992875771035e-18
+        }
+      ],
+      "field_amplitude": 0.0,
+      "dt": 1.0
+    },
+    {
+      "energy_change": -7.351827373884567e-05,
+      "balance_residual": 2.4293383693701983e-17,
+      "total_dissipation": 0.002473715894190818,
+      "phase_defect": -2.0263564405903478e-13,
+      "external_work": 0.0024001976206546325,
+      "minimum_kappa": 1.906633357568472,
+      "mass_residual": 8.24501870857336e-18,
+      "maximum_stage_balance_residual": 9.778404375319414e-18,
+      "magnetic_constraint_residual": 4.813400759002215e-17,
+      "magnetic_midpoint_residual": 8.259087515276513e-17,
+      "maximum_phase_stabilizer": 0.0002667408227828942,
+      "maximum_phase_step_parameter": 0.0007506341791049279,
+      "maximum_coupled_vs_reduced_difference": 2.8613901811745396e-17,
+      "principal_rhs_counts": {
+        "phase": 2,
+        "viscous": 2,
+        "magnetic": 1
+      },
+      "stages": [
+        {
+          "kind": "phase",
+          "energy_change": -5.389856480367272e-07,
+          "dissipation": 5.389855457614987e-07,
+          "phase_defect": -1.022802018225954e-13,
+          "balance_residual": 4.973342973807559e-18,
+          "step_parameter": 0.0007506341791049279,
+          "stabilizer": 0.0002667408227828942,
+          "increment_bound": 0.0005180626136835848,
+          "increment_maximum": 5.5404250213460127e-05,
+          "original_vs_reduced_difference": 4.4080637634660606e-18
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -8.142479115407819e-07,
+          "dissipation": 8.142479115407828e-07,
+          "phase_defect": 0.0,
+          "balance_residual": 9.529120656610879e-22
+        },
+        {
+          "kind": "magnetic",
+          "energy_change": -7.101517945468094e-05,
+          "dissipation": 0.002471212800109307,
+          "external_work": 0.0024001976206546325,
+          "phase_defect": 0.0,
+          "balance_residual": 6.5052130349130266e-18,
+          "midpoint_constraint_residual": 8.259087515276513e-17,
+          "endpoint_constraint_residual": 4.813400759002215e-17,
+          "original_vs_reduced_difference": 2.8613901811745396e-17,
+          "minimum_kappa": 1.906633357568472
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -6.104859649124855e-07,
+          "dissipation": 6.104859649124866e-07,
+          "phase_defect": 0.0,
+          "balance_residual": 1.0587911840678754e-21
+        },
+        {
+          "kind": "phase",
+          "energy_change": -5.393747596615928e-07,
+          "dissipation": 5.393746592963721e-07,
+          "phase_defect": -1.0035544223643937e-13,
+          "balance_residual": 9.778404375319414e-18,
+          "step_parameter": 0.0007506341791049279,
+          "stabilizer": 0.00026253125343133574,
+          "increment_bound": 0.0005096757361140448,
+          "increment_maximum": 5.538604973642041e-05,
+          "original_vs_reduced_difference": 3.6089789153257505e-18
+        }
+      ],
+      "field_amplitude": 0.5,
+      "dt": 0.01
+    },
+    {
+      "energy_change": 0.00031717647471614374,
+      "balance_residual": 1.591537793330721e-17,
+      "total_dissipation": 0.024679413824040517,
+      "phase_defect": -2.035408979809117e-10,
+      "external_work": 0.024996590502297543,
+      "minimum_kappa": 1.9154132522261702,
+      "mass_residual": 5.6446275605026575e-18,
+      "maximum_stage_balance_residual": 2.7755575615628914e-17,
+      "magnetic_constraint_residual": 7.59710327547233e-17,
+      "magnetic_midpoint_residual": 9.445883929247432e-17,
+      "maximum_phase_stabilizer": 0.002731430693200128,
+      "maximum_phase_step_parameter": 0.007563417910492788,
+      "maximum_coupled_vs_reduced_difference": 1.0417526227962142e-17,
+      "principal_rhs_counts": {
+        "phase": 2,
+        "viscous": 2,
+        "magnetic": 1
+      },
+      "stages": [
+        {
+          "kind": "phase",
+          "energy_change": -5.4073166961994545e-06,
+          "dissipation": 5.407211498613564e-06,
+          "phase_defect": -1.0519756746645585e-10,
+          "balance_residual": 1.8424023416486448e-17,
+          "step_parameter": 0.007563417910492788,
+          "stabilizer": 0.002731430693200128,
+          "increment_bound": 0.005256593022999932,
+          "increment_maximum": 0.0005542368714106624,
+          "original_vs_reduced_difference": 4.2731001311665736e-18
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -3.597558971971664e-06,
+          "dissipation": 3.5975589719716637e-06,
+          "phase_defect": 0.0,
+          "balance_residual": 4.235164736271502e-22
+        },
+        {
+          "kind": "magnetic",
+          "energy_change": 0.00033217423289938486,
+          "dissipation": 0.024664416269398186,
+          "external_work": 0.024996590502297543,
+          "phase_defect": 0.0,
+          "balance_residual": 2.7755575615628914e-17,
+          "midpoint_constraint_residual": 9.445883929247432e-17,
+          "endpoint_constraint_residual": 7.59710327547233e-17,
+          "original_vs_reduced_difference": 1.0417526227962142e-17,
+          "minimum_kappa": 1.9154132522261702
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -5.463618665881694e-07,
+          "dissipation": 5.463618665881693e-07,
+          "phase_defect": 0.0,
+          "balance_residual": 1.0587911840678754e-22
+        },
+        {
+          "kind": "phase",
+          "energy_change": -5.446520648468012e-06,
+          "dissipation": 5.446422305159106e-06,
+          "phase_defect": -9.834333051445587e-11,
+          "balance_residual": 2.160849616548622e-17,
+          "step_parameter": 0.007563417910492788,
+          "stabilizer": 0.0025643192775031153,
+          "increment_bound": 0.004917222159170735,
+          "increment_maximum": 0.0005540919278142173,
+          "original_vs_reduced_difference": 3.3906389259631643e-18
+        }
+      ],
+      "field_amplitude": 0.5,
+      "dt": 0.1
+    },
+    {
+      "energy_change": 0.013801464034314204,
+      "balance_residual": 9.41807993118176e-18,
+      "total_dissipation": 0.1144666395881573,
+      "phase_defect": -3.169836509000151e-08,
+      "external_work": 0.12826813532083658,
+      "minimum_kappa": 1.9469312171134463,
+      "mass_residual": 1.3118846287074604e-17,
+      "maximum_stage_balance_residual": 2.1923714069113653e-17,
+      "magnetic_constraint_residual": 2.3690583044626385e-17,
+      "magnetic_midpoint_residual": 7.542058196144526e-17,
+      "maximum_phase_stabilizer": 0.016382205092709833,
+      "maximum_phase_step_parameter": 0.039085447762319675,
+      "maximum_coupled_vs_reduced_difference": 1.3886361368074976e-17,
+      "principal_rhs_counts": {
+        "phase": 2,
+        "viscous": 2,
+        "magnetic": 1
+      },
+      "stages": [
+        {
+          "kind": "phase",
+          "energy_change": -2.7418811088114614e-05,
+          "dissipation": 2.740391268515457e-05,
+          "phase_defect": -1.4898402946629303e-08,
+          "balance_residual": 1.3415185395882951e-17,
+          "step_parameter": 0.039085447762319675,
+          "stabilizer": 0.015188747683025444,
+          "increment_bound": 0.02800451149413235,
+          "increment_maximum": 0.0027755379911783788,
+          "original_vs_reduced_difference": 5.748402685372537e-18
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -3.1021352461060825e-06,
+          "dissipation": 3.102135246106082e-06,
+          "phase_defect": 0.0,
+          "balance_residual": 4.235164736271502e-22
+        },
+        {
+          "kind": "magnetic",
+          "energy_change": 0.013874075616072443,
+          "dissipation": 0.11439405970476414,
+          "external_work": 0.12826813532083658,
+          "phase_defect": 0.0,
+          "balance_residual": 0.0,
+          "midpoint_constraint_residual": 7.542058196144526e-17,
+          "endpoint_constraint_residual": 2.3690583044626385e-17,
+          "original_vs_reduced_difference": 1.3886361368074976e-17,
+          "minimum_kappa": 1.9469312171134463
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -1.3656685709791333e-05,
+          "dissipation": 1.365668570979133e-05,
+          "phase_defect": 0.0,
+          "balance_residual": 3.3881317890172014e-21
+        },
+        {
+          "kind": "phase",
+          "energy_change": -2.843394971422525e-05,
+          "dissipation": 2.84171497521038e-05,
+          "phase_defect": -1.679996214337221e-08,
+          "balance_residual": 2.1923714069113653e-17,
+          "step_parameter": 0.039085447762319675,
+          "stabilizer": 0.016382205092709833,
+          "increment_bound": 0.029518344521814878,
+          "increment_maximum": 0.0027976165020570133,
+          "original_vs_reduced_difference": 5.115091635948675e-18
+        }
+      ],
+      "field_amplitude": 0.5,
+      "dt": 0.5
+    },
+    {
+      "energy_change": 0.03572705337847758,
+      "balance_residual": 8.591825760914792e-17,
+      "total_dissipation": 0.17166472090125373,
+      "phase_defect": -3.3968804349650185e-07,
+      "external_work": 0.2073921139677749,
+      "minimum_kappa": 1.9613821274991625,
+      "mass_residual": 4.255493527005605e-18,
+      "maximum_stage_balance_residual": 8.326672684688674e-17,
+      "magnetic_constraint_residual": 2.148650281056828e-17,
+      "magnetic_midpoint_residual": 1.1263686567305979e-16,
+      "maximum_phase_stabilizer": 0.044184594512100876,
+      "maximum_phase_step_parameter": 0.0813417910492787,
+      "maximum_coupled_vs_reduced_difference": 2.7842000755411055e-17,
+      "principal_rhs_counts": {
+        "phase": 2,
+        "viscous": 2,
+        "magnetic": 1
+      },
+      "stages": [
+        {
+          "kind": "phase",
+          "energy_change": -5.574279612431676e-05,
+          "dissipation": 5.560363565526089e-05,
+          "phase_defect": -1.3916046904088024e-07,
+          "balance_residual": 1.4989147974171302e-17,
+          "step_parameter": 0.0813417910492787,
+          "stabilizer": 0.034757776353344615,
+          "increment_bound": 0.06046622576230936,
+          "increment_maximum": 0.00556145662952092,
+          "original_vs_reduced_difference": 7.97275214991801e-18
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -2.0943750940068625e-06,
+          "dissipation": 2.094375094006862e-06,
+          "phase_defect": 0.0,
+          "balance_residual": 4.235164736271502e-22
+        },
+        {
+          "kind": "magnetic",
+          "energy_change": 0.035871076008199027,
+          "dissipation": 0.1715210379595758,
+          "external_work": 0.2073921139677749,
+          "phase_defect": 0.0,
+          "balance_residual": 8.326672684688674e-17,
+          "midpoint_constraint_residual": 1.1263686567305979e-16,
+          "endpoint_constraint_residual": 2.148650281056828e-17,
+          "original_vs_reduced_difference": 2.7842000755411055e-17,
+          "minimum_kappa": 1.9613821274991625
+        },
+        {
+          "kind": "viscous",
+          "energy_change": -2.618329025135003e-05,
+          "dissipation": 2.6183290251350024e-05,
+          "phase_defect": 0.0,
+          "balance_residual": 6.776263578034403e-21
+        },
+        {
+          "kind": "phase",
+          "energy_change": -6.0002168251777066e-05,
+          "dissipation": 5.980164067732112e-05,
+          "phase_defect": -2.0052757445562161e-07,
+          "balance_residual": 3.272194154361769e-19,
+          "step_parameter": 0.0813417910492787,
+          "stabilizer": 0.044184594512100876,
+          "increment_bound": 0.07253546932367926,
+          "increment_maximum": 0.005683827659264051,
+          "original_vs_reduced_difference": 8.40606353555603e-18
+        }
+      ],
+      "field_amplitude": 0.5,
+      "dt": 1.0
+    }
+  ],
+  "random_stages": {
+    "cases": 100,
+    "maximum_balance_residual": 3.363872765407838e-16,
+    "maximum_constraint_residual": 3.976595848475464e-17,
+    "maximum_mass_residual": 2.780978572425319e-17,
+    "maximum_coupled_vs_reduced_difference": 2.260776971567371e-15,
+    "minimum_kappa": 1.5246109509807977,
+    "maximum_phase_step_parameter": 0.6540200264001997
+  },
+  "no_field_trajectory": {
+    "steps": 128,
+    "total_time": 1.0,
+    "maximum_energy_change": -1.562040724369454e-05,
+    "maximum_balance_residual": 3.5489073584103025e-17,
+    "maximum_mass_residual": 2.2076007946052016e-17,
+    "maximum_constraint_residual": 5.1055890323676265e-17,
+    "phase_L2_change": 0.0058952630360849965,
+    "minimum_kappa": 1.5673308524682878
+  },
+  "not_established": [
+    "PDE convergence",
+    "discrete full magnetization bound",
+    "unconditional phase energy stability",
+    "sparse FE cost advantage",
+    "new numerical temporal order result"
+  ]
+}

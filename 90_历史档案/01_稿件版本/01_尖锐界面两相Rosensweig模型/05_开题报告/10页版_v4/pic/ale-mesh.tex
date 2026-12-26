@@ -1,0 +1,32 @@
+% !TEX root = ../研究生开题报告_10页版.tex
+% 贴体网格示意。通过解析坐标变换展示同一剖分的两种几何形状。
+% (i/10,j/6) -> (i/10,j/6+a(1-|j-3|/3)sin(2 pi i/10)).
+% 外边界固定，j=3 的单元边组成离散界面。振幅仅用于几何示意。
+\newcommand{\fittedmesh}[1]{%
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=0.55cm,y=0.45cm]
+  \foreach \i in {0,...,10}{
+    \foreach \j in {0,...,6}{
+      \coordinate (n-\i-\j) at
+        (\i,{\j+6*(#1)*(1-abs(\j-3)/3)*sin(36*\i)});
+    }
+  }
+  \fill[phaseBlue] (0,0) rectangle (10,6);
+  \fill[phaseRed] (0,0)--(n-0-3)
+    \foreach \k in {1,...,10}{--(n-\k-3)} -- (10,0) -- cycle;
+  \foreach \i [evaluate=\i as \nexti using int(\i+1)] in {0,...,9}{
+    \foreach \j [evaluate=\j as \nextj using int(\j+1)] in {0,...,5}{
+      \draw[white,draw opacity=.50,line width=.35pt] (n-\i-\j)--(n-\nexti-\nextj);
+    }
+  }
+  \foreach \i in {1,...,9}{
+    \draw[white,draw opacity=.64,line width=.38pt] (n-\i-0)--(n-\i-6);
+  }
+  \foreach \j in {1,2,4,5}{
+    \draw[white,draw opacity=.64,line width=.38pt] (n-0-\j)
+      \foreach \k in {1,...,10}{--(n-\k-\j)};
+  }
+  \draw[white,line width=1.45pt] (n-0-3)
+    \foreach \k in {1,...,10}{--(n-\k-3)};
+  \foreach \i in {0,...,10}{\filldraw[fill=white,draw=black!65,line width=.35pt] (n-\i-3) circle[radius=1.48pt];}
+\end{tikzpicture}}}

@@ -1,0 +1,198 @@
+% !TEX program = xelatex
+% 在本目录下用 XeLaTeX 编译两遍。投影稿含封面共 5 页。
+% 每页的 \note 为讲述提示和文献出处，放映时隐藏。
+\documentclass{beamer}
+\usepackage[UTF8]{ctex}
+\usefonttheme{professionalfonts}
+\usepackage{graphicx,booktabs,tikz}
+\usepackage{NJUPT}
+\AtBeginSection[]{}
+\AtBeginSubsection[]{}
+\setbeamertemplate{navigation symbols}{}
+\setbeameroption{hide notes}
+\setbeamertemplate{author}[default][sep=6pt]
+\setbeamertemplate{institute}[default][sep=6pt]
+\setbeamertemplate{date}[default][sep=6pt]
+
+\newcommand{\reporter}{孙贺龙}
+\newcommand{\reportdate}{2026 年 12 月}
+\newcommand{\projecttitle}{尖锐界面两相 Rosensweig 模型及其数值方法研究}
+\title[\projecttitle]{尖锐界面两相 Rosensweig 模型\\及其数值方法研究}
+\subtitle{研究生学位论文开题报告}
+\author{\reporter}
+\institute{湘潭大学}
+\date{\reportdate}
+\titlegraphic{\includegraphics[width=.2\linewidth]{pic/XTU.png}}
+\hypersetup{unicode=true,pdftitle={\projecttitle},
+  pdfsubject={研究生学位论文开题报告},pdfauthor={\reporter}}
+\newcommand{\topic}[1]{{\color{njupt}\heiti #1}}
+\newcommand{\citedwork}[2]{\href{https://doi.org/#1}{\textcolor{njupt}{#2}}}
+\newif\ifdiffuse
+\newcommand{\zhangref}{\href{https://doi.org/10.1137/22M1499376}%
+  {G.-D. Zhang, X. He, X. Yang. Reformulated Weak Formulation and Efficient Fully Discrete Finite Element Method for a Two-Phase Ferrohydrodynamics Shliomis Model. SIAM J. Sci. Comput. 45 (2023), B253--B282.}}
+\newcommand{\wangref}{\href{https://doi.org/10.1016/j.jcp.2025.114542}%
+  {J. Wang, Z. Xia, L. Xu, Z. Yang. Sharp interface modeling and simulations of two-phase ferrofluid flows. J. Comput. Phys. 547 (2026), 114542.}}
+
+\newcommand{\phasepaper}{X. Dong, H. Huang, X. Yang. On the Two-Phase Ferrohydrodynamics Flows: Modeling and a Structure-Preserving Scheme. 论文稿，第 2.2 节，式 (2.13)--(2.19)。}
+\newcommand{\garckeref}{\href{https://doi.org/10.1016/j.jcp.2023.112276}%
+  {H. Garcke, R. Nürnberg, Q. Zhao. Structure-preserving discretizations of two-phase Navier--Stokes flow using fitted and unfitted approaches. J. Comput. Phys. 489 (2023), 112276.}}
+
+\newcommand{\duanref}{\href{https://doi.org/10.1016/j.jcp.2022.111215}%
+  {B. Duan, B. Li, Z. Yang. An energy diminishing arbitrary Lagrangian--Eulerian finite element method for two-phase Navier--Stokes flow. J. Comput. Phys. 461 (2022), 111215.}}
+\newcommand{\maref}{\href{https://arxiv.org/abs/2609.35590}%
+  {S. Ma. High-order energy diminishing ALE-SAV finite element methods for two-phase Navier--Stokes flow. arXiv:2609.35590 (2026). 预印本。}}
+\newcommand{\chenref}{\href{https://doi.org/10.1016/j.jcp.2025.114209}%
+  {X. Chen, R. Li, J. Li, X. He. A decoupled, linear, unconditionally stable, and fully discrete finite element scheme for two-phase ferrofluid flows with different densities and viscosities. J. Comput. Phys. 539 (2025), 114209.}}
+\newcommand{\keramref}{\href{https://doi.org/10.1016/j.camwa.2025.10.005}%
+  {A. Keram, P. Huang, Y. He. Convergence analysis of a fully discrete numerical scheme for the two-phase incompressible ferrofluid flows. Comput. Math. Appl. 199 (2025), 343--377.}}
+\newcommand{\chavesref}{\href{https://doi.org/10.1063/1.4869856}%
+  {A. Chaves, C. Rinaldi. Interfacial stress balances in structured continua and free surface flows in ferrofluids. Phys. Fluids 26 (2014), 042101.}}
+
+% Wang 等（2026）第 13 页图 9。源图完整保留，选取 (a)、(d)、(e)、(j)。
+% 时间标签按原论文图注排列。
+\newcommand{\wangsnapshot}[2]{%
+  \begin{minipage}[t]{.238\linewidth}
+    \centering
+    \includegraphics[viewport={#1},clip,width=\linewidth]{pic/wang-2026-fig9.png}\par
+    {\footnotesize $t=#2$}
+  \end{minipage}}
+
+\begin{document}
+\kaishu
+
+\begin{frame}
+  \titlepage
+  \note{
+    各位老师好，我的开题题目是《尖锐界面两相 Rosensweig 模型及其数值方法研究》。
+    本课题的直接出发点是两相 Rosensweig 相场模型。相场方法用一层连续过渡的区域表示界面。
+    如果用一条随时间运动的曲线或曲面直接表示界面，两相 Rosensweig 模型应当怎样写，又该怎样做有限元离散？这是本课题想研究的问题。
+  }
+\end{frame}
+
+\section{两相磁流体}
+\begin{frame}{两相磁流体的数值研究现状与选题依据}
+  \small
+  \renewcommand{\arraystretch}{1.34}
+  \begin{tabular}{@{}l@{\hspace{1.25em}}l@{}}
+    \citedwork{10.1137/22M1499376}{Zhang 等（2023）} & 构造了两相 Shliomis 模型的能量稳定解耦格式。\\
+    \citedwork{10.1016/j.jcp.2025.114209}{Chen 等（2025）} & 为变密度、变黏度两相磁流体构造了解耦格式。\\
+    \citedwork{10.1016/j.camwa.2025.10.005}{Keram 等（2025）} & 给出了两相磁流体全离散格式的误差估计。\\
+  \end{tabular}
+  \par\medskip
+  \textcolor{njupt}{Dong、Huang 和 Yang（论文稿）}将 Cahn--Hilliard 方程与 Rosensweig 方程组耦合，提出了两相 Rosensweig 相场模型的保结构有限元方法。
+  \par\medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.425\textwidth}
+      \centering
+      \diffusetrue
+      \input{pic/interface.tex}\par\smallskip
+      \topic{扩散界面}\quad 求解相变量 $\varphi$
+    \end{column}
+    \begin{column}{.425\textwidth}
+      \centering
+      \diffusefalse
+      \input{pic/interface.tex}\par\smallskip
+      \topic{尖锐界面}\quad 追踪移动界面 $\Gamma(t)$
+    \end{column}
+  \end{columns}
+  \par\bigskip
+  本课题拟研究\topic{尖锐界面两相 Rosensweig 模型及其有限元方法}。
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 两相磁流体的数值研究涉及多场解耦、材料参数差异和误差分析。Zhang 等人通过重新构造磁静力方程的弱形式，实现了两相 Shliomis 模型的解耦求解。Chen 等人考虑了两相密度和黏度均不同的情形。Keram 等人在相应的正则性和稳定性条件下分析了全离散误差。
+      \item 本课题的直接出发点是 Dong、Huang 和 Yang 的两相 Rosensweig 相场模型。黏度和磁化率等系数随相变量变化，表面张力通过过渡层中的力项进入动量方程。
+      \item 两幅图表示同一段界面。相场方法需要分辨过渡层。直接追踪界面时，需要计算其位置与曲率，并在界面上处理应力平衡和磁场传输条件。
+    \end{itemize}
+    \textbf{参考文献}
+    \begin{itemize}
+      \item \zhangref
+      \item \chenref
+      \item \keramref\ 第 5 节。
+      \item \phasepaper
+    \end{itemize}
+  }
+\end{frame}
+
+\section{尖锐界面方法}
+\begin{frame}{Wang 等人的两相 Shliomis 尖锐界面模型}
+  \small
+  \citedwork{10.1016/j.jcp.2025.114542}{Wang、Xia、Xu 和 Yang（2026）}针对密度不同的两相磁流体，将简化的 Shliomis 磁化方程与两相流动耦合，直接追踪两相界面。
+  \par\medskip
+  他们采用贴体 ALE 有限元法，先求解磁化强度和磁势，再联立求解流场与界面运动，模拟了磁场作用下界面尖峰的形成。
+  \par\medskip
+  \noindent
+  \wangsnapshot{8 321 276 489}{0.0}\hfill
+  \wangsnapshot{1006 321 1274 489}{1.0}\hfill
+  \wangsnapshot{1338 321 1606 489}{1.1}\hfill
+  \wangsnapshot{1338 14 1606 182}{1.6}
+  \par\smallskip
+  {\centering\footnotesize
+    均匀磁场下的界面演化，选自 \citedwork{10.1016/j.jcp.2025.114542}{Wang 等（2026）图 9（a、d、e、j）}。\par}
+  \par\bigskip
+  \topic{两相 Rosensweig 模型还需求解角动量方程。采用同样的尖锐界面描述，会给建模和数值求解带来哪些新困难？}
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 前面介绍了两相 Rosensweig 相场模型。与本课题直接相关的另一项工作，是 Wang 等人对两相 Shliomis 模型的尖锐界面研究。
+      \item Wang 等人用参数有限元方法表示界面，再用任意拉格朗日--欧拉（ALE）方法使体网格随界面移动。他们将磁化和磁势的求解与流体和界面的求解分开。
+      \item 图中红色区域表示磁性流体，蓝色区域表示非磁性流体。随时间推移，原本平直的界面逐渐形成尖峰。图中展示的是 Wang 等人对 Rosensweig 不稳定性的模拟，所用磁流体模型是简化的 Shliomis 模型。
+      \item 本课题拟借鉴这种界面描述。在两相 Rosensweig 系统中还要联立求解角动量方程，这会改变各方程之间的耦合关系。
+    \end{itemize}
+    \textbf{论文与图示来源}\par
+    \wangref\ 第 2、3 节和第 4.5.1 节。图片取自原文第 13 页图 9 的 (a)、(d)、(e)、(j)，对应 $t=0.0,1.0,1.1,1.6$。
+  }
+\end{frame}
+
+\section{关键问题}
+\begin{frame}{两相 Rosensweig 尖锐界面模型的新困难}
+  \small
+  \topic{界面建模}\par\smallskip
+  相场模型用过渡层描述两相之间的相互作用。显式追踪界面时，如何确定同时满足动量和角动量平衡的界面条件？
+  \par\bigskip
+  \topic{耦合系统的高效求解}\par\smallskip
+  流场和磁场共同影响角速度，角速度又反过来影响流动与磁化。在这种耦合下，Wang 等人的分步求解思路能否兼顾效率与稳定性？
+  \par\bigskip
+  \topic{稳定性与收敛性分析}\par\smallskip
+  系统的能量估计需要计入转动动能，角速度的求解区域也随界面变化。如何分析整个耦合系统的稳定性，以及各物理量和界面位置的收敛性？
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 第一个问题来自模型本身。相场模型在过渡层中描述两相物性的变化。显式区分两相后，需要考虑角动量方程在移动区域上的适用范围，以及与整体能量关系相容的界面条件。
+      \item 第二个问题来自求解顺序。Wang 等人可以先求解磁化和磁势，再求解流动和界面。角速度同时参与动量和磁化方程，分步处理时要重新考虑哪些变量可以分开求解，哪些耦合需要保留。
+      \item 第三个问题来自数值分析。除了流体动能、磁能和界面能，还要考虑转动动能。界面近似改变了方程的求解区域，流场近似又会影响界面运动，两类误差需要结合分析。
+    \end{itemize}
+    \textbf{模型与相关方法}
+    \begin{itemize}
+      \item \phasepaper
+      \item \wangref
+      \item \chavesref
+      \item \duanref
+      \item \garckeref
+      \item \maref
+    \end{itemize}
+  }
+\end{frame}
+
+\section{研究计划}
+\begin{frame}{本课题的研究计划}
+  \small
+  \begin{enumerate}
+    \setlength{\itemsep}{1.05em}
+    \item \topic{建立尖锐界面两相 Rosensweig 模型}\par\smallskip
+      拟从两相 Rosensweig 相场模型出发，研究界面运动、应力平衡和磁场传输条件，推导耦合系统的弱形式与连续能量关系。
+    \item \topic{构造有限元格式并分析稳定性}\par\smallskip
+      拟用参数有限元法离散界面，在贴体 ALE 网格上研究二阶时间离散与分步求解方法，分析格式的可解性和能量稳定性。
+    \item \topic{推导误差估计并开展数值试验}\par\smallskip
+      拟估计界面近似与网格运动引入的误差，通过数值试验检验流场、磁场和界面位置的时间与空间收敛阶。
+  \end{enumerate}
+  \note{
+    \textbf{讲述提示}
+    \begin{itemize}
+      \item 第一阶段拟把两相 Rosensweig 相场模型中依赖相变量的材料系数和力项逐项列出，研究如何用分相方程和界面条件描述相应的物理作用。再考察界面条件如何进入弱形式和连续能量估计。
+      \item 第二阶段拟从较简单的时间离散入手，研究如何在贴体网格上计算界面位置和曲率。随后考察提高时间精度和分步求解时，如何处理网格运动与磁耦合项，能否建立离散能量估计。
+      \item 第三阶段拟选取有参考解的算例，固定足够小的时间步长考察空间误差，再在足够细的网格上考察时间误差。同时记录界面位置偏差、网格质量及离散能量的变化。
+    \end{itemize}
+  }
+\end{frame}
+\end{document}

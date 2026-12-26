@@ -1,0 +1,1254 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        27
+      ]
+    ],
+    "date-time": "2026-10-27T17:36:37Z",
+    "timestamp": 1793122597852,
+    "version": "4.5.0"
+  },
+  "reference-count": 74,
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2026-12-01T00:00:00Z",
+        "timestamp": 1796083200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2026-12-01T00:00:00Z",
+        "timestamp": 1796083200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2027,
+            8,
+            28
+          ]
+        ],
+        "date-time": "2027-08-28T00:00:00Z",
+        "timestamp": 1819411200000
+      },
+      "content-version": "am",
+      "delay-in-days": 270,
+      "URL": "http://www.elsevier.com/open-access/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2026-12-01T00:00:00Z",
+        "timestamp": 1796083200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-017"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2026-12-01T00:00:00Z",
+        "timestamp": 1796083200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2026-12-01T00:00:00Z",
+        "timestamp": 1796083200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-012"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2026-12-01T00:00:00Z",
+        "timestamp": 1796083200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2026-12-01T00:00:00Z",
+        "timestamp": 1796083200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-004"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12471408"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12471408"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "11901372"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "11901372"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12431016"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12431016"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12371406"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12371406"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100004377",
+      "name": "The Hong Kong Polytechnic University",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/501100004377",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100000001",
+      "name": "National Science Foundation",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "DMS-2309733"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DMS-2309733"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/100000001",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "elsevier.com",
+      "sciencedirect.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Computer Methods in Applied Mechanics and Engineering"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2026,
+        12
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.cma.2026.119323",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        28
+      ]
+    ],
+    "date-time": "2026-08-28T15:24:41Z",
+    "timestamp": 1787930681000
+  },
+  "page": "119323",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 0,
+  "special_numbering": "C",
+  "title": [
+    "Enhanced modeling and efficient fully discrete finite element scheme for a diffuse interface FHD model with different viscosities and densities"
+  ],
+  "prefix": "10.1016",
+  "volume": "462",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0009-0000-0958-3140",
+      "authenticated-orcid": false,
+      "given": "Xiaoyong",
+      "family": "Chen",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Chunhao",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Rui",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Jian",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-1270-4972",
+      "authenticated-orcid": false,
+      "given": "Xiaoming",
+      "family": "He",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Yanping",
+      "family": "Lin",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "key": "10.1016/j.cma.2026.119323_b1",
+      "first-page": "1291",
+      "article-title": "Effective viscosity of magnetic suspensions",
+      "volume": "34",
+      "author": "Shliomis",
+      "year": "1972",
+      "journal-title": "Sov. Phys. Jetp"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b2",
+      "doi-asserted-by": "crossref",
+      "first-page": "437",
+      "DOI": "10.1146/annurev.fl.19.010187.002253",
+      "article-title": "Magnetic fluids",
+      "volume": "19",
+      "author": "Rosensweig",
+      "year": "1987",
+      "journal-title": "Ann. Rev. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b3",
+      "doi-asserted-by": "crossref",
+      "first-page": "130",
+      "DOI": "10.1016/j.ijmultiphaseflow.2017.04.008",
+      "article-title": "Three dimensional phase-field investigation of droplet formation in microfluidic flow focusing devices with experimental validation",
+      "volume": "93",
+      "author": "Bai",
+      "year": "2017",
+      "journal-title": "Int. J. Multiph. Flow"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b4",
+      "doi-asserted-by": "crossref",
+      "first-page": "400",
+      "DOI": "10.1016/j.energy.2014.07.089",
+      "article-title": "Ferrohydrodynamic and magnetohydrodynamic effects on ferrofluid flow and convective heat transfer",
+      "volume": "75",
+      "author": "Sheikholeslami",
+      "year": "2014",
+      "journal-title": "Energy"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b5",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jmmm.2021.168222",
+      "article-title": "Engineering applications of ferrofluids: A review",
+      "volume": "537",
+      "author": "Kole",
+      "year": "2021",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b6",
+      "doi-asserted-by": "crossref",
+      "first-page": "440",
+      "DOI": "10.1109/TMAG.2012.2221456",
+      "article-title": "Magnetic injection of nanoparticles into rat inner ears at a human head working distance",
+      "volume": "49",
+      "author": "Sarwar",
+      "year": "2013",
+      "journal-title": "IEEE Trans. Magn."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b7",
+      "doi-asserted-by": "crossref",
+      "first-page": "8584",
+      "DOI": "10.1039/C4SM01308E",
+      "article-title": "Recent progress in ferrofluids research: novel applications of magnetically controllable and tunable fluids",
+      "volume": "10",
+      "author": "Torres-Diaz",
+      "year": "2014",
+      "journal-title": "Soft Matter"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b8",
+      "doi-asserted-by": "crossref",
+      "first-page": "358",
+      "DOI": "10.1017/S0022112010003551",
+      "article-title": "Deformation of a hydrophobic ferrofluid droplet suspended in a viscous medium under uniform magnetic fields",
+      "volume": "663",
+      "author": "Afkhami",
+      "year": "2010",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b9",
+      "doi-asserted-by": "crossref",
+      "first-page": "157",
+      "DOI": "10.1016/j.jmmm.2016.10.045",
+      "article-title": "Modelling of a free-surface ferrofluid flow",
+      "volume": "431",
+      "author": "Habera",
+      "year": "2017",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b10",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jcp.2025.114209",
+      "article-title": "A decoupled, linear, unconditionally stable, and fully discrete finite element scheme for two-phase ferrofluid flows with different densities and viscosities",
+      "volume": "539",
+      "author": "Chen",
+      "year": "2025",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b11",
+      "doi-asserted-by": "crossref",
+      "first-page": "497",
+      "DOI": "10.1016/j.cma.2016.06.011",
+      "article-title": "A diffuse interface model for two-phase ferrofluid flows",
+      "volume": "309",
+      "author": "Nochetto",
+      "year": "2016",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b12",
+      "doi-asserted-by": "crossref",
+      "first-page": "B167",
+      "DOI": "10.1137/19M1288280",
+      "article-title": "Decoupled, linear, and unconditionally energy stable fully discrete finite element numerical scheme for a two-phase ferrohydrodynamics model",
+      "volume": "43",
+      "author": "Zhang",
+      "year": "2021",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b13",
+      "doi-asserted-by": "crossref",
+      "first-page": "B253",
+      "DOI": "10.1137/22M1499376",
+      "article-title": "Reformulated weak formulation and efficient fully discrete finite element method for a two-phase ferrohydrodynamics Shliomis model",
+      "volume": "45",
+      "author": "Zhang",
+      "year": "2023",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cma.2026.119323_b14",
+      "doi-asserted-by": "crossref",
+      "first-page": "B77",
+      "DOI": "10.1137/23M1569125",
+      "article-title": "A unified framework of the SAV-ZEC method for a mass-conserved Allen-Cahn type two-phase ferrofluid flow model",
+      "volume": "46",
+      "author": "Zhang",
+      "year": "2024",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b15",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2025.118018",
+      "article-title": "An unconditionally stable variable time step scheme for two-phase ferrofluid flows",
+      "volume": "442",
+      "author": "Keram",
+      "year": "2025",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b16",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1142/S0218202511500138",
+      "article-title": "Thermodynamically consistent, frame indifferent diffuse interface models for incompressible two-phase flows with different densities",
+      "volume": "22",
+      "author": "Abels",
+      "year": "2012",
+      "journal-title": "Math. Models Methods Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b17",
+      "doi-asserted-by": "crossref",
+      "first-page": "279",
+      "DOI": "10.1137/140971154",
+      "article-title": "Decoupled, energy stable schemes for phase-field models of two-phase incompressible flows",
+      "volume": "53",
+      "author": "Shen",
+      "year": "2015",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b18",
+      "doi-asserted-by": "crossref",
+      "first-page": "123",
+      "DOI": "10.1002/mma.896",
+      "article-title": "Global weak solutions to a ferrofluid flow model",
+      "volume": "31",
+      "author": "Amirat",
+      "year": "2008",
+      "journal-title": "Math. Methods Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b19",
+      "doi-asserted-by": "crossref",
+      "first-page": "2393",
+      "DOI": "10.1142/S0218202516500573",
+      "article-title": "The equations of ferrohydrodynamics: modeling and numerical methods",
+      "volume": "26",
+      "author": "Nochetto",
+      "year": "2016",
+      "journal-title": "Math. Models Methods Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b20",
+      "doi-asserted-by": "crossref",
+      "first-page": "6021",
+      "DOI": "10.1002/mma.5695",
+      "article-title": "Global strong solutions to the Shliomis system for ferrofluids in a bounded domain",
+      "volume": "42",
+      "author": "Xie",
+      "year": "2019",
+      "journal-title": "Math. Methods Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b21",
+      "first-page": "1",
+      "article-title": "Models for phase separation and their mathematics",
+      "volume": "48",
+      "author": "Fife",
+      "year": "2000",
+      "journal-title": "Electron. J. Differential Equations"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b22",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jcp.2022.110968",
+      "article-title": "Unconditionally stable numerical methods for Cahn-Hilliard-Navier-Stokes-Darcy system with different densities and viscosities",
+      "volume": "454",
+      "author": "Gao",
+      "year": "2022",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b23",
+      "doi-asserted-by": "crossref",
+      "first-page": "417",
+      "DOI": "10.1007/s00211-017-0875-9",
+      "article-title": "Error estimates for time discretizations of Cahn-Hilliard and Allen-Cahn phase-field models for two-phase incompressible flows",
+      "volume": "137",
+      "author": "Cai",
+      "year": "2017",
+      "journal-title": "Numer. Math."
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.cma.2026.119323_b24",
+      "doi-asserted-by": "crossref",
+      "first-page": "2177",
+      "DOI": "10.3934/dcdsb.2018230",
+      "article-title": "Numerical approximations for a smectic-A liquid crystal flow model: first-order, linear, decoupled and energy stable schemes",
+      "volume": "23",
+      "author": "Huang",
+      "year": "2018",
+      "journal-title": "Discrete Contin. Dyn. Syst. Ser. B"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b25",
+      "doi-asserted-by": "crossref",
+      "first-page": "1759",
+      "DOI": "10.1137/050628143",
+      "article-title": "Stability analysis of large time-stepping methods for epitaxial growth models",
+      "volume": "44",
+      "author": "Xu",
+      "year": "2006",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b26",
+      "doi-asserted-by": "crossref",
+      "first-page": "2851",
+      "DOI": "10.1137/120880677",
+      "article-title": "Convergence analysis of a second order convex splitting scheme for the modified phase field crystal equation",
+      "volume": "51",
+      "author": "Baskaran",
+      "year": "2013",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b27",
+      "doi-asserted-by": "crossref",
+      "first-page": "377",
+      "DOI": "10.1007/s00211-014-0608-2",
+      "article-title": "A convergent convex splitting scheme for the periodic nonlocal Cahn-Hilliard equation",
+      "volume": "128",
+      "author": "Guan",
+      "year": "2014",
+      "journal-title": "Numer. Math."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b28",
+      "doi-asserted-by": "crossref",
+      "first-page": "55",
+      "DOI": "10.1007/s10444-023-10031-5",
+      "article-title": "An adaptive discontinuous finite volume element method for the Allen-Cahn equation",
+      "volume": "49",
+      "author": "Li",
+      "year": "2023",
+      "journal-title": "Adv. Comput. Math."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b29",
+      "doi-asserted-by": "crossref",
+      "first-page": "25",
+      "DOI": "10.1007/s10444-020-09764-4",
+      "article-title": "Discontinuous finite volume element method for a coupled Navier-Stokes-Cahn-Hilliard phase field model",
+      "volume": "46",
+      "author": "Li",
+      "year": "2020",
+      "journal-title": "Adv. Comput. Math."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b30",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2021.114167",
+      "article-title": "A decoupled, stable, and linear FEM for a phase-field model of variable density two-phase incompressible surface flow",
+      "volume": "387",
+      "author": "Palzhanov",
+      "year": "2021",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b31",
+      "doi-asserted-by": "crossref",
+      "first-page": "2323",
+      "DOI": "10.1051/m2an/2021056",
+      "article-title": "Fully-discrete finite element numerical scheme with decoupling structure and energy stability for the Cahn-Hilliard phase-field model of two-phase incompressible flow system with variable density and viscosity",
+      "volume": "55",
+      "author": "Chen",
+      "year": "2021",
+      "journal-title": "ESAIM: Math. Model. Numer. Anal."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b32",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jcp.2021.110854",
+      "article-title": "An energy stable linear numerical method for thermodynamically consistent modeling of two-phase incompressible flow in porous media",
+      "volume": "451",
+      "author": "Kou",
+      "year": "2022",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b33",
+      "doi-asserted-by": "crossref",
+      "first-page": "1993",
+      "DOI": "10.1142/S0218202517500373",
+      "article-title": "Numerical approximations for a three component Cahn-Hilliard phase-field model based on the invariant energy quadratization method",
+      "volume": "27",
+      "author": "Yang",
+      "year": "2017",
+      "journal-title": "Math. Models Methods Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b34",
+      "doi-asserted-by": "crossref",
+      "first-page": "279",
+      "DOI": "10.1002/nme.5372",
+      "article-title": "Numerical approximations for a phase field dendritic crystal growth model based on the invariant energy quadratization approach",
+      "volume": "110",
+      "author": "Zhao",
+      "year": "2017",
+      "journal-title": "Internat. J. Numer. Methods Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b35",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2024.116901",
+      "article-title": "The subdivision-based IGA-EIEQ numerical scheme for the Navier-Stokes equations coupled with Cahn-Hilliard phase-field model of two-phase incompressible flow on complex curved surfaces",
+      "volume": "424",
+      "author": "Pan",
+      "year": "2024",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b36",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2025.118669",
+      "article-title": "A fully discrete decoupled scheme and applications for non-isothermal two-phase flow model with different viscosities and thermal diffusivities",
+      "volume": "451",
+      "author": "Li",
+      "year": "2026",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b37",
+      "doi-asserted-by": "crossref",
+      "first-page": "1597",
+      "DOI": "10.4208/cicp.2019.js60.06",
+      "article-title": "A new multi-component diffuse interface model with Peng-Robinson equation of state and its scalar auxiliary variable (SAV) approach",
+      "volume": "26",
+      "author": "Qiao",
+      "year": "2019",
+      "journal-title": "Commun. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b38",
+      "doi-asserted-by": "crossref",
+      "first-page": "407",
+      "DOI": "10.1016/j.jcp.2017.10.021",
+      "article-title": "The scalar auxiliary variable (SAV) approach for gradient flows",
+      "volume": "353",
+      "author": "Shen",
+      "year": "2018",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b39",
+      "doi-asserted-by": "crossref",
+      "first-page": "474",
+      "DOI": "10.1137/17M1150153",
+      "article-title": "A new class of efficient and robust energy stable schemes for gradient flows",
+      "volume": "61",
+      "author": "Shen",
+      "year": "2019",
+      "journal-title": "SIAM Rev."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b40",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cnsns.2026.110255",
+      "article-title": "A third-order temporal accurate and unconditionally stable runge-kutta scalar auxiliary variable method for the modified phase field crystal model",
+      "volume": "162",
+      "author": "Hu",
+      "year": "2026",
+      "journal-title": "Commun. Nonlinear Sci. Numer. Simul."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b41",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2026.118791",
+      "article-title": "Energy-stable decoupled numerical approximation with practical correction technique for the binary phase field Darcy fluid system",
+      "volume": "452",
+      "author": "Ren",
+      "year": "2026",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b42",
+      "doi-asserted-by": "crossref",
+      "first-page": "B59",
+      "DOI": "10.1137/23M1622106",
+      "article-title": "Stability and error analysis of structure-preserving schemes for a diffuse-interface tumor growth model",
+      "volume": "47",
+      "author": "Wang",
+      "year": "2025",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b43",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jcp.2024.113699",
+      "article-title": "Diffuse-interface modeling and energy-stable numerical framework for the heat transfer-coupled two-phase fluids in contact with solids",
+      "volume": "524",
+      "author": "Zhu",
+      "year": "2025",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b44",
+      "doi-asserted-by": "crossref",
+      "first-page": "B479",
+      "DOI": "10.1137/20M1336734",
+      "article-title": "On a novel fully decoupled, second-order accurate energy stable numerical scheme for a binary fluid-surfactant phase-field model",
+      "volume": "43",
+      "author": "Yang",
+      "year": "2021",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b45",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jcp.2021.110752",
+      "article-title": "A fully decoupled linearized finite element method with second-order temporal accuracy and unconditional energy stability for incompressible MHD equations",
+      "volume": "448",
+      "author": "Zhang",
+      "year": "2022",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b46",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2026.118980",
+      "article-title": "Time-filtered second- and third-order accurate in time, fully decoupled and unconditionally energy-stable schemes for variable-density phase-field model of incompressible two-phase flows",
+      "volume": "457",
+      "author": "Song",
+      "year": "2026",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b47",
+      "doi-asserted-by": "crossref",
+      "first-page": "123",
+      "DOI": "10.1016/j.apnum.2024.12.004",
+      "article-title": "The linear, decoupled and fully discrete finite element methods for simplfied two-phase ferrohydrodynamics model",
+      "volume": "210",
+      "author": "Chen",
+      "year": "2025",
+      "journal-title": "Appl. Numer. Math."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b48",
+      "doi-asserted-by": "crossref",
+      "first-page": "B122",
+      "DOI": "10.1137/130921593",
+      "article-title": "Decoupled energy stable schemes for phase field models of two phase complex fluids",
+      "volume": "36",
+      "author": "Shen",
+      "year": "2014",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b49",
+      "doi-asserted-by": "crossref",
+      "first-page": "6011",
+      "DOI": "10.1016/j.cma.2005.10.010",
+      "article-title": "An overview of projection methods for incompressible flows",
+      "volume": "195",
+      "author": "Guermond",
+      "year": "2006",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b50",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cam.2022.114326",
+      "article-title": "Local and parallel efficient BDF2 and BDF3 rotational pressure-correction schemes for a coupled Stokes/Darcy system",
+      "volume": "412",
+      "author": "Li",
+      "year": "2022",
+      "journal-title": "J. Comput. Appl. Math."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b51",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jcp.2026.114887",
+      "article-title": "Energy-stable, L2-stable, and weakly H1-stable BDF2 viscosity splitting method for the penalized incompressible Navier-Stokes equations",
+      "volume": "559",
+      "author": "Yang",
+      "year": "2026",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b52",
+      "article-title": "An entropy-stable discontinuous Galerkin approximation for the incompressible Navier-Stokes equations with variable density and artificial compressibility",
+      "volume": "408",
+      "author": "Manzanero",
+      "year": "2020",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b53",
+      "doi-asserted-by": "crossref",
+      "first-page": "3705",
+      "DOI": "10.1002/num.23022",
+      "article-title": "An unconditionally stable artificial compression method for the time-dependent groundwater-surface water flows",
+      "volume": "39",
+      "author": "Qin",
+      "year": "2023",
+      "journal-title": "Numer. Methods Partial Differential Equations"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b54",
+      "doi-asserted-by": "crossref",
+      "first-page": "386",
+      "DOI": "10.1137/0732016",
+      "article-title": "On error estimates of the penalty method for unsteady Navier-Stokes equations",
+      "volume": "32",
+      "author": "Shen",
+      "year": "1995",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b55",
+      "doi-asserted-by": "crossref",
+      "first-page": "A2656",
+      "DOI": "10.1137/140975231",
+      "article-title": "High-order time stepping for the incompressible Navier-Stokes equations",
+      "volume": "37",
+      "author": "Guermond",
+      "year": "2015",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b56",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cnsns.2023.107126",
+      "article-title": "Energy stable schemes with second order temporal accuracy and decoupled structure for diffuse interface model of two-phase magnetohydrodynamics",
+      "volume": "119",
+      "author": "Su",
+      "year": "2023",
+      "journal-title": "Commun. Nonlinear Sci. Numer. Simul."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b57",
+      "doi-asserted-by": "crossref",
+      "first-page": "482",
+      "DOI": "10.1002/fld.5253",
+      "article-title": "A fully decoupled linearized and second-order accurate numerical scheme for two-phase magnetohydrodynamic flows",
+      "volume": "96",
+      "author": "Wang",
+      "year": "2024",
+      "journal-title": "Internat. J. Numer. Methods Fluids"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b58",
+      "first-page": "1",
+      "article-title": "Error analysis of second-order decoupled scheme for two-phase magnetohydrodynamic diffuse interface model",
+      "author": "Wang",
+      "year": "2025",
+      "journal-title": "Math. Methods Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b59",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2023.116403",
+      "article-title": "Phase-field simulation of multiple fluid vesicles with a consistently energy-stable implicit-explicit method",
+      "volume": "417",
+      "author": "Yang",
+      "year": "2023",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b60",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jcp.2024.113340",
+      "article-title": "A second-order, mass-conservative, unconditionally stable and bound-preserving finite element method for the quasi-incompressible Cahn-Hilliard-Darcy system",
+      "volume": "518",
+      "author": "Gao",
+      "year": "2024",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b61",
+      "doi-asserted-by": "crossref",
+      "first-page": "36",
+      "DOI": "10.1007/s10915-024-02576-4",
+      "article-title": "Second-order decoupled linear energy-law preserving gPAV numerical schemes for two-phase flows in superposed free flow and porous media",
+      "volume": "100",
+      "author": "Gao",
+      "year": "2024",
+      "journal-title": "J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b62",
+      "series-title": "Finite Element Approximation of the Navier-Stokes Equations: Theory and Algorithms",
+      "author": "Girault",
+      "year": "1979"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b63",
+      "series-title": "Computer Science and Scientific Computing",
+      "article-title": "Finite Element Methods for Viscous Incompressible Flows. A Guide to Theory, Practice, and Algorithms",
+      "author": "Gunzburger",
+      "year": "1989"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b64",
+      "series-title": "Finite Volume Method for the Incompressible Flows",
+      "author": "Li",
+      "year": "2022"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b65",
+      "article-title": "Benchmark problems for the numerical schemes of the phase-field equations",
+      "volume": "2022",
+      "author": "Hwang",
+      "year": "2021",
+      "journal-title": "Discrete Dyn. Nat. Soc."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b66",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2021.114328",
+      "article-title": "A thermodynamically consistent model for two-phase incompressible flows with different densities. Derivation and efficient energy-stable numerical schemes",
+      "volume": "389",
+      "author": "Haddad",
+      "year": "2022",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b67",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2023.116289",
+      "article-title": "Fully discrete and decoupled and energy-stable Fourier-spectral numerical scheme for the nonlocal Cahn-Hilliard equation coupled with Navier-Stokes/Darcy flow regime of two-phase incompressible flows",
+      "volume": "415",
+      "author": "Zeng",
+      "year": "2023",
+      "journal-title": "Comput. Methods Appl. Mech. Engrg."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b68",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0179961",
+      "article-title": "Time-mean equation and multi-field coupling numerical method for low-Reynolds-number turbulent flow in ferrofluid",
+      "volume": "35",
+      "author": "Li",
+      "year": "2023",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b69",
+      "doi-asserted-by": "crossref",
+      "first-page": "1159",
+      "DOI": "10.1137/09075860X",
+      "article-title": "A phase-field model and its numerical approximation for two-phase incompressible flows with different densities and viscosities",
+      "volume": "32",
+      "author": "Shen",
+      "year": "2010",
+      "journal-title": "SIAM J. Sci. Comput."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b70",
+      "doi-asserted-by": "crossref",
+      "first-page": "40",
+      "DOI": "10.1016/j.jcp.2015.12.006",
+      "article-title": "Efficient, adaptive energy stable schemes for the incompressible Cahn-Hilliard Navier-Stokes phase-field models",
+      "volume": "308",
+      "author": "Chen",
+      "year": "2016",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b71",
+      "article-title": "Phase-field-based finite element model for two-phase ferrofluid flows",
+      "volume": "36",
+      "author": "Yuan",
+      "year": "2024",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b72",
+      "doi-asserted-by": "crossref",
+      "first-page": "1883",
+      "DOI": "10.1137/110822001",
+      "article-title": "A quantitative description of mesh dependence for the discretization of singularly perturbed nonconvex problems",
+      "volume": "50",
+      "author": "Braides",
+      "year": "2012",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b73",
+      "doi-asserted-by": "crossref",
+      "first-page": "1622",
+      "DOI": "10.1137/0730084",
+      "article-title": "The global dynamics of discrete semilinear parabolic equations",
+      "volume": "30",
+      "author": "Elliott",
+      "year": "1993",
+      "journal-title": "SIAM J. Numer. Anal."
+    },
+    {
+      "key": "10.1016/j.cma.2026.119323_b74",
+      "series-title": "iFFM: An Innovative Finite Element Methods Package in MATLAB",
+      "author": "Chen",
+      "year": "2008"
+    }
+  ],
+  "container-title": [
+    "Computer Methods in Applied Mechanics and Engineering"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0045782526005967?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0045782526005967?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        27
+      ]
+    ],
+    "date-time": "2026-10-27T17:21:57Z",
+    "timestamp": 1793121717000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0045782526005967"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2026,
+        12
+      ]
+    ]
+  },
+  "references-count": 74,
+  "alternative-id": [
+    "S0045782526005967"
+  ],
+  "URL": "https://doi.org/10.1016/j.cma.2026.119323",
+  "relation": {},
+  "ISSN": [
+    "0045-7825"
+  ],
+  "issn-type": [
+    {
+      "value": "0045-7825",
+      "type": "print"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2026,
+        12
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Elsevier",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "Enhanced modeling and efficient fully discrete finite element scheme for a diffuse interface FHD model with different viscosities and densities",
+      "name": "articletitle",
+      "label": "Article Title"
+    },
+    {
+      "value": "Computer Methods in Applied Mechanics and Engineering",
+      "name": "journaltitle",
+      "label": "Journal Title"
+    },
+    {
+      "value": "https://doi.org/10.1016/j.cma.2026.119323",
+      "name": "articlelink",
+      "label": "CrossRef DOI link to publisher maintained version"
+    },
+    {
+      "value": "article",
+      "name": "content_type",
+      "label": "Content Type"
+    },
+    {
+      "value": "© 2026 Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ],
+  "article-number": "119323"
+}

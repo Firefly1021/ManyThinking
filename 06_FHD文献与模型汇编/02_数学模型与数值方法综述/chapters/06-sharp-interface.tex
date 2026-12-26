@@ -1,0 +1,86 @@
+\chapter{尖锐界面两相 FHD 模型}
+
+\section{Wang--Xia--Xu--Yang（2026）：不同密度的尖锐界面磁化弛豫模型}
+文献\cite{wang2026}明确跟踪界面，不使用弥散相场。磁化采用简化 Shliomis 对流--反应模型，没有独立自旋和双叉积。依据 PDF 第 3--7 页、原文式（2.1）--（2.19）。
+
+\subsection{区域、未知量和分相材料参数}
+固定区域 $\Omega\subset\R^d$（$d=2,3$）由两个不混溶区域 $\Omega_1(t),\Omega_2(t)$ 和界面 $\Gamma(t)$ 组成。界面法向 $\vct\nu$ 从 $\Omega_1$ 指向 $\Omega_2$，跳跃为 $[q]=q_1-q_2$。外边界法向为 $\nn$。对 $q=\uu,p,\mm,\varphi,\hh,\rho,\eta,\sigma$，文中使用分片表示
+\begin{equation}
+ q=\mathbf1_{\Omega_1(t)}q_1+\mathbf1_{\Omega_2(t)}q_2.
+\end{equation}
+此节 $\sigma_i\ge0$ 表示磁化率，$J>0$ 表示磁弛豫时间；都与前章磁化扩散系数 $\sigma$ 的意义不同。真实未知量为 $\uu,p,\mm,\varphi$、界面位置 $\vct X$ 及曲率 $\kappa$。
+
+\subsection{体方程和外边界条件}
+\begin{subequations}\label{eq:wang-bulk}
+\begin{align}
+ &\rho_i\bigl(\partial_t\uu_i+(\uu_i\cdot\nabla)\uu_i\bigr)
+ -\Div\vct\epsilon_i=\mu(\mm_i\cdot\nabla)\hh_i,\\
+ &\partial_t\mm_i+(\uu_i\cdot\nabla)\mm_i
+ +J^{-1}\mm_i-J^{-1}\sigma_i\hh_i=0,\\
+ &\Div\uu_i=0,\qquad\vct\epsilon_i=2\eta_i\D(\uu_i)-p_i\I,\\
+ &\hh_i=\nabla\varphi_i,\qquad
+ \Delta\varphi_i+\Div\mm_i=\Div\ha=0.
+\end{align}
+\end{subequations}
+$\rho_i,\eta_i>0$ 可不匹配，$\mu$ 为磁耦合常数；$\ha$ 是已知无旋无散外场。初值为
+\begin{equation}
+ \uu|_{t=0}=\uu_0,\quad\mm|_{t=0}=\mm_0,
+ \quad\Div\uu_0=0,\quad\Gamma(0)=\Gamma_0,
+ \quad\vct X(\cdot,0)=\vct X_0.
+\end{equation}
+外边界采用不透流、自由滑移和磁势 Neumann 条件：
+\begin{equation}\label{eq:wang-outer}
+ \uu\cdot\nn=0,\quad
+ \bigl((2\eta\D(\uu)-p\I)\nn\bigr)\cdot\vct t=0,
+ \quad\partial_n\varphi=(\ha-\mm)\cdot\nn,
+\end{equation}
+其中 $\vct t$ 是任意切向量；磁势可通过零均值固定常数。没有磁化扩散，故不额外施加 $\partial_n\mm=0$ 等扩散边界。
+
+\subsection{界面闭合}
+论文显式写出的速度、应力和几何条件为
+\begin{subequations}\label{eq:wang-interface}
+\begin{align}
+ &[\uu]=0,\qquad[\vct\epsilon]\vct\nu=\gamma\kappa\vct\nu,\\
+ &\Delta_\Gamma\vct X=\kappa\vct\nu,\qquad
+ \partial_t\vct X\cdot\vct\nu=\uu\cdot\vct\nu.
+\end{align}
+\end{subequations}
+这里 $\gamma>0$ 为表面张力，曲率符号由 $\Delta_\Gamma\vct X=\kappa\vct\nu$ 确定，不能改用其他曲率符号而保持应力式不变。
+
+磁势采用全域弱约束
+\begin{equation}\label{eq:wang-magweak}
+ (\nabla\varphi,\nabla\psi)_\Omega
+ +(\mm,\nabla\psi)_\Omega=(\ha,\nabla\psi)_\Omega.
+\end{equation}
+在分片光滑与合适函数空间下，它与磁势连续、法向磁通连续的传输解释相联系。物理上的无自由面电流条件是 $\vct\nu\times[\hh]=0$、$\vct\nu\cdot[\mu(\hh+\mm)]=0$；这是磁约束的传输解释，不另向原文的应力跳跃式添加一个未经推导的磁应力项。
+
+\subsection{BGN 几何弱式及 ALE 表述}
+对闭界面，
+\begin{align}
+ &\langle\nabla_\Gamma\vct X,\nabla_\Gamma\vct Y\rangle_\Gamma
+ +\langle\kappa\vct\nu,\vct Y\rangle_\Gamma=0,\\
+ &\langle\partial_t\vct X\cdot\vct\nu,\xi\rangle_\Gamma
+ =\langle\uu\cdot\vct\nu,\xi\rangle_\Gamma.
+\end{align}
+界面有边界时，第一式右端改为 $\langle\vct\beta,\vct Y\rangle_{\partial\Gamma}$，$\vct\beta$ 为界面外余法向。接触线的具体几何/边界由算例设置，不能擅自将闭曲面条件用于开曲面。
+
+令网格速度为 $\vct v_g$（原文记作 $\vct w$），
+\begin{equation}
+ \partial_t^{\mathrm{ALE}}q=\partial_tq+\vct v_g\cdot\nabla q,
+ \qquad\Dt q=\partial_t^{\mathrm{ALE}}q
+ +(\uu-\vct v_g)\cdot\nabla q.
+\end{equation}
+网格速度由调和延拓规定：
+\begin{equation}
+ \begin{cases}
+ -\Delta\vct v_g=0&\text{于各体区域},\\
+ \vct v_g=\partial_t\vct X&\text{于 }\Gamma(t),\\
+ \vct v_g\cdot\nn=0,\quad
+ ((\nabla\vct v_g)^{\mathsf T}\nn)\cdot\vct t=0
+ &\text{于 }\partial\Omega.
+ \end{cases}
+\end{equation}
+该方程控制计算网格，不增加流体的物理状态。采用 ALE 后，体方程中的对流速度是 $\uu-\vct v_g$；界面法向运动仍由 $\uu$ 决定。
+
+\modelnote{原文 $\vct\epsilon=2\eta\D(\uu)-p\I$，故\eqref{eq:wang-interface}明确列出的是黏性加压力应力，磁作用另在体 Kelvin 项中出现。若改成总磁应力牵引平衡，必须一并检查压力约定及界面分布项。文章算法为磁化--磁势、流动--界面两个块，再更新网格；它未由此给出任意步长下所有变量完全解耦的二阶格式。}
+

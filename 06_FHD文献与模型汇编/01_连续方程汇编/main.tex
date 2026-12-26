@@ -1,0 +1,663 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,openany,oneside,fontset=windows]{ctexbook}
+\usepackage[a4paper,margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,longtable,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{graphicx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{bookmark}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newcommand{\vct}[1]{\bm{#1}}
+\newcommand{\uu}{\vct u}
+\newcommand{\ww}{\vct\omega}
+\newcommand{\mm}{\vct m}
+\newcommand{\hh}{\vct h}
+\newcommand{\ha}{\vct h_a}
+\newcommand{\nn}{\vct n}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Dt}{\mathrm D_t}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Curl}{\operatorname{curl}}
+\newcommand{\D}{\operatorname D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathbb I}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left(#1,#2\right)}
+\newcommand{\modelnote}[1]{\par\smallskip\noindent\textbf{模型说明：}#1\par\smallskip}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small FHD 连续方程汇编}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{铁磁流体动力学连续模型}
+\author{}
+\date{}
+
+\begin{document}
+\frontmatter\hypersetup{pageanchor=false}\maketitle\clearpage\hypersetup{pageanchor=true}\tableofcontents\mainmatter
+\chapter{Shliomis 模型及其约化模型}
+\section{单相模型}
+\subsection{磁化扩散与自洽磁场}
+\cite{E02}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:new-wx-shliomis}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-\eta\Delta\uu+\nabla p
+ =\mu_0(\mm\cdot\nabla)\vct H+\frac{\mu_0}{2}\Curl(\mm\times\vct H),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\sigma\Delta\mm
+ -\tfrac12(\Curl\uu)\times\mm
+ +\tau^{-1}(\mm-\chi_0\vct H)
+ +\beta\mm\times(\mm\times\vct H)=0,\\
+ &\Curl\vct H=0,\qquad\Div(\vct H+\mm)=-\Div\vct H_e.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\uu,p,\mm,\vct H$ 分别为流速、压力、磁化和待求磁场；$\vct H_e$ 为给定磁源场。$\eta$ 为运动黏度，$\mu_0$ 为磁耦合常数，$\sigma>0$ 为磁化扩散系数，$\tau>0$ 为弛豫时间，$\chi_0$ 为磁化率，$\beta$ 为双叉积系数。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\uu=0,\quad(\Curl\mm)\times\nn=0,\quad\mm\cdot\nn=0,\quad\vct H\cdot\nn=0\quad\text{于 }\partial\Omega,\\\vct H_e\cdot\nn=0\quad\text{于 }\partial\Omega.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\uu,\mm)(x,0)=(\uu_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{磁化扩散与给定磁场}
+\cite{E07}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:new-mao-sun}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-\mu\Delta\uu+\nabla p
+ =\mu_0(\mm\cdot\nabla)\hh+\frac{\mu_0}{2}\Curl(\mm\times\hh),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\sigma\Delta\mm
+ -\tfrac12(\Curl\uu)\times\mm
+ =-\mathcal T^{-1}(\mm-\kappa_0\hh)
+   -\beta\mm\times(\mm\times\hh),\\
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\uu$ 为流速，$p$ 为压力，$\mm$ 为磁化，$\hh$ 为给定有效磁场。$\hh$ 为给定函数。$\mu$ 为运动黏度，$\mu_0$ 为磁耦合常数，$\sigma>0$ 为磁化扩散系数，$\mathcal T>0$ 为弛豫时间，$\kappa_0$ 为磁化率，$\beta=(6\mu\vartheta)^{-1}$，$\vartheta$ 为颗粒体积分数。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\uu=0,\qquad(\Curl\mm)\times\nn=0,\qquad\mm\cdot\nn=0\quad\text{于 }\partial\Omega.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\uu,\mm)(x,0)=(\uu_0,\mm_0)(x).
+\end{gather}
+
+\section{两相模型}
+\subsection{Cahn--Hilliard 耦合：匹配密度与截断势}
+\cite{zhang2021}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:zhang21-model}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)=M\Delta W,\\
+ &W=-\lambda\epsilon\Delta\Phi+\lambda f(\Phi),\\
+ &\uu_t-\Div\bigl(\nu(\Phi)\D(\uu)\bigr)
+ +(\uu\cdot\nabla)\uu+\nabla p+\Phi\nabla W\notag\\[-1mm]
+ &\hspace{20mm}=\mu(\mm\cdot\nabla)\hh
+ +\frac\mu2\Curl(\mm\times\hh),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\tfrac12(\Curl\uu)\times\mm
+ +\beta\mm\times(\mm\times\hh)
+ =-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+\begin{equation}
+ s_\epsilon(\Phi)=\frac1{1+e^{-(2\Phi-1)/\epsilon}},\qquad
+ \nu(\Phi)=\nu_w+(\nu_f-\nu_w)s_\epsilon(\Phi),
+ \qquad\chi(\Phi)=\chi_0s_\epsilon(\Phi).
+\end{equation}
+\begin{equation}
+ F(\Phi)=\begin{cases}
+ \Phi^2/(4\epsilon),&\Phi<0,\\
+ \Phi^2(\Phi-1)^2/(4\epsilon),&0\le\Phi\le1,\\
+ (\Phi-1)^2/(4\epsilon),&\Phi>1.
+ \end{cases}
+\end{equation}
+
+\paragraph{变量及参数}
+$\Phi$ 为相场，$W$ 为化学势，$\Phi=1$ 为磁性相、$\Phi=0$ 为非磁性相；$\uu,p,\mm,\hh,\varphi,\ha$ 分别为流速、压力、磁化、有效磁场、磁势、给定外场。$M$ 为迁移率，$\lambda$ 为毛细系数，$\epsilon$ 为界面尺度，$\tau$ 为磁化弛豫时间，$\beta$ 为磁化双叉积系数，$\mu$ 为磁耦合常数，$\nu(\Phi)$ 为黏度，$\chi(\Phi)$ 为磁化率，$F$ 为相场势，$f=F^{\prime}$。$\nu_w,\nu_f$ 为两相黏度，$\chi_0$ 为磁性相参考磁化率。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\partial_n\Phi=\partial_nW=0,\qquad\uu=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\Phi,\uu,\mm)(x,0)=(\Phi_0,\uu_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{Cahn--Hilliard 耦合：匹配密度与四次势}
+\cite{zhang2023}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:zhang23-model}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)=M\Delta W,\\
+ &W=-\lambda\epsilon\Delta\Phi+\lambda f(\Phi),\\
+ &\uu_t-\Div\bigl(\nu(\Phi)\D(\uu)\bigr)
+ +(\uu\cdot\nabla)\uu+\nabla p+\Phi\nabla W\notag\\[-1mm]
+ &\hspace{20mm}=\mu(\mm\cdot\nabla)\hh+\tfrac\mu2\Curl(\mm\times\hh),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\tfrac12(\Curl\uu)\times\mm
+ +\beta\mm\times(\mm\times\hh)
+ =-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+\begin{subequations}
+\begin{align}
+ &F(\Phi)=\frac{\Phi^2(\Phi-1)^2}{4\epsilon},\qquad f=F',\\
+ &\nu(\Phi)=\nu_w+(\nu_f-\nu_w)
+ \frac1{1+e^{-(2\Phi-1)/\epsilon}},\\
+ &\chi(\Phi)=\chi_0\frac1{1+e^{-(2\Phi-1)/\epsilon}}.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\Phi$ 为相场，$W$ 为化学势，$\Phi=1$ 为磁性相、$\Phi=0$ 为非磁性相；$\uu,p,\mm,\hh,\varphi,\ha$ 分别为流速、压力、磁化、有效磁场、磁势、给定外场。$M$ 为迁移率，$\lambda$ 为毛细系数，$\epsilon$ 为界面尺度，$\tau$ 为磁化弛豫时间，$\beta$ 为磁化双叉积系数，$\mu$ 为磁耦合常数，$\nu(\Phi)$ 为黏度，$\chi(\Phi)$ 为磁化率，$F$ 为相场势，$f=F^{\prime}$。$\nu_w,\nu_f$ 为两相黏度，$\chi_0$ 为磁性相参考磁化率。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\partial_n\Phi=\partial_nW=0,\qquad\uu=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\Phi,\uu,\mm)(x,0)=(\Phi_0,\uu_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{Cahn--Hilliard 耦合：相依赖磁化扩散}
+\cite{keram2025}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:keram-model}
+\begin{align}
+ &\Phi_t+\uu\cdot\nabla\Phi=M\Delta w,\\
+ &w=-\epsilon\Delta\Phi+f(\Phi),\\
+ &\uu_t-\Div(2\nu(\Phi)\D(\uu))+(\uu\cdot\nabla)\uu+\nabla p
+ -\lambda w\nabla\Phi\notag\\[-1mm]
+ &\hspace{20mm}-\mu(\mm\cdot\nabla)\hh
+ -\tfrac\mu2\Curl(\mm\times\hh)=0,\\
+ &\Div\uu=0,\\
+ &\mm_t-\Div(\sigma(\Phi)\nabla\mm)+(\uu\cdot\nabla)\mm
+ -\tfrac12(\Curl\uu)\times\mm\notag\\[-1mm]
+ &\hspace{20mm}+\tau_0^{-1}(\mm-\chi(\Phi)\hh)
+ +\beta\mm\times\vct z=0,\\
+ &\vct z=\mm\times\hh,\qquad\hh=\nabla\varphi,
+ \qquad-\Delta\varphi=\Div(\mm-\ha).
+\end{align}
+\end{subequations}
+\begin{equation}
+ F(\Phi)=\frac{(\Phi^2-1)^2}{4\epsilon},\quad f=F',\quad
+ \D(\uu)=\tfrac12(\nabla\uu+\nabla\uu^{\mathsf T}).
+\end{equation}
+
+\paragraph{变量及参数}
+$\Phi\in[-1,1]$ 为相场，$\Phi=1$ 和 $\Phi=-1$ 分别表示磁性相和非磁性相；$w$ 为化学势，$\vct z=\mm\times\hh$。$\uu,p,\mm,\hh,\varphi,\ha$ 分别为流速、压力、磁化、有效场、磁势及给定外场。$M$ 为迁移率，$\epsilon$ 为界面尺度，$\lambda$ 为毛细系数，$\mu$ 为磁耦合常数，$\tau_0$ 为弛豫时间，$\beta$ 为双叉积系数。$\nu(\Phi),\sigma(\Phi),\chi(\Phi)$ 分别为给定黏度、磁化扩散系数和磁化率函数。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\partial_n\Phi=\partial_nw=0,\quad\uu=0,\quad\mm\cdot\nn=0,\quad(\Curl\mm)\times\nn=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\Phi,\uu,\mm)(x,0)=(\Phi_0,\uu_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{Cahn--Hilliard 耦合：不同密度与平方根密度形式}
+\cite{chen2025}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:chen-final}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)=M\Delta W,\qquad
+ W=-\epsilon\Delta\Phi+f(\Phi),\\
+ &s\partial_t(s\uu)+\tfrac12\Div(\rho\uu)\uu
+ +(\rho\uu\cdot\nabla)\uu-\Div(\nu\D(\uu))
+ +\nabla p+\frac\lambda\epsilon\Phi\nabla W
+ =\mu(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm=-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+\begin{equation}
+ \rho(\Phi)=\rho_w+(\rho_f-\rho_w)\Phi,\quad
+ \nu(\Phi)=\nu_w+(\nu_f-\nu_w)\Phi,\quad
+ \chi(\Phi)=\chi_0\Phi,
+\end{equation}
+\begin{equation}
+ F(\Phi)=\begin{cases}
+ \Phi^2/(4\epsilon),&\Phi<0,\\
+ \Phi^2(\Phi-1)^2/(4\epsilon),&0\le\Phi\le1,\\
+ (\Phi-1)^2/(4\epsilon),&\Phi>1,
+ \end{cases}\qquad f=F'.
+\end{equation}
+
+\paragraph{变量及参数}
+$\Phi$ 为相场，$W$ 为化学势，$\Phi=1$ 为磁性相、$\Phi=0$ 为非磁性相；$\uu,p,\mm,\hh,\varphi,\ha$ 分别为流速、压力、磁化、有效磁场、磁势、给定外场。$M$ 为迁移率，$\lambda$ 为毛细系数，$\epsilon$ 为界面尺度，$\tau$ 为磁化弛豫时间，$\beta$ 为磁化双叉积系数，$\mu$ 为磁耦合常数，$\nu(\Phi)$ 为黏度，$\chi(\Phi)$ 为磁化率，$F$ 为相场势，$f=F^{\prime}$。$\rho(\Phi)$ 为密度，$s(\Phi)=\sqrt{\rho(\Phi)}$；$\rho_w,\rho_f$ 为两相密度，$\nu_w,\nu_f$ 为两相黏度，$\chi_0$ 为参考磁化率。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\partial_n\Phi=\partial_nW=0,\qquad\uu=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\Phi,\uu,\mm)(x,0)=(\Phi_0,\uu_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{非局部质量守恒 Allen--Cahn 耦合}
+\cite{zhang2024}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:zhang24-model}
+\begin{align}
+ &\Phi_t+\Div(\uu\Phi)+M(W-\overline W)=0,\\
+ &W=-\lambda\epsilon\Delta\Phi+\lambda f(\Phi),\\
+ &\uu_t-\Div\bigl(\nu(\Phi)\D(\uu)\bigr)
+ +(\uu\cdot\nabla)\uu+\nabla p+\Phi\nabla W\notag\\[-1mm]
+ &\hspace{18mm}=\mu(\mm\cdot\nabla)\hh+\tfrac\mu2\Curl(\mm\times\hh),\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\tfrac12(\Curl\uu)\times\mm
+ +\beta\mm\times(\mm\times\hh)
+ =-\tau^{-1}(\mm-\chi(\Phi)\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+\begin{equation}
+ \overline W(t)=\frac1{|\Omega|}\int_\Omega W(x,t)\dd x.
+\end{equation}
+\begin{subequations}
+\begin{align}
+ &F(\Phi)=\frac{\Phi^2(\Phi-1)^2}{4\epsilon},\qquad f=F',\\
+ &\nu(\Phi)=\nu_w+(\nu_f-\nu_w)
+ \frac1{1+e^{-(2\Phi-1)/\epsilon}},\\
+ &\chi(\Phi)=\chi_0\frac1{1+e^{-(2\Phi-1)/\epsilon}}.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\Phi$ 为相场，$W$ 为化学势，$\Phi=1$ 为磁性相、$\Phi=0$ 为非磁性相；$\uu,p,\mm,\hh,\varphi,\ha$ 分别为流速、压力、磁化、有效磁场、磁势、给定外场。$M$ 为迁移率，$\lambda$ 为毛细系数，$\epsilon$ 为界面尺度，$\tau$ 为磁化弛豫时间，$\beta$ 为磁化双叉积系数，$\mu$ 为磁耦合常数，$\nu(\Phi)$ 为黏度，$\chi(\Phi)$ 为磁化率，$F$ 为相场势，$f=F^{\prime}$。$\overline W$ 为化学势的空间平均，$\nu_w,\nu_f$ 为两相黏度，$\chi_0$ 为参考磁化率。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\partial_n\Phi=0,\qquad\uu=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\Phi,\uu,\mm)(x,0)=(\Phi_0,\uu_0,\mm_0)(x).
+\end{gather}
+
+\subsection{尖锐界面磁化弛豫约化}
+\cite{wang2026}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:wang-bulk}
+\begin{align}
+ &\rho_i\bigl(\partial_t\uu_i+(\uu_i\cdot\nabla)\uu_i\bigr)
+ -\Div\vct\epsilon_i=\mu(\mm_i\cdot\nabla)\hh_i,\\
+ &\partial_t\mm_i+(\uu_i\cdot\nabla)\mm_i
+ +J^{-1}\mm_i-J^{-1}\sigma_i\hh_i=0,\\
+ &\Div\uu_i=0,\qquad\vct\epsilon_i=2\eta_i\D(\uu_i)-p_i\I,\\
+ &\hh_i=\nabla\varphi_i,\qquad
+ \Delta\varphi_i+\Div\mm_i=\Div\ha=0.
+\end{align}
+\end{subequations}
+\begin{equation}\label{eq:wang-magweak}
+ (\nabla\varphi,\nabla\psi)_\Omega
+ +(\mm,\nabla\psi)_\Omega=(\ha,\nabla\psi)_\Omega.
+\end{equation}
+
+\paragraph{变量及参数}
+$\Omega_1(t),\Omega_2(t)$ 为两相区域，$\Gamma(t)$ 为界面，$\vct X$ 为界面参数化，$\vct\nu$ 从 $\Omega_1$ 指向 $\Omega_2$，$[q]=q_1-q_2$。$\uu_i,p_i,\mm_i,\varphi_i,\hh_i$ 分别为第 $i$ 相的流速、压力、磁化、磁势、磁场。$\rho_i,\eta_i,\sigma_i$ 为该相密度、动力黏度、磁化率；$J$ 为磁化弛豫时间，$\mu$ 为磁耦合常数。$\vct\epsilon_i$ 为流体应力，$\gamma$ 为表面张力，$\kappa$ 为曲率，$\vct t$ 为外边界切向量，$\psi$ 为磁势测试函数。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{equation}\label{eq:wang-outer}
+ \uu\cdot\nn=0,\quad
+ \bigl((2\eta\D(\uu)-p\I)\nn\bigr)\cdot\vct t=0,
+ \quad\partial_n\varphi=(\ha-\mm)\cdot\nn,
+\end{equation}
+\begin{subequations}\label{eq:wang-interface}
+\begin{align}
+ &[\uu]=0,\qquad[\vct\epsilon]\vct\nu=\gamma\kappa\vct\nu,\\
+ &\Delta_\Gamma\vct X=\kappa\vct\nu,\qquad
+ \partial_t\vct X\cdot\vct\nu=\uu\cdot\vct\nu.
+\end{align}
+\end{subequations}
+\begin{gather}
+\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{equation}
+ \uu|_{t=0}=\uu_0,\quad\mm|_{t=0}=\mm_0,
+ \quad\Div\uu_0=0,\quad\Gamma(0)=\Gamma_0,
+ \quad\vct X(\cdot,0)=\vct X_0.
+\end{equation}
+
+
+\subsection{Cahn--Hilliard 耦合：含磁能项的化学势}
+\cite{E12}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:new-lw}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu+\nabla p
+ =\Div\bigl(\nu(\theta)\D(\uu)\bigr)
+ +\mu_0(\mm\cdot\nabla)\hh-\epsilon\lambda\Delta\theta\nabla\theta,\\
+ &\Div\uu=0,\\
+ &\mm_t+(\uu\cdot\nabla)\mm=-\tau^{-1}(\mm-\chi(\theta)\hh),\\
+ &\Curl\hh=0,\qquad\Div(\mm+\hh)=0,\\
+ &\theta_t+\uu\cdot\nabla\theta=\kappa\Delta\psi,\\
+ &\psi=-\epsilon\lambda\Delta\theta+\frac\lambda\epsilon F'(\theta)
+ -\frac{\mu_0\chi'(\theta)}{2\chi(\theta)^2}|\mm|^2.
+\end{align}
+\end{subequations}
+\begin{equation}
+ 0<\min(\nu_f,\nu_w)\le\nu(\theta)\le\max(\nu_f,\nu_w),
+ \qquad0\le\chi(\theta)\le\chi_0.
+\end{equation}
+\begin{subequations}
+\begin{align}
+ &\nu(\theta)=\nu_w+(\nu_f-\nu_w)\mathcal H(\theta/\epsilon),
+ \quad\chi(\theta)=\chi_0\mathcal H(\theta/\epsilon),\\
+ &\mathcal H(s)=\frac1\pi\arctan s+\frac12,\\
+ &F(\theta)=\begin{cases}
+ (\theta+1)^2,&\theta<-1,\\
+ \frac14(1-\theta^2)^2,&-1\le\theta\le1,\\
+ (\theta-1)^2,&\theta>1.
+ \end{cases}
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\theta\in[-1,1]$ 为相场，$\theta=1$ 和 $\theta=-1$ 标记两相；$\psi$ 为化学势，$\varphi$ 为磁势。$\uu,p,\mm,\hh,\ha$ 分别为流速、压力、磁化、有效场、给定外场。$\nu(\theta),\chi(\theta)$ 为黏度和磁化率，$\nu_f,\nu_w,\chi_0$ 为参考材料参数。$\mu_0$ 为磁耦合常数，$\tau$ 为磁化弛豫时间，$\epsilon$ 为界面厚度，$\lambda$ 为毛细系数，$\kappa$ 为迁移率，$F$ 为截断双阱势。 $D\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\uu=0,\quad\partial_n\theta=\partial_n\psi=0\quad\text{于 }\partial D,\\\hh=\nabla\varphi,\quad\partial_n\varphi=(\ha-\mm)\cdot\nn\quad\text{于 }\partial D,\\\int_D\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\uu,\mm,\theta)(x,0)=(\uu_0,\mm_0,\theta_0)(x).
+\end{gather}
+
+
+\subsection{含磁能化学势的准平衡约化}
+\cite{E12}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:new-lw-limit}
+\begin{align}
+ &\vct U_t+(\vct U\cdot\nabla)\vct U+\nabla P
+ =\Div\bigl(\nu(\Theta)\D(\vct U)\bigr)
+ +\mu_0(\vct M\cdot\nabla)\vct H
+ -\epsilon\lambda\Delta\Theta\nabla\Theta,\\
+ &\Div\vct U=0,\qquad\vct M=\chi(\Theta)\vct H,\\
+ &\Curl\vct H=0,\qquad\Div((1+\chi(\Theta))\vct H)=0,\\
+ &\Theta_t+\vct U\cdot\nabla\Theta=\kappa\Delta\Psi,\\
+ &\Psi=-\epsilon\lambda\Delta\Theta+\frac\lambda\epsilon F'(\Theta)
+ -\frac{\mu_0}2\chi'(\Theta)|\vct H|^2.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\vct U,P,\vct M,\vct H,\Theta,\Psi$ 分别为流速、压力、磁化、磁场、相场、化学势；$\nu,\chi,F,\mu_0,\epsilon,\lambda,\kappa$ 与上一模型的材料函数及参数定义相同。 $D\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\vct U=0,\quad\partial_n\Theta=\partial_n\Psi=0\quad\text{于 }\partial D,\\(1+\chi(\Theta))\vct H\cdot\nn=\ha\cdot\nn\quad\text{于 }\partial D,\\\vct H=\nabla\varphi,\quad\int_D\varphi\dd x=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\vct U,\Theta)(x,0)=(\vct U_0,\Theta_0)(x),\qquad\vct M(x,0)=\chi(\Theta_0)\vct H(x,0).
+\end{gather}
+
+\chapter{Rosensweig 模型}
+\section{单相模型}
+\subsection{单相：一般自旋惯性与磁化扩散}
+\cite{nochetto2016}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:nst-model}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-(\nu+\nu_r)\Delta\uu+\nabla p
+ =2\nu_r\Curl\vct w+\mu_0(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &j\vct w_t+j(\uu\cdot\nabla)\vct w-c_1\Delta\vct w
+ -c_2\nabla\Div\vct w+4\nu_r\vct w
+ =2\nu_r\Curl\uu+\mu_0\mm\times\hh,\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\sigma\Delta\mm
+ =\vct w\times\mm-\mathcal T^{-1}(\mm-\kappa_0\hh),\\
+ &\hh=\ha+\vct h_d=\nabla\varphi,\qquad
+ -\Delta\varphi=\Div\mm.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\uu$ 为流速，$p$ 为压力，$\vct w$ 为微旋转角速度，$\mm$ 为磁化，$\hh$ 为有效磁场，$\varphi$ 为磁势，$\ha$ 为给定外加场。$\nu$ 为运动黏度，$\nu_r$ 为旋转黏度，$c_1,c_2$ 为自旋扩散系数，$\mu_0$ 为磁耦合常数，$\kappa_0$ 为磁化率，$\mathcal T$ 为磁化弛豫时间，$j$ 为自旋惯性系数，$\sigma\ge0$ 为磁化扩散系数。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\uu=0,\quad\vct w=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+当 $\sigma>0$ 时，磁化边界可取
+\begin{equation}
+ (\Curl\mm)\times\nn=0,\qquad\Div\mm=0.
+ \end{equation}
+或
+\begin{subequations}
+ \begin{align}
+  &(\Curl\mm)\times\nn+\gamma\bigl[\mm-(\mm\cdot\nn)\nn
+    -\kappa_0\{\hh-(\hh\cdot\nn)\nn\}\bigr]=0,\\
+  &\Div\mm+\gamma(\mm\cdot\nn-\kappa_0\hh\cdot\nn)=0.
+ \end{align}
+ \end{subequations}
+$\gamma\ge0$ 为边界磁化弛豫系数。当 $\sigma=0$ 时不另设磁化边界条件。
+
+\paragraph{初值条件}
+\begin{gather}
+(\uu,\vct w,\mm)(x,0)=(\uu_0,\vct w_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{单相：无磁化扩散与归一自旋惯性}
+\cite{nochetto2019}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:ntw-model}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-(\nu+\nu_r)\Delta\uu+\nabla p
+ =2\nu_r\Curl\vct w+\mu_0(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\vct w_t+(\uu\cdot\nabla)\vct w-c_1\Delta\vct w
+ -c_2\nabla\Div\vct w+4\nu_r\vct w
+ =2\nu_r\Curl\uu+\mu_0\mm\times\hh,\\
+ &\mm_t+(\uu\cdot\nabla)\mm
+ =\vct w\times\mm-\tau^{-1}(\mm-\kappa_0\hh),\\
+ &\Curl\hh=0,\quad\Div(\hh+\mm)=0,\quad\hh=\nabla\varphi,\\
+ &-\Delta\varphi=\Div\mm.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\uu$ 为流速，$p$ 为压力，$\vct w$ 为微旋转角速度，$\mm$ 为磁化，$\hh$ 为有效磁场，$\varphi$ 为磁势，$\ha$ 为给定外加场。$\nu,\nu_r$ 为运动黏度和旋转黏度，$c_1,c_2$ 为自旋扩散系数，$\mu_0$ 为磁耦合常数，$\tau$ 为弛豫时间，$\kappa_0$ 为磁化率；自旋惯性系数为 $1$。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\uu=0,\quad\vct w=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\uu,\vct w,\mm)(x,0)=(\uu_0,\vct w_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{单相：保留微旋转的准平衡约化}
+\cite{nochetto2019}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:ntw-limit}
+\begin{align}
+ &\vct U_t+(\vct U\cdot\nabla)\vct U-(\nu+\nu_r)\Delta\vct U+\nabla P
+ =2\nu_r\Curl\vct W+\mu_0(\vct M\cdot\nabla)\vct H,\\
+ &\Div\vct U=0,\\
+ &\vct W_t+(\vct U\cdot\nabla)\vct W-c_1\Delta\vct W
+ -c_2\nabla\Div\vct W+4\nu_r\vct W=2\nu_r\Curl\vct U,\\
+ &\vct M=\kappa_0\vct H,\quad\Curl\vct H=0,\quad
+ \Div((1+\kappa_0)\vct H)=0,\\
+ &\vct U=0,\quad\vct W=0,\quad
+ \vct H\cdot\nn=(1+\kappa_0)^{-1}\ha\cdot\nn
+ \quad\text{于 }\partial\Omega.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\vct U,P,\vct W,\vct M,\vct H$ 分别为流速、压力、微旋转角速度、磁化、磁场；$\nu,\nu_r,c_1,c_2,\mu_0,\kappa_0$ 与上一模型定义相同。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\vct U=0,\quad\vct W=0,\quad\vct H\cdot\nn=(1+\kappa_0)^{-1}\ha\cdot\nn\quad\text{于 }\partial\Omega.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\vct U,\vct W)(x,0)=(\vct U_0,\vct W_0)(x),\qquad\vct M(x,0)=\kappa_0\vct H(x,0).
+\end{gather}
+
+
+\subsection{单相：有量纲磁化扩散}
+\cite{wuxie2025}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:wx-model}
+\begin{align}
+ &\rho\bigl(\uu_t+(\uu\cdot\nabla)\uu\bigr)
+ -(\eta+\zeta)\Delta\uu+\nabla p
+ =\mu_0(\mm\cdot\nabla)\vct H+2\zeta\Curl\ww,\\
+ &\Div\uu=0,\\
+ &\rho\kappa\bigl(\ww_t+(\uu\cdot\nabla)\ww\bigr)
+ -\eta'\Delta\ww-(\eta'+\lambda')\nabla\Div\ww
+ =\mu_0\mm\times\vct H+2\zeta(\Curl\uu-2\ww),\\
+ &\mm_t+(\uu\cdot\nabla)\mm-\sigma\Delta\mm
+ =\ww\times\mm-\tau^{-1}(\mm-\chi_0\vct H),\\
+ &\Curl\vct H=0,\qquad
+ \mu_0\Div(\vct H+\mm)=-\Div\vct H_e.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\uu,p,\ww,\mm,\vct H$ 分别为流速、压力、微旋转角速度、磁化、待求磁场，$\vct H_e$ 为给定磁源。$\rho$ 为密度，$\eta$ 为动力黏度，$\zeta$ 为旋转黏度，$\kappa$ 为单位质量自旋惯性，$\eta^{\prime},\lambda^{\prime}$ 为自旋黏性系数，$\mu_0$ 为真空磁导率，$\sigma>0$ 为磁化扩散系数，$\tau$ 为弛豫时间，$\chi_0$ 为磁化率。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\uu=0,\quad\ww=0,\quad\mm\cdot\nn=0,\quad(\Curl\mm)\times\nn=0,\quad\vct H\cdot\nn=0\quad\text{于 }\partial\Omega,\\\vct H_e\cdot\nn=0\quad\text{于 }\partial\Omega.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\uu,\ww,\mm)(x,0)=(\uu_0,\ww_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{单相：无磁化扩散与一般自旋惯性}
+\cite{zhang2025}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:zhang25-model}
+\begin{align}
+ &\uu_t-(\nu+\nu_r)\Delta\uu+(\uu\cdot\nabla)\uu+\nabla p
+ =2\nu_r\Curl\vct w+\mu(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\zeta\vct w_t+\zeta(\uu\cdot\nabla)\vct w-c_1\Delta\vct w
+ -c_2\nabla\Div\vct w+4\nu_r\vct w
+ =2\nu_r\Curl\uu+\mu\mm\times\hh,\\
+ &\mm_t+(\uu\cdot\nabla)\mm
+ =\vct w\times\mm-\tau^{-1}(\mm-\chi_0\hh),\\
+ &-\Delta\varphi=\Div(\mm-\ha),\qquad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+
+\paragraph{变量及参数}
+$\uu$ 为流速，$p$ 为压力，$\vct w$ 为微旋转角速度，$\mm$ 为磁化，$\hh$ 为有效磁场，$\varphi$ 为磁势，$\ha$ 为给定外加场。$\nu,\nu_r$ 为运动黏度和旋转黏度，$c_1,c_2$ 为自旋扩散系数，$\zeta$ 为自旋惯性系数，$\mu$ 为磁耦合常数，$\tau$ 为弛豫时间，$\chi_0$ 为磁化率。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\uu=0,\quad\vct w=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\uu,\vct w,\mm)(x,0)=(\uu_0,\vct w_0,\mm_0)(x).
+\end{gather}
+
+
+\subsection{单相：双自旋扩散系数形式}
+\cite{dong2026}
+
+\paragraph{方程组}
+\begin{subequations}\label{eq:dong-model}
+\begin{align}
+ &\uu_t+(\uu\cdot\nabla)\uu-(\nu+\nu_r)\Delta\uu+\nabla p
+ =2\nu_r\Curl\vct w+\mu(\mm\cdot\nabla)\hh,\\
+ &\Div\uu=0,\\
+ &\vct w_t+(\uu\cdot\nabla)\vct w-\eta_s\Delta\vct w
+ -\eta\nabla\Div\vct w+4\nu_r\vct w
+ =2\nu_r\Curl\uu+\mu\mm\times\hh,\\
+ &\mm_t+(\uu\cdot\nabla)\mm
+ =\vct w\times\mm-\varsigma^{-1}(\mm-\chi\hh),\\
+ &\Curl\hh=0,\quad\Div(\hh+\mm)=0,\quad\hh=\nabla\varphi.
+\end{align}
+\end{subequations}
+\begin{gather}
+-\Delta\varphi=\Div\mm,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{变量及参数}
+$\uu$ 为流速，$p$ 为压力，$\vct w$ 为微旋转角速度，$\mm$ 为磁化，$\hh$ 为有效磁场，$\varphi$ 为磁势，$\ha$ 为给定外加场。$\nu,\nu_r$ 为运动黏度和旋转黏度，$\eta_s,\eta$ 为自旋扩散系数，$\mu$ 为磁耦合常数，$\varsigma$ 为磁化弛豫时间，$\chi$ 为磁化率；自旋惯性系数为 $1$。 $\Omega\subset\R^d$ 为流体区域，$t\in(0,T)$ 为时间，$\nn$ 为外单位法向，$\D(\uu)=(\nabla\uu+\nabla\uu^{\mathsf T})/2$。
+
+\paragraph{边界条件}
+\begin{gather}
+\uu=0,\quad\vct w=0\quad\text{于 }\partial\Omega,\\\partial_n\varphi=(\ha-\mm)\cdot\nn,\qquad\int_\Omega\varphi\dd x=0,\qquad\Curl\ha=0,\quad\Div\ha=0.
+\end{gather}
+
+\paragraph{初值条件}
+\begin{gather}
+(\uu,\vct w,\mm)(x,0)=(\uu_0,\vct w_0,\mm_0)(x).
+\end{gather}
+
+\backmatter
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,150 @@
+{
+  "scope": "Periodic 2D, fixed phase, beta=0, double relaxation, saturation, rotating field. Conditional coefficient bounds; no spatial convergence theorem or complete phase coupling.",
+  "constraint_implementation": "A preassembled orthogonal gradient projector represents the Poisson solve; the count records projector applications, not timings of an implemented Poisson solver.",
+  "parameters": {
+    "viscosity": 0.3,
+    "parallel_rate": 1.1,
+    "perpendicular_rate": 1.7,
+    "regularization": 0.2,
+    "chi0": 0.4,
+    "saturation_scale": 1.0,
+    "field_amplitude": 0.5,
+    "field_frequency": 1.2
+  },
+  "frozen_grid_checks": [
+    {
+      "grid": 5,
+      "shift": 0.955782216983039,
+      "shifted_operator_symmetric_min": 1.212426596826224,
+      "projector_idempotence_residual": 7.61267387274895e-15
+    },
+    {
+      "grid": 7,
+      "shift": 0.9602159125923656,
+      "shifted_operator_symmetric_min": 1.232702539351054,
+      "projector_idempotence_residual": 1.2471688960860311e-14
+    },
+    {
+      "grid": 9,
+      "shift": 0.9674068475030245,
+      "shifted_operator_symmetric_min": 1.2465399059801778,
+      "projector_idempotence_residual": 1.4242071981439832e-14
+    }
+  ],
+  "continuum_force_identity_check": {
+    "max_force_identity_error": 1.2559397966072083e-15,
+    "max_curl_field_error": 1.3808398868775384e-15,
+    "max_divergence_constraint_error": 3.453834440669823e-15
+  },
+  "transverse_mode_local_response_check": {
+    "residual_against_local_response_diffusion_formula": 6.109253766072344e-15,
+    "coupling_induced_diffusion_coefficient": 0.018617021276595744
+  },
+  "RK4_2048_vs_4096_rms_difference": 2.794076743025416e-16,
+  "zero_field_local_inverse_smallest_eigenvalue": 0.37037037037037035,
+  "explicit_transport_negative_checks": [
+    {
+      "tau_times_frequency": 0.5,
+      "AB2_spectral_radius": 1.0267194044988346
+    },
+    {
+      "tau_times_frequency": 1.0,
+      "AB2_spectral_radius": 1.5223391308331558
+    },
+    {
+      "tau_times_frequency": 2.0,
+      "AB2_spectral_radius": 3.0020233578999624
+    }
+  ],
+  "temporal_convergence": [
+    {
+      "steps": 16,
+      "magnetostatic_projection_applications_excluding_initial": 16,
+      "max_shift": 0.9682610567908444,
+      "min_velocity_symmetric_eigenvalue": 17.23144231443176,
+      "max_constraint_residual": 2.5748813241687586e-16,
+      "max_velocity_constraint_residual": 1.3943983557122993e-17,
+      "max_middle_energy_identity_residual": 1.942890293094024e-16,
+      "max_transport_energy_identity_residual": 2.220446049250313e-16,
+      "max_stage_norm_bound_violation": 0.0,
+      "rms_error_against_fine_RK4": 0.00016504052970315943
+    },
+    {
+      "steps": 32,
+      "magnetostatic_projection_applications_excluding_initial": 32,
+      "max_shift": 0.968742338576236,
+      "min_velocity_symmetric_eigenvalue": 33.23162670233298,
+      "max_constraint_residual": 2.9821102458172236e-16,
+      "max_velocity_constraint_residual": 1.2902849120701245e-17,
+      "max_middle_energy_identity_residual": 1.942890293094024e-16,
+      "max_transport_energy_identity_residual": 3.3306690738754696e-16,
+      "max_stage_norm_bound_violation": 0.0,
+      "rms_error_against_fine_RK4": 4.309638104096243e-05,
+      "observed_order": 1.9371817255318293
+    },
+    {
+      "steps": 64,
+      "magnetostatic_projection_applications_excluding_initial": 64,
+      "max_shift": 0.9689724503142189,
+      "min_velocity_symmetric_eigenvalue": 65.23169199163019,
+      "max_constraint_residual": 3.0609882684263757e-16,
+      "max_velocity_constraint_residual": 1.4865565252606502e-17,
+      "max_middle_energy_identity_residual": 2.220446049250313e-16,
+      "max_transport_energy_identity_residual": 2.220446049250313e-16,
+      "max_stage_norm_bound_violation": 0.0,
+      "rms_error_against_fine_RK4": 1.1043690109519514e-05,
+      "observed_order": 1.9643444150873262
+    },
+    {
+      "steps": 128,
+      "magnetostatic_projection_applications_excluding_initial": 128,
+      "max_shift": 0.9690848654100056,
+      "min_velocity_symmetric_eigenvalue": 129.2317173416878,
+      "max_constraint_residual": 3.016424254148353e-16,
+      "max_velocity_constraint_residual": 1.7603682812741716e-17,
+      "max_middle_energy_identity_residual": 2.8102520310824275e-16,
+      "max_transport_energy_identity_residual": 3.3306690738754696e-16,
+      "max_stage_norm_bound_violation": 0.0,
+      "rms_error_against_fine_RK4": 2.7974117279753216e-06,
+      "observed_order": 1.9810577980446937
+    }
+  ],
+  "large_step_checks": [
+    {
+      "steps": 4,
+      "magnetostatic_projection_applications_excluding_initial": 4,
+      "max_shift": 0.9586788707320519,
+      "min_velocity_symmetric_eigenvalue": 3.2238699525490224,
+      "max_constraint_residual": 1.9129210371407775e-16,
+      "max_velocity_constraint_residual": 1.0355837007627077e-17,
+      "max_middle_energy_identity_residual": 8.326672684688674e-17,
+      "max_transport_energy_identity_residual": 2.220446049250313e-16,
+      "max_stage_norm_bound_violation": 0.0,
+      "tau": 0.5
+    },
+    {
+      "steps": 4,
+      "magnetostatic_projection_applications_excluding_initial": 4,
+      "max_shift": 0.9418741913893066,
+      "min_velocity_symmetric_eigenvalue": 2.2076417034915576,
+      "max_constraint_residual": 1.9724042404289787e-16,
+      "max_velocity_constraint_residual": 1.0621608687655645e-17,
+      "max_middle_energy_identity_residual": 8.326672684688674e-17,
+      "max_transport_energy_identity_residual": 5.551115123125783e-17,
+      "max_stage_norm_bound_violation": 0.0,
+      "tau": 1.0
+    },
+    {
+      "steps": 4,
+      "magnetostatic_projection_applications_excluding_initial": 4,
+      "max_shift": 0.9280380475322692,
+      "min_velocity_symmetric_eigenvalue": 1.5243200255842406,
+      "max_constraint_residual": 1.3393368460788435e-16,
+      "max_velocity_constraint_residual": 8.935236750498243e-18,
+      "max_middle_energy_identity_residual": 1.8041124150158794e-16,
+      "max_transport_energy_identity_residual": 1.1102230246251565e-16,
+      "max_stage_norm_bound_violation": 0.0,
+      "tau": 3.0
+    }
+  ]
+}

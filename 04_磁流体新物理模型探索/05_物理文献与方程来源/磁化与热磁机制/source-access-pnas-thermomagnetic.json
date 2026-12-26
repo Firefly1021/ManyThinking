@@ -1,0 +1,30 @@
+[
+  {
+    "route": "pnas-publisher-pdf",
+    "url": "https://www.pnas.org/doi/pdf/10.1073/pnas.2536008123",
+    "status": "access_failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "route": "pmc-html",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13229272/",
+    "status": "browser_verification_response; no full text",
+    "content_type": "text/html; charset=utf-8",
+    "bytes": 21368,
+    "path": "D:\\CelianFile\\思想的源泉\\research\\2026-10-25-physical-mechanisms\\sources\\qin-2026-thermomagnetic-pmc-html.html",
+    "sha256": "c3d01750e8fd0cf4dec08f368ae61a648436a917ae78790b247a96044302134b",
+    "content_inspection": "reCAPTCHA page only; not article full text"
+  },
+  {
+    "route": "pmc-oa-metadata",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC13229272",
+    "status": "access_failed",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "route": "europepmc-fulltext-xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13229272/fullTextXML",
+    "status": "access_failed",
+    "error": "HTTP Error 500: "
+  }
+]

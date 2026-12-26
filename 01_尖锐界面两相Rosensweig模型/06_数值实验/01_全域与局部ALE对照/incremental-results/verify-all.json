@@ -1,0 +1,11 @@
+{
+  "mode": "incremental",
+  "steps": 80,
+  "nx": 8,
+  "dt": 0.1,
+  "amplitude": 0.26,
+  "old_grid_extrapolation": false,
+  "validation": true,
+  "initial_seconds": 0.2861553000402637,
+  "setup_seconds": 0.14030519995139912
+}

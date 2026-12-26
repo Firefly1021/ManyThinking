@@ -1,0 +1,169 @@
+% !TeX encoding = UTF-8
+% 可直接 \input 到中文主稿，需要 amsmath、amssymb。
+\section{固定连接的局部 ALE 更新}\label{fcALE:section}
+
+界面方程给出本步界面顶点的位置。体网格随之调整：界面附近的节点为给定
+位移让开。界面经过后，恢复了原有边长和角度的网格块可以在新的位置停下。
+以下构造适用于 $d=2$ 的三角形和 $d=3$ 的四面体，各时间层共用
+顶点编号、单元连接和两相标签。
+
+\subsection{一次网格更新}\label{fcALE:graph}
+
+\paragraph{一个点怎样移动。}
+以规则控制网格的顶点和边组成图 $G$。记 $\xi_i$ 为节点 $i$ 的参考坐标，
+$s_i$ 为它相对模板的偏移，则新坐标为 $y_i=\xi_i+s_i$。以下坐标均取在
+模板的给定朝向下。界面以及位置已定的壁面或接缝节点组成集合 $\mathcal A$；
+对 $a\in\mathcal A$，由本步位置读出 $g_a=y_a-\xi_a$。这个量从规则模板量起，
+因此即使界面本步停住，更新仍会计入此前积累的偏移。
+
+每条边 $ij$ 允许两端的偏移相差至多 $b_{ij}>0$，即
+$\|s_i-s_j\|_\infty\le b_{ij}$。沿边累加这些上界，取最短路径，得到图距离
+$D(a,i)$，原图上记为 $D_G(a,i)$。例如，给定点 $a$ 向右偏了 $3b/2$，而邻边允许相差 $b$，
+则其邻点至少要向右让开 $b/2$。把所有给定点的限制合在一起，节点 $i$
+在第 $\ell$ 个方向上的允许区间就是
+\begin{equation}\label{fcALE:extension}
+ I_i^\ell(D)=\bigcap_{a\in\mathcal A}
+       [\,g_a^\ell-D(a,i),\ g_a^\ell+D(a,i)\,].
+\end{equation}
+\textbf{在这个区间中取离零最近的数作为 $s_i^\ell$。}
+区间包含零时，该分量回到模板位置；否则取离零较近的端点。
+输入的相容条件是
+\begin{equation}\label{fcALE:compat}
+       \|g_a-g_b\|_\infty\le D(a,b)\qquad(a,b\in\mathcal A).
+\end{equation}
+由三角不等式，各区间均非空，且在给定点退化为指定值。
+区间两端关于 $D$ 都是 $1$-Lipschitz 函数，取离零最近的值也保持这一性质，
+故由此算出的相邻节点同时满足边约束。这是逐坐标的 McShane--Whitney 图延拓。%
+\footnote{E. J. McShane, \textit{Extension of range of functions}, Bull. Amer. Math. Soc. 40 (1934), 837--842.}
+
+\paragraph{哪些点可以一起恢复。}\label{fcALE:blocks}
+连通块 $S$ 恢复规则，恰好意味着块内所有点取同一个偏移 $t$：
+此时每条内部边都有 $y_j-y_i=\xi_j-\xi_i$。因此原图距离 $D_G$ 下的单块判据为
+\begin{equation}\label{fcALE:interval}
+             \bigcap_{i\in S} I_i^\ell(D_G)\ne\varnothing
+             \qquad(\ell=1,\ldots,d).
+\end{equation}
+例如，若某一方向上两个节点的允许区间分别为 $[-b,b]$ 和 $[b,3b]$，
+它们只能同取偏移 $b$ 才能恢复这一方向的参考间距。一般地，必要性来自每个节点的限制。反过来，
+把任一公共值 $t^\ell$ 同时指定给块内各点，新增数据仍满足
+\eqref{fcALE:compat}，因而可以延拓到块外。已有逐点区间时，只需比较各下端点
+的最大值与各上端点的最小值，成本为 $O(d|S|)$。
+
+\paragraph{多个块怎样接上。}
+预存互不重叠、大小有界的连通体控制块，界面顶点各自独立。对本步选出的
+候选块，把每块内部的边权暂取为零。这样，同一块只能取同一个偏移，
+跨块边仍限制相邻两块可以错开多少。记所得图距离为 $D_Q$。
+\textbf{用 $D_Q$ 检验 \eqref{fcALE:compat}：通过，就用 $D_Q$ 在
+\eqref{fcALE:extension} 中取值；整批未通过，就用原图距离 $D_G$ 取值。}
+这是整批恢复的充要检验，因为零距离的节点在延拓中必取相同的值。
+每步只检验整批一次，回退时部分块的恢复可能延后。边权取零只用于计算偏移，
+体单元始终保留各自的顶点。
+
+\subsection{网格质量与局部工作量}\label{fcALE:cost}
+
+\paragraph{从控制点得到拟合网格。}\label{fcALE:geom}
+所有独立运动的界面顶点均取为控制点。细网格为控制网格的相容细分时，
+用预存的重心坐标从控制点插值得到细顶点 $x_i^{n+1}$；每个细顶点至多读取
+$d+1$ 个控制点。记 $\phi_i^n$ 为旧网格顶点帽函数，则本步映射为
+\begin{equation}\label{fcALE:map}
+ \Psi_h^{n,n+1}(x)
+ =x+\sum_{i:\,x_i^{n+1}\ne x_i^n}(x_i^{n+1}-x_i^n)\phi_i^n(x).
+\end{equation}
+因此，顶点全未移动的单元上，映射就是恒等。
+
+边权可由参考单元预先给定。设 $\ell_K$ 为控制单元 $K$ 的最小高，选
+$0<\theta<1$，取 $b_{ij}=\theta\min_{K\supset ij}\ell_K/(d\sqrt d)$。
+偏移的分片仿射插值 $s_H$ 满足 $\|\nabla s_H\|_2\le\theta$：
+用一个顶点到其余 $d$ 个顶点的偏移差展开梯度，每项的模至多为
+$\sqrt d\, b_{ij}/\ell_K$。故各层相对模板的伸缩均在
+$[1-\theta,1+\theta]$ 内，细分单元继承同一界。相邻两层之间的雅可比
+$J_n=\det\nabla\Psi_h^{n,n+1}$ 满足
+\begin{equation}\label{fcALE:jac}
+                  J_n\ge\bigl((1-\theta)/(1+\theta)\bigr)^d>0 .
+\end{equation}
+若外壁节点给出保持定向的边界同胚（接触点沿所在壁面运动），则正定向的
+分片仿射映射为全域双射。%
+\footnote{Y. Lipman, \textit{Bijective mappings of meshes with boundary and the degree in mesh processing}, SIAM J. Imaging Sci. 7 (2014), 1263--1283.}
+结合界面拟合与固定的相标签，便得到从旧相域到
+同一相新相域的双射。
+
+\paragraph{从哪里开始找候选块。}
+设控制网格准均匀、形状正则，尺度为 $H$。假设每步给定数据在原图上相容，
+且相对于同一固定参考构形满足
+\begin{equation}\label{fcALE:amp}
+        \max_{a\in\mathcal A}\|g_a\|_\infty\le AH,\qquad
+        cH\le b_{ij}\le CH ,
+\end{equation}
+其中 $A,c,C$ 与步数和网格尺度无关。初始化时记录邻接关系、每点所属的块，
+以及控制点影响的细单元。以后每步只作以下访问。
+
+\begin{enumerate}
+\item 从有非零偏移的给定点沿边搜索。每走一条边，可传到下一点的偏移
+至少衰减 $cH$，故原图上只需访问 $\lceil A/c\rceil$ 圈。取这些点所属的
+候选块，并读出上步仍偏离模板的节点，使已经腾出的节点也得到更新。
+\item 整批收缩后，只需检查 $D_Q(a,b)\le 2AH$ 的给定点对，更远点对自动
+满足 \eqref{fcALE:compat}。相应路径经过的正权边至多有
+$\lceil2A/c\rceil$ 条，每个零距离块至多含 $q$ 个点，故每个源在原图中
+仍只需访问有界圈数。
+\item 记录本步至少一个顶点实际移动的细单元集合 $\mathcal M_n$。
+两层历史的几何更新访问 $\mathcal M_n\cup\mathcal M_{n-1}$，
+其余单元的两次传递均为恒等。
+\end{enumerate}
+
+设 $N$ 为全网格规模，$M_\Gamma$ 为每步界面及需更新的其他给定节点数的上界。
+若点度数、$q$、每控制单元的细单元数及有限元次数有统一上界，以规则或相容
+网格初始化并按名单更新，则每个源的搜索、协调和历史传递均只涉及有界数量的
+单元。计入一次性的索引构造，$m$ 步 ALE 附加工作量为
+\begin{equation}\label{fcALE:cost-bound}
+                         W_{\rm ALE}(1{:}m)=O(N+mM_\Gamma).
+\end{equation}
+全域物理方程的求解另计。式 \eqref{fcALE:amp} 允许界面在同一区域反复运动；
+它约束的是相对模板的总偏移。仅凭单步位移小，不能将此界推广到跨越任意多个
+网格尺度的单向迁移。
+
+\subsection{两层历史与 BDF2 能量估计}\label{fcALE:bdf}
+
+在当前相域使用原来的历史相容传递。令 $B_n=(\Psi_h^{n,n+1})^{-1}$，记
+\begin{equation}\label{fcALE:transfer}
+ \mathcal P_n v=(J_n^{-1/2}v)\circ B_n,\qquad
+ v_1=\mathcal P_n v_h^n,\qquad v_2=\mathcal P_n\mathcal P_{n-1}v_h^{n-1}.
+\end{equation}
+这里 $v_1,v_2$ 是同一当前网格上的两层历史。若某单元上一步动、本步静，
+则在该单元上 $v_1=v_h^n$，$v_2=\mathcal P_{n-1}v_h^{n-1}$。
+等步长 $\tau$ 下，DG 相对输运速度取 $\boldsymbol u_h^{*,n+1}-a_{h,2}^{n+1}$，
+其中网格速度由三层节点坐标确定：
+\begin{equation}\label{fcALE:vel}
+ a_{h,2}^{n+1}(x_i^{n+1})=
+      \frac{3x_i^{n+1}-4x_i^n+x_i^{n-1}}{2\tau}.
+\end{equation}
+在上述由动转静的单元上，本步映射为恒等，DG 网格速度仍保留
+$-(x_i^n-x_i^{n-1})/(2\tau)$。其与相邻单元的公共面沿用同一法向数值通量。
+
+记 $\|\cdot\|_n$ 为场所在的第 $n$ 层相域（对全域场取全域）上的 $L^2$ 范数。
+逐相换元给出 $\|\mathcal P_n v\|_{n+1}=\|v\|_n$。令 $v_0=v_h^{n+1}$，
+$\mathcal D_\tau v_0=(3v_0-4v_1+v_2)/(2\tau)$，并设
+$G_v^n=(\|v_h^n\|_n^2+\|2v_h^n-\mathcal P_{n-1}v_h^{n-1}\|_n^2)/4$。
+则原来的 BDF2 能量恒等式为
+\begin{equation}\label{fcALE:energyid}
+ \tau(\mathcal D_\tau v_0,v_0)_{n+1}
+ =G_v^{n+1}-G_v^n+\tfrac14\|v_0-2v_1+v_2\|_{n+1}^2 .
+\end{equation}
+其中跨层相消只用到
+$2v_1-v_2=\mathcal P_n(2v_h^n-\mathcal P_{n-1}v_h^{n-1})$ 及等距性。
+故在商图或原图上生成的每个合法网格步都给出同一个恒等式。
+
+对加权速度 $\sqrt{\rho_h}\boldsymbol u_h$、加权自旋
+$\sqrt{\mathcal J_h}\boldsymbol w_h$、磁化 $\boldsymbol m_h$ 和磁场
+$\nabla\varphi_h$ 分别应用 \eqref{fcALE:energyid}，按原权重相加，即得原体域
+BDF2 能量差和非负二阶差分平方。自旋、磁化的传递只取铁磁相。磁化 DG
+自测试仍留下非负上风耗散，物理界面与外壁沿用原零法向输运通量。保留原磁耦合
+配对后，体域估计为
+\begin{equation}\label{fcALE:bulkenergy}
+ \frac{\mathcal E_{\mathrm b,h}^{n+1}-\mathcal E_{\mathrm b,h}^{n}}{\tau}
+ +\mathcal N_{\mathrm b,h}^{n+1}+\mathcal D_h^{n+1}
+ \le \mathcal F_a^{n+1}+
+ \gamma\langle\boldsymbol\kappa_h^{n+1},
+ \Pi_{\Gamma,h}^{V}\overline{\boldsymbol u}_h^{n+1}\rangle_{\Gamma_h^{n+1}} .
+\end{equation}
+左端为体域能量增量、BDF2 数值耗散和原格式的耗散，右端为外磁场输入与
+曲率功。对同一已接受的界面使用原有的界面功估计，即承接原离散总能量不等式。

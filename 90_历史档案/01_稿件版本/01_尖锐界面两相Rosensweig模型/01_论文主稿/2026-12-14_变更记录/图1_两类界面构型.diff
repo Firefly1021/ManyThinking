@@ -1,0 +1,105 @@
+--- a/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
++++ b/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
+@@ -20,7 +20,7 @@
+ $$
+ \Omega=\Omega_f(t)\cup\Gamma(t)\cup\Omega_n(t)\quad \text{and}\quad \Gamma(t)=\overline{\Omega_f(t)}\cap\overline{\Omega_n(t)}\cap\Omega
+ $$
+-其中$\Omega_f(t)$和$\Omega_n(t)$分别表示磁相和非磁相.设$\bm n$为$\partial\Omega$的单位外法向量,$\bm\nu$为界面$\Gamma(t)$的单位法向量,从$\Omega_f(t)$指向$\Omega_n(t)$.我们假设$\partial\Gamma(t)\subset\partial\Omega$.我们设$\bm\beta$为界面$\Gamma(t)$在其边界$\partial\Gamma(t)$上的外单位余法向量.假设界面没有质量传输.当$\partial\Gamma(t)\ne\varnothing$时,接触点或接触线沿外壁移动.
++其中$\Omega_f(t)$和$\Omega_n(t)$分别表示磁相和非磁相.设$\bm n$为$\partial\Omega$的单位外法向量,$\bm\nu$为界面$\Gamma(t)$上从$\Omega_f(t)$指向$\Omega_n(t)$的单位法向量.假设界面没有质量传输,且$\partial\Gamma(t)\subset\partial\Omega$.图~\ref{fig:interface-evolution}(a)中,$\partial\Gamma(t)\ne\varnothing$,接触点或接触线沿外壁移动.记$\bm\beta$为$\Gamma(t)$在$\partial\Gamma(t)$上的外单位余法向量.图~\ref{fig:interface-evolution}(b)中,$\partial\Gamma(t)=\varnothing$,磁相位于闭合界面内部,非磁相位于外部.
+ % 我们考虑固定边界的区域$\Omega\subset\mathbb{R}^d,d\in\{2,3\}$,满足
+ % $$
+ % \Omega=\Omega_1\cup\Gamma\cup\Omega_2\quad \text{and}\quad \Gamma=\overline{\Omega_1}\cap\overline{\Omega_2}
+@@ -28,54 +28,48 @@
+ % 设$\bm\nu$为界面$\Gamma$的单位法向量,从$\Omega_1$指向$\Omega_2$.我们假设$\partial\Gamma\subset\partial\Omega$.
+ \begin{figure}[htbp]
+     \centering
+-
+     \begin{tikzpicture}[
+-        line width=0.8pt,
+-        >={Stealth[length=2.0mm,width=1.5mm]},
+-        font=\small
++        font=\small,
++        line width=0.75pt,
++        >={Stealth[length=2.0mm,width=1.4mm]},
++        phase/.style={fill=PageColor!13!sublight yellow},
++        interface/.style={line width=0.95pt}
+     ]
+-
+-% ==================================================
+-% Configuration at time t
+-% ==================================================
+-
+-% Domain
+-\draw (4.50,0) rectangle (7.50,3.4);
+-
+-% Boundary label
+-\node[above left] at (4.50,3.4) {$\partial\Omega$};
+-
+-% Smooth moving interface
+-\draw[
+-    domain=4.5:7.5,
+-    samples=100,
+-    smooth,
+-    variable=\x
+-]
+-plot (
+-    {\x},
+-    {1.7 + 0.22*sin(120*(\x-4.5))}
+-);
+-
+-% Outer normal
+-\draw[->] (6.80,3.4) -- (6.80,3.90);
+-\node[right] at (6.85,3.78) {$\bm n$};
+-
+-% Interface normal
+-\coordinate (P) at (6.20,1.59);
+-\draw[->] (P) -- ++(0.24,0.52);
+-\node[right] at ($(P)+(0.34,0.43)$) {$\bm\nu(t)$};
+-
+-    % Region labels
+-    \node at (5.15,2.85) {$\Omega_n(t)$};
+-    \node at (5.15,0.45) {$\Omega_f(t)$};
+-
+-    % Interface label
+-    \node[below] at (5.65,1.80) {$\Gamma(t)$};
+-
++    % (a) Separating interface
++    \begin{scope}
++        \def\wave{plot[domain=0:5.6,samples=101,smooth,variable=\x]
++            (\x,{1.5+0.32*sin(360*\x/5.6)})}
++        \path[phase] \wave -- (5.6,0) -- (0,0) -- cycle;
++        \draw[interface] \wave;
++        \node at (1.05,2.40) {$\Omega_n(t)$};
++        \node at (1.05,0.63) {$\Omega_f(t)$};
++        \node (Ga) at (4.73,0.56) {$\Gamma(t)$};
++        \draw[thin] (Ga) -- (4.2,1.18);
++        % The slope at x=2.8 is -0.32*pi/2.8.
++        \draw[->] (2.8,1.5) -- ++({0.66*0.32*pi/2.8},0.66)
++            node[right] {$\bm\nu(t)$};
++        \node at (2.8,-0.38) {(a) Separating interface};
++    \end{scope}
++    % (b) Inclusion interface
++    \begin{scope}[xshift=6.8cm]
++        \draw[phase,interface] (2.8,1.5) ellipse [x radius=1.5,y radius=0.9];
++        \node at (1.05,2.40) {$\Omega_n(t)$};
++        \node at (2.8,1.50) {$\Omega_f(t)$};
++        \node (Gb) at (4.73,0.56) {$\Gamma(t)$};
++        \draw[thin] (Gb) -- (4.0,0.96);
++        % At (4,2.04) the outward normal is parallel to (4,5).
++        \draw[->] (4,2.04) -- ++(0.44,0.55) node[right] {$\bm\nu(t)$};
++        \node at (2.8,-0.38) {(b) Inclusion interface};
++    \end{scope}
++    \foreach \shiftx in {0,6.8}{
++        \begin{scope}[xshift=\shiftx cm]
++            \draw (0,0) rectangle (5.6,3);
++            \node at (0.35,3.28) {$\partial\Omega$};
++            \draw[->] (4.8,3) -- (4.8,3.53) node[midway,right] {$\bm n$};
++        \end{scope}
++    }
+     \end{tikzpicture}
+-
+-    \caption{The interface $\Gamma(t)$.}
++    \caption{The interface $\Gamma(t)$ between the magnetic (shaded) and nonmagnetic phases.}
+     \label{fig:interface-evolution}
+ \end{figure}
+ 

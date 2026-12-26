@@ -1,0 +1,1229 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        21
+      ]
+    ],
+    "date-time": "2026-08-21T13:59:15Z",
+    "timestamp": 1787320755275,
+    "version": "build-2736575974"
+  },
+  "reference-count": 83,
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            11,
+            1
+          ]
+        ],
+        "date-time": "2025-11-01T00:00:00Z",
+        "timestamp": 1761955200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            11,
+            1
+          ]
+        ],
+        "date-time": "2025-11-01T00:00:00Z",
+        "timestamp": 1761955200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12172039"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12172039"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12102228"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12102228"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "11802159"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "11802159"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "elsevier.com",
+      "sciencedirect.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Mathematics and Computers in Simulation"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2025,
+        11
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.matcom.2025.04.034",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2025,
+        4,
+        30
+      ]
+    ],
+    "date-time": "2025-04-30T23:53:44Z",
+    "timestamp": 1746057224000
+  },
+  "page": "281-315",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 5,
+  "special_numbering": "C",
+  "title": [
+    "Phase field-lattice Boltzmann model for axisymmetric two-phase ferrofluid flows"
+  ],
+  "prefix": "10.1016",
+  "volume": "237",
+  "author": [
+    {
+      "given": "Yuqi",
+      "family": "Zhu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Shiting",
+      "family": "Zhang",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Yang",
+      "family": "Hu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Xiaoqiang",
+      "family": "Yue",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Shi",
+      "family": "Shu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Qiang",
+      "family": "He",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Decai",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "issue": "4",
+      "key": "10.1016/j.matcom.2025.04.034_bib1",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0207888",
+      "article-title": "Magnetic field-induced interfacial pattern formation in thin ferrofluid drops",
+      "volume": "36",
+      "author": "Li",
+      "year": "2024",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib2",
+      "doi-asserted-by": "crossref",
+      "first-page": "165",
+      "DOI": "10.1007/s40544-022-0616-7",
+      "article-title": "Typical dampers and energy harvesters based on characteristics of ferrofluids",
+      "volume": "11",
+      "author": "Li",
+      "year": "2023",
+      "journal-title": "Friction"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib3",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.jmmm.2021.168222",
+      "article-title": "Engineering applications of ferrofluids: a review",
+      "volume": "537",
+      "author": "Kole",
+      "year": "2021",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "issue": "1-3",
+      "key": "10.1016/j.matcom.2025.04.034_bib4",
+      "doi-asserted-by": "crossref",
+      "first-page": "324",
+      "DOI": "10.1016/S0304-8853(99)00082-7",
+      "article-title": "Experiments on the breakup of a liquid bridge of magnetic fluid",
+      "volume": "201",
+      "author": "Rothet",
+      "year": "1999",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib5",
+      "doi-asserted-by": "crossref",
+      "first-page": "217",
+      "DOI": "10.1017/S002211200000882X",
+      "article-title": "The normal field instability in ferrofluids: hexagon–square transition mechanism and wavenumber selection",
+      "volume": "416",
+      "author": "Abou",
+      "year": "2000",
+      "journal-title": "J. Fluid. Mech."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.matcom.2025.04.034_bib6",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0196412",
+      "article-title": "Influence of temperature on the sealing mechanism and sealing performance for magnetic fluid seal with opposite pole teeth in different environments",
+      "volume": "36",
+      "author": "Yang",
+      "year": "2024",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib7",
+      "doi-asserted-by": "crossref",
+      "first-page": "452",
+      "DOI": "10.1016/j.snb.2018.02.113",
+      "article-title": "A rotary ferrofluidic vane micropump with C shape baffle",
+      "volume": "263",
+      "author": "Liu",
+      "year": "2018",
+      "journal-title": "Sens. Actuat B-Chem."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib8",
+      "doi-asserted-by": "crossref",
+      "first-page": "105",
+      "DOI": "10.1016/j.jmmm.2017.09.064",
+      "article-title": "A ferrofluid based energy harvester: computational modeling, analysis, and experimental validation",
+      "volume": "449",
+      "author": "Liu",
+      "year": "2018",
+      "journal-title": "J. Magn. Magn. Mater."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib9",
+      "doi-asserted-by": "crossref",
+      "first-page": "1089",
+      "DOI": "10.1016/j.colsurfb.2015.11.010",
+      "article-title": "Multifunctional nano manganese ferrite ferrofluid for efficient theranostic application",
+      "volume": "136",
+      "author": "Beeran",
+      "year": "2015",
+      "journal-title": "Colloid Surf. B"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib10",
+      "doi-asserted-by": "crossref",
+      "first-page": "1771",
+      "DOI": "10.1007/s40544-022-0676-8",
+      "article-title": "Theory analyses and applications of magnetic fluids in sealing",
+      "volume": "11",
+      "author": "Li",
+      "year": "2023",
+      "journal-title": "Friction"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib11",
+      "article-title": "Thermomagnetic cooling of current carrying micro-wire in ferrofluid: Two-phase approach",
+      "volume": "194",
+      "author": "Kumar",
+      "year": "2023",
+      "journal-title": "Int J. Therm. S"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib12",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cej.2024.149955",
+      "article-title": "Field-induced interfacial instabilities in a two-phase ferrofluid flow",
+      "volume": "485",
+      "author": "He",
+      "year": "2024",
+      "journal-title": "Chem. Eng. J."
+    },
+    {
+      "issue": "8",
+      "key": "10.1016/j.matcom.2025.04.034_bib13",
+      "doi-asserted-by": "crossref",
+      "first-page": "2601",
+      "DOI": "10.1021/acs.langmuir.1c03272",
+      "article-title": "Maximum spreading of impacting ferrofluid droplets under the effect of nonuniform magnetic field",
+      "volume": "38",
+      "author": "Li",
+      "year": "2022",
+      "journal-title": "Langmuir"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.matcom.2025.04.034_bib14",
+      "first-page": "4801",
+      "article-title": "Measurements of ferrofluid surface tension in confined geometry",
+      "volume": "53",
+      "author": "Flament",
+      "year": "1996",
+      "journal-title": "Phys. Rev. E Stat. Phys. Plasmas Fluids Relat. Inter. Top."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib15",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.applthermaleng.2021.117278",
+      "article-title": "Numerical analysis of two-phase ferrofluid forced convection in an annulus subjected to magnetic sources",
+      "volume": "196",
+      "author": "Soltanipour",
+      "year": "2021",
+      "journal-title": "Appl. Therm. Eng."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib16",
+      "doi-asserted-by": "crossref",
+      "first-page": "2005",
+      "DOI": "10.1007/s11012-021-01347-x",
+      "article-title": "Numerical study of two-phase flow in a square cavity under magnetic field of parallel wires",
+      "volume": "56",
+      "author": "Abdi",
+      "year": "2021",
+      "journal-title": "Meccanica"
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.matcom.2025.04.034_bib17",
+      "doi-asserted-by": "crossref",
+      "first-page": "565",
+      "DOI": "10.1080/10618562.2024.2334073",
+      "article-title": "A level set-based solver for two-phase incompressible flows: extension to magnetic fluids",
+      "volume": "37",
+      "author": "Makaremi-Esfarjani",
+      "year": "2023",
+      "journal-title": "Int J. Comput. Fluid D."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.matcom.2025.04.034_bib18",
+      "doi-asserted-by": "crossref",
+      "first-page": "2238",
+      "DOI": "10.1016/j.jtice.2014.05.018",
+      "article-title": "Numerical study of MHD two-phase Couette flow analysis for fluid-particle suspension between moving parallel plates",
+      "volume": "45",
+      "author": "Hatami",
+      "year": "2014",
+      "journal-title": "J. Taiwan Inst. Chem. E"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib19",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.triboint.2024.109467",
+      "article-title": "Experimental study of symmetrical ferrofluid seals with single magnetic source and small clearance",
+      "volume": "193",
+      "author": "Liu",
+      "year": "2024",
+      "journal-title": "Tribol. Int"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib20",
+      "doi-asserted-by": "crossref",
+      "first-page": "435",
+      "DOI": "10.1016/j.cma.2019.07.022",
+      "article-title": "A diffuse interface model and semi-implicit energy stable finite element method for two-phase magnetohydrodynamic flows",
+      "volume": "356",
+      "author": "Yang",
+      "year": "2019",
+      "journal-title": "Comput. Method Appl. M"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib21",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.compfluid.2023.105821",
+      "article-title": "A hybrid immersed interface and phase-field-based LBM for multiphase ferrofluid flow",
+      "volume": "255",
+      "author": "He",
+      "year": "2023",
+      "journal-title": "Comput. Fluids"
+    },
+    {
+      "issue": "24",
+      "key": "10.1016/j.matcom.2025.04.034_bib22",
+      "doi-asserted-by": "crossref",
+      "first-page": "14834",
+      "DOI": "10.1021/la203931q",
+      "article-title": "Nonlinear deformation of a ferrofluid droplet in a uniform magnetic field",
+      "volume": "27",
+      "author": "Zhu",
+      "year": "2011",
+      "journal-title": "Langmuir"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib23",
+      "doi-asserted-by": "crossref",
+      "first-page": "497",
+      "DOI": "10.1016/j.cma.2016.06.011",
+      "article-title": "A diffuse interface model for two-phase ferrofluid flows",
+      "volume": "309",
+      "author": "Nochetto",
+      "year": "2016",
+      "journal-title": "Comput. Method Appl. M"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.matcom.2025.04.034_bib24",
+      "doi-asserted-by": "crossref",
+      "first-page": "1317",
+      "DOI": "10.1039/D0SM01764G",
+      "article-title": "Splitting dynamics of ferrofluid droplets inside a microfluidic T-junction using a pulse-width modulated magnetic field in micro-magnetofluidics",
+      "volume": "17",
+      "author": "Bijarchi",
+      "year": "2021",
+      "journal-title": "Soft Matter"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.matcom.2025.04.034_bib25",
+      "doi-asserted-by": "crossref",
+      "first-page": "144",
+      "DOI": "10.1080/10407782.2013.869459",
+      "article-title": "Numerical simulation of a falling ferrofluid droplet in a uniform magnetic field by the VOSET method",
+      "volume": "66",
+      "author": "Shi",
+      "year": "2014",
+      "journal-title": "Numer. Heat. Tr. A-Appl."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib26",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.compfluid.2019.104263",
+      "article-title": "Computing interface curvature from volume fractions: a machine learning approach",
+      "volume": "193",
+      "author": "Patel",
+      "year": "2019",
+      "journal-title": "Comput. Fluids"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.matcom.2025.04.034_bib27",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0185949",
+      "article-title": "Phase-field-based finite element model for two-phase ferrofluid flows",
+      "volume": "36",
+      "author": "Yuan",
+      "year": "2024",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib28",
+      "doi-asserted-by": "crossref",
+      "first-page": "201",
+      "DOI": "10.1016/j.ces.2019.03.004",
+      "article-title": "LBM study of aggregation of monosized spherical particles in homogeneous isotropic turbulence",
+      "volume": "201",
+      "author": "Wang",
+      "year": "2019",
+      "journal-title": "Chem. Eng. Sci."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib29",
+      "doi-asserted-by": "crossref",
+      "first-page": "544",
+      "DOI": "10.1016/j.ijheatmasstransfer.2016.08.008",
+      "article-title": "A multiple-relaxation-time lattice Boltzmann model for the flow and heat transfer in a hydrodynamically and thermally anisotropic porous medium",
+      "volume": "104",
+      "author": "Hu",
+      "year": "2017",
+      "journal-title": "Int J. Heat. Mass Tran"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.matcom.2025.04.034_bib30",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.93.023308",
+      "article-title": "Finite-volume method with lattice Boltzmann flux scheme for incompressible porous media flow at the representative-elementary-volume scale",
+      "volume": "93",
+      "author": "Hu",
+      "year": "2016",
+      "journal-title": "Phy Rev. E"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.matcom.2025.04.034_bib31",
+      "doi-asserted-by": "crossref",
+      "first-page": "55",
+      "DOI": "10.1016/j.camwa.2019.02.006",
+      "article-title": "Lattice Boltzmann model for the axisymmetric electro–thermos-convection",
+      "volume": "78",
+      "author": "Hu",
+      "year": "2019",
+      "journal-title": "Comput. Math. Appl."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib32",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.91.033301",
+      "article-title": "Modified momentum exchange method for fluid-particle interactions in the LBM",
+      "volume": "91",
+      "author": "Hu",
+      "year": "2015",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.matcom.2025.04.034_bib33",
+      "doi-asserted-by": "crossref",
+      "first-page": "140",
+      "DOI": "10.1016/j.camwa.2014.05.013",
+      "article-title": "An improved momentum exchanged-based immersed boundary–LBM by using an iterative technique",
+      "volume": "68",
+      "author": "Hu",
+      "year": "2014",
+      "journal-title": "Comput. Math. Appl."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib34",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.ijmultiphaseflow.2020.103432",
+      "article-title": "Generalized conservative phase field model and its lattice Boltzmann scheme for multicomponent multiphase flows",
+      "volume": "132",
+      "author": "Hu",
+      "year": "2020",
+      "journal-title": "Int J. Multiphas Flow."
+    },
+    {
+      "issue": "8",
+      "key": "10.1016/j.matcom.2025.04.034_bib35",
+      "doi-asserted-by": "crossref",
+      "first-page": "4320",
+      "DOI": "10.1103/PhysRevA.43.4320",
+      "article-title": "Lattice Boltzmann model of immiscible fluids",
+      "volume": "43",
+      "author": "Gunstensen",
+      "year": "1991",
+      "journal-title": "Phys. Rev. A."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.matcom.2025.04.034_bib36",
+      "doi-asserted-by": "crossref",
+      "first-page": "2941",
+      "DOI": "10.1103/PhysRevE.49.2941",
+      "article-title": "Simulation of nonideal gases and gas–liquid phase transitions by the lattice Boltzmann Equation",
+      "volume": "49",
+      "author": "Shan",
+      "year": "1994",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.matcom.2025.04.034_bib37",
+      "doi-asserted-by": "crossref",
+      "first-page": "5041",
+      "DOI": "10.1103/PhysRevE.54.5041",
+      "article-title": "Lattice Boltzmann simulations of liquid-gas and binary fluid systems",
+      "volume": "54",
+      "author": "Swift",
+      "year": "1996",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.matcom.2025.04.034_bib38",
+      "doi-asserted-by": "crossref",
+      "first-page": "642",
+      "DOI": "10.1006/jcph.1999.6257",
+      "article-title": "A lattice Boltzmann scheme for incompressible multiphase flow and its application in simulation of Rayleigh–Taylor instability",
+      "volume": "152",
+      "author": "He",
+      "year": "1999",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.matcom.2025.04.034_bib39",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.100.023301",
+      "article-title": "Improved three-dimensional color-gradient lattice Boltzmann model for immiscible two-phase flows",
+      "volume": "100",
+      "author": "Wen",
+      "year": "2019",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib40",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.65.056702",
+      "article-title": "Galilean-invariant lattice-Boltzmann simulation of liquid-vapor interface dynamics",
+      "volume": "65",
+      "author": "Kalarakis",
+      "year": "2002",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.matcom.2025.04.034_bib41",
+      "doi-asserted-by": "crossref",
+      "first-page": "622",
+      "DOI": "10.1002/fld.2276",
+      "article-title": "A filter-based, mass-conserving lattice Boltzmann method for immiscible multiphase flows",
+      "volume": "66",
+      "author": "Chao",
+      "year": "2011",
+      "journal-title": "Int. J. Numer. Methods Fluids"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.matcom.2025.04.034_bib42",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.86.036701",
+      "article-title": "Multicomponent interparticle-potential lattice Boltzmann model for fluids with large viscosity ratios",
+      "volume": "86",
+      "author": "Porter",
+      "year": "2012",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.matcom.2025.04.034_bib43",
+      "doi-asserted-by": "crossref",
+      "first-page": "2260",
+      "DOI": "10.1016/j.camwa.2009.08.042",
+      "article-title": "Multirange multi-relaxation time Shan–Chen model with extended equilibrium",
+      "volume": "59",
+      "author": "Kuzmin",
+      "year": "2010",
+      "journal-title": "Comput. Math. Appl."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib44",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.pmatsci.2021.100868",
+      "article-title": "From classical thermodynamics to phase-field method",
+      "volume": "124",
+      "author": "Chen",
+      "year": "2022",
+      "journal-title": "Prog. Mater. Sci."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.matcom.2025.04.034_bib45",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0191792",
+      "article-title": "A second-order phase field-lattice Boltzmann model with equation of state inputting for two-phase flow containing soluble surfactants",
+      "volume": "36",
+      "author": "Zhang",
+      "year": "2024",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.matcom.2025.04.034_bib46",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.98.033301",
+      "article-title": "Phase-field-based lattice Boltzmann model for multiphase ferrofluid flows",
+      "volume": "98",
+      "author": "Hu",
+      "year": "2018",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib47",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1016/j.molliq.2013.11.021",
+      "article-title": "Natural convection of ferrofluid in a linearly heated cavity utilizing LBM",
+      "volume": "191",
+      "author": "Kefayati",
+      "year": "2014",
+      "journal-title": "J. Mol. Liq."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib48",
+      "article-title": "A simplified phase-field LBM with a self-corrected magnetic field for the evolution of spike structures in ferrofluids",
+      "volume": "436",
+      "author": "Niu",
+      "year": "2023",
+      "journal-title": "Appl. Math. Comput."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.matcom.2025.04.034_bib49",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0131884",
+      "article-title": "A numerical investigation on the deformation of ferrofluid droplets",
+      "volume": "35",
+      "author": "Zhang",
+      "year": "2023",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib50",
+      "doi-asserted-by": "crossref",
+      "first-page": "2323",
+      "DOI": "10.1007/s00707-020-02663-1",
+      "article-title": "Axisymmetric lattice Boltzmann model for simulation of ternary fluid flows",
+      "volume": "231",
+      "author": "Haghani-Hassan-Abadi",
+      "year": "2020",
+      "journal-title": "Acta Mech."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib51",
+      "doi-asserted-by": "crossref",
+      "first-page": "279",
+      "DOI": "10.1016/j.enganabound.2022.08.020",
+      "article-title": "MPS-based axisymmetric particle method for bubble rising with density and pressure discontinuity",
+      "volume": "144",
+      "author": "Wang",
+      "year": "2022",
+      "journal-title": "Eng. Anal. Bound Elem."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib52",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2020.113039",
+      "article-title": "An axisymmetric multiphase SPH model for the simulation of rising bubble",
+      "volume": "366",
+      "author": "Li",
+      "year": "2020",
+      "journal-title": "Comput. Method Appl. M"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib53",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1038/s41598-023-38235-1",
+      "article-title": "On viscoelastic drop impact onto thin films: axisymmetric simulations and experimental analysis",
+      "volume": "13",
+      "author": "Rezaie",
+      "year": "2023",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib54",
+      "doi-asserted-by": "crossref",
+      "first-page": "796",
+      "DOI": "10.1016/j.ijheatmasstransfer.2019.02.032",
+      "article-title": "Deformation and breakup of a double-core compound droplet in an axisymmetric channel",
+      "volume": "135",
+      "author": "Vu",
+      "year": "2019",
+      "journal-title": "Int J. Heat. Mass Tran"
+    },
+    {
+      "issue": "16",
+      "key": "10.1016/j.matcom.2025.04.034_bib55",
+      "doi-asserted-by": "crossref",
+      "first-page": "5861",
+      "DOI": "10.3390/en15165861",
+      "article-title": "Modeling of turbulent heat-transfer augmentation in gas-droplet non-boiling flow in diverging and converging axisymmetric ducts with sudden expansion",
+      "volume": "15",
+      "author": "Pakhomov",
+      "year": "2022",
+      "journal-title": "Energies"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib56",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cma.2020.113657",
+      "article-title": "Macroscopic axisymmetric LBM (MacAxLAB)",
+      "volume": "376",
+      "author": "Zhou",
+      "year": "2021",
+      "journal-title": "Comput. Method Appl. M"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib57",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.71.056706",
+      "article-title": "Lattice Boltzmann model for axisymmetric multiphase flows",
+      "volume": "71",
+      "author": "Premnath",
+      "year": "2005",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib58",
+      "doi-asserted-by": "crossref",
+      "first-page": "386",
+      "DOI": "10.1016/j.jcp.2014.03.028",
+      "article-title": "A mass-conserving axisymmetric multiphase LBM and its application in simulation of bubble rising",
+      "volume": "269",
+      "author": "Huang",
+      "year": "2014",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib59",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.75.026701",
+      "article-title": "Lattice Boltzmann simulations of two-phase flow with high density ratio in axially symmetric geometry",
+      "volume": "75",
+      "author": "Mukherjee",
+      "year": "2007",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib60",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.90.063311",
+      "article-title": "Phase-field-based lattice Boltzmann model for axisymmetric multiphase flows",
+      "volume": "90",
+      "author": "Liang",
+      "year": "2014",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib61",
+      "doi-asserted-by": "crossref",
+      "first-page": "1189",
+      "DOI": "10.1016/j.ijheatmasstransfer.2018.09.050",
+      "article-title": "Axisymmetric lattice Boltzmann model for multiphase flows with large density ratio",
+      "volume": "130",
+      "author": "Liang",
+      "year": "2019",
+      "journal-title": "Int J. Heat. Mass Tran"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib62",
+      "doi-asserted-by": "crossref",
+      "first-page": "873",
+      "DOI": "10.1016/j.jcp.2016.10.007",
+      "article-title": "A LBM for axisymmetric multicomponent flows with high viscosity ratio",
+      "volume": "327",
+      "author": "Liu",
+      "year": "2016",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib63",
+      "article-title": "Axisymmetric phase-field-based lattice Boltzmann model with reduced spurious velocity for incompressible two-phase flows",
+      "volume": "36",
+      "author": "Zhang",
+      "year": "2024",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib64",
+      "doi-asserted-by": "crossref",
+      "first-page": "631",
+      "DOI": "10.1016/j.ijheatmasstransfer.2018.02.013",
+      "article-title": "A comparative study of local and nonlocal Allen-Cahn equations with mass conservation",
+      "volume": "122",
+      "author": "Chai",
+      "year": "2018",
+      "journal-title": "Int. J. Heat. Mass Tran"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib65",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.97.033309",
+      "article-title": "Phase-field-based lattice Boltzmann modeling of large-density-ratio two-phase flows",
+      "volume": "97",
+      "author": "Liang",
+      "year": "2018",
+      "journal-title": "Phys. Rev. E."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib66",
+      "series-title": "Ferrohydrodynamics",
+      "author": "Rosensweig",
+      "year": "1997"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib67",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1007/3-540-45646-5_5",
+      "article-title": "Ferrohydrodynamics: Retrospective and Issues",
+      "volume": "594",
+      "author": "Shliomis",
+      "year": "2002",
+      "journal-title": "Lect. Notes Phys."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib68",
+      "series-title": "Introduction to electrodynamics",
+      "author": "Griffiths",
+      "year": "1998"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib69",
+      "unstructured": "D.J. Griffiths. Classical Electrodynamics, 3rd Edition, 1998."
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.matcom.2025.04.034_bib70",
+      "doi-asserted-by": "crossref",
+      "first-page": "717",
+      "DOI": "10.1080/10402000902913337",
+      "article-title": "Study on static supporting capacity and tribological performance of ferrofluids",
+      "volume": "52",
+      "author": "Huang",
+      "year": "2009",
+      "journal-title": "Tribol. T."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib71",
+      "doi-asserted-by": "crossref",
+      "first-page": "358",
+      "DOI": "10.1017/S0022112010003551",
+      "article-title": "Deformation of a hydrophobic ferrofluid droplet suspended in a viscous medium under uniform magnetic fields",
+      "volume": "663",
+      "author": "Afkhami",
+      "year": "2010",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib72",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.cnsns.2020.105213",
+      "article-title": "Deformation and coalescence of ferrodroplets in Rosensweig model using the phase field and modified level set approaches under uniform magnetic fields",
+      "volume": "85",
+      "author": "Bai",
+      "year": "2020",
+      "journal-title": "Commun. Nonlinear Sci."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib73",
+      "article-title": "Bioinspired Plateau–Rayleigh Instability on Fibers: From Droplets Manipulation to Continuous Liquid Films",
+      "author": "Li",
+      "year": "2024",
+      "journal-title": "Adv. Funct. Mater."
+    },
+    {
+      "issue": "7",
+      "key": "10.1016/j.matcom.2025.04.034_bib74",
+      "doi-asserted-by": "crossref",
+      "first-page": "1364",
+      "DOI": "10.1039/D1SM01462E",
+      "article-title": "Multiple droplets on a conical fiber: formation, motion, and droplet mergers",
+      "volume": "18",
+      "author": "Lee",
+      "year": "2022",
+      "journal-title": "Soft Matter"
+    },
+    {
+      "issue": "4-5",
+      "key": "10.1016/j.matcom.2025.04.034_bib75",
+      "doi-asserted-by": "crossref",
+      "first-page": "77",
+      "DOI": "10.1016/j.physrep.2010.03.003",
+      "article-title": "The dynamics of the piezo inkjet printhead operation",
+      "volume": "491",
+      "author": "Wijshoff",
+      "year": "2010",
+      "journal-title": "Phys. Rep."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib76",
+      "doi-asserted-by": "crossref",
+      "first-page": "163",
+      "DOI": "10.1017/S0022112095002667",
+      "article-title": "Temporal analysis of capillary jet breakup",
+      "volume": "291",
+      "author": "Nasser",
+      "year": "1995",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.matcom.2025.04.034_bib77",
+      "doi-asserted-by": "crossref",
+      "first-page": "428",
+      "DOI": "10.1063/1.861168",
+      "article-title": "Nonlinear breakup of a laminar liquid jet",
+      "volume": "18",
+      "author": "Pierre",
+      "year": "1975",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "issue": "18",
+      "key": "10.1016/j.matcom.2025.04.034_bib78",
+      "article-title": "Enhancing the injectability of high concentration drug formulations using core annular flows",
+      "volume": "9",
+      "author": "Jayaprakash",
+      "year": "2020",
+      "journal-title": "Adv. Health Mater."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib79",
+      "doi-asserted-by": "crossref",
+      "first-page": "6899",
+      "DOI": "10.1038/s41467-021-27237-0",
+      "article-title": "Breaking the symmetry to suppress the Plateau–Rayleigh instability and optimize hydropower utilization",
+      "volume": "12",
+      "author": "Zhao",
+      "year": "2021",
+      "journal-title": "Nat. Commun."
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.matcom.2025.04.034_bib80",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1126/sciadv.1602188",
+      "article-title": "Controlling liquid splash on superhydrophobic surfaces by a vesicle surfactant",
+      "volume": "3",
+      "author": "Song",
+      "year": "2017",
+      "journal-title": "Sci. Adv."
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib81",
+      "article-title": "Phase-field-based regularized lattice Boltzmann method for axisymmetric two-phase electrohydrodynamic flow",
+      "volume": "37",
+      "author": "Zhu",
+      "year": "2025",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.matcom.2025.04.034_bib82",
+      "doi-asserted-by": "crossref",
+      "first-page": "61",
+      "DOI": "10.1017/S002211208100311X",
+      "article-title": "Bubbles in viscous liquids: shapes, wakes and velocities",
+      "volume": "105",
+      "author": "Bhaga",
+      "year": "1981",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.matcom.2025.04.034_bib83",
+      "doi-asserted-by": "crossref",
+      "first-page": "769",
+      "DOI": "10.1016/j.jcp.2006.08.008",
+      "article-title": "Numerical simulation of bubble rising in viscous liquid[J]",
+      "volume": "222",
+      "author": "Hua",
+      "year": "2007",
+      "journal-title": "J. Comput. Phys."
+    }
+  ],
+  "container-title": [
+    "Mathematics and Computers in Simulation"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0378475425001685?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0378475425001685?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2025,
+        6,
+        4
+      ]
+    ],
+    "date-time": "2025-06-04T20:10:49Z",
+    "timestamp": 1749067849000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0378475425001685"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        11
+      ]
+    ]
+  },
+  "references-count": 83,
+  "alternative-id": [
+    "S0378475425001685"
+  ],
+  "URL": "https://doi.org/10.1016/j.matcom.2025.04.034",
+  "relation": {},
+  "ISSN": [
+    "0378-4754"
+  ],
+  "issn-type": [
+    {
+      "value": "0378-4754",
+      "type": "print"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        11
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Elsevier",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "Phase field-lattice Boltzmann model for axisymmetric two-phase ferrofluid flows",
+      "name": "articletitle",
+      "label": "Article Title"
+    },
+    {
+      "value": "Mathematics and Computers in Simulation",
+      "name": "journaltitle",
+      "label": "Journal Title"
+    },
+    {
+      "value": "https://doi.org/10.1016/j.matcom.2025.04.034",
+      "name": "articlelink",
+      "label": "CrossRef DOI link to publisher maintained version"
+    },
+    {
+      "value": "article",
+      "name": "content_type",
+      "label": "Content Type"
+    },
+    {
+      "value": "© 2025 International Association for Mathematics and Computers in Simulation (IMACS). Published by Elsevier B.V. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ]
+}

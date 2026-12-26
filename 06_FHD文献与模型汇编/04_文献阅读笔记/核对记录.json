@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-28",
+  "pdf_count": 44,
+  "core_items": 15,
+  "core_local_preprint_copies": [
+    "R07",
+    "R08",
+    "R16"
+  ],
+  "book_files_excluded": [
+    "R27",
+    "R34",
+    "R29",
+    "R26"
+  ],
+  "indexed_files": 41,
+  "indexed_hash_mismatches": [],
+  "source_changes_since_extraction": [],
+  "symbolic_algebra_checks": {
+    "BDF2_identity": true,
+    "torque_pairing": true,
+    "double_cross_dissipation": true,
+    "density_inertial_rewrite_residual": true,
+    "rotating_field_periodic_solution": true,
+    "rotating_field_torque_cleared_denominator": true
+  },
+  "rendered_pages": [
+    "R36:4",
+    "R19:4",
+    "R02:4",
+    "R08:3"
+  ],
+  "main_characters": 20772,
+  "ledger_characters": 11050,
+  "main_display_math_balanced": true,
+  "limitations": [
+    "代数核对不等于完整PDE定理或数值格式证明",
+    "未逐字比较三份本地预印本与期刊终稿",
+    "原PDF文本抽取可能失真，以正文页图为准"
+  ]
+}

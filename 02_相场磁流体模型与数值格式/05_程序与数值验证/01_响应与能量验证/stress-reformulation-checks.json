@@ -1,0 +1,211 @@
+{
+  "scope": "2D periodic, fixed phase, beta=0. No coefficient gradients in stability bound; uniform amplitudes remain a hypothesis.",
+  "continuum_identity": {
+    "max_original_vs_stress_force_error": 2.0261570199409107e-15
+  },
+  "frozen_coercivity": [
+    {
+      "grid": 5,
+      "shift": 1.5505546972744553,
+      "coercivity_bound_symmetric_min": 0.694856352832557,
+      "diagonal_consistency_residual": 4.610817517606465e-17
+    },
+    {
+      "grid": 7,
+      "shift": 1.557575784198576,
+      "coercivity_bound_symmetric_min": 0.6817914120543009,
+      "diagonal_consistency_residual": 1.4602202946435024e-16
+    },
+    {
+      "grid": 9,
+      "shift": 1.5674241525612744,
+      "coercivity_bound_symmetric_min": 0.6785536315837842,
+      "diagonal_consistency_residual": 2.652573016012775e-16
+    }
+  ],
+  "transverse_local_response_check": {
+    "residual": 5.70037630527156e-15,
+    "coupling_diffusion_coefficient": 0.018617021276595744
+  },
+  "high_frequency_checks": [
+    {
+      "frequency": 1,
+      "coefficient_gradient_bound": 1,
+      "old_gradient_dependent_shift": 7.416666666666667,
+      "new_amplitude_only_shift": 9.714045207910317,
+      "nonisotropic_stress_rms": 0.25,
+      "solenoidal_force_L2_rms": 0.35355339059327373,
+      "solenoidal_force_Hminus1_rms": 0.17677669529663687
+    },
+    {
+      "frequency": 2,
+      "coefficient_gradient_bound": 2,
+      "old_gradient_dependent_shift": 8.166666666666668,
+      "new_amplitude_only_shift": 9.714045207910317,
+      "nonisotropic_stress_rms": 0.24999999999999994,
+      "solenoidal_force_L2_rms": 0.7071067811865477,
+      "solenoidal_force_Hminus1_rms": 0.17677669529663692
+    },
+    {
+      "frequency": 4,
+      "coefficient_gradient_bound": 4,
+      "old_gradient_dependent_shift": 9.666666666666668,
+      "new_amplitude_only_shift": 9.714045207910317,
+      "nonisotropic_stress_rms": 0.25,
+      "solenoidal_force_L2_rms": 1.4142135623730951,
+      "solenoidal_force_Hminus1_rms": 0.1767766952966369
+    },
+    {
+      "frequency": 8,
+      "coefficient_gradient_bound": 8,
+      "old_gradient_dependent_shift": 12.666666666666668,
+      "new_amplitude_only_shift": 9.714045207910317,
+      "nonisotropic_stress_rms": 0.25,
+      "solenoidal_force_L2_rms": 2.8284271247461894,
+      "solenoidal_force_Hminus1_rms": 0.17677669529663684
+    },
+    {
+      "frequency": 16,
+      "coefficient_gradient_bound": 16,
+      "old_gradient_dependent_shift": 18.666666666666668,
+      "new_amplitude_only_shift": 9.714045207910317,
+      "nonisotropic_stress_rms": 0.2500000000000001,
+      "solenoidal_force_L2_rms": 5.656854249492376,
+      "solenoidal_force_Hminus1_rms": 0.17677669529663675
+    },
+    {
+      "frequency": 32,
+      "coefficient_gradient_bound": 32,
+      "old_gradient_dependent_shift": 30.666666666666668,
+      "new_amplitude_only_shift": 9.714045207910317,
+      "nonisotropic_stress_rms": 0.25,
+      "solenoidal_force_L2_rms": 11.313708498984761,
+      "solenoidal_force_Hminus1_rms": 0.1767766952966369
+    }
+  ],
+  "fixed_energy_concentration_negative_checks": [
+    {
+      "concentration_width": 0.5,
+      "quadratic_norm_squared": 1.0000000000000002,
+      "solenoidal_force_Hminus1_norm": 0.0940315972579595,
+      "magnetization_Linfinity": 0.5588049706599495,
+      "field_Linfinity": 0.3951347841144,
+      "divergence_constraint_residual": 2.6155841345493e-14
+    },
+    {
+      "concentration_width": 0.25,
+      "quadratic_norm_squared": 1.0000000000000002,
+      "solenoidal_force_Hminus1_norm": 0.18806319451591877,
+      "magnetization_Linfinity": 1.1175044798504978,
+      "field_Linfinity": 0.7901949957086326,
+      "divergence_constraint_residual": 3.801000706623043e-14
+    },
+    {
+      "concentration_width": 0.125,
+      "quadratic_norm_squared": 1.0000000000000002,
+      "solenoidal_force_Hminus1_norm": 0.37612638903183754,
+      "magnetization_Linfinity": 2.2351255260234524,
+      "field_Linfinity": 1.5804724162543324,
+      "divergence_constraint_residual": 5.4764327916386924e-14
+    }
+  ],
+  "RK4_2048_vs_4096_rms_difference": 3.0195540035513213e-16,
+  "temporal_convergence": [
+    {
+      "steps": 16,
+      "max_shift": 1.5733969861154913,
+      "max_energy_identity_residual": 1.1796119636642288e-16,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_global_recurrence_violation": 0.0,
+      "max_constraint_residual": 2.3221980631040627e-16,
+      "max_velocity_constraint_residual": 1.3765835283688354e-17,
+      "max_transport_energy_residual": 3.3306690738754696e-16,
+      "min_schur_symmetric_eigenvalue": 17.835354929179196,
+      "constraint_applications_excluding_initial": 16,
+      "rms_error_against_independent_RK4": 0.0002191538934075555
+    },
+    {
+      "steps": 32,
+      "max_shift": 1.5742782461629883,
+      "max_energy_identity_residual": 2.177077962350893e-16,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_global_recurrence_violation": 0.0,
+      "max_constraint_residual": 2.6703474716024767e-16,
+      "max_velocity_constraint_residual": 1.5002347992210883e-17,
+      "max_transport_energy_residual": 3.3306690738754696e-16,
+      "min_schur_symmetric_eigenvalue": 33.83649896198065,
+      "constraint_applications_excluding_initial": 32,
+      "rms_error_against_independent_RK4": 5.7060429661994276e-05,
+      "observed_order": 1.9413817939903668
+    },
+    {
+      "steps": 64,
+      "max_shift": 1.5746996039425791,
+      "max_energy_identity_residual": 2.402592014227878e-16,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_global_recurrence_violation": 0.0,
+      "max_constraint_residual": 2.819232544371442e-16,
+      "max_velocity_constraint_residual": 1.6286030221886545e-17,
+      "max_transport_energy_residual": 2.220446049250313e-16,
+      "min_schur_symmetric_eigenvalue": 65.8370726353734,
+      "constraint_applications_excluding_initial": 64,
+      "rms_error_against_independent_RK4": 1.4616272654303795e-05,
+      "observed_order": 1.9649151587826321
+    },
+    {
+      "steps": 128,
+      "max_shift": 1.5749054490415058,
+      "max_energy_identity_residual": 4.887583393564654e-16,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_global_recurrence_violation": 0.0,
+      "max_constraint_residual": 2.983724378680108e-16,
+      "max_velocity_constraint_residual": 1.750234229535467e-17,
+      "max_transport_energy_residual": 2.220446049250313e-16,
+      "min_schur_symmetric_eigenvalue": 129.83736075423917,
+      "constraint_applications_excluding_initial": 128,
+      "rms_error_against_independent_RK4": 3.702762189038355e-06,
+      "observed_order": 1.9809016514991655
+    }
+  ],
+  "large_step_checks": [
+    {
+      "steps": 4,
+      "max_shift": 1.5558557052250963,
+      "max_energy_identity_residual": 5.551115123125783e-17,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_global_recurrence_violation": 0.0,
+      "max_constraint_residual": 2.4196749845665633e-16,
+      "max_velocity_constraint_residual": 1.2105341870005315e-17,
+      "max_transport_energy_residual": 1.1102230246251565e-16,
+      "min_schur_symmetric_eigenvalue": 3.816525956643464,
+      "constraint_applications_excluding_initial": 4,
+      "tau": 0.5
+    },
+    {
+      "steps": 4,
+      "max_shift": 1.5251131743334527,
+      "max_energy_identity_residual": 2.7755575615628914e-16,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_global_recurrence_violation": 0.0,
+      "max_constraint_residual": 1.7554167342883506e-16,
+      "max_velocity_constraint_residual": 9.979265489738757e-18,
+      "max_transport_energy_residual": 1.1102230246251565e-16,
+      "min_schur_symmetric_eigenvalue": 2.78579939707997,
+      "constraint_applications_excluding_initial": 4,
+      "tau": 1.0
+    },
+    {
+      "steps": 4,
+      "max_shift": 1.4998211732088744,
+      "max_energy_identity_residual": 8.326672684688674e-17,
+      "max_weak_energy_inequality_violation": 0.0,
+      "max_global_recurrence_violation": 0.0,
+      "max_constraint_residual": 1.527790614407249e-16,
+      "max_velocity_constraint_residual": 1.0614184381344052e-17,
+      "max_transport_energy_residual": 1.1102230246251565e-16,
+      "min_schur_symmetric_eigenvalue": 2.0397906861669592,
+      "constraint_applications_excluding_initial": 4,
+      "tau": 3.0
+    }
+  ]
+}

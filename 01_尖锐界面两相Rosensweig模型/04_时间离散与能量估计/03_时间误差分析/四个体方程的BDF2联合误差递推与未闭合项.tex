@@ -1,0 +1,511 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={四个体方程的 BDF2 联合误差递推与未闭合项},pdfauthor={两相 Rosensweig 模型研究笔记}}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\parskip}{.3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 两相 Rosensweig 模型\quad 时间半离散误差估计}
+\fancyhead[R]{\small 四个体方程的联合递推}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=.15em,afterskip=.48em},
+subsection={format=\large\bfseries,beforeskip=.55em,afterskip=.15em}}
+\raggedbottom
+\newcommand{\A}{\bm A}
+\newcommand{\U}{\bm U}
+\newcommand{\W}{\bm W}
+\newcommand{\M}{\bm M}
+\newcommand{\HH}{\bm H}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\Ss}{\bm S}
+\newcommand{\RR}{\bm R}
+\newcommand{\CC}{\bm C}
+\newcommand{\GG}{\bm G}
+\newcommand{\N}{\bm\nu}
+\newcommand{\bd}{\bm d}
+\newcommand{\B}{\bm B}
+\newcommand{\Y}{\bm Y}
+\newcommand{\V}{\bm V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dt}{D_2}
+\newcommand{\Dh}{\mathcal D_\tau}
+\newcommand{\LL}{\mathcal L_\tau}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\en}{\mathcal E}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\{#1\}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\inn}[2]{\left(#1,#2\right)}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\newcommand{\pder}{\partial}
+\newcommand{\pr}{\mathfrak D_\tau}
+\newcommand{\eqn}[1]{\tag{#1}}
+\newcommand{\uu}{\bm u}
+\newcommand{\vv}{\bm v}
+\newcommand{\ww}{\bm w}
+\newcommand{\mm}{\bm m}
+\newcommand{\hh}{\bm h}
+\newcommand{\aaV}{\bm a}
+\newcommand{\ee}{\bm e}
+\newcommand{\xx}{\bm x}
+\newcommand{\XX}{\bm X}
+\newcommand{\ZZ}{\bm Z}
+\newcommand{\bC}{\bm C}
+\newcommand{\EU}{\bm e_u}
+\newcommand{\EX}{\bm e_X}
+\newcommand{\EW}{\bm e_w}
+\newcommand{\EM}{\bm e_m}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\gv}{\nabla}
+\newcommand{\G}{\Gamma}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\eeX}{\mathcal E_X}
+\newcommand{\eeU}{\mathcal E_u}
+\newcommand{\rme}{\mathrm e}
+\newcommand{\pd}{\partial}
+\newcommand{\Qt}{\mathcal Q}
+\newcommand{\stab}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ttau}{\bm t}
+\newcommand{\Cpar}{\mathscr C}
+\newcommand{\vel}{\bm V}
+\newcommand{\eeXn}{E_X}
+\allowdisplaybreaks[1]
+\newcommand{\zz}{\bm z}
+\newcommand{\bb}{\bm b}
+\newcommand{\pp}{\bm l}
+\newcommand{\du}{\bm d_u}
+\newcommand{\dw}{\bm d_w}
+\newcommand{\bt}{\bm\beta}
+\newcommand{\xxi}{\bm\xi}
+\newcommand{\om}{\bm\omega_{\vv}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Sk}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dis}{\mathcal D}
+\newcommand{\Rk}{\mathcal R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\bu}{\widetilde{\bm u}}
+\newcommand{\bT}{\bm T}
+\newcommand{\fl}{{\Omega_f}}
+\newcommand{\ns}{{\Omega_n}}
+\newcommand{\nt}{\parallel}
+\newcommand{\dvg}{\operatorname{div}_{\G}}
+\newcommand{\cur}{\operatorname{curl}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\off}{\tfrac12}
+\newcommand{\nn}{\bm n}
+\newcommand{\lam}{\lambda}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\normg}[1]{\|#1\|_{H^{-1/2}(\G)}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 四个体方程的 BDF2 联合误差递推与未闭合项\par}
+\vspace{.38em}
+{\large 两相 Rosensweig 模型的时间半离散估计\par}
+\end{center}
+
+\noindent\textbf{本次目标。}将主稿式 (3.1)--(3.4) 对应的四个误差方程逐项相加，能量只计 $\EU,\EW,\EM,\gv e_\varphi$。第 3 页给出精确等式，第 7 页给出单步与累积不等式，第 8 页代入此前的式 (83)，第 9 页说明实际移动界面还要核对哪些项。
+
+\section{外推量与质量差分分开记}
+令 $k=n+1\ge2$。第 1--8 页先在同一族光滑分相 ALE 映射 $\Psi^k$ 上比较。磁相 $\fl^k$ 由闭界面 $\G^k$ 围住，非磁相 $\ns^k$ 与外壁相接。法向 $\N$ 由磁相 $+$ 指向非磁相 $-$。记 $[y]=y^+-y^-$、$\av y=(y^++y^-)/2$。体积分按相计算。$\ww,\mm$ 在负相延零。设
+\[
+ \vv=\EU=\uu-\U,\quad \zz=\EW=\ww-\W,\quad
+ \pp=\EM=\mm-\M,\quad \bb=\gv e_\varphi=\hh-\HH ,
+\]
+其中 $\hh=\gv\varphi$、$\HH=\gv\Phi$。省略当层上标，$\chi=\chi_f$ 在磁相，负相为零，$\lambda=1/\varsigma$。设 $J=\det\gv\Psi$、$\wh y=y\circ\Psi$，则
+\[
+ E y^k=2y^{k-1}-y^{k-2},\quad\delta^2=I-E,\quad
+ D_2y^k=\frac{3y^k-4y^{k-1}+y^{k-2}}{2\tau},
+ \qquad \wh{\Dh y}^{\,k}=\frac{D_2(\sqrt J\,\wh y)^k}{\sqrt{J_k}}.
+\]
+星号取普通外推。令 $\aaV\circ\Psi=\pd_t\Psi$，$\A$ 为二阶外推网格速度，$\xxi=\aaV-\A$，并记
+\begin{equation}
+ \du=\uu-\U^*,\quad \dw=\ww-\W^*,\quad
+ \bd=\mm-\M^*,\quad \bt=(\uu-\aaV)-(\U^*-\A)=\du-\xxi .\label{def}
+\end{equation}
+例如 $\wh{\bd}^{\,k}=2\wh\pp^{k-1}-\wh\pp^{k-2}+\delta^2\wh\mm^k$。
+$\bd$ 与当层 $\pp^k$ 有区别，这一点决定了相加后还有哪些项。
+
+\subsection{沿用主稿的反对称形式}
+对跨界面连续、外壁零法向的 $\Y$，取 $Y_\nu=\Y\cdot\N$，写
+\begin{align*}
+ c_s(\Y;F,G)&=\tfrac12(s(\Y\cdot\gv)F,G)-\tfrac12(s(\Y\cdot\gv)G,F),\\
+ \K(\Y,F,G)&=((\Y\cdot\gv)F+(\dv\Y)F,G)-\ip{Y_\nu[F]}{\av G}_\G,\\
+ \Sk(\Y,F,G)&=\K(\Y,F,G)-\tfrac12((\dv\Y)F,G).
+\end{align*}
+有 $c_s(\Y;F,F)=\Sk(\Y,F,F)=0$。空间连续时，磁势网格项取主稿第 14 页分部积分前的体项与物理界面项之和 $-\Sk(\A,\HH,\gv\psi)$。
+
+\subsection{连续方程如何写成相同的形式}
+在每相中 $s$ 为常数，取 $\Y=\uu-\aaV$。由 $Y_\nu=0$ 和 $\dv\uu=0$ 得
+\[
+ c_s(\Y;F,G)=(s(\Y\cdot\gv)F,G)-\tfrac12(s(\dv\aaV)F,G).
+\]
+故质量差分逼近的 $\tfrac12(\dv\aaV)F$ 与上式末项正好抵消。磁势方程使用主稿第 6 页的展开式，$-\Sk(\aaV,\hh,\gv\psi)$ 同样抵消质量项中多出的散度项，并保留物理界面积分。
+\newpage
+\section{四条误差方程分别取检验函数}
+用精确方程减时间半离散方程。依次取
+\[
+ (\vv,e_p),\qquad\zz,\qquad(\mu/\chi_f)\pp,\qquad \mu e_\varphi .
+\]
+因 $\dv\vv=0$，压力配对为零。令 $\om=\tfrac12\gv\times\vv$，
+$T_s(y)=(\Dh(\sqrt{s}\,y),\sqrt{s}\,y)$。把稍后相消的项放在左侧。
+动量方程中的表面张力配对记为
+\[
+ \cS_k(\vv)=\gamma\ip{(\kappa-(r^k/Q_\tau^k)K^{*,k})\N}{\vv}_{\G^k}.
+\]
+$K^{*,k}$ 为外推曲率，$Q_\tau^k=\sqrt{\gamma|\G^k|+C_0}$。这里不加第五条误差方程。
+
+\subsection{动量与角动量}
+\begin{align}
+ &T_\rho(\vv)+2\|\sqrt\nu D\vv\|^2
+ -2(\nu_r(\zz-\om),\gv\times\vv)+\mu\K(\vv,\M^*,\bb)\notag\\
+ &\quad=R_u-c_\rho(\bt;\uu,\vv)-\mu\K(\vv,\bd,\hh)+\cS_k(\vv),\label{u}\\[3pt]
+ &T_\zeta(\zz)+2\|\sqrt{\eta_s}D\zz\|^2+\|\sqrt\eta\,\dv\zz\|^2
+   +4(\nu_r(\zz-\om),\zz)-\mu(\M^*\times\bb,\zz)\notag\\
+ &\quad=R_w-c_\zeta(\bt;\ww,\zz)+\mu(\bd\times\hh,\zz).\label{w}
+\end{align}
+
+\subsection{磁化强度与磁势}
+\begin{align}
+ &\frac{\mu}{\chi_f}T_1(\pp)
+ +\frac{\mu\lambda}{\chi_f}\|\pp\|^2-\mu\lambda(\bb,\pp)_\fl
+ \notag\\
+ &\quad=R_m-\frac{\mu}{\chi_f}c_1(\bt;\mm,\pp)
+          +\frac{\mu}{\chi_f}(\dw\times\mm,\pp),\label{m}\\[3pt]
+ &\mu T_1(\bb)+\mu\lambda((1+\chi)\bb,\bb)
+      -\mu\K(\vv,\M^*,\bb)+\mu(\zz\times\M^*,\bb)\notag\\
+ &\quad=R_\varphi+\mu\K(\uu,\bd,\bb)+\mu\Sk(\xxi,\hh,\bb)
+                       -\mu(\ww\times\bd,\bb).\label{h}
+\end{align}
+式 \eqref{m} 用了 $(\W^*\times\pp,\pp)=0$。式 \eqref{h} 用了
+$\Sk(\A,\bb,\bb)=0$。两个旋转项中的 $\W^*$ 与 $\M^*$ 分别遵循原来的时间层。
+
+\subsection{时间截断误差的具体含义}
+写 $L_\tau=\Dh-\pd_t^\bullet-\tfrac12\dv\aaV$，其中散度项为乘法。
+令 $D_2^x$ 在固定物理点差分，则
+\begin{align*}
+ R_u&=(L_\tau(\sqrt\rho\,\uu),\sqrt\rho\,\vv),&
+ R_w&=(L_\tau(\sqrt\zeta\,\ww),\sqrt\zeta\,\zz),\\
+ R_m&=\frac\mu{\chi_f}(L_\tau\mm,\pp),&
+ R_\varphi&=\mu\big(L_\tau\hh-(D_2^x-\pd_t)\ha,\bb\big).
+\end{align*}
+精确场乘 $\sqrt J$ 拉回后为 $C^3_t L^2_x$、外场在物理坐标下为 $C^3_t L^2_x$ 时，四项之和 $R_k$ 满足 $|R_k|\le C\tau^2(\|\vv\|+\|\zz\|+\|\pp\|+\|\bb\|)$。
+\newpage
+\section{相加后得到的精确能量等式}
+式 \eqref{u} 与 \eqref{h} 的 $\pm\mu\K(\vv,\M^*,\bb)$ 整体抵消，包括体积分和界面积分。
+式 \eqref{w} 与 \eqref{h} 中
+$-(\M^*\times\bb,\zz)+(\zz\times\M^*,\bb)=0$。
+旋转黏性两项之和为 $4\|\sqrt{\nu_r}(\zz-\om)\|^2$。
+
+\subsection{四个时间项与耗散}
+在固定参考域取四分量向量
+\[
+ Y^k=\left(\sqrt{\rho J_k}\,\wh\vv^k,\sqrt{\zeta J_k}\,\wh\zz^k,
+ \sqrt{\mu J_k/\chi_f}\,\wh\pp^k,\sqrt{\mu J_k}\,\wh\bb^k\right).
+\]
+第二、三分量只在参考磁相积分。记
+\[
+ \E_k=\|Y^k\|^2+\|2Y^k-Y^{k-1}\|^2,\qquad
+ D_k=\|\vv^k\|_1^2+\|\zz^k\|_1^2 .
+\]
+半密度传递把时间项之和精确化为 $(D_2Y^k,Y^k)$。用内积恒等式
+\begin{align*}
+ 2(3a-4b+c,a)
+  &=\|a\|^2+\|2a-b\|^2-\|b\|^2-\|2b-c\|^2\\
+  &\quad+\|a-2b+c\|^2 ,
+\end{align*}
+得到 $4\tau(D_2Y^k,Y^k)=\E_k-\E_{k-1}+\|\delta^2Y^k\|^2$。耗散为
+\begin{equation}
+\begin{aligned}
+ \dis_k={}&2\|\sqrt{\nu}D\vv\|^2+2\|\sqrt{\eta_s}D\zz\|^2
+   +\|\sqrt\eta\,\dv\zz\|^2+4\|\sqrt{\nu_r}(\zz-\om)\|^2\\
+ &+\mu\lambda\left(\|\bb\|^2+\frac{\|\pp\|^2}{2\chi_f}
+ +\frac{\chi_f}{2}\|\bb\|_\fl^2
+ +\frac{\|\pp-\chi_f\bb\|_\fl^2}{2\chi_f}\right).
+\end{aligned}\label{diss}
+\end{equation}
+最后一行直接展开即得磁化与磁势的三个松弛项，交叉项只有一次 $-\mu\lambda(\pp,\bb)_\fl$。
+设 $\nu,\eta_s$ 有正下界，$\eta,\nu_r\ge0$ 且 Korn 常数一致，则 $\dis_k\ge c_*D_k-C\E_k$。
+
+\subsection{全部右端保留原符号}
+定义
+\begin{align*}
+ C_k&=-c_\rho(\bt;\uu,\vv)-c_\zeta(\bt;\ww,\zz)
+                       -\frac{\mu}{\chi_f}c_1(\bt;\mm,\pp),\\
+ L_k&=\mu(\bd\times\hh,\zz)-\mu(\ww\times\bd,\bb)
+                       +\frac{\mu}{\chi_f}(\dw\times\mm,\pp),\\
+ \cM_k&=-\K(\vv,\bd,\hh)+\K(\uu,\bd,\bb)+\Sk(\xxi,\hh,\bb).
+\end{align*}
+四式相加，暂不使用 Young 不等式，得到
+\begin{equation}
+ \boxed{\begin{aligned}
+ \E_k-\E_{k-1}+\|\delta^2Y^k\|^2+4\tau\dis_k
+ =4\tau\left(R_k+C_k+L_k+\mu\cM_k+\cS_k(\vv)\right).
+ \end{aligned}}\label{equal}
+\end{equation}
+以下只估计右侧前三项和 $\cM_k$。$\cS_k$ 始终保持配对的符号。
+\newpage
+\section{可以直接控制的三组余项}
+取 $d=2,3$，分相映射及其逆一致光滑，$J$ 一致远离零。设精确解分相 $W^{1,\infty}$ 有界，$\mm$ 在磁相一致 $H^2$ 有界，拉回后外推所需的二阶时间导数在 $H^1$ 中有界。本页及第 6 页使用附加的空间正则性
+\begin{equation}
+ \sup_j\|\M^j\|_{H^2(\fl^j)}+\sup_j\|\HH^j\|_{H^1(\fl^j\cup\ns^j)}\le C .
+ \label{smooth}
+\end{equation}
+记 $\|\cdot\|_j$ 为分相 $H^j$ 范数，$\|\cdot\|=\|\cdot\|_0$。式 \eqref{smooth} 并未由离散能量稳定性给出。数值解先取足够光滑以保证以下检验和分部积分成立。记
+$\Xi_k=\|\xxi^k\|_1+\|\xi_\nu^k\|_{L^\infty(\G^k)}$。
+由式 \eqref{def}，
+\begin{align}
+ \|\du\|^2+\|\dw\|^2+\|\bd\|^2&\le C(\tau^4+\E_{k-1}),\notag\\
+ \|\bt\|^2&\le C(\tau^4+\E_{k-1}+\Xi_k^2),\notag\\
+ \|\bt\|_1^2&\le C(\tau^4+D_{k-1}+D_{k-2}+\Xi_k^2).\label{history}
+\end{align}
+$\E_{k-1}$ 同时控制 $Y^{k-1}$ 和 $Y^{k-2}$，因为
+$Y^{k-2}=2Y^{k-1}-(2Y^{k-1}-Y^{k-2})$。不要求普通外推等于半密度外推。
+
+\subsection{速度、角速度的对流及三个旋转项}
+由反对称定义及精确场光滑性，
+\[
+ |c_\rho(\bt;\uu,\vv)|+|c_\zeta(\bt;\ww,\zz)|
+       \le C\|\bt\|D_k^{1/2},\qquad
+ |L_k|\le C(\|\bd\|+\|\dw\|)\|Y^k\|.
+\]
+
+\subsection{磁化输运不应直接估计磁化误差的梯度}
+在式 (3.3) 的空间连续弱式中先取相内紧支检验确定相内方程，再取任意边界迹。反对称型的边界项给出
+$((\U^*-\A)\cdot\N)\M^+=0$。结合 $(\uu-\aaV)_\nu=0$，有 $\beta_\nu\M^+=0$，故
+\[
+ c_1(\bt;\mm,\pp)=
+ ((\bt\cdot\gv)\mm+\tfrac12(\dv\bt)\mm,\pp)
+ -\tfrac12\int_\G\beta_\nu|\pp^+|^2\,\dd S .
+\]
+这一步要求时间半离散光滑解存在且允许任意迹检验。由迹定理与式 \eqref{smooth}，
+$\|\pp\|_{L^4(\G)}^2\le C\|\pp\|_1^2\le C\|\pp\|\|\pp\|_2\le C\|\pp\|$。
+因此 $|c_1|\le C\|\bt\|_1\|\pp\|$。由 Young 不等式，对任意小 $\ep>0$，
+\begin{equation}
+ \boxed{|R_k+C_k+L_k|\le\ep\sum_{j=k-2}^{k}D_j
+       +C_\ep(\E_k+\E_{k-1}+\tau^4+\Xi_k^2).}\label{ordinary}
+\end{equation}
+\newpage
+\section{把磁力与磁势输运放在一起分部积分}
+式 \eqref{equal} 中最难的是 $\K(\uu,\bd,\bb)$。直接估计会产生 $\gv\bd$。
+在这里使用
+\href{https://arxiv.org/pdf/2610.39325\#page=16}{Benavides 与 Nochetto，式 (4.27)}
+的 Hessian 对称性，逐相保留界面积分。沿用此前式 (83) 的符号
+\begin{equation}
+ \bT=\bd+\bb,\qquad q=-\dv\bT\ \text{（逐相）},\qquad
+ g=-[\bT\cdot\N].\label{qg}
+\end{equation}
+它们由 $\wh{\bd}=\delta^2\wh\mm+E\wh\pp$ 和 $\bb=\gv e_\varphi$ 给出。
+由于精确磁静力约束，$q=\dv(\M^*+\HH-\ha)$，
+$g=[(\M^*+\HH-\ha)\cdot\N]$。这些组合只出现在右端，不进入 $\E_k$。
+
+\subsection{分两次转移导数}
+取 $\bu$ 等于磁相及其邻域中的 $\uu$，外壁附近截为零。
+$\bd$ 在负相为零，故
+\[
+ \K(\uu,\bd,\bb)=\K(\bu,\bT,\bb)-\tfrac12(\dv\bu,|\bb|^2).
+\]
+这里用 $\K(\bu,\bb,\bb)=\tfrac12(\dv\bu,|\bb|^2)$。第一次分部积分给出
+\[
+ \K(\bu,\bT,\bb)=-((\bu\cdot\gv)\bb,\bT)
+          +\ip{u_\nu\av{\bT}}{[\bb]}_\G .
+\]
+用 $\pd_i b_j=\pd_j b_i$ 将第一项改写为 $-((\bT\cdot\gv)\bb,\bu)$，再分部积分。
+界面项为 $-[T_\nu\,\uu\cdot\bb]+u_\nu\av{\bT}\cdot[\bb]$。
+由 $[\bb]=[b_\nu]\N$，两项中的平均法向通量抵消，故
+\begin{equation}
+ \boxed{\begin{aligned}
+ \K(\uu,\bd,\bb)={}&((\bT\cdot\gv)\bu,\bb)
+              -\tfrac12(\dv\bu,|\bb|^2)\\
+ &-(q,\bu\cdot\bb)+\ip{g}{\uu\cdot\av\bb}_\G .
+ \end{aligned}}\label{427}
+\end{equation}
+
+\subsection{补齐另外两项的界面贡献}
+由 $[\hh]=-m_\nu^+\N$，写 $m=m_\nu^+$、$M=M_\nu^{*,+}$、$d=d_\nu^+=m-M$。
+\begin{align*}
+ -\K(\vv,\bd,\hh)&=((\vv\cdot\gv)\hh,\bd)
+                           +\tfrac12\int_\G v_\nu m d\,\dd S,\\
+ \Sk(\xxi,\hh,\bb)&=((\xxi\cdot\gv)\hh+\tfrac12(\dv\xxi)\hh,\bb)
+                           +\int_\G\xi_\nu m\av{b_\nu}\,\dd S.
+\end{align*}
+所以 $\cM_k$ 中全部界面积分的被积函数为
+\begin{equation}
+ I_k=\tfrac12v_\nu m d+(u_\nu g+\xi_\nu m)\av{b_\nu}
+                  +g\,\uu_\nt\cdot\bb_\nt .\label{before}
+\end{equation}
+\newpage
+\section{消去磁相一侧未控制的法向迹}
+由式 (3.4) 的空间连续形式，选零界面迹、法向导数可独立指定的分相光滑检验，利用内部方程可得 $A_\nu[H_\nu]+U_\nu M=0$。于是
+\[
+ A_\nu g=(v_\nu-\xi_\nu)M,\qquad [b_\nu]+d=-g,\qquad
+ u_\nu g+\xi_\nu m=v_\nu M-\xi_\nu[b_\nu].
+\]
+式中 $u_\nu=a_\nu$。无需除以 $A_\nu$，允许它为零或变号。
+再用 $\av{b_\nu}+\tfrac12d=b_\nu^--\tfrac12g$，将式 \eqref{before} 化为
+\begin{equation}
+ \boxed{I_k=\tfrac12v_\nu d^2+v_\nu M(b_\nu^--\tfrac12g)
+  -\tfrac12\xi_\nu[b_\nu^2]+g\,\uu_\nt\cdot\bb_\nt .}\label{trace}
+\end{equation}
+
+\subsection{前三项}
+第一项照第 4 页的 $L^4$ 迹估计，第三项用乘积型迹不等式和式 \eqref{smooth}，有
+\[
+ \left|\int_\G v_\nu d^2\right|\le C\|\vv\|_1\|\bd\|,\qquad
+ \left|\int_\G \xi_\nu[b_\nu^2]\right|
+   \le C\|\xi_\nu\|_\infty\|\bb\|\|\bb\|_1\le C\Xi_k\|\bb\|.
+\]
+第二项含 $b_\nu^-$。在负相恰有 $\bb^-=\bT^-$。对 $\bT^\pm$ 用法向迹定理，
+\[
+ \normg{b_\nu^-}+\normg{g}
+ \le C(\|\bd\|+\|\bb\|+\|q\|).
+\]
+该界也可由 $H^{1/2}$ 边界数据的 $H^1$ 延拓及体积分部积分直接得到。
+由 $\|\M^*\|_2\le C$，$\|v_\nu M\|_{H^{1/2}(\G)}\le C\|\vv\|_1$。
+
+\subsection{切向配对只需一个方向的导数}
+由 $\bb_\nt=\gv_\G e_\varphi$ 和闭曲面分部积分，
+\[
+ \ip{g\uu_\nt}{\bb_\nt}_\G=-\ip{\dvg(g\uu_\nt)}{e_\varphi}_\G,\qquad
+ H_k=\normg{\dvg(g\uu_\nt)} .
+\]
+取零均值代表，$\|e_\varphi\|_{H^{1/2}(\G)}\le C\|\bb\|$。
+故此项可估为 $\alpha H_k^2+C_\alpha\|\bb\|^2$，不必单独要求 $g$ 的完整 $H^{1/2}$ 范数。特别地，若 $\uu_\nt=0$，这一项自动消失。
+
+式 \eqref{427} 和第 5 页另外两项的体积分之和满足
+\[
+ |\cM_k-\textstyle\int_\G I_k\,\dd S|
+ \le C(\|\bd\|+\|\bb\|+\Xi_k+\|q\|)\|\bb\|
+       +C\|\vv\|\|\bd\|.
+\]
+合并式 \eqref{trace} 及式 \eqref{history}，对任意 $\ep,\alpha>0$ 有
+\begin{equation}
+ \boxed{\begin{aligned}
+ \mu|\cM_k|\le{}&\ep D_k+\alpha H_k^2\\
+ &+C_{\ep,\alpha}(\E_k+\E_{k-1}+\tau^4+\Xi_k^2+\|q^k\|^2).
+ \end{aligned}}\label{Mest}
+\end{equation}
+\newpage
+\section{从单步递推到累计误差不等式}
+将式 \eqref{ordinary}、\eqref{Mest} 代入式 \eqref{equal}，用 $\dis_k\ge c_*D_k-C\E_k$。先用左侧的 $4c_*\tau D_k$ 吸收当层小量。重新选取 Young 参数，存在与 $\tau$ 无关的 $c_0>0$，使对充分小的 $\ep>0$ 和任意 $\alpha>0$ 有
+\begin{equation}
+ \boxed{\begin{aligned}
+ &\E_k-\E_{k-1}+\|\delta^2Y^k\|^2+c_0\tau D_k\\
+ &\quad\le \ep\tau(D_{k-1}+D_{k-2})
+     +C_{\ep,\alpha}\tau\big(\E_k+\E_{k-1}+\tau^4+\Xi_k^2+\|q^k\|^2\big)\\
+ &\qquad\quad+\alpha\tau H_k^2+4\tau\cS_k(\vv^k).
+ \end{aligned}}\label{step}
+\end{equation}
+例如时间截断误差给出 $4\tau |R_k|\le C\tau\E_k+C\tau^5$。单步的 $\tau^5$ 正好在 $O(1/\tau)$ 步后给出平方误差需要的 $\tau^4$。
+
+\noindent\textbf{保留符号的版本。}因 $\av{T_\nu}=b_\nu^--g/2$，记
+\[
+ \mathfrak J_k=-(q,\bu\cdot\bb)
+ +\ip{v_\nu M}{\av{T_\nu}}_\G
+ +\ip{g\uu_\nt}{\gv_\G e_\varphi}_\G .
+\]
+若暂不估计这三项，在式 \eqref{step} 中把
+$C_{\ep,\alpha}\tau\|q^k\|^2+\alpha\tau H_k^2$
+换为 $4\mu\tau\mathfrak J_k$ 即可，其他常数可重新选取。这由式 \eqref{427}、\eqref{trace} 直接得到，不要求先证明散度和跳跃各自二阶。
+
+\subsection{重排历史层的耗散}
+令 $m\tau\le T$，初始数据准确，故 $D_0=0$。从 $k=2$ 加到 $m$，
+\[
+ \sum_{k=2}^{m}(D_{k-1}+D_{k-2})
+ \le D_0+2D_1+2\sum_{j=2}^{m}D_j .
+\]
+取 $2\ep\le c_0/4$。定义截至第 $m$ 层的量
+\begin{equation}
+ P_m=\E_m+\sum_{k=2}^{m}\|\delta^2Y^k\|^2+
+     \frac{c_0}{2}\tau\sum_{k=2}^{m}D_k,\qquad
+ W_m=4\tau\sum_{k=2}^{m}\cS_k(\vv^k).\label{Pm}
+\end{equation}
+这里 $W_m$ 只记录原式的有符号配对之和。将 $\tau\sum_{k=2}^{m}\E_{k-1}$ 中的 $\tau\E_1$ 归入起步项，得
+\begin{equation}
+ \boxed{\begin{aligned}
+ P_m+\frac{c_0}{4}\tau\sum_{k=2}^{m}D_k
+ &\le C_\alpha\left(\E_1+\tau D_1+\tau^4+
+        \tau\sum_{k=2}^{m}(\Xi_k^2+\|q^k\|^2)\right)\\
+ &\quad+C_\alpha\tau\sum_{k=2}^{m}P_k+
+        \alpha\tau\sum_{k=2}^{m}H_k^2+W_m .
+ \end{aligned}}\label{prefix}
+\end{equation}
+
+\subsection{到这一步已经解决了什么}
+$P_m$ 仅由四个场的误差构成。式 \eqref{prefix} 还留有 $c_0/4$ 倍的累计耗散，可以吸收其他项。$\tau\sum P_k$ 中最后一项有因子 $\tau$，步长足够小时可移至左侧。下面检查的是 $\|q^k\|^2$ 返回的速度梯度项前面有没有同样的时间权重。
+\newpage
+\section{把此前的式 (83) 代回去}
+此处引用《式 43 右端逐项估计与磁场时间正则性》第 9 页的式 (83)。仅在该式所需的几何、权函数、起步和分相正则性假设下使用，包括该文式 (63) 的 $\U,\M,\HH$ 一致 $H^3$ 界、$\W$ 一致 $H^2$ 界和式 (76) 的传输问题正则性。定义
+\[
+ \wh\V^k=D_2\Psi^k,\quad
+ \eta_k=\|(\gv(\A^k-\V^k))^\wedge\|_{W^{1,\infty}},\quad
+ \G_*^k=\{x\in\G^k:A_\nu^k(x)\ne0\}.
+\]
+记 $B_k=\tau\sum_{j=2}^{k}\eta_j^2+
+ \tau\sum_{j=4}^{k}\|[q^j]\|_{L^2(\G_*^j)}^2$，空和为零。对每一个 $k\ge3$，式 (83) 给出
+\[
+ \max_{2\le i\le k}\|q^i\|^2
+ \le C\left(\tau^4+\tau D_1+B_k+\tau\sum_{j=2}^k D_j\right).
+\]
+当 $m\ge3$ 时，$q^2$ 与 $q^3$ 一起用 $k=3$ 估计。由
+$\tau\sum_{j=2}^kD_j\le 2P_k/c_0$，
+\begin{equation}
+ \boxed{\tau\sum_{k=2}^{m}\|q^k\|^2
+ \le C_T(\tau^4+\tau D_1)+C\tau\sum_{k=3}^{m}(P_k+B_k).}\label{qsum}
+\end{equation}
+为同时覆盖第 2、3 层，记 $Z_m=\max_{2\le i\le m}P_i$。对每个 $2\le i\le m$ 使用式 \eqref{prefix}，右侧的散度和统一用式 \eqref{qsum}，再取最大值。此时 $\sum_{k=2}^m P_k\le2\sum_{k=3}^m Z_k$，$\tau\sum_{k=2}^m D_k\le 2Z_m/c_0$。
+
+\subsection{一组足够的闭合条件}
+令 $F_m=\tau^4+\tau\sum_{k=3}^{m}Z_k$。若对所有 $3\le m\le N$ 有
+\begin{align}
+ \E_1+\tau D_1+\tau\sum_{k=2}^{m}\Xi_k^2+\tau\sum_{k=3}^m B_k&\le C F_m,\notag\\
+ \tau\sum_{k=2}^{m}H_k^2&\le C_H\left(F_m+\tau\sum_{k=2}^{m}D_k\right),\notag\\
+ \max_{2\le i\le m} W_i&\le C F_m+\tfrac{c_0}{8}\tau\sum_{k=2}^{m}D_k,\label{conditions}
+\end{align}
+取 $\alpha C_H\le c_0/8$，右端累计耗散至多为 $Z_m/2$。由式 \eqref{prefix}、\eqref{qsum} 得
+$Z_m\le C(\tau^4+\tau\sum_{k=3}^{m}Z_k)$。对充分小的 $\tau$，离散 Gronwall 不等式给出
+\begin{equation}
+ \boxed{\max_{1\le k\le N}
+  \big(\|\EU^k\|^2+\|\EW^k\|^2+\|\EM^k\|^2+\|\gv e_\varphi^k\|^2\big)
+        +\tau\sum_{k=1}^{N}D_k\le C_T\tau^4.}\label{conditional}
+\end{equation}
+式 \eqref{conditions} 尚待证明。就 $B_k$ 而言，只需 $B_k\le C(\tau^4+\tau\sum_{j=2}^kD_j)$，其常数 $C$ 无须小。
+\newpage
+\section{对照原格式，哪些估计仍需证明}
+\subsection{直接用四个场的能量还缺什么}
+\begin{enumerate}
+ \setlength\itemsep{.22em}
+ \item \textbf{相内散度。}式 \eqref{427} 中的 $(q,\bu\cdot\bb)$ 需要相内散度界。若用旧式 (83)，其速度、角速度项已经由式 \eqref{qsum} 处理，留下的是几何量 $\eta_k$ 和移动部分的 $[q^k]$。$\|q\|_{L^2}$ 本身不给出 $[q]$ 的迹。
+ \item \textbf{切向配对。}由 $\bT\in H(\dv)$（分相）得到 $g\in H^{-1/2}(\G)$，再取一次切向导数一般只能保证 $H^{-3/2}(\G)$。第 6 页需要 $\dvg(g\uu_\nt)$ 在 $H^{-1/2}$ 中的估计。也可直接估计该配对的时间和。$A_\nu g=(v_\nu-\xi_\nu)M$ 在 $A_\nu=0$ 处不给出 $g$，不能直接作除法。
+ \item \textbf{其余条件。}尚需控制 $W_i$ 的正贡献、$\Xi_k$ 及起步量 $\E_1+\tau D_1$。还须验证式 \eqref{smooth}、半离散解的边界相容性和旧式 (83) 的假设。若 $\eta_s=0$，本推导对 $\zz$ 的 $H^1$ 控制也须另证。
+\end{enumerate}
+例如在单位圆上取 $g_N=\sqrt{N}\cos(N\theta)$、$f_N=N^{-1/2}\sin(N\theta)$，则 $\|g_N\|_{H^{-1/2}}+\|f_N\|_{H^{1/2}}$ 有界，但 $\int g_N\partial_\theta f_N\,\dd\theta=\pi N$。这说明单用两条迹界不够，仍有可能利用方程间的关系获得更好的估计。
+
+\subsection{网格速度的二阶外推能保证什么}
+若 $\wh\A^k=2\wh{\aaV}^{k-1}-\wh{\aaV}^{k-2}$，$\wh{\aaV}=\pd_t\Psi$，且同一轨迹分相 $C^3_tW^{2,\infty}_x$ 一致正则，则 $\Xi_k+\eta_k\le C\tau^2$。若外推的是数值网格速度，则还须检查它与质量差分所用轨迹的关系。例如节点位置满足 $C^k=C^{k-1}+\tau V^{k-1}$ 时，
+\[
+ D_2 C^k-(2V^{k-1}-V^{k-2})=-\tfrac12(V^{k-1}-V^{k-2}).
+\]
+这条等式只检验几何匹配，不能据此判定四个场的误差阶。
+
+\subsection{若精确界面与计算界面不同}
+先将精确解逐相移到计算域比较。若选取保持无散的速度、梯度型磁场和 $a_\nu=u_\nu$ 的比较场，须在式 \eqref{equal} 右侧括号内补入比较场的弱式残差。其定义为在计算域把比较场代入四条弱式（外推量换为当层比较值，$r/Q$ 换为 $1$）所得的左端减右端，再减去已计的 $R_k$。若不保持无散，还要保留压力配对。
+
+此时若 $j=[h_\nu]+m_\nu^+\ne0$，则 $A_\nu g=(v_\nu-\xi_\nu)M-A_\nu j$，
+式 \eqref{trace} 右端还要加 $-j(\tfrac12v_\nu d+u_\nu\av{b_\nu})$，且应重新核对 $q$ 与旧式 (83) 的对应。故式 \eqref{conditional} 没有给出独立演化界面的完整二阶定理，也没有判定 $p$ 或 $\XX$ 的阶。
+\end{document}

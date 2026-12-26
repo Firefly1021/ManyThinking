@@ -1,0 +1,265 @@
+% !TEX program = xelatex
+\documentclass[UTF8,zihao=-4,a4paper,leqno]{ctexart}
+\usepackage[left=27mm,right=27mm,top=25mm,bottom=25mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools,fancyhdr}
+\usepackage[unicode,hidelinks,bookmarksnumbered,pdftitle={尖锐界面两相 Rosensweig 模型的函数空间与有限元空间}]{hyperref}
+\ctexset{section={format=\large\bfseries,beforeskip=10pt,afterskip=6pt,aftername=\quad},
+subsection={format=\normalsize\bfseries,beforeskip=8pt,afterskip=3pt,aftername=\quad}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\small 尖锐界面两相 Rosensweig 模型的函数空间与有限元空间}
+\fancyhead[R]{\small\thepage}\renewcommand{\headrulewidth}{0pt}
+\numberwithin{equation}{section}
+\raggedbottom\linespread{1.23}
+\setlength{\jot}{3pt}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\of}{\Omega_f(t)}
+\newcommand{\onm}{\Omega_n(t)}
+\newcommand{\ga}{\Gamma(t)}
+\newcommand{\gh}{\Gamma_h^n}
+\newcommand{\fh}{\Omega_{f,h}^n}
+\newcommand{\nh}{\Omega_{n,h}^n}
+\newcommand{\Th}{\mathcal T_h^n}
+\newcommand{\Sh}[1]{S_h^{1,n}(#1)}
+\newcommand{\Pn}{\mathbb P_1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tv}{\bm v}
+\newcommand{\tn}{\bm n}
+\newcommand{\tX}{\bm X}
+\newcommand{\tY}{\bm Y}
+\newcommand{\bx}{\bm X_0}
+\newcommand{\bxh}{\bm X_{0,h}^n}
+\newcommand{\tV}{\bm V}
+\newcommand{\tZ}{\bm Z}
+\newcommand{\tM}{\bm M}
+\newcommand{\Ga}{\widehat\Gamma}
+\newcommand{\Om}{\widehat\Omega}
+\newcommand{\Fo}{\widehat\Omega_f}
+\newcommand{\cts}[2]{C^{#1}([0,T];#2)}
+\newcommand{\bhd}{\bm h}
+\newcommand{\piece}{\mathcal F_{\Gamma,h}^{n}}
+\newcommand{\tst}{\bm\ell}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\section{连续函数空间}
+设 $\Omega\subset\mathbb R^d$ 为两相流体所占的有界连通区域，$d=2,3$。记 $\Omega^+(t)=\of$ 和 $\Omega^-(t)=\onm$ 分别为磁流体和非磁流体所占的区域，$\ga$ 为两相的公共界面。令 $\Sigma_f(t)=\partial\of\cap\partial\Omega$，$\tn$ 为外壁的单位外法向量。二维时取 $d_w=1$，三维时取 $d_w=3$。
+
+参照 Dong、Huang 和 Yang~\cite[第~3~节]{dhy}，对任意 $t\in[0,T]$，定义
+\begin{equation}\label{cont}
+\begin{aligned}
+ \tV&=\{\tv\in H^1(\Omega)^d:\tv\cdot\tn=0\ \text{于 }\partial\Omega\},\\
+ P&=L_0^2(\Omega)=\{q\in L^2(\Omega):(q,1)_\Omega=0\},\\
+ \tZ(t)&=\{\bm z\in H^1(\of)^{d_w}:\bm z=\bm0\ \text{于 }\Sigma_f(t)\},\\
+ \tM(t)&=L^2(\of)^d,\\
+ S&=H^1(\Omega)\cap L_0^2(\Omega).
+\end{aligned}
+\end{equation}
+速度、压力、角速度、磁化强度和总磁势依次满足
+\[
+ (\bm u,p,\bm w,\bm m,\varphi)(t)\in
+ \tV\times P\times\tZ(t)\times\tM(t)\times S .
+\]
+外壁上的切向机械牵引和界面上磁流体一侧的偶应力牵引均为零，二者均为自然边界条件。当 $\Sigma_f(t)=\varnothing$ 时，取 $\tZ(t)=H^1(\of)^{d_w}$。在全域积分中将 $\bm w,\bm m$ 向非磁流体一侧作零延拓，磁流体一侧的界面值仍由相应方程确定。总磁场为 $\bhd=\nabla\varphi$。
+
+设 $\tX(\cdot,t):\Ga\to\ga$ 为界面参数化，$\kappa$ 为标量曲率。以 $C_{\rm fix}(t)$ 和 $C_{\rm mov}(t)$ 分别表示固定和可沿壁面移动的接触边界。令
+\begin{equation}\label{int}
+\begin{aligned}
+ \bx(t)&=\{\tY\in H^1(\ga)^d:
+ \tY|_{C_{\rm fix}(t)}=\bm0,\ (\tY\cdot\tn)|_{C_{\rm mov}(t)}=0\},\\
+ K(t)&=L^2(\ga),\qquad
+ (\partial_t\tX)\circ\tX^{-1}\in\bx(t),\qquad \kappa\in K(t).
+\end{aligned}
+\end{equation}
+若界面闭合，则 $\bx(t)=H^1(\ga)^d$。各方程的检验函数取为
+\[
+ (\tv,q,\bm z,\tst,\psi,\tY,\xi)\in
+ \tV\times P\times\tZ(t)\times\tM(t)\times S\times\bx(t)\times K(t).
+\]
+
+设 $\Psi(\cdot,t):\Om\to\Omega$ 为逐相 ALE 映射，$\Psi(\Fo,t)=\of$。记 $\widehat y(\cdot,t)=y(\Psi(\cdot,t),t)$。在参考区域上取
+\begin{equation}\label{time}
+\begin{aligned}
+ \widehat{\bm u}&\in\cts{1}{H^1(\Om)^d},&
+ \widehat p&\in\cts{0}{L^2(\Om)},\\
+ \widehat{\bm w}&\in\cts{1}{H^1(\Fo)^{d_w}},&
+ \widehat{\bm m}&\in\cts{1}{L^2(\Fo)^d},\\
+ \widehat\varphi&\in\cts{0}{H^1(\Om)},&
+ \kappa\circ\tX&\in\cts{0}{L^2(\Ga)},\\
+ \tX&\in\cts{1}{H^1(\Ga)^d}.&&
+\end{aligned}
+\end{equation}
+压力与磁势的零均值条件均在物理区域 $\Omega$ 上施加。取磁势的零均值代表元，即有 $S\simeq H^1(\Omega)/\mathbb R$。
+
+推导弱形式及能量等式时，假设解分相充分光滑，使所用的导数和界面迹均有意义。记 $\bm a$ 为网格速度。当 $((\bm u-\bm a)\cdot\nabla)\bm m\in\tM(t)$ 时，可与任意 $\tst\in\tM(t)$ 作内积。若采用含 $\nabla\tst$ 的反对称写法，则先取 $\tst\in H^1(\of)^d$。
+\newpage
+
+\section{有限元空间}
+设 $\Th$ 是 $\Omega$ 上与 $\gh$ 拟合的单纯形剖分，$\fh$ 和 $\nh$ 为离散的两相区域。记 $\Th(D)$ 为 $D$ 上的子剖分，$\piece$ 为组成 $\gh$ 的边或三角形面的集合。以 $\mathbb P_k(K)$ 表示 $K$ 上次数不超过 $k$ 的多项式空间，令
+\[
+ \Sh{D}=\{s_h\in C^0(\overline D):s_h|_K\in\Pn(K),\ \forall K\in\Th(D)\}.
+\]
+设 $\lambda_1,\ldots,\lambda_{d+1}$ 为单元 $K$ 的重心坐标。定义
+\begin{equation}\label{bubble}
+\begin{aligned}
+ \mathbb P_{2,b}(K)&=\mathbb P_2(K)\oplus B(K),\\
+ B(K)&=
+ \begin{cases}
+ \operatorname{span}\{\lambda_1\lambda_2\lambda_3\},&d=2,\\[2pt]
+ \operatorname{span}\{\lambda_2\lambda_3\lambda_4,\lambda_1\lambda_3\lambda_4,
+ \lambda_1\lambda_2\lambda_4,\lambda_1\lambda_2\lambda_3,
+ \lambda_1\lambda_2\lambda_3\lambda_4\},&d=3 .
+ \end{cases}
+\end{aligned}
+\end{equation}
+取 $\Sigma_{f,h}^n=\partial\fh\cap\partial\Omega$。速度、压力、角速度、磁化强度及磁势的有限元空间分别为
+\begin{equation}\label{fe}
+\begin{aligned}
+ \tV_h^n&=\{\tv_h\in\tV:\tv_h|_K\in[\mathbb P_{2,b}(K)]^d,\ \forall K\in\Th\},\\
+ P_h^n&=\{q_h\in L_0^2(\Omega):q_h|_K\in\Pn(K),\ \forall K\in\Th\},\\
+ \tZ_h^n&=\{\bm z_h\in[\Sh{\fh}]^{d_w}:
+                     \bm z_h|_{\Sigma_{f,h}^n}=\bm0\},\\
+ \tM_h^n&=[\Sh{\fh}]^d,\\
+ S_h^n&=\Sh{\Omega}\cap L_0^2(\Omega).
+\end{aligned}
+\end{equation}
+速度在全域连续。压力在每个单元上独立取一次多项式，仅施加一个全域零均值条件，因而允许两相之间存在常数压差。该速度与压力空间对的离散 inf-sup 条件见附录~\ref{app:infsup}。
+
+角速度和磁化强度在磁流体相内连续，在 $\gh$ 上仅保留磁流体一侧的自由度。磁势在全域取连续分片一次函数，界面两侧共用同一磁势节点值。
+
+在 $\gh$ 上定义
+\begin{equation}\label{fei}
+\begin{aligned}
+ K_h^n&=\{\xi_h\in C^0(\gh):\xi_h|_F\in\Pn(F),\ \forall F\in\piece\},\\
+ \bxh&=\{\tY_h\in(K_h^n)^d:
+   \tY_h|_{C_{\rm fix,h}^{n}}=\bm0,\
+   (\tY_h\cdot\tn)|_{C_{\rm mov,h}^{n}}=0\},\\
+ \mathbb X_h^n&=\id|_{\gh}+\bxh .
+\end{aligned}
+\end{equation}
+这里 $C_{\rm fix,h}^{n}$ 和 $C_{\rm mov,h}^{n}$ 为相应的离散接触边界。滑动条件按所在平直壁面施加。若界面闭合，则 $\bxh=(K_h^n)^d$。
+
+在 $t^n$ 时刻，求
+\begin{equation}\label{trial}
+\begin{aligned}
+ (\bm u_h^n,p_h^n,\bm w_h^n,\bm m_h^n,\varphi_h^n)
+  &\in\tV_h^n\times P_h^n\times\tZ_h^n\times\tM_h^n\times S_h^n,\\
+ (\tX_h^n,\kappa_h^n,r^n)&\in\mathbb X_h^n\times K_h^n\times\mathbb R .
+\end{aligned}
+\end{equation}
+相应的检验函数为
+\[
+ \begin{aligned}
+ (\tv_h,q_h,\bm z_h,\tst_h,\psi_h)&\in\tV_h^n\times P_h^n\times\tZ_h^n\times\tM_h^n\times S_h^n,\\
+ (\tY_h,\xi_h)&\in\bxh\times K_h^n .
+ \end{aligned}
+\]
+其中 $r^n$ 为界面能的标量辅助变量。网格速度 $\bm a_{h,2}^n\in[\Sh{\Omega}]^d$ 由网格节点坐标的 BDF2 差商给出。
+\newpage
+
+\section{磁势的界面条件与离散不可压缩条件}
+\subsection{磁势及其法向导数}
+取单位法向量 $\bm\nu$ 由 $\of$ 指向 $\onm$，记 $[v]=v^+|_\Gamma-v^-|_\Gamma$。由 $\bhd=\nabla\varphi$ 和 $\bm m^-=\bm0$，磁静力界面条件可写为
+\begin{equation}\label{jump}
+ [\varphi]=0,\qquad [(\bhd+\bm m)\cdot\bm\nu]=0
+ \quad\Longleftrightarrow\quad
+ [\varphi]=0,\qquad [\partial_{\bm\nu}\varphi]=-\bm m^+\cdot\bm\nu .
+\end{equation}
+磁势在界面两侧的迹相同，其法向导数的跳跃由磁化强度的法向分量确定。
+
+设 $F$ 为相邻单元的公共面，在两侧取同一个单位法向量 $\bm\nu_F$。任意 $\psi_h\in S_h^n$ 在 $F$ 两侧的迹为同一个一次多项式，故切向导数相等。于是
+\begin{equation}\label{jump-h}
+ \nabla\psi_h|_K\in\mathbb P_0(K)^d,\qquad
+ [\nabla\psi_h]_F=[\partial_{\bm\nu_F}\psi_h]_F\,\bm\nu_F .
+\end{equation}
+故离散磁场 $\bhd_h^n=\nabla\varphi_h^n$ 的切向分量连续，法向分量允许跳跃。仅由空间的选取尚不能推出式~\eqref{jump} 中的法向条件在每个界面面片上精确成立。
+
+\subsection{单元上的散度条件}
+设 $\bm u_h^n\in\tV_h^n$ 满足
+\begin{equation}\label{divh}
+ (\nabla\cdot\bm u_h^n,q_h)_\Omega=0,\qquad\forall q_h\in P_h^n .
+\end{equation}
+任取 $K\in\Th$ 和 $p_K\in\Pn(K)$，将 $p_K$ 在 $K$ 外延拓为零，记为 $\widetilde p_K$。在式~\eqref{divh} 中取
+\[
+ q_h=\widetilde p_K-\frac{1}{|\Omega|}\int_K p_K\dd x\in P_h^n ,
+\]
+由外壁不可穿透条件知 $(\nabla\cdot\bm u_h^n,1)_\Omega=0$，从而
+\begin{equation}\label{local}
+ (\nabla\cdot\bm u_h^n,p_K)_K=0,\qquad\forall p_K\in\Pn(K),\quad\forall K\in\Th .
+\end{equation}
+取 $p_K=1$，由散度定理得 $\int_{\partial K}\bm u_h^n\cdot\tn_K\dd s=0$，其中 $\tn_K$ 为 $K$ 的单位外法向量。式~\eqref{local} 表明散度与单元上的一次多项式正交，不能据此断言散度逐点为零。
+
+\subsection{磁化强度与磁势梯度的乘积}
+设 $n\ge 2$，$B_j$ 为从当前网格到第 $j$ 层网格的逐单元仿射逆映射，$j=n-1,n-2$。固定连接的逐相 ALE 映射保持同名单元的对应关系，故外推量
+\[
+ \bm m_h^{*,n}=2\bm m_h^{n-1}\circ B_{n-1}-\bm m_h^{n-2}\circ B_{n-2}
+\]
+在每个磁流体单元上仍为一次向量多项式。由式~\eqref{jump-h}，对任意 $\psi_h\in S_h^n$，有
+\[
+ (\bm m_h^{*,n}\cdot\nabla\psi_h)|_K\in\Pn(K),\qquad \forall K\in\Th(\fh).
+\]
+将该多项式代入式~\eqref{local}，在磁流体单元上求和可得
+\begin{equation}\label{ortho}
+ \big((\nabla\cdot\bm u_h^n)\bm m_h^{*,n},\nabla\psi_h\big)_{\fh}=0,
+ \qquad\forall\psi_h\in S_h^n .
+\end{equation}
+式~\eqref{ortho} 对 $\bm m_h^n$ 同样成立。若将 $\bm u_h^n$ 换为一般的检验函数 $\tv_h\in\tV_h^n$，则因 $\tv_h$ 未必满足式~\eqref{divh}，上述结论一般不再成立。
+\newpage
+
+\appendix
+\section{速度与压力空间的离散 inf-sup 条件}\label{app:infsup}
+\textbf{命题 A.1}\quad 设 $\Omega$ 为有界连通的多边形或多面体 Lipschitz 区域，$\{\Th\}_{h,n}$ 为一致形状正则的贴体单纯形剖分族。则式~\eqref{fe} 中的速度与压力空间满足
+\begin{equation}\label{is}
+ \inf_{0\ne q_h\in P_h^n}\ \sup_{\bm0\ne\tv_h\in\tV_h^n}
+ \frac{(q_h,\nabla\cdot\tv_h)_\Omega}
+ {\norm{q_h}_{L^2(\Omega)}\norm{\tv_h}_{H^1(\Omega)}}\ge\beta_0>0 ,
+\end{equation}
+其中 $\beta_0$ 与网格尺寸 $h$ 及时间层 $n$ 无关。
+
+\textbf{证明}\quad 记 $\norm{\cdot}_D=\norm{\cdot}_{L^2(D)}$，对任意 $q_h\in P_h^n$，令
+\[
+ A(q_h)=\sup_{\bm0\ne\tv_h\in\tV_h^n}
+ \frac{|(q_h,\nabla\cdot\tv_h)_\Omega|}{\norm{\tv_h}_{H^1(\Omega)}} .
+\]
+在每个单元上将 $q_h$ 分解为平均值与零均值的一次多项式之和，即
+\[
+ \bar q_h|_K=\frac{1}{|K|}\int_K q_h\dd x,\qquad q'_h=q_h-\bar q_h .
+\]
+
+先估计 $q'_h$。令 $h_K=\operatorname{diam}K$，$b_K=\prod_{j=1}^{d+1}\lambda_j$，并取
+\[
+ \tv_h|_K=-h_K^2 b_K\nabla(q_h|_K),\qquad K\in\Th .
+\]
+由于 $b_K|_{\partial K}=0$，由式~\eqref{bubble} 知 $\tv_h\in\tV_h^n\cap H_0^1(\Omega)^d$。逐单元分部积分，利用 $\nabla(q_h|_K)$ 为常向量及 $\int_K b_K\dd x=c_d|K|$，得
+\begin{equation}\label{bubbleproof}
+ (q_h,\nabla\cdot\tv_h)_\Omega
+ =\sum_{K\in\Th}h_K^2\int_K b_K|\nabla q_h|^2\dd x
+ =c_d\sum_{K\in\Th}h_K^2\norm{\nabla q_h}_K^2 ,
+\end{equation}
+其中 $c_d>0$ 仅依赖于维数。由单元上的 Poincaré 不等式及一致形状正则性给出的估计 $\norm{b_K}_{L^\infty(K)}+h_K\norm{\nabla b_K}_{L^\infty(K)}\le C$，有
+\[
+ \norm{q'_h}_\Omega^2\le C\sum_K h_K^2\norm{\nabla q_h}_K^2,\qquad
+ \norm{\tv_h}_{H^1(\Omega)}^2\le C\sum_K h_K^2\norm{\nabla q_h}_K^2 .
+\]
+将这两个估计与式~\eqref{bubbleproof} 结合，得 $\norm{q'_h}_\Omega\le C A(q_h)$。
+
+再估计 $\bar q_h$。二维时，边泡函数 $\lambda_i\lambda_j$ 属于 $\mathbb P_2(K)$。三维时，四个面泡函数 $\prod_{j\ne i}\lambda_j$ 均属于 $B(K)$。故 $\tV_h^n$ 包含零边值的 Bernardi--Raugel 速度空间。对全域零均值的分片常数 $\bar q_h$ 应用该元的离散 inf-sup 条件~\cite{br}，得
+\[
+ \norm{\bar q_h}_\Omega
+ \le C A(\bar q_h)
+ \le C\big(A(q_h)+\sqrt d\,\norm{q'_h}_\Omega\big)
+ \le C A(q_h).
+\]
+于是 $\norm{q_h}_\Omega\le \norm{\bar q_h}_\Omega+\norm{q'_h}_\Omega\le C A(q_h)$，即得式~\eqref{is}。\hfill$\square$
+
+\begingroup\small
+\renewcommand{\refname}{参考文献}
+\begin{thebibliography}{2}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{dhy} X. Dong, H. Huang, and X. Yang, \emph{On the two-phase ferrohydrodynamics flows: Modeling and a structure-preserving scheme}, manuscript, §§3--4.1.
+\bibitem{br} C. Bernardi and G. Raugel, \emph{Analysis of some finite elements for the Stokes problem}, Math. Comp., 44 (1985), pp.~71--79. \href{https://doi.org/10.2307/2007793}{doi:10.2307/2007793}.
+\end{thebibliography}
+\endgroup
+\end{document}

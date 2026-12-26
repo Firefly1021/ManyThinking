@@ -1,0 +1,98 @@
+{
+  "scope": "Finite-dimensional bilinear models only; no PDE convergence or ferrofluid applicability established.",
+  "positive_checks": [
+    {
+      "dimension_per_field": 2,
+      "equivalence_residual": 2.435541875787129e-16,
+      "convergence": [
+        {
+          "steps": 16,
+          "error": 1.088609062418892e-06,
+          "max_energy_balance_residual": 8.630249292984615e-17,
+          "max_energy_increment": -0.0011088336446084535
+        },
+        {
+          "steps": 32,
+          "error": 2.707845935382736e-07,
+          "max_energy_balance_residual": 1.1817803680091998e-16,
+          "max_energy_increment": -0.0005527743131827634,
+          "observed_order": 2.007268388020149
+        },
+        {
+          "steps": 64,
+          "error": 6.752335123170126e-08,
+          "max_energy_balance_residual": 8.922983879555701e-17,
+          "max_energy_increment": -0.0002759802210094142,
+          "observed_order": 2.0036872452853345
+        },
+        {
+          "steps": 128,
+          "error": 1.685912206247296e-08,
+          "max_energy_balance_residual": 1.0831179703130189e-16,
+          "max_energy_increment": -0.00013788883330340118,
+          "observed_order": 2.001857097798556
+        }
+      ],
+      "large_step_energy_check": {
+        "steps": 1,
+        "error": 0.00030867086541307094,
+        "max_energy_balance_residual": 4.163336342344337e-17,
+        "max_energy_increment": -0.019675590898450807
+      }
+    },
+    {
+      "dimension_per_field": 5,
+      "equivalence_residual": 7.120157239281594e-15,
+      "convergence": [
+        {
+          "steps": 16,
+          "error": 0.003677780254877592,
+          "max_energy_balance_residual": 2.255140518769849e-16,
+          "max_energy_increment": -0.011331692092565904
+        },
+        {
+          "steps": 32,
+          "error": 0.0009300610818529523,
+          "max_energy_balance_residual": 2.957703526540456e-16,
+          "max_energy_increment": -0.0056749023350204375,
+          "observed_order": 1.9834379085946547
+        },
+        {
+          "steps": 64,
+          "error": 0.000233953792692821,
+          "max_energy_balance_residual": 3.677613769070831e-16,
+          "max_energy_increment": -0.002838399965952365,
+          "observed_order": 1.9911018516349828
+        },
+        {
+          "steps": 128,
+          "error": 5.867599355786025e-05,
+          "max_energy_balance_residual": 4.345482307321902e-16,
+          "max_energy_increment": -0.0014193401730665522,
+          "observed_order": 1.9953813456800384
+        }
+      ],
+      "large_step_energy_check": {
+        "steps": 1,
+        "error": 0.314873974856126,
+        "max_energy_balance_residual": 2.7755575615628914e-17,
+        "max_energy_increment": -0.11642690631912922
+      }
+    }
+  ],
+  "negative_checks": {
+    "unequal_diffusivities_transformed": [
+      [
+        2.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        2.0
+      ]
+    ],
+    "commutator_norm": 2.8284271247461903,
+    "naive_triangular_factorization_rotation_r": 3.0,
+    "naive_triangular_factorization_spectral_radius": 6.854101966249685
+  }
+}

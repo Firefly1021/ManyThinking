@@ -1,0 +1,116 @@
+{
+  "scope": "Ellipsoid, exact u=e^-t(z+.2xy), exact continuous divergence-free velocity and exact source; includes discrete-velocity approximation; raw Cartesian cut mesh; epsilon=1e-6.",
+  "cases": [
+    {
+      "resolution": 10,
+      "vertices": 804,
+      "faces": 1604,
+      "closed_flux_max_abs": 2.7755575615628914e-17,
+      "mesh_seconds": 0.021249699988402426,
+      "geometry_whitney_assembly_seconds": 0.05855570000130683,
+      "transport_assembly_seconds": 0.008558499976061285,
+      "cases": [
+        {
+          "epsilon": 1e-06,
+          "dt": 0.005,
+          "final_time": 0.2,
+          "steps": 40,
+          "l2_error": 0.011947659677433987,
+          "final_nodal_min": -0.5317134226095503,
+          "final_nodal_max": 0.5332742222953833,
+          "forced_energy_identity_relative_residual": 2.520827062690968e-11,
+          "iterations": 680,
+          "mean_iterations_per_step": 17.0,
+          "integration_seconds": 0.05685059993993491
+        },
+        {
+          "epsilon": 1e-06,
+          "dt": 0.025,
+          "final_time": 0.2,
+          "steps": 8,
+          "l2_error": 0.011955612371633128,
+          "final_nodal_min": -0.5317070964730665,
+          "final_nodal_max": 0.53326637927935,
+          "forced_energy_identity_relative_residual": 1.954946478512382e-12,
+          "iterations": 176,
+          "mean_iterations_per_step": 22.0,
+          "integration_seconds": 0.01464259997010231
+        }
+      ]
+    },
+    {
+      "resolution": 14,
+      "vertices": 1590,
+      "faces": 3176,
+      "closed_flux_max_abs": 2.7755575615628914e-17,
+      "mesh_seconds": 0.04559729993343353,
+      "geometry_whitney_assembly_seconds": 0.11840909998863935,
+      "transport_assembly_seconds": 0.014630999998189509,
+      "cases": [
+        {
+          "epsilon": 1e-06,
+          "dt": 0.005,
+          "final_time": 0.2,
+          "steps": 40,
+          "l2_error": 0.0062018070679209746,
+          "final_nodal_min": -0.532853217184792,
+          "final_nodal_max": 0.5323975290191812,
+          "forced_energy_identity_relative_residual": 1.3683394846132123e-11,
+          "iterations": 760,
+          "mean_iterations_per_step": 19.0,
+          "integration_seconds": 0.10298480000346899
+        },
+        {
+          "epsilon": 1e-06,
+          "dt": 0.025,
+          "final_time": 0.2,
+          "steps": 8,
+          "l2_error": 0.006209939105125114,
+          "final_nodal_min": -0.5328558650610898,
+          "final_nodal_max": 0.5323917580795181,
+          "forced_energy_identity_relative_residual": 4.225332760208275e-12,
+          "iterations": 229,
+          "mean_iterations_per_step": 28.625,
+          "integration_seconds": 0.03036259999498725
+        }
+      ]
+    },
+    {
+      "resolution": 18,
+      "vertices": 2594,
+      "faces": 5184,
+      "closed_flux_max_abs": 1.3877787807814457e-17,
+      "mesh_seconds": 0.06889150000642985,
+      "geometry_whitney_assembly_seconds": 0.1856883999425918,
+      "transport_assembly_seconds": 0.02378580009099096,
+      "cases": [
+        {
+          "epsilon": 1e-06,
+          "dt": 0.005,
+          "final_time": 0.2,
+          "steps": 40,
+          "l2_error": 0.0037146468891567186,
+          "final_nodal_min": -0.5322393593806888,
+          "final_nodal_max": 0.5331339596925494,
+          "forced_energy_identity_relative_residual": 4.095864677725165e-12,
+          "iterations": 760,
+          "mean_iterations_per_step": 19.0,
+          "integration_seconds": 0.18055719998665154
+        },
+        {
+          "epsilon": 1e-06,
+          "dt": 0.025,
+          "final_time": 0.2,
+          "steps": 8,
+          "l2_error": 0.0037231534792009995,
+          "final_nodal_min": -0.5322325018368498,
+          "final_nodal_max": 0.5331269084319266,
+          "forced_energy_identity_relative_residual": 2.1455170049749924e-12,
+          "iterations": 264,
+          "mean_iterations_per_step": 33.0,
+          "integration_seconds": 0.06152350001502782
+        }
+      ]
+    }
+  ]
+}

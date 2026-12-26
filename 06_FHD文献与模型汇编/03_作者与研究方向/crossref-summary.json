@@ -1,0 +1,472 @@
+[
+  {
+    "doi": "10.1002/zamm.202400025",
+    "title": [
+      "Numerical simulation of the ferrohydrodynamics flow using an unconditionally stable second‐order scheme"
+    ],
+    "authors": [
+      "Aytura Keram",
+      "Pengzhan Huang"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2024,
+          4,
+          19
+        ]
+      ]
+    },
+    "published_print": {
+      "date-parts": [
+        [
+          2024,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1007/s10444-025-10249-5",
+    "title": [
+      "Energy-stable and efficient finite element schemes for the Shliomis model of ferrofluid flows"
+    ],
+    "authors": [
+      "Guo-Dong Zhang",
+      "Kejia Pan",
+      "Xiaoming He",
+      "Xiaofeng Yang"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          16
+        ]
+      ]
+    },
+    "published_print": {
+      "date-parts": [
+        [
+          2025,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1007/s10473-026-0223-1",
+    "title": [
+      "On the stability of a variable time step scheme for the ferrohydrodynamics flow"
+    ],
+    "authors": [
+      "Aytura Keram",
+      "Pengzhan Huang",
+      "Yinnian He"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2025,
+          12,
+          22
+        ]
+      ]
+    },
+    "published_print": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1007/s11425-024-2393-y",
+    "title": [
+      "On the Rosensweig model: A linear, energy-stable, and convergent finite element method"
+    ],
+    "authors": [
+      "Xiaojing Dong",
+      "Huayi Huang",
+      "Yunqing Huang",
+      "Qili Tang"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          24
+        ]
+      ]
+    },
+    "published_print": {
+      "date-parts": [
+        [
+          2025,
+          11
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1007/s42967-023-00347-w",
+    "title": [
+      "Error Estimates of Finite Element Method for the Incompressible Ferrohydrodynamics Equations"
+    ],
+    "authors": [
+      "Shipeng Mao",
+      "Jiaao Sun"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          6
+        ]
+      ]
+    },
+    "published_print": {
+      "date-parts": [
+        [
+          2025,
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.amc.2020.125769",
+    "title": [
+      "A magnetic field coupling lattice Boltzmann model and its application on the merging process of multiple-ferrofluid-droplet system"
+    ],
+    "authors": [
+      "Xiang Li",
+      "Peng Yu",
+      "Xiao-Dong Niu",
+      "De-Cai Li",
+      "Hiroshi Yamaguchi"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2021,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.amc.2022.127503",
+    "title": [
+      "A simplified phase-field lattice Boltzmann method with a self-corrected magnetic field for the evolution of spike structures in ferrofluids"
+    ],
+    "authors": [
+      "Xiao-Dong Niu",
+      "Adnan Khan",
+      "Yi Ouyang",
+      "Mu-Feng Chen",
+      "De-Cai Li",
+      "Hiroshi Yamaguchi"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2023,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.apm.2022.12.025",
+    "title": [
+      "A magnetic field coupling fractional step lattice Boltzmann model for the complex interfacial behavior in magnetic multiphase flows"
+    ],
+    "authors": [
+      "Xiang Li",
+      "Zhi-Qiang Dong",
+      "Lian-Ping Wang",
+      "Xiao-Dong Niu",
+      "Hiroshi Yamaguchi",
+      "De-Cai Li",
+      "Peng Yu"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2023,
+          5
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.cma.2025.118018",
+    "title": [
+      "An unconditionally stable variable time step scheme for two-phase ferrofluid flows"
+    ],
+    "authors": [
+      "Aytura Keram",
+      "Pengzhan Huang",
+      "Yinnian He"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2025,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.cnsns.2023.107330",
+    "title": [
+      "Energy-stable mixed finite element methods for a ferrofluid flow model"
+    ],
+    "authors": [
+      "Yongke Wu",
+      "Xiaoping Xie"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2023,
+          10
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.cnsns.2025.109271",
+    "title": [
+      "Stability and convergence of a variable time step scheme for Rosensweig’s ferrohydrodynamics equations"
+    ],
+    "authors": [
+      "Aytura Keram",
+      "Pengzhan Huang",
+      "Yinnian He"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2026,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.compfluid.2023.105821",
+    "title": [
+      "A hybrid immersed interface and phase-field-based lattice Boltzmann method for multiphase ferrofluid flow"
+    ],
+    "authors": [
+      "Qiang He",
+      "Weifeng Huang",
+      "Jianjun Xu",
+      "Yang Hu",
+      "Decai Li"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2023,
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.jcp.2025.114561",
+    "title": [
+      "A diffuse interface model and fully decoupled, energy-stable scheme for the two-phase ferrofluid flows in porous media"
+    ],
+    "authors": [
+      "Guo-Dong Zhang",
+      "Shuai Zhou",
+      "Yunqing Huang",
+      "Xiaoming He",
+      "Xiaofeng Yang"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1016/j.matcom.2025.04.034",
+    "title": [
+      "Phase field-lattice Boltzmann model for axisymmetric two-phase ferrofluid flows"
+    ],
+    "authors": [
+      "Yuqi Zhu",
+      "Shiting Zhang",
+      "Yang Hu",
+      "Xiaoqiang Yue",
+      "Shi Shu",
+      "Qiang He",
+      "Decai Li"
+    ],
+    "published_online": null,
+    "published_print": {
+      "date-parts": [
+        [
+          2025,
+          11
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1063/5.0256574",
+    "title": [
+      "Phase-field lattice Boltzmann model with adaptive mesh refinement for ferrofluid interfacial dynamics"
+    ],
+    "authors": [
+      "Zhenchao Guo",
+      "Shiting Zhang",
+      "Yuqi Zhu",
+      "Yang Hu",
+      "Qiang He",
+      "Xiaolong Yang",
+      "Decai Li"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2025,
+          2,
+          25
+        ]
+      ]
+    },
+    "published_print": {
+      "date-parts": [
+        [
+          2025,
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1063/5.0302541",
+    "title": [
+      "Ferrofluid dynamics with a free energy magnetic model in the simplified lattice Boltzmann method"
+    ],
+    "authors": [
+      "Xing-Bin Zhang",
+      "Ting Hu",
+      "Yuan Gao",
+      "Shi-Jia Zhang",
+      "Adnan Khan",
+      "Xiao-Dong Niu"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2025,
+          12,
+          22
+        ]
+      ]
+    },
+    "published_print": {
+      "date-parts": [
+        [
+          2025,
+          12,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.1137/25m1772769",
+    "title": [
+      "Global Existence of Weak Solutions to a Two-Phase Diffuse Interface Model of Ferrofluids Dynamics"
+    ],
+    "authors": [
+      "Samuel Lanthaler",
+      "Franziska Weber"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          10
+        ]
+      ]
+    },
+    "published_print": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          31
+        ]
+      ]
+    }
+  },
+  {
+    "doi": "10.4208/jcm.2402-m2023-0181",
+    "title": [
+      "A First-Order, Semi-Implicit, and Unconditionally Energy-Stable Scheme for an Incompressible Ferrohydrodynamics Flow"
+    ],
+    "authors": [
+      "Xiaojing Dong",
+      "Huayi Huang",
+      "Yunqing Huang"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          12
+        ]
+      ]
+    },
+    "published_print": null
+  },
+  {
+    "doi": "10.4208/nmtma.oa-2022-0163",
+    "title": [
+      "Mixed Finite Element Methods for the Ferrofluid Model with Magnetization Paralleled to the Magnetic Field"
+    ],
+    "authors": [
+      "Yongke Wu",
+      "Xiaoping Xie"
+    ],
+    "published_online": {
+      "date-parts": [
+        [
+          2023,
+          4,
+          10
+        ]
+      ]
+    },
+    "published_print": null
+  }
+]

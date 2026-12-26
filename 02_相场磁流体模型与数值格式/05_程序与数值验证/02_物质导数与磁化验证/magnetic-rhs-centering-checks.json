@@ -1,0 +1,17 @@
+{
+  "scope": "Exact original reaction factorization and fixed-input local algebra only. No coupled magnetic PDE or full-energy stability claim.",
+  "samples": 1000,
+  "zero_susceptibility_and_zero_field_included": true,
+  "maximum_original_rhs_identity_error": 1.4836661435467607e-13,
+  "maximum_reaction_balance_error": 1.7928383766641682e-13,
+  "maximum_local_midpoint_balance_error": 8.604228440844963e-15,
+  "example": {
+    "original_equilibrium": [
+      0.0,
+      0.0,
+      0.17388824042541645
+    ],
+    "origin_frozen_equilibrium_residual": 0.0808757926244441,
+    "centred_frozen_equilibrium_residual": 0.0
+  }
+}

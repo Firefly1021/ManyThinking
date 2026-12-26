@@ -1,0 +1,40 @@
+[
+  {
+    "paper": "tesanovic-2026-collective-magnetic-transport",
+    "url": "https://journals.aps.org/prfluids/pdf/10.1103/9vzx-5dyv",
+    "doi": "10.1103/9vzx-5dyv",
+    "status": "downloaded and extracted; reading depth is recorded separately",
+    "pages": 21,
+    "bytes": 4328294,
+    "sha256": "7719ad8029b191f4acb661af0f33fc27c004701aabd3b9dacac23c5f3ac18576",
+    "reading_depth": "Read constitutive and transport equations on PDF pages 3-8, limitations on page 9, results and outlook on pages 12-13; visually inspected pages 5, 7, 9. Not a complete line-by-line audit."
+  },
+  {
+    "paper": "nelsone-kitenbergs-2024-phase-separated-temperature",
+    "url": "https://arxiv.org/pdf/2402.11117",
+    "doi": "10.1016/j.jmmm.2024.171880",
+    "status": "downloaded and extracted; reading depth is recorded separately",
+    "pages": 19,
+    "bytes": 16613817,
+    "sha256": "f5b14b47e4634ca761e66b6cf04dd3c1307381f0670f8893230679f33077821b",
+    "reading_depth": "Read introduction, shape-response assumptions, discussion and conclusions on PDF pages 2-4 and 13-15; visually inspected page 14. Did not reanalyse experimental data."
+  },
+  {
+    "paper": "laalam-bazazi-2025-interfacial-viscoelasticity",
+    "url": "https://journals.aps.org/prfluids/pdf/10.1103/93gd-fjll",
+    "doi": "10.1103/93gd-fjll",
+    "status": "access_failed",
+    "error": "HTTP Error 401: Unauthorized",
+    "reading_depth": "Publisher abstract and metadata read; PDF access returned HTTP 401; no full-text constitutive audit."
+  },
+  {
+    "paper": "li-2025-diffuse-interface-marangoni",
+    "url": "https://arxiv.org/pdf/2506.09945",
+    "doi": "10.1017/jfm.2025.10895",
+    "status": "downloaded and extracted; reading depth is recorded separately",
+    "pages": 10,
+    "bytes": 1787489,
+    "sha256": "6e65af3e8f701e965dfbeb7f8d1ace845ad7943bd137ccacf0404d290ce601f0",
+    "reading_depth": "PDF downloaded; abstract and publication metadata screened. Not yet closely read; not promoted to a selected physical mechanism."
+  }
+]

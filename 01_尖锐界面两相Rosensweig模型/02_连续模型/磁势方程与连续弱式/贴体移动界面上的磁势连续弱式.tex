@@ -1,0 +1,138 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.23em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\Om}{\Omega}
+\newcommand{\Of}{\Omega_f}
+\newcommand{\m}{\bm m}
+\newcommand{\h}{\bm H}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\vel}{\bm u}
+\newcommand{\av}{\bm a}
+\newcommand{\spin}{\bm w}
+\newcommand{\nv}{\bm\nu}
+\newcommand{\rr}{\bm R}
+\newcommand{\ip}[3]{\left(#1,#2\right)_{#3}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\LARGE 贴体移动界面上的磁势连续弱式}\\[3pt]
+{\large 磁静力约束的重构与磁功检验}
+\end{center}
+
+\section*{磁势方程}
+容器 $\Om$ 固定，$\Of(t)$ 为铁磁相，$\Om_n(t)$ 为非磁相。取 $\h=\nabla\varphi$，
+$\m$ 在非磁相延拓为零，$\chi=\chi_f\mathbf 1_{\Of(t)}$，$\lambda=1/\varsigma$。
+设给定的贴体映射 $\Psi$ 分相双 Lipschitz 且关于时间足够光滑，网格速度为 $\av$。
+外壁上 $\av\cdot\bm n=\vel\cdot\bm n=0$。界面法向 $\nv$ 从铁磁相指向非磁相，
+$V_\nu=\av\cdot\nv=\vel\cdot\nv$，$\divg\vel=0$。
+
+求 $\varphi(t)\in H^1(\Om)/\mathbb R$。任取参考检验函数 $\widehat\psi\in H^1(\widehat\Om)/\mathbb R$，
+令 $\psi(t,\Psi(t,\xi))=\widehat\psi(\xi)$。用 $\psi$ 表示当前的 $\psi(t)$。重构方程为
+\begin{equation}\label{eq:weak}
+\begin{aligned}
+ &\left(\frac{\mathrm d}{\mathrm dt}+\lambda\right)
+       \ip{\nabla\varphi-\ha}{\nabla\psi}{\Om}
+ +\ip{\lambda\chi_f\nabla\varphi+\spin\times\m}{\nabla\psi}{\Of(t)}
+ \\[-1pt]
+ &\qquad=\ip{\divg[\m\otimes(\vel-\av)]+(\m\cdot\nabla)\av}
+            {\nabla\psi}{\Of(t)} .
+\end{aligned}
+\end{equation}
+式中张量按行取散度，$\divg(\m\otimes b)=(b\cdot\nabla)\m+(\divg b)\m$，
+右端在铁磁相内部求导。初值满足磁静力约束
+\[
+\ip{\nabla\varphi(0)-\ha(0)}{\nabla\psi}{\Om}
++\ip{\m(0)}{\nabla\psi}{\Of(0)}=0 .
+\]
+
+\paragraph{推导及等价性。}
+记 $C_\psi=\ip{\nabla\varphi-\ha}{\nabla\psi}{\Om}+\ip{\m}{\nabla\psi}{\Of(t)}$。
+上点表示沿 $\Psi$ 的导数。由 $\dot{\nabla\psi}=-(\nabla\av)^T\nabla\psi$ 和输运公式，
+\[
+\frac{\mathrm d}{\mathrm dt}\ip{\m}{\nabla\psi}{\Of(t)}
+ =\ip{\dot{\m}+(\divg\av)\m-(\m\cdot\nabla)\av}{\nabla\psi}{\Of(t)} .
+\]
+代入原磁化方程
+$\dot{\m}+\lambda\m=-((\vel-\av)\cdot\nabla)\m+\spin\times\m+\lambda\chi_f\h$，
+则 $\dot C_\psi+\lambda C_\psi=0$ 恰为 \eqref{eq:weak}。因此满足相容初值的解对所有
+随动测试都有 $C_\psi(t)=0$；每一时刻这些测试遍历整个 $H^1(\Om)/\mathbb R$。
+
+\paragraph{空间导数。}
+置 $F=\nabla_\xi\Psi$，$J=\det F$，$A=JF^{-1}F^{-T}$，帽号表示拉回。
+磁势的时间项满足
+\begin{equation}\label{eq:order}
+\frac{\mathrm d}{\mathrm dt}\ip{\nabla\varphi}{\nabla\psi}{\Om}
+=\ip{A\nabla_\xi\partial_t\widehat\varphi+
+           (\partial_t A)\nabla_\xi\widehat\varphi}{\nabla_\xi\widehat\psi}{\widehat\Om}.
+\end{equation}
+例如 $\widehat\varphi\in C^1_t H^1_\xi$、$A\in C^1_tL^\infty_\xi$ 即可解释此项。
+空间变化由一阶梯度和几何系数承担。平直界面附近可取
+$\varphi(x,t)=|x_1-s(t)|$、$\Psi(t,\xi)=\xi+s(t)e_1$ 作局部检验。
+此时 $\widehat\varphi=|\xi_1|$、$A=I$，对支集在该邻域内的随动测试，
+\eqref{eq:order} 的右端为零，而固定坐标下 $\partial_{11}\varphi=2\delta_{x_1=s(t)}$。
+
+\newpage
+\section*{磁力、磁力矩与界面功}
+本页对分相光滑解核对功的符号。记 $[q]=q_n-q_f$，$m_\nu=\m_f\cdot\nv$，
+$\ha$ 跨界面光滑。按无自由面电流的磁静力条件，
+$[\h_\tau]=0$、$[(\h+\m)\cdot\nv]=0$，从而 $H_{n,\nu}=H_{f,\nu}+m_\nu$。
+记 $\rr=\h+\m-\ha$；原约束给出相内 $\divg\rr=0$、$[\rr\cdot\nv]=0$，
+以及外壁 $\rr\cdot\bm n=0$。
+
+固定时刻取随动测试使其在该时刻等于 $\varphi$。逐相使用输运公式，
+将 $\dot\ha$ 展开为 $\partial_t\ha+(\av\cdot\nabla)\ha$。除去
+$\frac12\frac{\mathrm d}{\mathrm dt}\|\h\|^2_{\Om}$ 后，所有显含 $\av$ 的功合为
+\[
+Q_{\av}=\sum_{i=f,n}\int_{\Omega_i}
+\Bigl\{\left(\big[(\divg\av) I-\nabla\av\big]\rr
++(\av\cdot\nabla)(\m-\ha)\right)\cdot\h
+-\tfrac12(\divg\av)|\h|^2\Bigr\}\dd x .
+\]
+利用 $\m-\ha=\rr-\h$ 和相内 $\divg\rr=0$，
+被积函数化为
+$\divg(\rr\otimes\av-\av\otimes\rr)\cdot\h
+-\frac12\divg(\av|\h|^2)$。分部积分后，反对称张量与分相光滑梯度场
+$\h$ 的对称导数收缩为零。若 $\bm n_i$ 为各相外法向，
+\[
+Q_{\av}=\sum_i\int_{\partial\Omega_i}
+\Bigl\{(\av\cdot\bm n_i)\big(\rr_i\cdot\h_i-\tfrac12|\h_i|^2\big)
+-(\rr_i\cdot\bm n_i)(\av\cdot\h_i)\Bigr\}\dd s .
+\]
+外壁两项均为零。界面上应用上述传输条件，得到
+\begin{equation}\label{eq:q}
+Q_{\av}=\int_\Gamma V_\nu
+ \left(\m_{f,\tau}\cdot\h_\tau+\tfrac12[|\h|^2]\right)\dd s
+=\int_\Gamma V_\nu\left(\m_f\cdot\h_f+\tfrac12m_\nu^2\right)\dd s .
+\end{equation}
+Kelvin 体力的功（除去 $\mu_0$）满足
+\[
+K(\vel)=\ip{(\m\cdot\nabla)\h_f}{\vel}{\Of}
+=-\ip{(\vel\cdot\nabla)\m}{\h_f}{\Of}
+ +\int_\Gamma V_\nu\,\m_f\cdot\h_f\dd s .
+\]
+这个等式用到相内 $\nabla\times\h_f=0$ 和速度不可压缩。其右端提供只用
+$\nabla\varphi$ 的体积分写法；面项供分相光滑解的功核对使用。
+由 \eqref{eq:q}，并用 $(\spin\times\m)\cdot\h_f=(\m\times\h_f)\cdot\spin$，有
+\begin{equation}\label{eq:energy}
+\begin{aligned}
+&\frac{\mu_0}{2}\frac{\mathrm d}{\mathrm dt}\|\h\|_\Om^2
++\mu_0\lambda\ip{(1+\chi)\h}{\h}{\Om}
++\mu_0 K(\vel)+\mu_0\ip{\m\times\h_f}{\spin}{\Of}
+\\[-1pt]
+&\qquad+\frac{\mu_0}{2}\int_\Gamma m_\nu^2 V_\nu\dd s
+=\mu_0\ip{\partial_t\ha+\lambda\ha}{\h}{\Om}.
+\end{aligned}
+\end{equation}
+按本文法向，若动量方程右端采用 Kelvin 体力和
+$+\frac{\mu_0}{2}m_\nu^2\nv$ 的磁牵引，自旋方程右端采用 $+\mu_0\m\times\h_f$，
+则三项功与 \eqref{eq:energy} 左边逐项相消。若将 Kelvin 项改成对磁化求导的体积分，
+动量方程右边就应具有 $\mu_0(\m_f\cdot\h_f+\tfrac12m_\nu^2)V_\nu$ 的总界面功。
+由此可区分同一磁力的两种写法，避免漏算或重复计入界面功。
+
+\end{document}

@@ -1,0 +1,186 @@
+{
+  "scope": "Reformulated original-variable endpoint coupled velocity/potential core, beta>0 and two-rate saturation. Exact kinetic+field energy balance; no claim of fully decoupled or complete two-phase scheme.",
+  "stage_phase_scope": "Spatially varying phase used only as a frozen coefficient; no capillary/phase evolution in core checks.",
+  "stage_checks": [
+    {
+      "dt": 0.01,
+      "minimum_kappa": 1.580132561786469,
+      "endpoint_constraint_residual": 8.428021608263453e-17,
+      "unaugmented_energy_balance_residual": -1.1600963245594897e-17,
+      "energy_change": -0.0005688223404283607,
+      "external_work": 0.0,
+      "total_signed_dissipation": 0.056882234042834906,
+      "weighted_cross_cancellation_residual": 4.233522458729514e-17,
+      "symmetric_core_min_eigenvalue": 201.6128123729913,
+      "full_vs_reduced_difference": 1.27729580106277e-16,
+      "full_unknowns": 124,
+      "coupled_velocity_potential_unknowns": 26,
+      "field_amplitude": 0.0
+    },
+    {
+      "dt": 0.2,
+      "minimum_kappa": 1.580132561786469,
+      "endpoint_constraint_residual": 5.651739123558305e-17,
+      "unaugmented_energy_balance_residual": -8.673617379884035e-18,
+      "energy_change": -0.008477370836590878,
+      "external_work": 0.0,
+      "total_signed_dissipation": 0.04238685418295434,
+      "weighted_cross_cancellation_residual": 4.233522458729514e-17,
+      "symmetric_core_min_eigenvalue": 11.612812372991401,
+      "full_vs_reduced_difference": 4.9654824257846696e-17,
+      "full_unknowns": 124,
+      "coupled_velocity_potential_unknowns": 26,
+      "field_amplitude": 0.0
+    },
+    {
+      "dt": 1.0,
+      "minimum_kappa": 1.580132561786469,
+      "endpoint_constraint_residual": 2.401082638687098e-18,
+      "unaugmented_energy_balance_residual": 0.0,
+      "energy_change": -0.01719866060198416,
+      "external_work": 0.0,
+      "total_signed_dissipation": 0.01719866060198416,
+      "weighted_cross_cancellation_residual": 4.233522458729514e-17,
+      "symmetric_core_min_eigenvalue": 3.612812372991395,
+      "full_vs_reduced_difference": 4.884280204094072e-18,
+      "full_unknowns": 124,
+      "coupled_velocity_potential_unknowns": 26,
+      "field_amplitude": 0.0
+    },
+    {
+      "dt": 3.0,
+      "minimum_kappa": 1.580132561786469,
+      "endpoint_constraint_residual": 1.1475558979825182e-17,
+      "unaugmented_energy_balance_residual": -1.734723475976807e-18,
+      "energy_change": -0.014190935138177834,
+      "external_work": 0.0,
+      "total_signed_dissipation": 0.004730311712725944,
+      "weighted_cross_cancellation_residual": 4.233522458729514e-17,
+      "symmetric_core_min_eigenvalue": 2.279479039658062,
+      "full_vs_reduced_difference": 2.5263801958708578e-17,
+      "full_unknowns": 124,
+      "coupled_velocity_potential_unknowns": 26,
+      "field_amplitude": 0.0
+    },
+    {
+      "dt": 0.01,
+      "minimum_kappa": 1.991100350692541,
+      "endpoint_constraint_residual": 5.889280722531439e-17,
+      "unaugmented_energy_balance_residual": 1.951563910473908e-17,
+      "energy_change": -0.0001576503862194665,
+      "external_work": 0.002399395730599383,
+      "total_signed_dissipation": 0.2557046116818869,
+      "weighted_cross_cancellation_residual": 1.3145338571764506e-16,
+      "symmetric_core_min_eigenvalue": 202.03547196954895,
+      "full_vs_reduced_difference": 9.034679071537316e-17,
+      "full_unknowns": 124,
+      "coupled_velocity_potential_unknowns": 26,
+      "field_amplitude": 0.5
+    },
+    {
+      "dt": 0.2,
+      "minimum_kappa": 2.0246629509306495,
+      "endpoint_constraint_residual": 4.5573369708697547e-17,
+      "unaugmented_energy_balance_residual": 0.0,
+      "energy_change": 0.0010395757763158391,
+      "external_work": 0.051096408727450464,
+      "total_signed_dissipation": 0.2502841647556731,
+      "weighted_cross_cancellation_residual": 1.5179086322853054e-16,
+      "symmetric_core_min_eigenvalue": 12.06430871463627,
+      "full_vs_reduced_difference": 5.053708637291463e-17,
+      "full_unknowns": 124,
+      "coupled_velocity_potential_unknowns": 26,
+      "field_amplitude": 0.5
+    },
+    {
+      "dt": 1.0,
+      "minimum_kappa": 2.0380312573076074,
+      "endpoint_constraint_residual": 6.985864313723644e-17,
+      "unaugmented_energy_balance_residual": -5.551115123125783e-17,
+      "energy_change": 0.032630921961168145,
+      "external_work": 0.204120021118509,
+      "total_signed_dissipation": 0.17148909915734079,
+      "weighted_cross_cancellation_residual": 1.4129884482585825e-16,
+      "symmetric_core_min_eigenvalue": 4.093834067320297,
+      "full_vs_reduced_difference": 6.094669599605849e-17,
+      "full_unknowns": 124,
+      "coupled_velocity_potential_unknowns": 26,
+      "field_amplitude": 0.5
+    },
+    {
+      "dt": 3.0,
+      "minimum_kappa": 1.788709901885312,
+      "endpoint_constraint_residual": 2.7872062901116636e-17,
+      "unaugmented_energy_balance_residual": -1.3877787807814457e-17,
+      "energy_change": 0.02356569769927168,
+      "external_work": 0.11239825681073042,
+      "total_signed_dissipation": 0.02961085303715291,
+      "weighted_cross_cancellation_residual": 6.511592267340974e-17,
+      "symmetric_core_min_eigenvalue": 2.487995587710744,
+      "full_vs_reduced_difference": 6.418791852704715e-17,
+      "full_unknowns": 124,
+      "coupled_velocity_potential_unknowns": 26,
+      "field_amplitude": 0.5
+    }
+  ],
+  "no_input_trajectory": {
+    "steps": 64,
+    "total_time": 1.0,
+    "minimum_kappa": 1.7106994644784506,
+    "maximum_energy_change": -2.2879910078206323e-05,
+    "maximum_energy_balance_residual": 1.6696713456276768e-17
+  },
+  "reference_1024_vs_2048_difference": 7.570719879606129e-16,
+  "fixed_phase_temporal_convergence": [
+    {
+      "steps": 8,
+      "state_L2_error": 0.00013083781578795037
+    },
+    {
+      "steps": 16,
+      "state_L2_error": 3.1623973590473464e-05,
+      "observed_order": 2.048689019749235
+    },
+    {
+      "steps": 32,
+      "state_L2_error": 7.776441431911818e-06,
+      "observed_order": 2.0238366340847014
+    },
+    {
+      "steps": 64,
+      "state_L2_error": 1.9284140959676606e-06,
+      "observed_order": 2.011695235829964
+    },
+    {
+      "steps": 128,
+      "state_L2_error": 4.801758928331606e-07,
+      "observed_order": 2.0057800002465176
+    }
+  ],
+  "conservative_exchange_diagnostic": [
+    {
+      "coupling_times_dt": 0.1,
+      "sequential_energy_increase": 1.2499999999970868e-05,
+      "analytic_increase": 1.2500000000000002e-05,
+      "coupled_midpoint_energy_residual": -5.551115123125783e-17
+    },
+    {
+      "coupling_times_dt": 0.5,
+      "sequential_energy_increase": 0.0078125,
+      "analytic_increase": 0.0078125,
+      "coupled_midpoint_energy_residual": 0.0
+    },
+    {
+      "coupling_times_dt": 1.0,
+      "sequential_energy_increase": 0.125,
+      "analytic_increase": 0.125,
+      "coupled_midpoint_energy_residual": 0.0
+    },
+    {
+      "coupling_times_dt": 2.0,
+      "sequential_energy_increase": 2.0,
+      "analytic_increase": 2.0,
+      "coupled_midpoint_energy_residual": 0.0
+    }
+  ]
+}

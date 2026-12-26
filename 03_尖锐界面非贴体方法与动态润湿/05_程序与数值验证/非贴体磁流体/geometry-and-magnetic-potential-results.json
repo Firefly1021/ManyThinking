@@ -1,0 +1,48 @@
+{
+  "geometry": [
+    {
+      "dimension": 2,
+      "surface_measure_rate": -0.2438205816830269,
+      "surface_measure_rate_fd_error": 4.153621890878867e-11,
+      "volume_flux": 6.938893903907228e-18,
+      "volume_rate_fd_error": 6.938893903907228e-18,
+      "contact_node_vertical_velocity": 0.1,
+      "scope": "Prescribed polyhedral motion; verifies geometric identities, not a PDE solution."
+    },
+    {
+      "dimension": 3,
+      "surface_measure_rate": -0.47704954714830805,
+      "surface_measure_rate_fd_error": 1.7194778934026544e-10,
+      "volume_flux": 9.540979117872439e-18,
+      "volume_rate_fd_error": 1.1102231200349477e-10,
+      "contact_node_vertical_velocity": 0.1,
+      "scope": "Prescribed polyhedral motion; verifies geometric identities, not a PDE solution."
+    }
+  ],
+  "magnetic_potential": [
+    {
+      "dimension": 2,
+      "bulk_vertices": 16,
+      "bulk_elements": 18,
+      "cut_elements": 6,
+      "lower_phase_volume": 0.43000000000000005,
+      "potential_energy_identity_error": 0.0,
+      "mean_zero_error": 1.3877787807814457e-17,
+      "stiffness_change_after_interface_motion": 0.0,
+      "rhs_change_after_interface_motion": 0.12629869357994172,
+      "scope": "Scalar magnetic-potential Galerkin solve with a prescribed phase jump; not a coupled magnetization-flow energy theorem."
+    },
+    {
+      "dimension": 3,
+      "bulk_vertices": 8,
+      "bulk_elements": 6,
+      "cut_elements": 6,
+      "lower_phase_volume": 0.4299999999999998,
+      "potential_energy_identity_error": 0.0,
+      "mean_zero_error": 1.3877787807814457e-17,
+      "stiffness_change_after_interface_motion": 0.0,
+      "rhs_change_after_interface_motion": 0.05584105443257879,
+      "scope": "Scalar magnetic-potential Galerkin solve with a prescribed phase jump; not a coupled magnetization-flow energy theorem."
+    }
+  ]
+}

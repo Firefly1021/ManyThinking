@@ -1,0 +1,852 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        18
+      ]
+    ],
+    "date-time": "2026-09-18T09:24:22Z",
+    "timestamp": 1789723462875,
+    "version": "4.0.1"
+  },
+  "reference-count": 46,
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2023-10-01T00:00:00Z",
+        "timestamp": 1696118400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2023-10-01T00:00:00Z",
+        "timestamp": 1696118400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2023-10-01T00:00:00Z",
+        "timestamp": 1696118400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-017"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2023-10-01T00:00:00Z",
+        "timestamp": 1696118400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2023-10-01T00:00:00Z",
+        "timestamp": 1696118400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-012"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2023-10-01T00:00:00Z",
+        "timestamp": 1696118400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            1
+          ]
+        ],
+        "date-time": "2023-10-01T00:00:00Z",
+        "timestamp": 1696118400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-004"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "11771312"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "11771312"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12171340"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12171340"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12171340,11771312"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12171340,11771312"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "11971094"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "11971094"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "elsevier.com",
+      "sciencedirect.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Communications in Nonlinear Science and Numerical Simulation"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2023,
+        10
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.cnsns.2023.107330",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2023,
+        5,
+        31
+      ]
+    ],
+    "date-time": "2023-05-31T00:43:26Z",
+    "timestamp": 1685493806000
+  },
+  "page": "107330",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 16,
+  "special_numbering": "C",
+  "title": [
+    "Energy-stable mixed finite element methods for a ferrofluid flow model"
+  ],
+  "prefix": "10.1016",
+  "volume": "125",
+  "author": [
+    {
+      "given": "Yongke",
+      "family": "Wu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-5592-177X",
+      "authenticated-orcid": false,
+      "given": "Xiaoping",
+      "family": "Xie",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "issue": "73",
+      "key": "10.1016/j.cnsns.2023.107330_b1",
+      "doi-asserted-by": "crossref",
+      "first-page": "73",
+      "DOI": "10.1023/A:1011497813424",
+      "article-title": "Magnetic fluid and nanoparticle applications to nanotechnology",
+      "volume": "3",
+      "author": "Zahn",
+      "year": "2001",
+      "journal-title": "J Nanoparticle Res"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b2",
+      "doi-asserted-by": "crossref",
+      "first-page": "R167",
+      "DOI": "10.1088/0022-3727/36/13/201",
+      "article-title": "Applications of magnetic nanoparticles in biomedicine",
+      "volume": "36",
+      "author": "Pankhurst",
+      "year": "2003",
+      "journal-title": "J Phys D Appl Phys"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b3",
+      "series-title": "Ferrohydrodynamics",
+      "author": "R.",
+      "year": "1985"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b4",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Rosensweig R. Magnetic fluids. Ann Rev Fluid Mech 19.",
+      "DOI": "10.1146/annurev.fl.19.010187.002253"
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.cnsns.2023.107330_b5",
+      "first-page": "1291",
+      "article-title": "Effective viscosity of magnetic suspensions",
+      "volume": "34",
+      "author": "Shliomis",
+      "year": "1972",
+      "journal-title": "Sov Phys Jetp"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b6",
+      "series-title": "Ferrofluids: Magnetically controllable fluids and their applications",
+      "author": "Shliomis",
+      "year": "2002"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b7",
+      "doi-asserted-by": "crossref",
+      "first-page": "123",
+      "DOI": "10.1002/mma.896",
+      "article-title": "Global weak solutions to a ferrofluid flow model",
+      "volume": "31",
+      "author": "Amirat",
+      "year": "2008",
+      "journal-title": "Math Methods Appl Sci"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.cnsns.2023.107330_b8",
+      "doi-asserted-by": "crossref",
+      "first-page": "271",
+      "DOI": "10.1016/j.jmaa.2008.11.084",
+      "article-title": "Strong solutions to the equations of a ferrofluid flow model",
+      "volume": "353",
+      "author": "Amirat",
+      "year": "2009",
+      "journal-title": "J Math Anal Appl"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b9",
+      "doi-asserted-by": "crossref",
+      "first-page": "471",
+      "DOI": "10.1016/j.na.2010.03.042",
+      "article-title": "Unique solvability of equations of motion for ferrofluids",
+      "volume": "73",
+      "author": "Amirat",
+      "year": "2010",
+      "journal-title": "Nonlinear Anal"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.cnsns.2023.107330_b10",
+      "doi-asserted-by": "crossref",
+      "first-page": "326",
+      "DOI": "10.1007/s00021-006-0234-6",
+      "article-title": "Global weak solutions to equations of motion for magnetic fluids",
+      "volume": "10",
+      "author": "Amirat",
+      "year": "2008",
+      "journal-title": "J Math Fluid Mech"
+    },
+    {
+      "issue": "6",
+      "key": "10.1016/j.cnsns.2023.107330_b11",
+      "doi-asserted-by": "crossref",
+      "first-page": "4245",
+      "DOI": "10.1137/18M1224957",
+      "article-title": "On the dynamics of ferrofluids: Global weak solutions to the rosensweig system and rigorous convergence to equilibrium",
+      "volume": "51",
+      "author": "Nochetto",
+      "year": "2019",
+      "journal-title": "SIAM J Math Anal"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b12",
+      "doi-asserted-by": "crossref",
+      "first-page": "269",
+      "DOI": "10.1016/S0304-8853(02)01502-0",
+      "article-title": "Finite element model of magnetoconvection of a ferrofluid",
+      "volume": "262",
+      "author": "Snyder",
+      "year": "2003",
+      "journal-title": "J Magn Magn Mater"
+    },
+    {
+      "issue": "38",
+      "key": "10.1016/j.cnsns.2023.107330_b13",
+      "first-page": "2657",
+      "article-title": "Numerical treatment of free surface problems in ferrohydrodynamics",
+      "volume": "18",
+      "author": "Lavrova",
+      "year": "2006",
+      "journal-title": "J Phys: Condens Matter"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.cnsns.2023.107330_b14",
+      "doi-asserted-by": "crossref",
+      "first-page": "573",
+      "DOI": "10.1002/pamm.201010279",
+      "article-title": "Numerical treatment of a free surface problem in ferrohydrodynamics",
+      "volume": "10",
+      "author": "Knobloch",
+      "year": "2010",
+      "journal-title": "Pamm"
+    },
+    {
+      "issue": "5",
+      "key": "10.1016/j.cnsns.2023.107330_b15",
+      "doi-asserted-by": "crossref",
+      "first-page": "1370",
+      "DOI": "10.1109/TMAG.2010.2079918",
+      "article-title": "Numerical analysis of transitional behavior of ferrofluid employing mps method and fem",
+      "volume": "47",
+      "author": "Yoshikawa",
+      "year": "2010",
+      "journal-title": "IEEE Trans Magn"
+    },
+    {
+      "issue": "13",
+      "key": "10.1016/j.cnsns.2023.107330_b16",
+      "doi-asserted-by": "crossref",
+      "first-page": "2393",
+      "DOI": "10.1142/S0218202516500573",
+      "article-title": "The equations of ferrohydrodynamics: modeling and numerical methods",
+      "volume": "26",
+      "author": "Nochetto",
+      "year": "2016",
+      "journal-title": "Math Models Methods Appl Sci"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b17",
+      "doi-asserted-by": "crossref",
+      "first-page": "489",
+      "DOI": "10.4208/nmtma.OA-2022-0163",
+      "article-title": "Mixed finite element methods for the ferrofluid model with magnetization paralleled to the magnetic field",
+      "volume": "16",
+      "author": "Wu",
+      "year": "2023",
+      "journal-title": "Numer Math Theory Methods Appl"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.cnsns.2023.107330_b18",
+      "doi-asserted-by": "crossref",
+      "first-page": "B167",
+      "DOI": "10.1137/19M1288280",
+      "article-title": "Linear and unconditionally energy stable fully discrete finite element numerical scheme for a two-phase ferrohydrodynamics model",
+      "volume": "43",
+      "author": "Zhang",
+      "year": "2021",
+      "journal-title": "SIAM J Sci Comput"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.cnsns.2023.107330_b19",
+      "doi-asserted-by": "crossref",
+      "first-page": "215",
+      "DOI": "10.1103/PhysRev.151.215",
+      "article-title": "Bloch equation for conduction-electron spin resonance",
+      "volume": "151",
+      "author": "Gaspari",
+      "year": "1966",
+      "journal-title": "Phys Rev"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b20",
+      "doi-asserted-by": "crossref",
+      "first-page": "563",
+      "DOI": "10.1103/PhysRev.104.563",
+      "article-title": "Bloch equations with diffusion terms",
+      "author": "Torrey",
+      "year": "1956",
+      "journal-title": "Phys Rev"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b21",
+      "doi-asserted-by": "crossref",
+      "first-page": "257",
+      "DOI": "10.1007/s00211-014-0667-4",
+      "article-title": "Symplectic-mixed finite element approximation of linear acoustic wave equations",
+      "volume": "130",
+      "author": "Kirby",
+      "year": "2015",
+      "journal-title": "Numer Math"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b22",
+      "series-title": "The finite element method for elliptic problems",
+      "author": "Ciarlet",
+      "year": "1978"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.cnsns.2023.107330_b23",
+      "doi-asserted-by": "crossref",
+      "first-page": "315",
+      "DOI": "10.1007/BF01396415",
+      "article-title": "Mixed finite elements in R3",
+      "volume": "35",
+      "author": "Nédélec",
+      "year": "1980",
+      "journal-title": "Numer Math"
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.cnsns.2023.107330_b24",
+      "doi-asserted-by": "crossref",
+      "first-page": "57",
+      "DOI": "10.1007/BF01389668",
+      "article-title": "A new family of mixed finite elements in R3",
+      "volume": "50",
+      "author": "Nédélec",
+      "year": "1986",
+      "journal-title": "Numer Math"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b25",
+      "series-title": "Mathematical aspects of finite element methods",
+      "first-page": "292",
+      "article-title": "A mixed finite element method for 2-nd order elliptic problems",
+      "author": "Raviart",
+      "year": "1977"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b26",
+      "doi-asserted-by": "crossref",
+      "first-page": "217",
+      "DOI": "10.1007/BF01389710",
+      "article-title": "Two families of mixed finite elements for second order elliptic problems",
+      "volume": "47",
+      "author": "Brezzi",
+      "year": "1985",
+      "journal-title": "Numer Math"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b27",
+      "doi-asserted-by": "crossref",
+      "first-page": "237",
+      "DOI": "10.1007/BF01396752",
+      "article-title": "Mixed finite elements for second order elliptic problems in three variables",
+      "volume": "51",
+      "author": "Brezzi",
+      "year": "1987",
+      "journal-title": "Numer Math"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b28",
+      "series-title": "Mixed and hybrid finite element methods",
+      "author": "Brezzi",
+      "year": "1991"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b29",
+      "doi-asserted-by": "crossref",
+      "first-page": "237",
+      "DOI": "10.1017/S0962492902000041",
+      "article-title": "Finite elements in computational electromagnetism",
+      "volume": "11",
+      "author": "Hiptmair",
+      "year": "2002",
+      "journal-title": "Acta Numer"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b30",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1017/S0962492906210018",
+      "article-title": "Finite element exterior calculus, homological techniques, and applications",
+      "volume": "15",
+      "author": "Arnold",
+      "year": "2006",
+      "journal-title": "Acta Numer"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b31",
+      "doi-asserted-by": "crossref",
+      "first-page": "281",
+      "DOI": "10.1090/S0273-0979-10-01278-4",
+      "article-title": "Finite element exterior calculus: from hodge theory to numerical stability",
+      "volume": "47",
+      "author": "Arnold",
+      "year": "2010",
+      "journal-title": "Bull Amer Math Soc"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b32",
+      "doi-asserted-by": "crossref",
+      "first-page": "101",
+      "DOI": "10.1007/s10915-018-0697-7",
+      "article-title": "Multigrid preconditioners for mixed finite element methods of the vector laplacian",
+      "volume": "77",
+      "author": "Chen",
+      "year": "2018",
+      "journal-title": "J Sci Comput"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.cnsns.2023.107330_b33",
+      "doi-asserted-by": "crossref",
+      "first-page": "1433",
+      "DOI": "10.1137/19M1307950",
+      "article-title": "Error analysis of energy-preserving mixed finite element methods for the hodge wave equation",
+      "volume": "59",
+      "author": "Wu",
+      "year": "2021",
+      "journal-title": "SIAM J Numer Anal"
+    },
+    {
+      "issue": "2",
+      "key": "10.1016/j.cnsns.2023.107330_b34",
+      "doi-asserted-by": "crossref",
+      "first-page": "197",
+      "DOI": "10.1007/PL00005386",
+      "article-title": "Multigrid in H(div) and H(curl)",
+      "volume": "85",
+      "author": "Arnold",
+      "year": "2000",
+      "journal-title": "Numer Math"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b35",
+      "series-title": "Finite element methods for Maxwell’s equations",
+      "author": "Monk",
+      "year": "2003"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b36",
+      "first-page": "553",
+      "article-title": "Structure-preserving finite element methods for stationary mhd models",
+      "author": "Hu",
+      "year": "2019",
+      "journal-title": "Math Comp"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b37",
+      "doi-asserted-by": "crossref",
+      "first-page": "2631",
+      "DOI": "10.1090/S0025-5718-2014-02827-5",
+      "article-title": "Local bounded cochain projections",
+      "volume": "83",
+      "author": "Falk",
+      "year": "2014",
+      "journal-title": "Math Comp"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b38",
+      "series-title": "Finite element methods for Navier–Stokes equations",
+      "author": "Girault",
+      "year": "1986"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b39",
+      "series-title": "Nonlinear functional analysis and its applications II/B: Nonlinear monotone operators",
+      "author": "Zeidler",
+      "year": "1990"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b40",
+      "series-title": "Inequalities for differential and integral equations",
+      "author": "Pachpatte",
+      "year": "1998"
+    },
+    {
+      "issue": "3",
+      "key": "10.1016/j.cnsns.2023.107330_b41",
+      "doi-asserted-by": "crossref",
+      "first-page": "767",
+      "DOI": "10.1051/m2an/2022020",
+      "article-title": "Optimal error estimates of a second-order projection finite element method for magnetohydrodynamic equations",
+      "volume": "56",
+      "author": "Wang",
+      "year": "2022",
+      "journal-title": "M2AN Math Model Numer Anal"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b42",
+      "series-title": "Ifem: An integrated finite element methods package in matlab",
+      "author": "Chen",
+      "year": "2009"
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b43",
+      "unstructured": "Gil A, Segura J, Temme NM. Numerical methods for special functions. Society for Industrial and Applied Mathematics, ISBN: 978-0-89871-634-4."
+    },
+    {
+      "key": "10.1016/j.cnsns.2023.107330_b44",
+      "unstructured": "Sǔli E, Mayers D. An introduction to numerical analysis. Cabridge University Press, ISBN: 0-521-00794-1."
+    },
+    {
+      "issue": "1",
+      "key": "10.1016/j.cnsns.2023.107330_b45",
+      "doi-asserted-by": "crossref",
+      "first-page": "430",
+      "DOI": "10.1137/18M1205649",
+      "article-title": "A convergent linearized Lagrange finite element method for the magneto-hydrodynamic equations in two-dimensional nonsmooth and nonconvex domains",
+      "volume": "58",
+      "author": "Li",
+      "year": "2020",
+      "journal-title": "SIAM J Numer Anal"
+    },
+    {
+      "issue": "4",
+      "key": "10.1016/j.cnsns.2023.107330_b46",
+      "doi-asserted-by": "crossref",
+      "first-page": "337",
+      "DOI": "10.1007/BF02576171",
+      "article-title": "A stable finite element for the stokes equations",
+      "volume": "23",
+      "author": "Arnold",
+      "year": "1984",
+      "journal-title": "Calcolo"
+    }
+  ],
+  "container-title": [
+    "Communications in Nonlinear Science and Numerical Simulation"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S1007570423002484?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S1007570423002484?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        5,
+        12
+      ]
+    ],
+    "date-time": "2026-05-12T10:02:57Z",
+    "timestamp": 1778580177000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S1007570423002484"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2023,
+        10
+      ]
+    ]
+  },
+  "references-count": 46,
+  "alternative-id": [
+    "S1007570423002484"
+  ],
+  "URL": "https://doi.org/10.1016/j.cnsns.2023.107330",
+  "relation": {},
+  "ISSN": [
+    "1007-5704"
+  ],
+  "issn-type": [
+    {
+      "value": "1007-5704",
+      "type": "print"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        10
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Elsevier",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "Energy-stable mixed finite element methods for a ferrofluid flow model",
+      "name": "articletitle",
+      "label": "Article Title"
+    },
+    {
+      "value": "Communications in Nonlinear Science and Numerical Simulation",
+      "name": "journaltitle",
+      "label": "Journal Title"
+    },
+    {
+      "value": "https://doi.org/10.1016/j.cnsns.2023.107330",
+      "name": "articlelink",
+      "label": "CrossRef DOI link to publisher maintained version"
+    },
+    {
+      "value": "article",
+      "name": "content_type",
+      "label": "Content Type"
+    },
+    {
+      "value": "© 2023 Elsevier B.V. All rights reserved.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ],
+  "article-number": "107330"
+}

@@ -1,0 +1,30 @@
+--- a/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
++++ b/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
+@@ -1,5 +1,10 @@
+ \documentclass[a4paper,UTF8,12pt]{article}
+ \usepackage{Mystyle}
++\nopagecolor
++\colorlet{SectionColor}{black}
++\colorlet{PageColor}{black}
++\colorlet{KuangNei}{white}
++\hypersetup{hidelinks}
+ \title{A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model}
+ \author{C\'elian Sun}
+ \date{\today}
+@@ -13,7 +18,6 @@
+ \end{abstract}
+ \tableofcontents
+ \newpage
+-\color{PageColor}
+ \section{Rosensweig model with sharp interface}
+ \subsection{Continuous model}
+ 我们考虑固定边界的有界区域$\Omega\subset\mathbb{R}^d,d\in\{2,3\}$.在每个时刻$t\in [0,T]$,有
+@@ -32,7 +36,7 @@
+         font=\small,
+         line width=0.75pt,
+         >={Stealth[length=2.0mm,width=1.4mm]},
+-        phase/.style={fill=PageColor!13!sublight yellow},
++        phase/.style={fill=black!10},
+         interface/.style={line width=0.95pt}
+     ]
+     % (a) Separating interface

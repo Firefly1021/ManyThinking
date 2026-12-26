@@ -1,0 +1,403 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={移动界面表面张力的首阶展开与压力吸收条件},pdfauthor={两相 Rosensweig 模型研究笔记}}
+\linespread{1.12}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\parskip}{.3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 两相 Rosensweig 模型\quad 时间半离散误差估计}
+\fancyhead[R]{\small 表面张力与压力}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=.15em,afterskip=.48em},
+subsection={format=\large\bfseries,beforeskip=.55em,afterskip=.15em}}
+\raggedbottom
+\newcommand{\A}{\bm A}
+\newcommand{\U}{\bm U}
+\newcommand{\W}{\bm W}
+\newcommand{\M}{\bm M}
+\newcommand{\HH}{\bm H}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\Ss}{\bm S}
+\newcommand{\RR}{\bm R}
+\newcommand{\CC}{\bm C}
+\newcommand{\GG}{\bm G}
+\newcommand{\N}{\bm\nu}
+\newcommand{\bd}{\bm d}
+\newcommand{\B}{\bm B}
+\newcommand{\Y}{\bm Y}
+\newcommand{\V}{\bm V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dt}{D_2}
+\newcommand{\Dh}{\mathcal D_\tau}
+\newcommand{\LL}{\mathcal L_\tau}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\en}{\mathcal E}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\{#1\}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\inn}[2]{\left(#1,#2\right)}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\newcommand{\pder}{\partial}
+\newcommand{\pr}{\mathfrak D_\tau}
+\newcommand{\eqn}[1]{\tag{#1}}
+\newcommand{\uu}{\bm u}
+\newcommand{\vv}{\bm v}
+\newcommand{\ww}{\bm w}
+\newcommand{\mm}{\bm m}
+\newcommand{\hh}{\bm h}
+\newcommand{\aaV}{\bm a}
+\newcommand{\ee}{\bm e}
+\newcommand{\xx}{\bm x}
+\newcommand{\XX}{\bm X}
+\newcommand{\ZZ}{\bm Z}
+\newcommand{\bC}{\bm C}
+\newcommand{\EU}{\bm e_u}
+\newcommand{\EX}{\bm e_X}
+\newcommand{\EW}{\bm e_w}
+\newcommand{\EM}{\bm e_m}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\gv}{\nabla}
+\newcommand{\G}{\Gamma}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\eeX}{\mathcal E_X}
+\newcommand{\eeU}{\mathcal E_u}
+\newcommand{\rme}{\mathrm e}
+\newcommand{\pd}{\partial}
+\newcommand{\Qt}{\mathcal Q}
+\newcommand{\stab}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ttau}{\bm t}
+\newcommand{\Cpar}{\mathscr C}
+\newcommand{\vel}{\bm V}
+\newcommand{\eeXn}{E_X}
+\allowdisplaybreaks[1]
+\newcommand{\E}{\bm E}
+\newcommand{\Z}{\bm Z}
+\newcommand{\bS}{\mathsf S}
+\newcommand{\bT}{\bm T}
+\newcommand{\bP}{\mathsf P}
+\newcommand{\bD}{\bm D}
+\newcommand{\bA}{\bm a}
+\newcommand{\K}{\mathcal K}
+\newcommand{\bF}{\bm F}
+\newcommand{\bV}{\bm V}
+\newcommand{\bR}{\bm R}
+\newcommand{\bU}{\bm U}
+\newcommand{\bW}{\bm W}
+\newcommand{\bY}{\bm Y}
+\newcommand{\GGam}{\Gamma_\tau}
+\newcommand{\grad}{\nabla_\Gamma}
+\newcommand{\divg}{\operatorname{div}_\Gamma}
+\newcommand{\Del}{\Delta_\Gamma}
+\newcommand{\Dn}{\partial_{\bm\nu}}
+\newcommand{\T}{\top}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Rt}{\mathcal R_\tau}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bq}{\bm q}
+\newcommand{\bb}{\bm b}
+\newcommand{\ba}{\bm a}
+\newcommand{\bWw}{\bm W}
+\newcommand{\Nn}{\bm n}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries 移动界面表面张力的首阶展开与压力吸收条件\par}
+\vspace{.4em}
+{\large 从两相 Rosensweig 模型的式 (3.6) 出发\par}
+\end{center}
+
+\noindent\textbf{结论。}一般移动界面上的表面张力首阶误差不能保证由压力完全吸收。
+判断标准是它与每个无散度测试函数的配对是否都为零。下文先求曲率的首阶项，再把法向、面积元和测试函数的变化补全。第 5--7 节核对一个二次谐波。
+
+\section{将曲率弱式与积分界面自身的恒等式相减}
+取 $d=2,3$，空间连续，$\G(t)$ 是光滑、连通、与外壁分离的闭界面。
+网格速度采用二阶外推，保留主稿第 3.2 节的位置更新和式 (3.1)--(3.7)。
+所有历史值按相同参数标号比较。记 $\xx(t)$ 为精确参数化，$\V=\pd_t\xx$，
+$\XX^k$ 为第 $k$ 层求解的界面位置。假设有光滑的首阶展开
+\begin{equation}
+ \EX^k=\xx(t_k)-\XX^k=\tau\E(t_k)+O(\tau^2),\qquad \E(0)=0 .\label{ass}
+\end{equation}
+$\E$ 是所求位置误差的首阶系数。只知 $L^2$ 一阶上界尚不能作此展开。
+可取 $\xx$ 和 $\E$ 对时间、参数足够光滑，式 \eqref{ass} 余项在空间 $C^3$ 中一致有界到 $O(\tau^2)$。不假设余项的时间差分仍为二阶。
+
+\subsection{本步积分位置由历史值确定}
+写 $\delta Y^j=Y^j-Y^{j-1}$，$D_2 Y^j=(3\delta Y^j-\delta Y^{j-1})/(2\tau)$。
+由初始速度 $\V(0)$、首步差商和 $\bC^{j+1}=\bC^j+\tau D_t\XX^j$ 求和，得
+\[
+ \bC^k=\XX^{k-1}+\tfrac12(\delta\XX^{k-1}-\delta\XX^1)+\tau\V(0),\qquad k\ge2.
+\]
+固定 $t=t_k$，令 $\bd=(\V(t)-\V(0))/2$，$\Z=\E+\bd$。代入式 \eqref{ass} 得
+\begin{equation}
+ \bC^k=\xx(t)-\tau\Z+O(\tau^2),\qquad
+ \XX^k-\bC^k=\tau\bd+O(\tau^2).\label{disp}
+\end{equation}
+故 $\Z,\bd$ 都是已有量的简写。后文记 $\G=\G(t)$，$\GGam$ 为 $\bC^k$ 的像。
+
+\subsection{式 (3.6) 的精确分解}
+记 $K^k$ 为式 (3.6) 中的曲率，$\kappa_C$ 为 $\GGam$ 的几何曲率，符号取 $\Del\xx=\kappa\N$。从式 (3.6) 减去积分面自身的曲率弱式，对任意 $\Y$ 有
+\[
+ \ip{(K^k-\kappa_C)\N_\tau}{\Y}_{\GGam}
+ =-\ip{\nabla_{\GGam}(\XX^k-\bC^k)}{\nabla_{\GGam}\Y}_{\GGam}.
+\]
+分部积分后，取法向和切向分量，记 $\bP=I-\N\otimes\N$，得到
+\begin{equation}
+ \boxed{K^k=\kappa_C+\tau\N\cdot\Del\bd+O(\tau^2),\qquad
+                       \bP\Del\bd=0.}\label{tangent}
+\end{equation}
+\newpage
+\section{逐项展开标量曲率}
+记 $\bS=\grad\N$，$|\bS|^2=\bS:\bS$，$\kappa=-\tr\bS$。分解
+$\Z=f\N+\bb$，$f=\Z\cdot\N$，$\bb=\bP\Z$。用下标 $\nu,\T$ 分别表示法向标量与切向向量。
+
+\subsection{度量、面积元和法向}
+在 $\G$ 的一点取正交测地坐标，令 $e_i=\pd_i\xx$。此点
+$\pd_{ij}\xx=-S_{ij}\N$。由 $\pd_i\bC^k=e_i-\tau\pd_i\Z+O(\tau^2)$，
+\begin{align}
+ g_{\tau,ij}&=\delta_{ij}-\tau(e_i\cdot\pd_j\Z+e_j\cdot\pd_i\Z)+O(\tau^2),\notag\\
+ g_\tau^{ij}&=\delta_{ij}+\tau(e_i\cdot\pd_j\Z+e_j\cdot\pd_i\Z)+O(\tau^2),\notag\\
+ \dd S_\tau&=(1-\tau\divg\Z+O(\tau^2))\,\dd S,\qquad
+ \N_\tau=\N+\tau(\grad f-\bS\bb)+O(\tau^2).\label{metric}
+\end{align}
+最后一式来自 $\N_\tau\cdot\pd_i\bC^k=0$ 和 $|\N_\tau|=1$。
+
+\subsection{把逆度量与二阶导数相乘}
+采用重复指标求和，$\kappa_C=g_\tau^{ij}\N_\tau\cdot\pd_{ij}\bC^k$。法向变化与 $\pd_{ij}\xx$ 正交，逆度量的两项各贡献一次 $\bS:\grad\Z$。因此
+\[
+ \kappa_C=\kappa-\tau\bigl(\N\cdot\Del\Z+2\bS:\grad\Z\bigr)+O(\tau^2).
+\]
+结合式 \eqref{tangent}，$\N\cdot\Del\bd$ 恰好抵消，另两项度量贡献仍然保留。
+令 $\cJ=\Del+|\bS|^2$。由
+$\Del\N=-\grad\kappa-|\bS|^2\N$ 及 $\Del(\N\cdot\E)$ 的乘积法则，
+\begin{equation}
+ \boxed{\begin{aligned}
+ K^k&=\kappa-\tau K_1+O(\tau^2),\\
+ K_1&=\N\cdot\Del\E+2\bS:\grad(\E+\bd)\\
+    &=\cJ E_\nu+\E_\T\cdot\grad\kappa+2\bS:\grad\bd .
+ \end{aligned}}\label{K1}
+\end{equation}
+几何曲率的变分也可对照
+\href{https://arxiv.org/pdf/1708.07440\#page=22}{Chicco-Ruiz、Morin、Pauletti，式 (8.10)}。
+该文取 $\divg\N$ 为曲率。本文同时采用相反的曲率符号与扰动方向 $-\Z$，并保留固定标号的切向输运。
+
+\subsection{二阶外推的作用}
+对 $k\ge2$，初始曲率准确时，由 $\kappa$ 的二阶时间光滑性与 $K_1$ 的 Lipschitz 连续性，
+\begin{equation}
+ K^{*,k}=2K^{k-1}-K^{k-2}=\kappa(t_k)-\tau K_1(t_k)+O(\tau^2).\label{extrap}
+\end{equation}
+首步的 $\bC^1=\xx^0+\tau\V(0)$ 也满足式 \eqref{disp}。外推消去精确曲率的一阶时间滞后，同时保留各历史层已有的 $\tau K_1$。
+\newpage
+\section{表面能系数与按 ALE 标号比较的结果}
+\subsection{从式 (3.7) 确定标量系数}
+令 $Q=\sqrt{\gamma|\G|+C_0}$，$Q_\tau^k=\sqrt{\gamma|\GGam|+C_0}$，两者一致远离零。
+由式 \eqref{metric} 和闭曲面上的散度公式，
+\[
+ Q_\tau^k=Q+\frac{\gamma\tau}{2Q}\int_\G\kappa f\,\dd S+O(\tau^2).
+\]
+式 (3.7) 使用 $D_2\XX$，故还要计算 $r^k$。有
+\begin{equation}
+ \boxed{\begin{aligned}
+ \frac{r^k}{Q_\tau^k}&=1+\tau\lambda(t_k)+O(\tau^2),\qquad \lambda(0)=0,\\
+ (Q\lambda)'&=-\frac{\gamma}{2Q}\int_\G
+   \big[(\N\cdot\Del\bd)V_\nu+\kappa(\pd_t\bd)\cdot\N\big]\,\dd S .
+ \end{aligned}}\label{lambda}
+\end{equation}
+时间导数沿固定标号取。因而 $\lambda$ 是由精确轨迹决定的标量。
+
+\noindent\textbf{验证。}用光滑曲面 $\widetilde C=\xx-\tau\Z$ 计算 $\widetilde Q$。记
+$\bR^k=\XX^k-\xx^k+\tau\E^k=O(\tau^2)$，则
+\[
+ D_2\XX^k=\pd_t\widetilde C+\tau\pd_t\bd+D_2\bR^k+O(\tau^2).
+\]
+由闭曲面面积变分，$\widetilde Q'$ 等于用 $\widetilde C$ 的几何曲率和速度所得的式 (3.7) 右端。相减时用式 \eqref{tangent}、\eqref{extrap}，并记
+$H(t)Y=-\gamma\int_\G\kappa Y_\nu\,\dd S/(2Q)$，得到
+\[
+ D_2(r-\widetilde Q)^k=\tau(Q\lambda)'(t_k)+H(t_k)D_2\bR^k+O(\tau^2).
+\]
+因 $H$ 光滑、$\bR^j=O(\tau^2)$，末个配对与 $D_2(H\bR)^k$ 相差 $O(\tau^2)$。
+初值准确及首步差商给出 $r^1-\widetilde Q(t_1)=O(\tau^2)$。用 BDF2 零稳定性和 $Q_\tau^k-\widetilde Q(t_k)=O(\tau^2)$ 即得式 \eqref{lambda}。
+
+\subsection{保法向通量的比较}
+令 $F$ 将 $\G$ 映至 $\GGam$ 且保持标号，光滑延拓至体域，在外壁附近取恒等。对测试函数取 Piola 变换 $\vv_\tau\circ F=DF\,\vv/\det DF$，保持无散度与法向通量。
+于是按精确值减数值的顺序，
+\begin{equation}
+ \boxed{\kappa-\frac{r^k}{Q_\tau^k}K^{*,k}
+  =\tau G+O(\tau^2),\qquad
+  G=\cJ E_\nu+\E_\T\cdot\grad\kappa+2\bS:\grad\bd-\lambda\kappa .}\label{Gscalar}
+\end{equation}
+动量方程左端的表面张力差为 $-\gamma\tau\int_\G Gv_\nu\,\dd S+O(\tau^2)$。
+这种比较下，压力能吸收整个首阶项当且仅当 $G$ 在界面上为空间常数。
+\newpage
+\section{在同一物理检验函数上逐项合并}
+此处直接比较两条动量方程对同一个光滑 $\vv$ 的作用。记
+\[
+ \Rt(\vv)=-\gamma\left(\int_\G\kappa v_\nu\,\dd S-
+       \int_{\GGam}\frac{r^k}{Q_\tau^k}K^{*,k}\N_\tau\cdot\vv\,\dd S_\tau\right).
+\]
+由 $\vv(\bC^k)=\vv(\xx)-\tau D\vv\,\Z+O_{\vv}(\tau^2)$ 和式 \eqref{metric}、\eqref{Gscalar}，
+\begin{align}
+ \frac{\Rt(\vv)}{-\gamma\tau}
+  =\int_\G\big[&\underbrace{Gv_\nu}_{\text{曲率与标量系数}}
+    +\underbrace{\kappa(\divg\Z)v_\nu}_{\text{面积元}}
+    -\underbrace{\kappa(\grad f-\bS\bb)\cdot\vv_\T}_{\text{法向}}\notag\\
+    &+\underbrace{\kappa\N\cdot D\vv\,\Z}_{\text{测试点移动}}\big]\,\dd S
+     +O_{\vv}(\tau).\label{all}
+\end{align}
+用 $\Z=f\N+\bb$。后三项中含 $\bb$ 的部分合为 $\kappa\divg(v_\nu\bb)$，
+含 $f$ 的部分合为 $\kappa[f\,\dv\vv-\divg(f\vv_\T)]$。闭曲面上分部积分得到
+\begin{equation}
+ \boxed{\begin{aligned}
+ \frac{\Rt(\vv)}{-\gamma\tau}
+ &=\int_\G\!\big[B v_\nu+ f\grad\kappa\cdot\vv_\T
+                        +\kappa f\,\dv\vv\big]\,\dd S+O_{\vv}(\tau),\\
+ B&=G-\bb\cdot\grad\kappa
+   =(\Del+|\bS|^2)f-\N\cdot\Del\bd-\lambda\kappa .
+ \end{aligned}}\label{fixed}
+\end{equation}
+余项针对固定光滑检验函数，未宣称在整个 $H^1$ 单位球上一致二阶。
+
+\subsection{压力能消去哪一部分}
+这里的吸收指首阶项在无散度检验空间上为零。由散度定理，
+$\int_\G v_\nu=0$。在一条连通闭界面上，式 \eqref{fixed} 的充要条件为
+\begin{equation}
+ \boxed{B-\overline B=0,\qquad f\grad\kappa=0,\qquad
+       \overline B=|\G|^{-1}\int_\G B\,\dd S .}\label{criterion}
+\end{equation}
+事实上，可任意给定光滑切向迹及零均值的法向迹。先延拓到体域并在外壁取零，再在两相用零边界散度右逆修正散度。所得无散度场可在外壁内光滑逼近，首阶余下的界面配对仅依赖迹。由此可分别选取 $v_\nu=B-\overline B$ 或 $\vv_\T=f\grad\kappa$，另一分量取零。散度右逆见
+\href{https://arxiv.org/pdf/0906.2050\#page=2}{Durán 等，第 2 页}。
+
+若 $\grad\kappa\ne0$ 的点稠密，式 \eqref{criterion} 要求 $f\equiv0$，还要求 $\N\cdot\Del\bd+\lambda\kappa$ 为空间常数。式 (3.6) 的切向约束本身没有给出这两条性质。
+
+第 3 节随界面变换检验场，本节固定物理检验场。
+含 $\dv\vv$ 的表面积分在无散度场上消失。作为分布，它未必对应一个固定的 $L^2$ 压力系数。
+\newpage
+\section{检验一个圆心实际移动的连续解}
+取二维 $\Omega=B_4(0)$，两相密度均为一，$J$ 表示逆时针旋转 $90^\circ$。
+取 $\pd_t\bm c=J\bm c$，$|\bm c(0)|=1$，磁相为 $B_1(\bm c(t))$。
+外场为零，在主稿连续模型中取
+\[
+ \uu(y,t)=Jy,\quad w^+=1,\quad \mm=\bm0,\quad\varphi=0,\qquad
+ p(y,t)=\tfrac12|y|^2+\gamma\bm1_{B_1(\bm c(t))}(y)-c_p(t).
+\]
+常数 $c_p$ 保证压力零均值。由于 $D(\uu)=0$、$\omega=1$、$(\uu\cdot\nabla)\uu=-y$，
+体方程成立。外壁有 $\uu\cdot\Nn=0$ 且切向牵引为零。界面上 $[p]=\gamma$，
+$\kappa=-1$，角速度通量为零，法向速度为 $\pd_t\bm c\cdot\N$。这是完整连续模型的一个特例，四个体场中的速度和角速度均非零。
+
+\subsection{先满足曲率方程的切向条件}
+记 $N(s)=(\cos s,\sin s)^T$，$T(s)=JN(s)$。取
+\[
+ \xx(\theta,t)=\bm c(t)+N(\alpha(t,\theta)),\quad
+ \alpha(0,\theta)=\theta,\quad q_0(\theta)=\pd_t\alpha(0,\theta)=\cos\theta.
+\]
+主稿只规定法向速度。这里选择非均匀的初始切向速度，以检验是否存在普遍的抵消。该选取与初始流体速度的法向分量一致，切向分量可以不同。令
+\[
+ a=\pd_{tt}\xx(0)-\pd_{tt}\bm c(0)=F N+H T,\qquad
+ F=-q_0^2=-\tfrac12(1+\cos2\theta),\qquad H=\pd_{tt}\alpha(0,\theta).
+\]
+将 $\bP\Del(\V-\V(0))=0$ 在 $t=0$ 求导，平移向量的空间导数为零，故
+\begin{equation}
+ H''-H+2F'=0,\quad H=\tfrac25\sin2\theta,\quad
+ \boxed{T\cdot a'=F+H'=-\tfrac12+\tfrac3{10}\cos2\theta.}\label{mode}
+\end{equation}
+
+\subsection{这一切向选取可在小时间内延续}
+在当前角度 $s=\alpha(t,\theta)$ 下，记
+$h=-q_0(\theta)\sin(s-\theta)$，$g=\pd_t\alpha-q_0(\theta)\cos(s-\theta)$。
+它们是 $\V-\V(0)$ 扣除平移后的法向和切向分量。令
+\[
+ (1-\pd_s^2)g=2\pd_s h,\qquad
+ \pd_t\alpha=q_0(\theta)\cos(\alpha-\theta)+g(t,\alpha).
+\]
+第一式恰为切向条件。令 $p_*=g_s+2h$，拉回 $\theta$ 后，
+$g_\theta=\alpha_\theta(p_*-2h)$，$(p_*)_\theta=\alpha_\theta g$。
+周期线性系统的齐次解只有零，解对 $\alpha$ 在恒等映射附近光滑依赖。故第二式给出局部光滑的参数化，$\alpha_\theta>0$。
+\newpage
+\section{用无散度检验函数检验首阶项}
+还要排除 $\E$ 恰好消去式 \eqref{mode} 的可能。以下只为检验这个抵消，取式 \eqref{ass} 的光滑展开，并假设沿同一标号的界面迹有一致展开
+\begin{equation}
+ \uu(t_k,\xx^k)-\U^k(\bC^k)=\tau\bm U_1(t_k)+o(\tau),\qquad
+ \bm U_1(0)=0 .\label{uhyp}
+\end{equation}
+$\bm U_1$ 连续。若按标号比较的速度迹为二阶，可直接取 $\bm U_1=0$。若在物理位置比较的速度迹为二阶，本例中 $\bm U_1=J\Z$，仍满足初值条件。
+
+\subsection{用运动方程限制位置的法向首阶系数}
+将 $D_2\XX^k=\V-\tau\pd_t\E+D_2\bR^k+O(\tau^2)$ 与式 \eqref{metric} 代入式 (3.5)，得到
+\begin{equation}
+ (\pd_t\E)\cdot\N=\bm U_1\cdot\N+(\V-\uu)\cdot(\grad f-\bS\bb).\label{transport}
+\end{equation}
+为严格取极限，先除以 $\tau$，乘光滑紧支时间测试函数，再以 $\tau$ 为权求和。
+$D_2\bR^k/\tau$ 作时间分部求和后为 $O(\tau)$，这里用到 $\bR^k=O(\tau^2)$。
+由连续性可将所得关系延至 $t=0$。因为 $\Z(0)=\E(0)=0$，
+$\pd_t E_\nu(0)=0$。在式 \eqref{ass} 的光滑性下，$E_\nu(t)=O_{C^2}(t^2)$。
+
+\subsection{把每个可能的抵消项代回}
+单位圆上 $\grad\kappa=0$、$\cJ=\pd_s^2+1$、$\bS=T\otimes T$。圆心平移不改变度量。
+故固定物理检验与 Piola 检验给出同一首阶系数 $B=G$，且
+\[
+ \begin{aligned}
+ \cJ E_\nu&=O(t^2),\qquad \E_\T\cdot\grad\kappa=0,\qquad -\lambda\kappa=\lambda(t),\\
+ 2\bS:\grad\bd
+ &=t\,T\cdot a'+O(t^2)
+ =t\left(-\tfrac12+\tfrac3{10}\cos2s\right)+O(t^2).
+ \end{aligned}
+\]
+于是 $G-\overline G=\tfrac3{10}t\cos2s+O(t^2)$。取 $y=x-\bm c(t)$，
+$\vv=(y_1,-y_2)$ 于界面附近，用流函数 $y_1y_2$ 乘光滑截断后取旋转梯度可使其在外壁附近为零。它无散度且 $v_\nu=\cos2s$。故
+\begin{equation}
+ \boxed{\Rt(\vv)=-\frac{3\pi\gamma}{10}\tau t+O(\tau t^2)+O_t(\tau^2).}\label{no}
+\end{equation}
+先固定充分小的正时刻，再令 $\tau\to0$。该配对首阶非零，压力对它的作用严格为零。
+这里没有证明数值解一定有式 \eqref{ass}、\eqref{uhyp} 的展开，也未排除动量方程中其他误差的抵消。
+\newpage
+\section{直接代入式 (3.6) 复核系数}
+独立检验式 \eqref{no} 中的 $3/10$。只看单层曲率方程，将 $\epsilon$ 看作 $\tau t$ 的系数尺度。
+沿用式 \eqref{mode} 中的 $F,H$，令 $A=F+H'$。在以法向角 $s$ 为参数的平面上取
+\[
+ h=1-\epsilon F/2,\qquad C=hN+h'T,\qquad
+ C'=(h+h'')T=\rho T,\qquad \rho>0 .
+\]
+这是一个光滑闭曲线，$\partial_{\rm arc}=\rho^{-1}\pd_s$，单位法向为 $N$。
+定义零均值周期向量 $Y$ 和求解位置 $X$，
+\[
+ Y'=\rho(AT-A'N),\qquad X=C+\tfrac{\epsilon}{2}Y .
+\]
+右端在 $s\mapsto s+\pi$ 下反号，因此积分为零。由 $F'-H=-A'$，
+$\epsilon=0$ 时 $Y=a$。此时 $C$ 的法向位移系数为 $-F/2$，
+$X$ 的法向位移系数为零，与第 6 节的小时间首项相符。
+
+\subsection{无须 Taylor 展开的恒等式}
+利用 $N'=T$、$T'=-N$，两次弧长微分得到
+\[
+ \partial_{\rm arc}X=T+\tfrac{\epsilon}{2}(AT-A'N),\qquad
+ \partial_{\rm arc}^2X
+ =-\frac{1+\frac{\epsilon}{2}(A+A'')}{\rho}\,N=K_\epsilon N .
+\]
+切向分量严格为零，所以曲率弱式对每个检验函数都成立。
+取 $\vv(y)=(y_1,-y_2)$ 于曲线附近。$N\cdot\vv(C)=h\cos2s-h'\sin2s$。
+单位圆的常曲率对该测试场做功为零，减去扰动曲线的曲率配对得
+\begin{align}
+ -\int K_\epsilon N\cdot\vv(C)\,\dd S_\epsilon
+ &=\int_0^{2\pi}\!\big[1+\tfrac{\epsilon}{2}(A+A'')\big]
+       (h\cos2s-h'\sin2s)\,\dd s\notag\\
+ &=\boxed{\tfrac{3\pi}{10}\epsilon(1-\epsilon)} .\label{check}
+\end{align}
+因 $h=1+\epsilon(1+\cos2s)/4$，
+$A+A''=-1/2-(9/10)\cos2s$，最后一步只用三角函数正交性。
+乘上动量方程中的 $-\gamma$ 即得到式 \eqref{no} 的首项。
+
+用 4096 个等距角度对第一行独立求积。取 $\epsilon=0.1,0.05,0.01,0.001$，将结果除以 $\pi\epsilon$ 后依次为 $0.2700,0.2850,0.2970,0.2997$。
+
+\subsection{可以确定的结论}
+式 \eqref{check} 是单层曲率方程的精确验证。对光滑时间展开，外推保持首阶系数，
+标量修正乘在常曲率上也不会改变这个二次谐波。一般移动界面不能依靠压力自动消去整项。若要证明速度二阶，必须继续核对其余动量项作用在同一无散度检验函数上的首阶系数。
+\end{document}

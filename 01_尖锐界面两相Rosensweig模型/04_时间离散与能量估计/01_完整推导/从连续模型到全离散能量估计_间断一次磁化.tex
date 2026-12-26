@@ -1,0 +1,699 @@
+% !TEX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=23mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm,mathtools,booktabs,tabularx,array,xcolor,fancyhdr,lastpage}
+\usepackage[unicode,colorlinks,linkcolor=teal!50!black,urlcolor=teal!55!black,
+  pdftitle={尖锐界面两相 Rosensweig 模型},
+  pdfsubject={局部贴体 ALE、连续一次磁势与全离散能量稳定性}]{hyperref}
+\definecolor{ink}{HTML}{163F43}
+\ctexset{
+  section={name={},number=\arabic{section},format=\Large\bfseries\color{ink},aftername=\quad,beforeskip=12pt,afterskip=6pt},
+  subsection={format=\normalsize\bfseries\color{ink},beforeskip=8pt,afterskip=3pt}}
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}[section]
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}尖锐界面两相 Rosensweig 模型}
+\fancyhead[R]{\small\color{ink}贴体 ALE 与离散能量}
+\fancyfoot[L]{\small 2026 年 12 月 7 日}
+\fancyfoot[R]{\small\thepage\,/\,\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\uu}{\bm u}
+\newcommand{\vv}{\bm v}
+\newcommand{\ww}{\bm w}
+\newcommand{\zz}{\bm z}
+\newcommand{\mm}{\bm m}
+\newcommand{\HH}{\bm H}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\av}{\bm a}
+\newcommand{\bv}{\bm b}
+\newcommand{\ggv}{\bm g}
+\newcommand{\nn}{\bm n}
+\newcommand{\nv}{\bm\nu}
+\newcommand{\XX}{\bm X}
+\newcommand{\YY}{\bm Y}
+\newcommand{\ip}[3]{\bigl(#1,#2\bigr)_{#3}}
+\newcommand{\norm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\pair}[3]{\langle #1,#2\rangle_{#3}}
+\newcommand{\avg}[1]{\{#1\}}
+\newcommand{\jump}[1]{[#1]}
+\newcommand{\Pd}{\mathcal P}
+\newcommand{\Dt}{\mathcal D_\tau}
+\newcommand{\dta}{d_\tau}
+\newcommand{\Wmag}{\mathcal W}
+\newcommand{\Kgrid}{\mathcal C}
+\newcommand{\Omegaf}{\Omega_f}
+\newcommand{\Gcur}{\Gamma_h^{n+1}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} 尖锐界面两相 Rosensweig 模型}\par
+\vspace{2pt}
+{\large 从连续模型到全离散能量稳定性}
+\end{center}
+
+本文以含独立粒子自旋和有限磁化松弛的两相 Rosensweig 模型为起点。
+磁力及界面牵引先写成同一个磁功，再从磁静力约束求得一阶磁势弱式。
+固定连接的局部 ALE 提供逐相双射，连续一次磁势则通过反对称网格项接入原来的
+BDF2 能量证明。表面张力采用原稿的标量辅助变量（SAV）写法。
+全离散系统见第 \ref{sec:scheme} 节，总能量恒等式和有外场的估计见定理 \ref{thm:energy}。
+
+\section{连续模型与界面条件}\label{sec:model}
+
+\subsection{相域、未知量与体方程}
+固定容器为 \(\Omega\subset\mathbb R^d\)，\(d=2,3\)。
+铁磁相 \(\Omegaf(t)\) 与普通流体相 \(\Omega_n(t)\) 由零厚度物质界面
+\(\Gamma(t)\) 分开，单位法向 \(\nv\) 从铁磁相指向普通流体相。
+取 \([q]=q_f-q_n\)、\(\avg{q}=(q_f+q_n)/2\)，外壁法向为 \(\nn\)。
+两相不可压缩且无质量交换。速度 \(\uu\)、压力 \(p\) 和总磁势 \(\varphi\)
+在全域定义，粒子自旋 \(\ww\) 和磁化 \(\mm\) 只在铁磁相定义。
+记
+\[
+  \widetilde{\mm}=\mathbf1_{\Omegaf}\mm,\qquad
+  \chi=\chi_f\mathbf1_{\Omegaf},\qquad
+  \HH=\nabla\varphi,\qquad
+  \bm\omega=\tfrac12\curl\uu,\qquad
+  D(\uu)=\tfrac12(\nabla\uu+\nabla\uu^{\mathsf T}).
+\]
+密度 \(\rho\) 和剪切黏度 \(\nu\) 为分相正常数。铁磁相的微转动惯量为
+\(\mathcal J>0\)（原稿的 \(\zeta\)），\(\nu_r,\eta_s,\eta\) 为非负黏性系数，
+\(\chi_f>0\) 为磁化率，\(\mu>0\) 为常数，\(\lambda=\varsigma^{-1}>0\)
+为有限松弛率，\(\gamma>0\) 为表面张力系数。二维的叉积与旋度用三维嵌入记号。
+这里采用原稿以外磁场为外部输入的模型。
+
+用行散度约定定义机械应力 \(T\) 和偶应力 \(C\)，令
+\[
+  T=2\nu D(\uu)-pI+R,\qquad
+  R\,\bm e=2\bm e\times\bigl[\nu_r(\ww-\bm\omega)\bigr],\qquad
+  C=2\eta_sD(\ww)+\eta(\divg\ww)I.
+\]
+这里 \(R=0\) 于普通流体相，\(C\) 仅在铁磁相使用。写 \(D_t^{\uu}=\partial_t+\uu\cdot\nabla\)，则
+\begin{subequations}\label{eq:bulk}
+\begin{align}
+ \rho D_t^{\uu}\uu-\divg T&=\mu(\widetilde{\mm}\cdot\nabla)\HH,\qquad
+       \divg\uu=0 &&\text{在两相内部},\\
+ \mathcal J D_t^{\uu}\ww-\divg C+4\nu_r(\ww-\bm\omega)
+       &=\mu\mm\times\HH_f &&\text{在 }\Omegaf(t),\\
+ D_t^{\uu}\mm+\lambda(\mm-\chi_f\HH_f)
+       &=\ww\times\mm &&\text{在 }\Omegaf(t).
+\end{align}
+\end{subequations}
+普通流体相的动量方程即不可压缩 Navier--Stokes 方程。
+磁静力使用全域零均值的 \(\varphi\in H^1(\Omega)/\mathbb R\) 和给定外磁场 \(\ha\)。
+设外磁场足够光滑且无旋、无散，磁静力约束为
+\begin{equation}\label{eq:gauss}
+  \ip{\HH+\widetilde{\mm}-\ha}{\nabla\psi}{\Omega}=0
+  \qquad \forall\psi\in H^1(\Omega)/\mathbb R .
+\end{equation}
+给定相容的初始界面、速度、自旋和磁化后，由 \eqref{eq:gauss} 定出初始总磁势。
+
+\subsection{界面牵引与弱磁功}
+界面满足
+\begin{equation}\label{eq:transmission}
+ [\uu]=0,\quad V_\nu=\partial_t\XX\cdot\nv=\uu\cdot\nv,\quad
+ \Delta_\Gamma\XX=\kappa\nv,\quad
+ [\varphi]=0,\quad [\HH_\tau]=0,\quad [\HH\cdot\nv]=-\mm\cdot\nv .
+\end{equation}
+最后两个磁场条件分别来自势的连续性和 \eqref{eq:gauss} 的法向传输条件。
+在无表面偶力的闭合下，铁磁相一侧满足 \(C_f\nv=0\)。
+外壁取 \(\uu\cdot\nn=0\)、\((T\nn)_\tau=0\) 和铁磁相所接触壁面上的 \(\ww=0\)。
+磁静力的自然壁面条件为 \((\HH+\widetilde{\mm}-\ha)\cdot\nn=0\)。
+对于接触直壁的分隔界面，沿用原稿的直角接触条件 \(\bm\beta=\nn\)，
+其中 \(\bm\beta\) 为外余法向，界面边界的移动沿壁面进行。闭合界面没有边界项。
+
+在式 \eqref{eq:bulk} 的压力约定下，体域 Kelvin 力对应的磁应力可取
+\[
+ T_m=\mu\left[\HH\otimes(\HH+\widetilde{\mm})-\tfrac12|\HH|^2 I\right].
+\]
+由相内的 \(\divg(\HH+\widetilde{\mm})=0\) 和 \(\curl\HH=0\)，
+\(\divg T_m=\mu(\widetilde{\mm}\cdot\nabla)\HH\)。在界面上令
+\(m_\nu=\mm\cdot\nv\)。式 \eqref{eq:transmission} 给出共同的法向磁通
+\((\HH_f+\mm)\cdot\nv=\HH_n\cdot\nv\)，并给出
+\[
+ [T_m\nv]
+ =\mu\left[(\HH_n\cdot\nv)[\HH]-\tfrac12[|\HH|^2]\nv\right]
+ =-\tfrac{\mu}{2}m_\nu^2\nv .
+\]
+因此总牵引平衡与机械牵引写为
+\begin{equation}\label{eq:traction}
+   [(T+T_m)\nv]=\gamma\kappa\nv,\qquad
+   [T\nv]=\bigl(\gamma\kappa+\tfrac{\mu}{2}m_\nu^2\bigr)\nv .
+\end{equation}
+该式固定了界面磁力的符号。对 Kelvin 力使用
+\(((\mm\cdot\nabla)\HH)\cdot\vv=((\vv\cdot\nabla)\HH)\cdot\mm\)，
+再在铁磁相分部积分，其边界项与 \eqref{eq:traction} 的磁牵引合为
+\((\vv\cdot\nv)(\mm\cdot\HH_f+\tfrac12m_\nu^2)
+=(\vv\cdot\nv)\mm\cdot\avg{\HH}\)。据此定义
+\begin{equation}\label{eq:work}
+ \Wmag(\vv,\mm;\ggv)
+ =-\ip{(\vv\cdot\nabla)\mm+(\divg\vv)\mm}{\ggv_f}{\Omegaf(t)}
+   +\int_\Gamma(\vv\cdot\nv)\,\mm\cdot\avg{\ggv}\dd s .
+\end{equation}
+动量方程的右端磁功为 \(\mu\Wmag(\vv,\mm;\HH)\)，毛细功为
+\(\gamma\pair{\kappa\nv}{\vv}{\Gamma}\)。
+式 \eqref{eq:work} 用于具有相应单侧迹的连续解，其离散版本见 \eqref{eq:workdisc}。
+
+\section{一阶磁势弱式与连续能量}\label{sec:continuous}
+
+\subsection{在随网格的测试函数上求导}
+令 \(x=\Psi(t,\widehat x)\) 为逐相贴体的 ALE 轨迹，
+\(\av=\partial_t\Psi\circ\Psi^{-1}\)、\(\partial_t^\bullet=\partial_t+\av\cdot\nabla\)，
+满足 \(\av\cdot\nv=\uu\cdot\nv\) 于界面，\(\av\cdot\nn=0\) 于外壁。
+令 \(\bv=\uu-\av\)。取随网格的测试函数
+\(\psi(t)\circ\Psi(t)=\widehat\psi\)，记 \(\ggv=\nabla\psi\)。
+由 \(\partial_t^\bullet\ggv=-(\nabla\av)^{\mathsf T}\ggv\) 和输运公式，
+\[
+ \frac{\mathrm d}{\mathrm dt}\ip{\mm}{\ggv_f}{\Omegaf(t)}
+ =\ip{\partial_t^\bullet\mm+(\divg\av)\mm-(\mm\cdot\nabla)\av}{\ggv_f}{\Omegaf(t)} .
+\]
+对 \eqref{eq:gauss} 作用 \(\mathrm d/\mathrm dt+\lambda\)，代入磁化方程的 ALE 守恒写法，
+得到
+\begin{equation}\label{eq:firstweak}
+\begin{aligned}
+ &\left(\frac{\mathrm d}{\mathrm dt}+\lambda\right)\ip{\HH-\ha}{\ggv}{\Omega}
+   +\ip{\lambda\chi_f\HH_f+\ww\times\mm}{\ggv_f}{\Omegaf(t)}\\
+ &\hspace{12mm}=\ip{\divg(\mm\otimes\bv)+(\mm\cdot\nabla)\av}{\ggv_f}{\Omegaf(t)} .
+\end{aligned}
+\end{equation}
+磁化方程和 \eqref{eq:firstweak} 又给出沿每个随动测试的约束残差
+\(R_\psi'+\lambda R_\psi=0\)。相容初值 \(R_\psi(0)=0\) 恢复 \eqref{eq:gauss}。
+设 \(F=\nabla_{\widehat x}\Psi\)、\(J=\det F\)、\(A=JF^{-1}F^{-\mathsf T}\)。
+磁势时间项在参考域写成
+\begin{equation}\label{eq:reference}
+ \frac{\mathrm d}{\mathrm dt}\ip{\HH}{\ggv}{\Omega}
+ =\ip{A\nabla_{\widehat x}\partial_t\widehat\varphi
+       +(\partial_t A)\nabla_{\widehat x}\widehat\varphi}
+      {\nabla_{\widehat x}\widehat\psi}{\widehat\Omega},
+ \qquad \widehat\varphi=\varphi\circ\Psi .
+\end{equation}
+当 \(\widehat\varphi\in C_t^1 H_{\widehat x}^1\)、\(A\in C_t^1 L_{\widehat x}^\infty\)
+时，上式只需势与测试的一阶空间导数。原稿展开的
+\(\nabla((\av\cdot\nabla)\varphi)\) 由这一随动求导处理。
+
+\subsection{把时间项与网格输运写成可配对的形式}
+记 \(\mathfrak D_{\av}b=\partial_t^\bullet b+\tfrac12(\divg\av)b\)。
+用原轨迹从 \(t-s\) 到 \(t\) 的映射定义带平方根雅可比的 \(L^2\) 等距传递
+\(\Pd_s\)，定义见第 \ref{sec:history} 节。固定当前时刻的两个物理场 \(b,g\)，令
+\begin{equation}\label{eq:Ccont}
+ \Kgrid_{\av}(b,g)
+ =\lim_{s\downarrow0}\frac{\ip{\Pd_s b}{g}{\Omega}-\ip{\Pd_s g}{b}{\Omega}}{2s}.
+\end{equation}
+对分相光滑且有单侧迹的场，该极限为
+\begin{equation}\label{eq:Ccentral}
+ \Kgrid_{\av}(b,g)=
+ -\sum_{i=f,n}\ip{(\av\cdot\nabla)b_i+\tfrac12(\divg\av)b_i}{g_i}{\Omega_i(t)}
+ +\int_\Gamma V_\nu[b]\cdot\avg{g}\dd s .
+\end{equation}
+界面扫过的薄层在反对称化前给出 \(V_\nu[b]\cdot g_n\)（\(V_\nu>0\)）
+或 \(V_\nu[b]\cdot g_f\)（\(V_\nu<0\)）。
+两者均可写成 \(V_\nu[b]\cdot\avg{g}-|V_\nu|[b]\cdot[g]/2\)。
+互换后者的两个参数消掉对称跳量，再对两相体项分部积分，得到 \eqref{eq:Ccentral}。
+
+在这样的解和测试正则性下，磁势方程取下面的磁功形式
+\begin{equation}\label{eq:mag-cont}
+\begin{aligned}
+ &\ip{\mathfrak D_{\av}\HH}{\ggv}{\Omega}+\Kgrid_{\av}(\HH,\ggv)
+  +\lambda\ip{(1+\chi)\HH}{\ggv}{\Omega}\\
+ &\quad+\Wmag(\uu,\mm;\ggv)+\ip{\ww\times\mm}{\ggv_f}{\Omegaf(t)}
+ =\ip{\partial_t\ha+\lambda\ha}{\ggv}{\Omega}.
+\end{aligned}
+\end{equation}
+为核对 \eqref{eq:mag-cont} 与 \eqref{eq:firstweak} 的界面项，记
+\(B=\HH+\widetilde{\mm}-\ha\)。磁静力约束给出 \(\divg B_i=0\)、
+\([B\cdot\nv]=0\) 及 \(B\cdot\nn=0\)。在随动测试下，\((B,\ggv)_\Omega\)
+的时间导数比相内固定物理坐标导数多出
+\(\sum_i(\divg[B_i\otimes\av-\av\otimes B_i],\ggv_i)_{\Omega_i(t)}\)。
+该张量反对称，与测试势的 Hessian 缩并为零。
+分相积分后外壁项为零，界面只余 \(\int_\Gamma V_\nu[B]\cdot\nabla_\Gamma\psi\dd s\)。
+这恰是 \eqref{eq:mag-cont} 中网格输运与磁功的联合面项，
+因为 \([B]=[\HH]+\mm\) 为切向量。一般 \(H^1\) 势的随动弱导数由
+\eqref{eq:firstweak}--\eqref{eq:reference} 给出。
+
+\subsection{体方程的 ALE 弱式与能量}
+在区域 \(D_0\) 上用带权反对称对流型
+\begin{equation}\label{eq:skew}
+ c^{D_0}_{c}(\bv;y,z)
+ =\tfrac12\ip{c(\bv\cdot\nabla)y}{z}{D_0}
+  -\tfrac12\ip{c(\bv\cdot\nabla)z}{y}{D_0}.
+\end{equation}
+在连续不可压缩条件下，\(\mathfrak D_{\av}\) 与这个对流型合用给出物质导数的弱式。
+用下标 \(f\) 表示当前铁磁相，记两个黏性双线性型为
+\[
+ a_u(\uu,\vv)=2\ip{\nu D(\uu)}{D(\vv)}{\Omega},\qquad
+ a_w(\ww,\zz)=2\ip{\eta_sD(\ww)}{D(\zz)}{f}+\ip{\eta\divg\ww}{\divg\zz}{f}.
+\]
+三个体方程为
+\begin{subequations}\label{eq:ale-bulk}
+\begin{align}
+ &\ip{\mathfrak D_{\av}(\sqrt{\rho}\uu)}{\sqrt{\rho}\vv}{\Omega}
+  +c_{\rho}^{\Omega}(\bv;\uu,\vv)+a_u(\uu,\vv)
+  -\ip{p}{\divg\vv}{\Omega}+\ip{\divg\uu}{q}{\Omega}\notag\\
+ &\qquad-2\ip{\nu_r(\ww-\bm\omega)}{\curl\vv}{f}
+  =\mu\Wmag(\vv,\mm;\HH)+\gamma\pair{\kappa\nv}{\vv}{\Gamma},\\
+ &\ip{\mathfrak D_{\av}(\sqrt{\mathcal J}\ww)}{\sqrt{\mathcal J}\zz}{f}
+  +c_{\mathcal J}^{f}(\bv;\ww,\zz)+a_w(\ww,\zz)
+  +4\ip{\nu_r(\ww-\bm\omega)}{\zz}{f}
+  =\mu\ip{\mm\times\HH_f}{\zz}{f},\\
+ &\ip{\mathfrak D_{\av}\mm}{\bm\ell}{f}
+   +c_1^{f}(\bv;\mm,\bm\ell)
+   +\lambda\ip{\mm-\chi_f\HH_f}{\bm\ell}{f}
+   -\ip{\ww\times\mm}{\bm\ell}{f}=0.
+\end{align}
+\end{subequations}
+速度测试取 \(H^1\) 且满足外壁不穿透，自旋测试在铁磁相取 \(H^1\) 且在相接外壁上为零，
+压力取 \(L^2_0(\Omega)\)。磁化方程按铁磁相积分，连续推导使用足以定义
+\eqref{eq:firstweak} 和 \eqref{eq:work} 的分相正则性。界面的曲率与运动方程为
+\[
+ \pair{\nabla_\Gamma\XX}{\nabla_\Gamma\YY}{\Gamma}
+ +\pair{\kappa\nv}{\YY}{\Gamma}
+ =\pair{\bm\beta}{\YY}{\partial\Gamma},\qquad
+ \partial_t\XX\cdot\nv=\uu\cdot\nv .
+\]
+
+取 \((\vv,q,\zz,\bm\ell,\psi)=(\uu,p,\ww,\mu\mm/\chi_f,\mu\varphi)\)。
+对流和网格反对称项在自测试下为零。磁功与动量相消，自旋磁矩借
+\((\mm\times\HH_f)\cdot\ww=(\ww\times\mm)\cdot\HH_f\) 相消。
+转动黏性合为 \(4\|\sqrt{\nu_r}(\ww-\bm\omega)\|_f^2\)。
+每个 \((\mathfrak D_{\av}y,y)\) 由输运公式给出
+\(\tfrac12\,\mathrm d\|y\|^2/\mathrm dt\)。
+闭合界面或直角接触条件给出面积功
+\(\mathrm d|\Gamma|/\mathrm dt=-\pair{\kappa\nv}{\uu}{\Gamma}\)。
+\begin{subequations}\label{eq:contenergy}
+\begin{align}
+ \mathcal E(t)
+ &=\tfrac12\norm{\sqrt\rho\,\uu}{\Omega}^2
+   +\tfrac12\norm{\sqrt{\mathcal J}\,\ww}{f}^2
+   +\tfrac{\mu}{2\chi_f}\norm{\mm}{f}^2
+   +\tfrac{\mu}{2}\norm{\HH}{\Omega}^2+\gamma|\Gamma(t)|,\\
+ \mathcal E'(t)+D_{\rm visc}(t)+D_{\rm rel}(t)
+ &=\mu\ip{\partial_t\ha+\lambda\ha}{\HH}{\Omega},\\
+ D_{\rm visc}
+ &=2\norm{\sqrt\nu D(\uu)}{\Omega}^{2}
+   +2\norm{\sqrt{\eta_s}D(\ww)}{f}^{2}\notag\\
+ &\quad+\norm{\sqrt\eta\,\divg\ww}{f}^{2}
+   +4\norm{\sqrt{\nu_r}(\ww-\bm\omega)}{f}^{2},\\
+ D_{\rm rel}
+ &=\mu\lambda\left[
+ \norm{\HH}{\Omega}^{2}
+ +\tfrac1{\chi_f}\norm{\mm-\tfrac{\chi_f}{2}\HH_f}{f}^{2}
+ +\tfrac{3\chi_f}{4}\norm{\HH_f}{f}^{2}\right].\label{eq:relax}
+\end{align}
+\end{subequations}
+最后一式把磁化和磁势方程中的松弛项相加后配方。
+定义 \(Q(t)=\sqrt{\gamma|\Gamma(t)|+C_0}\)，\(C_0>0\)。
+用 \(r(0)=Q(0)\)、\(2Q r'=-\gamma\pair{\kappa\nv}{\uu}{\Gamma}\)，
+连续时 \(r=Q\)。这一关系提供全离散的毛细功配对。
+
+\section{固定连接的局部 ALE}\label{sec:local}
+
+每步把界面给定的节点位置延拓到邻近体网格。
+取固定参考控制网格及其相容的三角形或四面体细分。
+顶点 \(i\) 的模板位置为 \(\xi_i\)，本步位置为 \(y_i=\xi_i+s_i\)。
+界面、外壁和接缝上已经指定位置的控制点构成集合 \(\mathcal A\)，
+其偏移为 \(g_a\)。边 \(ij\) 允许的偏移差为 \(b_{ij}>0\)，先求
+\(s_a=g_a\)、\(\|s_i-s_j\|_\infty\le b_{ij}\) 的解。
+
+\subsection{最小偏移与成块恢复}
+令 \(D_G(a,i)\) 为控制网格图上以 \(b_{ij}\) 为边权的最短距离。
+给定数据相容的充要条件为
+\(\|g_a-g_c\|_\infty\le D_G(a,c)\) 对任意 \(a,c\in\mathcal A\) 成立。
+以 \([z]_+=\max(z,0)\) 记正部，取
+\begin{equation}\label{eq:graph}
+  s_i^\ell=
+  \max_{a\in\mathcal A}[g_a^\ell-D_G(a,i)]_+
+  -\max_{a\in\mathcal A}[-g_a^\ell-D_G(a,i)]_+,\qquad \ell=1,\ldots,d .
+\end{equation}
+理由是每个分量必须在区间
+\(I_i^\ell=\bigcap_{a\in\mathcal A}[g_a^\ell-D_G(a,i),g_a^\ell+D_G(a,i)]\)
+内。其左右端点关于 \(D_G\) 都是 \(1\)-Lipschitz 的，取区间内离零最近的值
+也保持这个性质，因而所有顶点可以同时取到逐分量最小的绝对偏移。
+相对模板必须移动的控制点恰为
+\(\bigcup_{a\in\mathcal A}\{i:D_G(a,i)<\|g_a\|_\infty\}\)。
+
+连通块内部若取同一平移，便恢复模板的边向量。一个块可恢复当且仅当每个
+分量的区间在块内有公共值。多块同时恢复时，把候选块内的边权置零，
+用 \eqref{eq:graph} 重新搜索并检验全部相关给定值和边约束。
+试值相容则采用这些块的共同恢复，否则采用原相容图的最小偏移。
+两次求解均使用同一细网格连接及相标签。记录本步实际移动的单元时比较相邻
+两层坐标，因此已经回到模板的节点也计入移动。
+
+\subsection{逐相双射与局部工作量}
+设 \(\ell_K\) 为参考控制单元 \(K\) 的最小高，选
+\(b_{ij}=\frac{\theta}{d\sqrt d}\min_{K\supset ij}\ell_K\)，其中 \(0<\theta<1\)。
+以一个顶点为基点展开重心插值，得到 \(\|\nabla s\|_2\le\theta\)。
+细分继承父单元的仿射形变。旧细网格的帽函数记为 \(\phi_i^n\)，于是
+\[
+ \Psi_{n\to n+1}(x)
+ =x+\sum_{i:x_i^{n+1}\ne x_i^n}(x_i^{n+1}-x_i^n)\phi_i^n(x).
+\]
+相对模板的单层映射的奇异值介于 \(1-\theta\) 和 \(1+\theta\) 之间。
+外壁映射为保向同胚时，由分片仿射映射的双射条件，
+得到旧网格到新网格的逐单元、逐相双射，且
+\[
+  \det\nabla\Psi_{n\to n+1}\ge
+  \left(\frac{1-\theta}{1+\theta}\right)^d>0 .
+\]
+该证明要求给定界面位置相容，并且界面边界留在对应壁面。
+在准均匀控制尺度 \(H\) 下，若各层总偏移为 \(O(H)\)、正边权与 \(H\) 同阶，
+且控制点度数、块规模和固定细分规模有界，正余量搜索只访问有界邻域。
+于是 \(L\) 步的网格附加工作量为 \(O(N+L M_\Gamma)\)，其中 \(N\) 是网格规模，
+\(M_\Gamma\) 是每步界面与其余给定控制点数的上界。该量计入网格块的选择、
+协调与回退，及两层历史的几何更新。
+
+\section{两层 ALE 历史与一次磁势}\label{sec:history}
+
+\subsection{等距传递及标量时间差分}
+由固定连接定义从第 \(j\) 层到第 \(n+1\) 层的正向映射 \(\Psi_{j\to n+1}\)，
+其中 \(j=n,n-1\)，两步映射按顺序复合。记
+\(B_j=\Psi_{j\to n+1}^{-1}\)、\(F_j=\nabla\Psi_{j\to n+1}\)、\(J_j=\det F_j\)，
+并简写 \(\Pd_j=\Pd_{j\to n+1}\)。
+\begin{equation}\label{eq:transfer}
+ \Pd_j v=(J_j^{-1/2}v)\circ B_j,\qquad
+ \norm{\Pd_jv}{L^2(\Omega_{i,h}^{n+1})}=\norm{v}{L^2(\Omega_{i,h}^{j})},\qquad
+ \Pd_{n-1}=\Pd_n\Pd_{n-1\to n}.
+\end{equation}
+等距性来自逐相换元，复合性来自行列式乘法。对全域场可将两相的范数平方相加。
+等步长 \(\tau\) 下，历史相容 BDF2 与普通外推分别为
+\begin{equation}\label{eq:dt}
+ \Dt v^{n+1}=\frac{3v^{n+1}-4\Pd_n v^n+\Pd_{n-1}v^{n-1}}{2\tau},
+ \qquad
+ v^{*,n+1}=2v^n\circ B_n-v^{n-1}\circ B_{n-1}.
+\end{equation}
+前者是参考域上对 \(\sqrt J(v\circ\Psi)\) 作 BDF2 后除以当前的 \(\sqrt J\)，
+对应连续算子 \(\mathfrak D_{\av}\)。后者用于已知系数和输运速度。
+离散网格速度在当前顶点取
+\[
+ \av_{h,2}^{n+1}(x_i^{n+1})
+ =\frac{3x_i^{n+1}-4x_i^n+x_i^{n-1}}{2\tau},
+\]
+再作连续一次插值。若单元上一步动、本步静，\(\Pd_n=I\) 在该单元成立，
+两步历史及该处的 BDF2 网格速度仍须按原式计算。
+
+设 \(\varphi_h^j\) 为全域连续一次势，\(\HH_h^j=\nabla\varphi_h^j\)，
+\(\widehat\varphi_h^j=\varphi_h^j\circ B_j\)。
+链式法则给出
+\(\Pd_j\HH_h^j=G_j\nabla\widehat\varphi_h^j\)，其中
+\(G_j=(J_j^{-1/2}F_j^{\mathsf T})\circ B_j\)。因此
+\begin{equation}\label{eq:grad}
+\begin{aligned}
+ \Dt\HH_h^{n+1}
+ &=\nabla\left(
+    \frac{3\varphi_h^{n+1}-4\widehat\varphi_h^n+\widehat\varphi_h^{n-1}}{2\tau}
+   \right)\\
+ &\quad+\frac{-4(G_n-I)\nabla\widehat\varphi_h^n
+            +(G_{n-1}-I)\nabla\widehat\varphi_h^{n-1}}{2\tau}.
+\end{aligned}
+\end{equation}
+即先对标量势取时间差分，再取梯度并加上已知的几何修正。
+两步均固定时两个 \(G_j\) 都是 \(I\)。
+
+\subsection{反对称网格项及其装配}
+在固定容器上，把同一个 \(\Pd_j\) 作用到定义于当前物理位置的
+试探磁场 \(b\) 或测试梯度 \(g\)，令
+\begin{equation}\label{eq:Cdisc}
+ \mathcal A_j(b,g)=\ip{\Pd_j b}{g}{\Omega}-\ip{\Pd_j g}{b}{\Omega},
+ \qquad
+ \Kgrid_{\tau,h}(b,g)=\frac{\mathcal A_n(b,g)}{\tau}
+                    -\frac{\mathcal A_{n-1}(b,g)}{4\tau}.
+\end{equation}
+这是对 \eqref{eq:Ccont} 中滞后 \(\tau\) 和 \(2\tau\) 的反对称差商取组合。
+每个括号本身满足 \(\mathcal A_j(b,b)=0\)，因而网格项对磁能自测试恒为零。
+
+设 \(K=K^{n+1}\)，其同编号旧单元为 \(K^j\)，\(J_{j,K}=|K|/|K^j|\)。
+对当前一次测试势 \(\psi_h\)，令 \(\ggv_h=\nabla\psi_h\)。
+两种积分都可精确计算
+\begin{subequations}\label{eq:integration}
+\begin{align}
+ \int_K(\Pd_j\HH_h^j)\cdot\ggv_h\dd x
+ &=\sqrt{|K|\,|K^j|}\,(\HH_h^j|_{K^j})\cdot(\ggv_h|_K),\label{eq:oldgrad}\\
+ \int_K(\Pd_j\HH_h^{n+1})\cdot\ggv_h\dd x
+ &=\sqrt{J_{j,K}}\sum_{F\subset\partial K^j}
+        \bigl((\ggv_h|_K)\cdot\nv_F\bigr)\int_F\varphi_h^{n+1}\dd s .
+        \label{eq:oldfacet}
+\end{align}
+\end{subequations}
+第一式直接读两层的同编号单元。第二式在换元后用
+\(\int_{K^j}\nabla\varphi_h^{n+1}=\int_{\partial K^j}\varphi_h^{n+1}\nv_F\)，
+其成立依赖当前势全域连续、测试梯度在 \(K\) 上为常量。
+二维把旧边按当前网格切成线段，三维把旧面切成面片后作三角剖分。
+每个线段或三角面的积分等于测度乘其顶点势值的平均。
+交换势与测试后相减即可装配 \eqref{eq:Cdisc}。
+计算只需识别旧边面穿过的当前单元。设 \(\mathcal M_k\) 为 \(k\to k+1\) 步的移动单元集，
+新增几何工作限于 \(\mathcal M_n\cup\mathcal M_{n-1}\) 及这些单元穿过的局部面片。
+
+\section{全离散有限元系统}\label{sec:scheme}
+
+\subsection{空间、载体界面及数值通量}
+在本步用于求解的贴体网格 \(\mathcal T_h^{n+1}\) 上，界面面集为 \(\Gcur\)。
+在下列各式中省略当前层的 \(n+1\) 上标，下标 \(f\) 指当前铁磁相，
+星号指 \eqref{eq:dt} 的普通外推。有限元空间取为
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{0.96\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+未知量 & 空间\\
+\midrule
+\(\uu_h,p_h\) & 原稿的相容 \(P_{2,b}/P_1^{\rm disc}\) 速度--压力对。
+                 速度满足不穿透，压力全域零均值\\
+\(\ww_h,\mm_h\) & 铁磁相连续向量 \(P_1\) 自旋和间断向量 \(P_1\) 磁化。
+                   自旋在与铁磁相相接的外壁上取零\\
+\(\varphi_h\) & 全域连续 \(P_1\) 零均值空间 \(S_h\)，\(\HH_h=\nabla\varphi_h\)\\
+\(\XX_h,\kappa_h,r\) & 界面连续一次位置与标量曲率，及一个实数 SAV。
+                        接触边界的位移和位置测试沿对应外壁\\
+\bottomrule
+\end{tabularx}
+\end{center}
+位置变量 \(\XX_h\) 是定义在本步载体界面上的参数化未知量，见 \eqref{eq:surf-kin}。
+已给定本步载体界面的节点位置时，第 \ref{sec:local} 节按这些位置生成体网格。
+磁静力、输运、毛细功及能量范数统一在这张载体网格上计算，曲率和位置求解也使用这张载体界面。
+
+相对输运速度记作 \(\bv_h=\uu_h^*-\av_{h,2}\)。铁磁相内部面集记作
+\(\mathcal F_f^\circ\)。面 \(F\) 法向 \(\nv_F\) 从 \(K^-\) 指向 \(K^+\)，记
+\([y]=y^- - y^+\)。取单值相对法向通量 \(b_F\)，内部面可取
+\(\bv_h\cdot\nv_F\)，物理界面与外壁的数值通量直接设为零。
+磁化输运用
+\begin{equation}\label{eq:dg}
+\begin{aligned}
+ c_{{\rm DG},h}(\bv_h;y,z)
+ &=\sum_{K\subset f} c_1^K(\bv_h;y,z)\\
+ &\quad+\tfrac12\sum_{F\in\mathcal F_f^\circ}
+   \int_F b_F\bigl(\avg y\cdot[z]-[y]\cdot\avg z\bigr)\dd s
+   +\tfrac12\sum_{F\in\mathcal F_f^\circ}
+   \int_F |b_F|[y]\cdot[z]\dd s .
+\end{aligned}
+\end{equation}
+前两项反对称，第三项是迎风耗散。磁耦合用另一份面配对，
+其中法向速度取当前动量变量或测试函数的迹。对
+\(\mathcal F_{\rm mag}=\mathcal F_f^\circ\cup\{F:F\subset\Gcur\}\)，定义
+\begin{equation}\label{eq:workdisc}
+\begin{aligned}
+ \Wmag_h(\vv_h,\mm_h^*;\ggv_h)
+ &=-\sum_{K\subset f}\ip{(\vv_h\cdot\nabla)\mm_h^*
+                +(\divg\vv_h)\mm_h^*}{\ggv_h}{K}\\
+ &\quad+\sum_{F\in\mathcal F_{\rm mag}}
+       \int_F(\vv_h\cdot\nv_F)[\widetilde{\mm}_h^*]\cdot\avg{\ggv_h}\dd s .
+\end{aligned}
+\end{equation}
+其中 \(\widetilde{\mm}_h^*\) 按相标签零延拓。物理界面上取 \(\nv_F=\nv_h\)，
+跳量就是铁磁侧的磁化迹。动量方程和磁势方程使用 \eqref{eq:workdisc} 的同一实现
+和同一求积，包含普通磁相单元面与物理界面。
+
+\subsection{界面弱式和表面辅助变量}
+沿固定的界面节点对应关系对位置取普通 BDF2，记作 \(\dta\XX_h\)。
+令
+\[
+ Q_h=\sqrt{\gamma|\Gcur|+C_0},\qquad
+ L_h(\vv_h)=\pair{\kappa_h^*\nv_h}{\vv_h}{\Gcur}.
+\]
+标量曲率外推 \(\kappa_h^*\) 按对应关系拉回到当前界面，仍在界面一次测试空间。
+以 \(\xi_h\) 作标量界面测试，以 \(\YY_h\) 作位置测试，写
+\begin{subequations}\label{eq:surface}
+\begin{align}
+ &\pair{(\dta\XX_h-\uu_h)\cdot\nv_h}{\xi_h}{\Gcur}=0,\label{eq:surf-kin}\\
+ &\pair{\nabla_{\Gamma_h}\XX_h}{\nabla_{\Gamma_h}\YY_h}{\Gcur}
+     +\pair{\kappa_h\nv_h}{\YY_h}{\Gcur}=0,\label{eq:surf-curv}\\
+ &\dta r=-\frac{\gamma}{2Q_h}L_h(\dta\XX_h).\label{eq:surf-sav}
+\end{align}
+\end{subequations}
+曲率弱式采用闭合界面或原稿直角接触下对壁面切向测试的自然边界条件。
+在 \eqref{eq:surf-kin} 取 \(\xi_h=\kappa_h^*\)，得到
+\begin{equation}\label{eq:surf-power}
+ L_h(\dta\XX_h)=L_h(\uu_h),\qquad
+ 2r\,\dta r=-\frac{\gamma r}{Q_h}L_h(\uu_h).
+\end{equation}
+这一行给出能量证明需要的毛细功。计算时可先用
+\(\dta r=-\gamma L_h(\uu_h)/(2Q_h)\) 求体系统和 \(r\)，再求界面位置及曲率。
+若直接消去 \(r^{n+1}\)，则动量左端增加正半定的秩一项
+\(\gamma^2\tau L_h(\uu_h)L_h(\vv_h)/(3Q_h^2)\)。
+这一步以 \(Q_h\)、\(\kappa_h^*\) 和本步载体几何已知为条件。
+
+\subsection{动量、自旋、磁势与磁化}
+记 \(U_h=\sqrt{\rho_h}\uu_h\)、\(W_h=\sqrt{\mathcal J}\ww_h\)、
+\(\bm\omega_h=\tfrac12\curl\uu_h\)，
+\(f_a^{n+1}=\dta^x\ha^{n+1}+\lambda\ha^{n+1}\)，其中 \(\dta^x\) 在同一物理点
+取普通 BDF2。\(a_u,a_w\) 及式 \eqref{eq:skew} 的对流型在当前网格积分。
+求 \((\uu_h,p_h,\ww_h,\varphi_h,\mm_h)\) 使以下各式对相应有限元测试成立。
+\begin{subequations}\label{eq:discrete}
+\begin{align}
+ &\ip{\Dt U_h}{\sqrt{\rho_h}\vv_h}{\Omega}
+  +c_{\rho_h}^{\Omega}(\bv_h;\uu_h,\vv_h)+a_u(\uu_h,\vv_h)
+  -\ip{p_h}{\divg\vv_h}{\Omega}+\ip{\divg\uu_h}{q_h}{\Omega}\notag\\
+ &\qquad-2\ip{\nu_r(\ww_h-\bm\omega_h)}{\curl\vv_h}{f}
+  =\mu\Wmag_h(\vv_h,\mm_h^*;\HH_h)
+    +\frac{\gamma r}{Q_h}L_h(\vv_h),\label{eq:disc-u}\\
+ &\ip{\Dt W_h}{\sqrt{\mathcal J}\zz_h}{f}
+  +c_{\mathcal J}^{f}(\bv_h;\ww_h,\zz_h)+a_w(\ww_h,\zz_h)
+  +4\ip{\nu_r(\ww_h-\bm\omega_h)}{\zz_h}{f}
+  =\mu\ip{\mm_h^*\times\HH_h}{\zz_h}{f},\label{eq:disc-w}\\
+ &\ip{\Dt\HH_h}{\ggv_h}{\Omega}
+  +\Kgrid_{\tau,h}(\HH_h,\ggv_h)
+  +\lambda\ip{(1+\chi_h)\HH_h}{\ggv_h}{\Omega}\notag\\
+ &\qquad+\Wmag_h(\uu_h,\mm_h^*;\ggv_h)
+     +\ip{\ww_h\times\mm_h^*}{\ggv_h}{f}
+  =\ip{f_a^{n+1}}{\ggv_h}{\Omega},
+   \qquad \ggv_h=\nabla\psi_h,\quad\psi_h\in S_h,\label{eq:disc-H}\\
+ &\ip{\Dt\mm_h}{\bm\ell_h}{f}
+  +c_{{\rm DG},h}(\bv_h;\mm_h,\bm\ell_h)
+  +\lambda\ip{\mm_h-\chi_f\HH_h}{\bm\ell_h}{f}
+  -\ip{\ww_h^*\times\mm_h}{\bm\ell_h}{f}=0.\label{eq:disc-m}
+\end{align}
+\end{subequations}
+这里 \(\chi_h=\chi_f\mathbf1_{\Omega_{f,h}^{n+1}}\)。
+式 \eqref{eq:disc-u}--\eqref{eq:disc-H} 与 \eqref{eq:surf-power} 的 SAV 方程
+在给定载体几何上组成线性体域与标量主块，\eqref{eq:disc-m} 接着给出本步磁化。
+初始层由 \eqref{eq:gauss} 的有限元式给出磁势并取 \(r^0=Q_h^0\)。
+给定第 \(0,1\) 层后使用本节的 BDF2 方程。若用后向欧拉起步，时间项都取一层差分，
+体域历史用同一等距传递，星号量只作一次普通拉回，网格项取 \(\mathcal A_0/(2\tau)\)。
+此时同样可以逐项相消耦合功。
+
+\section{全离散能量稳定性}\label{sec:energy}
+
+\subsection{两层能量和时间差分余项}
+对 \(v\) 所在的第 \(k\) 层全域或铁磁相，统一记范数为 \(\|\cdot\|_k\)，定义
+\begin{equation}\label{eq:G}
+\begin{aligned}
+ G_v^k&=\tfrac14\bigl(\|v^k\|_k^2+
+              \|2v^k-\Pd_{k-1\to k}v^{k-1}\|_k^2\bigr),\\
+ R_v^{n+1}&=\tfrac14\|v^{n+1}-2\Pd_n v^n+\Pd_{n-1}v^{n-1}\|_{n+1}^{2}.
+\end{aligned}
+\end{equation}
+对实标量 \(r\) 取普通绝对值及恒等传递。BDF2 的二次恒等式及 \eqref{eq:transfer} 给出
+\begin{equation}\label{eq:Gid}
+  \tau(\Dt v^{n+1},v^{n+1})_{n+1}=G_v^{n+1}-G_v^n+R_v^{n+1}.
+\end{equation}
+其中旧层的组合以
+\(2\Pd_n v^n-\Pd_{n-1}v^{n-1}=\Pd_n(2v^n-\Pd_{n-1\to n}v^{n-1})\)
+进入当前范数，故其值恰等于旧层范数。
+用 \(U_h,W_h,\mm_h,\HH_h,r\) 依次作 \(v\)，取
+\begin{equation}\label{eq:energy-def}
+\begin{aligned}
+ \mathcal E_h^k
+ &=G_{U_h}^k+G_{W_h}^k+\frac{\mu}{\chi_f}G_{\mm_h}^k+\mu G_{\HH_h}^k+2G_r^k,\\
+ \mathcal R_h^{n+1}
+ &=R_{U_h}^{n+1}+R_{W_h}^{n+1}
+  +\frac{\mu}{\chi_f}R_{\mm_h}^{n+1}+\mu R_{\HH_h}^{n+1}+2R_r^{n+1},\\
+ D_{\rm DG}^{n+1}
+ &=\frac{\mu}{2\chi_f}\sum_{F\in\mathcal F_f^\circ}
+       \int_F |b_F|\,|[\mm_h^{n+1}]|^2\dd s .
+\end{aligned}
+\end{equation}
+离散 \(D_{\rm visc}^{n+1}\) 和 \(D_{\rm rel}^{n+1}\) 由
+\eqref{eq:contenergy} 在当前网格上代入当前离散场得到。
+
+\begin{theorem}[逐步能量律]\label{thm:energy}
+设两层历史 ALE 映射由保向的逐相双射复合得到，\(\tau>0\) 为固定步长。
+各方程使用同一界面几何与磁功，历史内积及耗散按定义积分，
+并以同一求积计算成对的功。满足 \eqref{eq:surface} 时，
+全离散系统 \eqref{eq:discrete} 的解满足
+\begin{equation}\label{eq:totalid}
+\begin{aligned}
+ &\mathcal E_h^{n+1}-\mathcal E_h^n+\mathcal R_h^{n+1}
+   +\tau(D_{\rm visc}^{n+1}+D_{\rm DG}^{n+1}+D_{\rm rel}^{n+1})\\
+ &\hspace{15mm}=\mu\tau\ip{f_a^{n+1}}{\HH_h^{n+1}}{\Omega}.
+\end{aligned}
+\end{equation}
+由 Young 不等式 \(\mu(f_a^{n+1},\HH_h^{n+1})_\Omega
+\le \frac{\mu}{2\lambda}\|f_a^{n+1}\|_\Omega^2
++\frac{\mu\lambda}{2}\|\HH_h^{n+1}\|_\Omega^2\) 进一步得到
+\begin{equation}\label{eq:totalineq}
+\begin{aligned}
+ &\mathcal E_h^{n+1}-\mathcal E_h^n+\mathcal R_h^{n+1}
+  +\tau\left(D_{\rm visc}^{n+1}+D_{\rm DG}^{n+1}
+      +D_{\rm rel}^{n+1}-\tfrac{\mu\lambda}{2}\norm{\HH_h^{n+1}}{\Omega}^2\right)\\
+ &\hspace{15mm}\le \frac{\mu\tau}{2\lambda}\norm{f_a^{n+1}}{\Omega}^2 .
+\end{aligned}
+\end{equation}
+式 \eqref{eq:relax} 保证左端耗散非负。对时间层求和可得到累积能量估计，
+无外磁场时 \(\mathcal E_h^n\) 逐步不增。
+\end{theorem}
+
+\begin{proof}
+依次取 \((\vv_h,q_h)=(\uu_h,p_h)\)、\(\zz_h=\ww_h\)、\(\psi_h=\varphi_h\)、
+\(\bm\ell_h=\mm_h\)。将各方程分别乘 \(\tau,\tau,\mu\tau,\mu\tau/\chi_f\)，
+再加上 \eqref{eq:surf-power} 乘 \(\tau\) 后写在左端的等式。
+\begin{enumerate}
+ \item 压力与不可压缩项、体域反对称输运、磁势的网格反对称项全部对消或为零。
+       DG 项只余 \(D_{\rm DG}^{n+1}\)，磁化方程的自旋交叉项对自身为零。
+ \item 动量右端的 \(\mu\Wmag_h(\uu_h,\mm_h^*;\HH_h)\) 与磁势左端完全相同。
+       自旋方程的磁矩通过标量三重积与磁势方程的 \(\mu(\ww_h\times\mm_h^*,\HH_h)_f\) 相消。
+       转动黏性两项之和为 \(4\|\sqrt{\nu_r}(\ww_h-\bm\omega_h)\|_f^2\)。
+ \item 毛细功由 \eqref{eq:surf-power} 接入 \(2\tau r\,\dta r\)。
+       该项给出 \(2(G_r^{n+1}-G_r^n+R_r^{n+1})\)。
+       对四个体域时间项使用 \eqref{eq:Gid}，磁化与磁场松弛项按 \eqref{eq:relax} 配方，
+       即得 \eqref{eq:totalid}。
+\end{enumerate}
+\end{proof}
+
+\subsection{能量律所控制的量}
+式 \eqref{eq:totalineq} 对每个满足几何条件的时间步成立。
+其中表面项是 SAV 两层能量
+\(2G_r^k=\tfrac12(|r^k|^2+|2r^k-r^{k-1}|^2)\)。
+若采用以实际界面面积闭合的格式，记动量方程右端自测试时的毛细功为
+\(\mathcal W_{\Gamma,h}^{n+1}\)。体域证明可直接沿用，所需的几何关系为
+\[
+ \tau\,\mathcal W_{\Gamma,h}^{n+1}
+ \ \le\ -\gamma\bigl(|\Gamma_h^{n+1}|-|\Gamma_h^n|\bigr).
+\]
+这时把实际面积能与体域 BDF2 能量相加。当前定理使用 \eqref{eq:surf-power}
+给出的 SAV 闭合。
+
+连续磁静力约束由 \eqref{eq:firstweak} 和相容初值恢复。
+对于采用外推磁化的 \eqref{eq:disc-H}，逐层磁静力残差
+\(R_h^k(\psi_h)=(\HH_h^k+\widetilde{\mm}_h^k-\ha^k,\nabla\psi_h)_\Omega\)
+应另行检查。即使网格固定，以 \(\nabla\psi_h|_f\) 检验磁化方程并与磁势方程相加，也得到
+\begin{equation}\label{eq:gaussdefect}
+\begin{aligned}
+ (\dta+\lambda)R_h^{n+1}(\psi_h)
+  ={}&-c_{{\rm DG},h}(\bv_h;\mm_h,\ggv_h|_f)-\Wmag_h(\uu_h,\mm_h^*;\ggv_h)\\
+     &+\ip{\ww_h^*\times\mm_h-\ww_h\times\mm_h^*}{\ggv_h}{f}.
+\end{aligned}
+\end{equation}
+这一式右端一般有外推和输运余项。全离散结论是 \eqref{eq:totalid}--\eqref{eq:totalineq}。
+时空收敛阶按既定计划由数值实验测量。
+
+\section*{推导来源}
+\begin{itemize}
+ \item 原始贴体 ALE 稿 \emph{A Fitted ALE Finite Element Method for a Sharp-Interface
+ Two-Phase Rosensweig Model} 的连续方程、历史传递和 SAV 弱界面方程。
+ \item 工作笔记《固定连接的局部 ALE 更新》给出最小偏移、成块恢复和两层历史。
+ 《贴体 ALE 网格上的磁势重构》给出反对称网格项及旧面精确积分。
+ \item 结构流体的界面线动量和内部角动量平衡见
+ Chaves 与 Rinaldi，\emph{Physics of Fluids} 26 (2014), 042101。
+ \href{https://doi.org/10.1063/1.4869856}{论文}
+ \item 控制图的距离包络使用 McShane 的 Lipschitz 延拓构造。
+ 分片仿射网格的全局双射条件见 Lipman。
+ \href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{McShane (1934)}
+ \quad \href{https://arxiv.org/abs/1310.0955}{Lipman (2014)}
+\end{itemize}
+
+\end{document}

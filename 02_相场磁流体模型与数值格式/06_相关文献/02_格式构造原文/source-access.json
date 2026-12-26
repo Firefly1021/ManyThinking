@@ -1,0 +1,84 @@
+[
+  {
+    "id": "shen-yang-2015",
+    "url": "https://www.math.purdue.edu/~shen7/pub/SheY15.pdf",
+    "path": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-construction-literature\\sources\\shen-yang-2015.pdf",
+    "pages": 18,
+    "sha256": "e72e30f0bcdfbe8c3d26fd46726eff6a59242c0d2e2e2b8f22d65f2f8616424a",
+    "status": "downloaded and text extracted"
+  },
+  {
+    "id": "guermond-shen-2003",
+    "url": "https://www.oden.utexas.edu/media/reports/2003/0307.pdf",
+    "path": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-construction-literature\\sources\\guermond-shen-2003.pdf",
+    "pages": 17,
+    "sha256": "9dc882945c1ce38a26cee10fb61608a572c507bb39bb87ee3433324b3b61d3fe",
+    "status": "downloaded and text extracted"
+  },
+  {
+    "id": "pyo-shen-2007",
+    "url": "https://www.math.purdue.edu/~shen7/pub/gauge.pdf",
+    "path": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-construction-literature\\sources\\pyo-shen-2007.pdf",
+    "pages": 17,
+    "sha256": "52c4bc9ba79fae95fe427d3b398298e939c01e51ded0b7f3524869b81302872b",
+    "status": "downloaded and text extracted"
+  },
+  {
+    "id": "shen-yang-2010",
+    "url": "https://www.math.purdue.edu/~shen7/pub/CH_phase_field.pdf",
+    "path": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-construction-literature\\sources\\shen-yang-2010.pdf",
+    "pages": 16,
+    "sha256": "41f90504e6faf3ba6df3b45ebc8efea66b11e974685432fe9d9cd0950d2e985a",
+    "status": "downloaded and text extracted"
+  },
+  {
+    "id": "fhd2021",
+    "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2021 - Decoupled, Linear, and Unconditionally Energy Stable Fully Discrete Finite Element Numerical Scheme for a Two-Phase Ferrohydrodynamics Model.pdf",
+    "pages": 27,
+    "sha256": "1605c98e632b7239fe83510d3b0a5597c2b0f93acaf0c47431cff537b7bfd7f2",
+    "status": "local original read only; text extracted"
+  },
+  {
+    "id": "rosen2025",
+    "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2025 - Efficient Fully Discrete Finite Element Scheme for the Ferrohydrodynamic Rosensweig Model and Simulations of Ferrofluid Rotational Flow Problems.pdf",
+    "pages": 31,
+    "sha256": "dc505ba314c1cb280633e0a620b7cb7a53751a70e50615913899ade3745a7e0f",
+    "status": "local original read only; text extracted"
+  },
+  {
+    "id": "sharp2026",
+    "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\04_两相铁磁流体_尖锐界面方法\\2026 - Sharp interface modeling and simulations of two-phase ferrofluid flows.pdf",
+    "pages": 19,
+    "sha256": "5c187874f3387b46bcba5bcf0e835c4723a5118acc4cf8343174c85829c4a89d",
+    "status": "local original read only; text extracted"
+  },
+  {
+    "id": "nst2015",
+    "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\02_单相铁磁流体数值方法\\2015 - The equations of ferrohydrodynamics - modeling and numerical methods.pdf",
+    "pages": 38,
+    "sha256": "e804512ec7ac0597adccf40c13d072158ec656d7e1f39f610238292d9c51df52",
+    "status": "local original read only; text extracted"
+  },
+  {
+    "id": "nonisothermal2026",
+    "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\07_相场与一般两相流\\2026 - A fully discrete decoupled scheme and applications for non-isothermal two-phase flow model with different viscosities and thermal diffusivities.pdf",
+    "pages": 24,
+    "sha256": "ac8eb4f569063e76826b6a2b8111cd921212633c47da10b148cac987a0695d6c",
+    "status": "local original read only; text extracted"
+  },
+  {
+    "id": "fhd2025two",
+    "path": "D:\\CelianFile\\CelianFile\\Article\\FHD\\03_两相铁磁流体_相场方法\\2025 - A decoupled, linear, unconditionally stable, and fully discrete finite element scheme for two-phase ferrofluid flows with different densities and viscosities.pdf",
+    "pages": 24,
+    "sha256": "9305adec3a7b644df3408bd79a5f58188b47492308cb543b32f061fee8398c85",
+    "status": "local original read only; text extracted"
+  },
+  {
+    "id": "layton-trenchea-2011-report",
+    "url": "https://www.mathematics.pitt.edu/sites/default/files/research-pdfs/CNLFstabilityEXPANDED.pdf",
+    "path": "D:\\CelianFile\\思想的源泉\\research\\2026-10-23-construction-literature\\sources\\layton-trenchea-2011-report.pdf",
+    "pages": 17,
+    "sha256": "15ac92faf47630a3655c4cb71b8931300793f992280217ff6f173207bc4fc4d2",
+    "status": "downloaded and text extracted; author report, not asserted identical to final journal article"
+  }
+]

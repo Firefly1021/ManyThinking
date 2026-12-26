@@ -1,0 +1,371 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools,booktabs,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={磁通量散度的 ALE--BDF2 递推估计},pdfauthor={两相 Rosensweig 模型研究笔记}}
+\linespread{1.13}
+\setlength{\emergencystretch}{2.6em}
+\setlength{\parskip}{.3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 两相 Rosensweig 模型\quad 时间半离散误差估计}
+\fancyhead[R]{\small 式 (43) 的散度递推}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=.15em,afterskip=.48em},
+subsection={format=\large\bfseries,beforeskip=.55em,afterskip=.15em}}
+\raggedbottom
+\newcommand{\A}{\bm A}
+\newcommand{\U}{\bm U}
+\newcommand{\W}{\bm W}
+\newcommand{\M}{\bm M}
+\newcommand{\HH}{\bm H}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\Ss}{\bm S}
+\newcommand{\RR}{\bm R}
+\newcommand{\CC}{\bm C}
+\newcommand{\GG}{\bm G}
+\newcommand{\N}{\bm\nu}
+\newcommand{\bd}{\bm d}
+\newcommand{\B}{\bm B}
+\newcommand{\Y}{\bm Y}
+\newcommand{\V}{\bm V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dt}{D_2}
+\newcommand{\Dh}{\mathcal D_\tau}
+\newcommand{\LL}{\mathcal L_\tau}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\en}{\mathcal E}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\av}[1]{\{#1\}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\inn}[2]{\left(#1,#2\right)}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\wh}{\widehat}
+\newcommand{\pder}{\partial}
+\newcommand{\pr}{\mathfrak D_\tau}
+\newcommand{\eqn}[1]{\tag{#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 磁通量散度的 ALE--BDF2 递推估计\par}
+\vspace{.4em}
+{\large 从磁化与磁势的联合方程到分相二阶估计\par}
+\end{center}
+\noindent
+\textbf{结论与范围。}第 2--3 页给出精确的散度方程和交换项。第 4--5 页证明带界面项的能量估计，并给出一组充分条件。第 6--7 页给出结论并核对网格更新。全文只离散时间，保留原格式的历史权重。本文给出条件性结论，未假定各时间层自动满足静磁约束。
+
+\section{从联合方程出发}
+取 $k=n+1$，$\lambda=1/\varsigma>0$。在时刻 $t_k$，磁性相 $\Omega_f^k$ 为正侧，非磁性相 $\Omega_n^k$ 为负侧。$\N$ 从正侧指向负侧。体积分按相相加，$\M$ 在负侧取零。以下均在同一光滑分相 ALE 映射上比较。设
+\[
+ \HH^k=\nabla\Phi^k,\quad \A^k=\bm a^{*,k},\quad
+ \Ss^k=\M^{*,k}+\HH^k-\ha^k,\qquad q^k=\dv \Ss^k\ \text{（相内）}.
+\]
+在固定参考点记 $Ev^k=2v^{k-1}-v^{k-2}$，$\delta v^k=v^k-v^{k-1}$，$\delta^2=I-E$。再令
+\[
+ b=\A\cdot\N,\qquad \bd=((\U-\A)\cdot\N)\M^{*,+},\qquad
+ \LL v=\Dh v-(\A\cdot\nabla)v-\tfrac12(\dv\A)v .
+\]
+省略当前层上标。对连续、分相光滑的 $\psi$，前面推导的式 (43) 可写为
+\begin{equation}
+ ((\LL+\lambda)\Ss-\RR,\nabla\psi)_\Omega
+ +\ip{b[\Ss]+\bd}{\av{\nabla\psi}}_{\Gamma}=0 .
+ \eqn{43}
+\end{equation}
+为保留外场在固定物理点的 BDF2 差分 $\dt^x$，右端完整写为
+\begin{align*}
+ \RR={}&(\TT-\TT_*)\M^*+[\LL+\TT_*,E]\M
+       -\lambda\chi\,\delta^2\HH+(\dt^x\ha-\LL\ha),\\
+ \TT(\bm v,\bm z)\bm y={}&(\bm v\cdot\nabla)\bm y
+            +\tfrac12(\dv\bm v)\bm y-\bm z\times\bm y .
+\end{align*}
+其中 $\TT=\TT(\U,\W)$，$\TT_*=\TT(\U^*,\W^*)$，$[L,E]=LE-EL$。若磁化方程从 $k=2$ 开始使用 BDF2，则外推前两层方程所得的 (43) 从 $k=4$ 开始使用。
+
+取 $\psi$ 紧支于任一相内，得到
+\begin{equation}
+ \dv(\LL\Ss)+\lambda q=\dv\RR .
+ \eqn{48}
+\end{equation}
+这一步只用梯度检验。不能由 (43) 推出对应的向量方程逐点成立。下文把散度作用到历史数据上时，必须计入每层坐标变换的导数。
+\par\textbf{要处理的交换项。}连续时设 $\pder_t^\bullet=\pder_t+\bm a\cdot\nabla$。在每相内有
+\[
+ \dv(\pder_t^\bullet\Ss)-\pder_t^\bullet q
+ =\sum_{i,j}\pder_i a_j\,\pder_j S_i .
+\]
+这一项与网格输运的对应项抵消。离散后还须处理 $s_k=\sqrt{J_k}$ 的空间变化。
+
+\newpage
+\section{用 Piola 恒等式分离交换项}
+设 $\bm x=\Psi^k(\widehat{\bm x})$，$F_k=\nabla_{\hat x}\Psi^k$，$J_k=\det F_k>0$，
+$s_k=\sqrt{J_k}$，$\wh v^k=v^k\circ\Psi^k$。在固定参考点定义 BDF2 差分
+\[
+ \dt v^k=(3v^k-4v^{k-1}+v^{k-2})/(2\tau).
+\]
+原格式保持 $\wh{\Dh \Ss}^{\,k}=s_k^{-1}\dt(s\wh{\Ss})^k$。作代数代换
+\[
+ \Y^k=s_k\wh{\Ss}^k,\qquad P_k=s_k F_k^{-1},\qquad
+ r^k=J_k\wh q^k=\dv_{\hat x}(P_k\Y^k).
+\]
+最后一个等式即 Piola 恒等式。引入只用于证明的表达式
+\begin{equation}
+ \wh{\pr\Ss}^{\,k}=\frac{F_k}{J_k}\dt(P\Y)^k,\qquad
+ \wh{\dv(\pr\Ss)}^{\,k}=\frac1{J_k}\dt r^k .
+ \eqn{49}
+\end{equation}
+第二式严格成立，因为 $\dv_{\hat x}$ 与 $\dt$ 可交换。这里没有替换原算法中的 $\Dh$。相关连续恒等式见
+\href{https://arxiv.org/pdf/2606.28914\#page=5}{Beir\~ao da Veiga、G\'omez 和 Haile，2026，引理 2.3--2.4}。下述离散余项由原稿半密度权重直接算出。
+
+\subsection{原格式与式 (49) 的差}
+约定 $(\nabla\A)_{ij}=\partial_j A_i$，张量散度按行计算。令
+\[
+ B(\A)=\tfrac12(\dv\A)I-\nabla\A,\qquad
+ \CC=\Dh\Ss+B(\A)\Ss-\pr\Ss,\qquad
+ K=\Ss\otimes\A-\A\otimes\Ss .
+\]
+直接展开 $\dv K$ 得
+\[
+ \dv K=(\A\cdot\nabla)\Ss+(\dv\A)\Ss-(\Ss\cdot\nabla)\A-\A q .
+\]
+整理各项，得到
+\begin{equation}
+ \boxed{\LL\Ss=\pr\Ss-\dv K-\A q+\CC.}
+ \eqn{50}
+\end{equation}
+由于 $K^{T}=-K$，有 $\dv\dv K=0$。置 $\GG=\RR-\CC$。在 (48) 中代入 (49)--(50)，得到每相中的精确递推
+\begin{equation}
+ \boxed{\frac{1}{J_k}\dt r^k
+   -\wh{\dv(\A^k q^k)}+\lambda\wh q^k=\wh{\dv\GG^k}.}
+ \eqn{51}
+\end{equation}
+这里 $J_k^{-1}\dt r^k$ 是标量守恒形式的差分。若直接将 $\dv\Dh\Ss$ 换成 $\Dh q$，就会漏掉坐标变换和 Jacobian 对空间的导数。式 (51) 将它们与网格输运合并，右端只需估计 $\dv\CC$。
+\par\textbf{与通常交换子的关系。}若用原格式的标量 $\LL q$ 作比较，由 (51) 的代数推导可得
+\[
+ (\dv\LL\Ss-\LL q)^{\wedge}
+ =\wh{\dv\CC}+J_k^{-1}\dt r^k-
+ s_k^{-1}\dt(s\wh q)^k-\tfrac12\wh{(\dv\A)q}.
+\]
+直接保留守恒差分就能把后面三个标量项包含在能量计算中。
+
+\newpage
+\section{交换项何时具有二阶精度}
+\subsection{一个 BDF2 乘积恒等式}
+对任意矩阵序列 $P_k$ 和向量序列 $\Y^k$，把三个时间层展开可得
+\begin{align}
+ \dt(P\Y)^k={}&P_k\dt\Y^k+(\dt P)^k\Y^k
+ -\frac{\delta P_k}{\tau}\delta^2\Y^k
+ -\frac{\delta^2P_k}{2\tau}(\Y^k-\Y^{k-2}).
+ \eqn{52}
+\end{align}
+的确，乘积余项乘以 $2\tau$ 等于
+$-4\delta P_k\,\delta\Y^k+(P_k-P_{k-2})(\Y^k-\Y^{k-2})$。
+由 $P_k=s_k F_k^{-1}$，式 (50) 中的 $\CC$ 精确等于
+\begin{equation}
+ \boxed{\begin{aligned}
+ \wh\CC^k=\frac{F_k}{J_k}\bigg[&
+ \big(P_k\wh{B(\A^k)}-(\dt P)^k\big)\Y^k\\
+ &+\frac{\delta P_k}{\tau}\delta^2\Y^k+
+ \frac{\delta^2 P_k}{2\tau}(\Y^k-\Y^{k-2})\bigg]. 
+ \end{aligned}}
+ \eqn{53}
+\end{equation}
+
+\subsection{几何系数的一阶主项}
+令 $\V^k\circ\Psi^k=\dt\Psi^k$。设分相映射及其逆在 $W^{2,\infty}$ 一致有界，且
+\[
+ J_k\ge c_0>0,\qquad \|\delta^j\Psi^k\|_{W^{2,\infty}}\le C\tau^j,\qquad j=1,2.
+\]
+对映射函数 $P(\Psi)=\sqrt{\det F}\,F^{-1}$ 求方向导数得
+\[
+ P'(\Psi^k)[\wh\V^k]=P_k\wh{B(\V^k)} .
+\]
+对两个历史层在 $\Psi^k$ 处作二阶 Taylor 展开。线性项合成 $P'(\Psi^k)[\dt\Psi^k]$。二次项中出现的张量满足
+\[
+ -4(\delta\Psi^k)^{\otimes 2}+(2\delta\Psi^k-\delta^2\Psi^k)^{\otimes 2}=O(\tau^3).
+\]
+三次余项也是 $O(\tau^3)$。除以 $2\tau$ 得
+\[
+ (\dt P)^k=P_k\wh{B(\V^k)}+O_{W^{1,\infty}}(\tau^2).
+\]
+由式 (53) 和 $\|\delta^jP_k\|_{W^{1,\infty}}\le C\tau^j$，取分相范数得到
+\begin{equation}
+ \begin{aligned}
+ \|\CC^k\|_{H^1}\le C\big[&
+ (\tau^2+\|\A^k-\V^k\|_{W^{2,\infty}})\|\Y^k\|_{H^1}
+ +\|\delta^2\Y^k\|_{H^1}\\
+ &+\tau(\|\delta\Y^k\|_{H^1}+\|\delta\Y^{k-1}\|_{H^1})\big].
+ \end{aligned}\eqn{54}
+\end{equation}
+故若 $\|\delta^j\Y^k\|_{H^1}\le C\tau^j$，$j=0,1,2$，且
+$\|\A^k-\V^k\|_{W^{2,\infty}}\le C\tau^2$，就有 $\|\dv\CC^k\|_0\le C\tau^2$。
+这是对时间离散解正则性的要求，精确解的正则性本身不能代替它。
+
+\newpage
+\section{分相能量估计和移动界面}
+设 $\N$ 从正侧指向负侧，$[\cdot]$ 取正侧减负侧。外壁上 $\A\cdot\bm n=0$。直接用 $q^k$ 检验 (51)，网格输运在右端给出
+\[
+ (\dv(\A q),q)_{\Omega_f\cup\Omega_n}
+ =\tfrac12(\dv\A,q^2)+\tfrac12\int_\Gamma b[q^2]\,\dd s .
+\]
+单凭 $q$ 的体 $L^2$ 能量无法控制该迹。下面的加权检验只需要 $q$ 的跳跃。
+
+\subsection{把两侧的迹降为一个跳跃}
+取 $b=\A\cdot\N$ 的光滑延拓 $\widetilde b$，其空间一阶导数和拉回后的一阶时间差商一致有界。在两相选择
+\[
+ w_+=1-\epsilon\widetilde b,\qquad w_-=1+\epsilon\widetilde b,
+ \qquad \tfrac12\le w_\pm\le\tfrac32 ,
+\]
+其中 $\epsilon>0$ 固定。取检验函数 $wq$，输运项化为
+\[
+ (\dv(\A q),wq)=
+ \tfrac12(w\dv\A-\A\cdot\nabla w,q^2)
+ +\tfrac12\int_\Gamma b[wq^2]\,\dd s .
+\]
+由配方，逐点有
+\begin{align}
+ \tfrac12 b[wq^2]
+ &= b[q]\av q-\epsilon b^2\big(\av q^2+[q]^2/4\big)
+ \le (4\epsilon)^{-1}[q]^2 .
+ \eqn{55}
+\end{align}
+在 $b=0$ 处原被积函数为零，下文只计入 $\Gamma_*^k=\{x\in\Gamma^k:b^k(x)\ne0\}$。
+
+\subsection{BDF2 递推}
+在固定参考区域令 $\omega^k=\wh w^k/J_k$，$\|v\|_{\omega^k}^2=\int\omega^k|v|^2$，
+\[
+ \en_k=\|r^k\|_{\omega^k}^2+\|2r^k-r^{k-1}\|_{\omega^k}^2.
+\]
+时间项为 $(\dt r^k,\omega^k r^k)$。使用恒等式
+\[
+ 2(3a-4b+c)a =a^2+(2a-b)^2-b^2-(2b-c)^2+(a-2b+c)^2 ,
+\]
+时间项的 $4\tau$ 倍等于
+\relax
+$\en_k-\en_{k-1}^{(k)}+\|\delta^2r^k\|_{\omega^k}^2$，其中 $\en_{k-1}^{(k)}$ 用当前权。由于 $\|\delta\omega^k\|_\infty\le C\tau$，有 $\en_{k-1}^{(k)}\le(1+C\tau)\en_{k-1}$。由 (55) 及 Young 不等式得
+\begin{equation}
+ \boxed{\begin{aligned}
+ (1-C\tau)\en_k+\|\delta^2r^k\|_{\omega^k}^2
+     +2\lambda\tau\|q^k\|_{w^k}^2
+ &\le (1+C\tau)\en_{k-1}\\
+ &\quad+C\tau\big(\|\dv\GG^k\|_0^2+
+       \|[q^k]\|_{0,\Gamma_*^k}^2\big).
+ \end{aligned}}\eqn{56}
+\end{equation}
+这里 $\|\cdot\|_{w^k}$ 是物理区域上的加权范数。权函数仅用于检验，算法不变。
+
+\newpage
+\section{如何从式 (43) 估计界面跳跃}
+令 $g=[\Ss\cdot\N]$，$J_{\Gamma,k}$ 为界面面积 Jacobian。检验函数在界面上的值和法向导数可以分别指定。取零迹、任意法向导数的检验函数，由 (43) 得
+\begin{equation}
+ b g=-\bd\cdot\N .\eqn{57}
+\end{equation}
+反对称张量 $K$ 与 $\nabla^2\psi$ 的内积为零。在界面邻域取检验函数，式 (50) 中 $-\dv K$ 的贡献与式 (43) 的面项相加，得到
+\[
+ -\ip{b[\Ss]-\A g}{\av{\nabla\psi}}_\Gamma
+ +\ip{b[\Ss]+\bd}{\av{\nabla\psi}}_\Gamma
+ =\ip{\A g+\bd}{\nabla_\Gamma\psi}_\Gamma .
+\]
+等号右端的向量由 (57) 知为切向。再用法向通量的 Piola 恒等式
+\[
+ \wh{[(\pr\Ss)\cdot\N]}^{\,k}
+ =J_{\Gamma,k}^{-1}\dt(J_\Gamma\wh g)^k ,
+\]
+对任意界面迹作曲面分部积分，得到
+\begin{equation}
+ \boxed{ b[q]=J_{\Gamma,k}^{-1}\dt(J_\Gamma\wh g)^k
+ +\lambda g-\dv_\Gamma(\A g+\bd)-[\GG\cdot\N]. }\eqn{58}
+\end{equation}
+式中参考量已推回当前界面。该式在界面内部成立。若有接触线，先取支撑避开接触线的检验函数。在有足够光滑性的条件下，内部等式几乎处处成立即可用于 (56)。
+
+\subsection{一组允许法向速度变号的充分条件}
+将界面函数拉回参考界面度量，假定系数与变换一致光滑，其中 $b$ 的一阶时间差商在 $C^2$ 中有界。进一步假设
+\[
+ \|\bd^k\|_{C^3}+\|\delta(\bd\cdot\N)^k/\tau\|_{C^2}
+ +\|[\GG^k\cdot\N^k]\|_{C^1}\le C\tau^2 .
+\]
+设 $b$ 的零点可由一致光滑局部坐标表示为 $y_1=0$，且 $b=y_1 c(y)$，$|c|\ge c_0>0$，覆盖之外 $|b|\ge c_0$。对有边界的界面，要求零点坐标也适用于边界。此时
+$\|v\|_{C^j}\le C\|bv\|_{C^{j+1}}$，$j=0,1,2$。事实上，局部可用
+\[
+ v(y)=c(y)^{-1}\int_0^1\pder_1(bv)(t y_1,y')\,\dd t .
+\]
+由 (57) 得 $\|g^k\|_{C^2}\le C\tau^2$。再用
+\[
+ b^k\frac{\delta g^k}{\tau}=
+ -\frac{\delta(\bd\cdot\N)^k}{\tau}-\frac{\delta b^k}{\tau}g^{k-1}
+\]
+得 $\|\delta g^k/\tau\|_{C^1}\le C\tau^2$。故 (58) 右端在 $C^1$ 中为 $O(\tau^2)$，再用一次上述局部公式就有 $\|[q^k]\|_{0,\Gamma_*^k}\le C\tau^2$。这里要求所用的起步层也具备相应界面界。若 $b$ 始终为零，(56) 中界面项直接消失。一般退化零点需另证。
+
+\newpage
+\section{可以得到的二阶结论及其适用范围}
+\textbf{条件性命题。}设第 3--4 页的几何有界性成立。若 $\en_3\le C\tau^4$，且
+\begin{equation}
+ \tau\sum_{k=4}^{N}
+ \big(\|\dv\RR^k\|_0^2+\|\dv\CC^k\|_0^2+
+       \|[q^k]\|_{0,\Gamma_*^k}^2\big)\le C\tau^4,\eqn{59}
+\end{equation}
+则对充分小的 $\tau$ 和固定终止时刻 $T=N\tau$，迭代 (56)，使用 $(1+C\tau)/(1-C\tau)\le 1+C'\tau$ 以及 $\|q^k\|_{w^k}^2=\|r^k\|_{\omega^k}^2$，得
+\begin{equation}
+ \boxed{\max_{2\le k\le N}\|\dv\Ss^k\|_{0,\Omega_f^k\cup\Omega_n^k}
+ \le C_T\tau^2.}\eqn{60}
+\end{equation}
+式 (54)、(57)--(58) 给出了验证后两项的途径。第一项可由 (43) 右端分项检查。譬如，在参考区域若 $\Psi$ 是一致光滑轨迹的取样，$\bm a\circ\Psi=\partial_t\Psi$，外场光滑，且 $\wh{\U},\wh{\W},\wh{\M},\wh{\HH}$ 的第 $j$ 阶时间差分在 $C^3$ 中一致为 $O(\tau^j)$，$j=0,1,2$，则 $\|\RR^k\|_{H^1}\le C\tau^2$。这是充分条件之一。验证时把 $\LL+\TT_*$ 写成 $\dt$ 加变系数空间算子与历史平移。$\dt$ 与 $E$ 交换，余项逐一使用
+\[
+ C_k(Ev)^k-E(Cv)^k=(\delta^2 C_k)(Ev)^k+
+                          2(\delta C_{k-1})(\delta v^{k-1}).
+\]
+这里 $C_k$ 可为一阶空间算子。上述时间差分界还须由相应的时间半离散方程或独立正则性论证建立。
+
+\subsection{网格速度外推与实际位置更新的核对}
+若 $\Psi^k$ 来自同一充分光滑的时间轨迹，外推其瞬时速度有
+$\wh\A^k-\dt\Psi^k=O(\tau^2)$。若保留原稿局部 ALE 的界面顶点更新
+$x^k=x^{k-1}+\tau v^{k-1}$，且同一标号处 $\widehat A^k=2v^{k-1}-v^{k-2}$，则严格有
+\begin{equation}
+ \dt x^k-\widehat A^k=-\tfrac12(v^{k-1}-v^{k-2}).\eqn{61}
+\end{equation}
+在此种更新下，单由速度外推不能推出式 (54) 所需的匹配界。空间常平移的梯度为零，(53) 的几何主项仍可能消失。式 (61) 也不能据以判定求解变量的收敛阶。
+
+\textbf{逆估计的使用范围。}空间连续时没有有限元尺度 $h$。回到全离散后，可对适用的有限元函数使用迹逆估计。若直接把 $C\tau h^{-1}\en_k$ 留在递推中，所得 Gronwall 常数可能随 $h$ 恶化，因此这里采用式 (55)。本命题只控制相内散度，法向跳跃、外壁通量及其余未知量还需分别处理。
+\newpage
+\section{两项核对}
+\subsection{时间差分正则性可以怎样证明}
+式 (43) 的外推消去了右端显式的 $\nabla\delta^2\M$。式 (54) 仍含
+$\delta^2\Y=\delta^2(s\wh\Ss)$，其中包含磁化历史。故仅靠外推恒等式还不能断定已降低整个证明的时间正则性要求。
+
+令 $Z^k=s_k\wh\M^k$，把相内磁化方程写成 $\dt Z^k=f^k$，其中
+\[
+ f^k=s_k\big[(\A\cdot\nabla)\M+\tfrac12(\dv\A)\M
+             -\TT_*\M-\lambda\M+\lambda\chi\HH\big]^k\circ\Psi^k .
+\relax
+\]
+相邻两步相减，直接得到
+\[
+ 3\delta^2Z^k-\delta^2Z^{k-1}=2\tau\delta f^k .
+\]
+若 $\|\delta f^k\|_{H^1}\le C\tau$ 且 $\|\delta^2Z^2\|_{H^1}\le C\tau^2$，迭代公比为 $1/3$ 的递推即有 $\max_k\|\delta^2Z^k\|_{H^1}\le C\tau^2$。这给出磁化部分的一个证明入口。还须估计磁场的时间差分，并注意 $f$ 中的输运项需要空间正则性。
+
+\subsection{局部伸缩对交换项的检验}
+只检验算子，在二维小区域内取 $\Psi^k(X,Y)=(\gamma_k X,Y)$，
+$\Ss^k(x,y)=(x,-y)$，$\wh\A^k=(t_k X,0)$。虽然 $q^k=0$，仍有
+\[
+ \dv\CC^k=\dv\LL\Ss^k
+ =\frac{\dt(\gamma^{3/2})^k}{\gamma_k^{3/2}}
+   -\frac{\dt(\sqrt\gamma)^k}{\sqrt{\gamma_k}}-\frac{t_k}{\gamma_k}.
+\]
+比较同一速度 $v(t)=t$ 的两种取点方式。光滑轨迹取 $\gamma_k=1+t_k^2/2$。前向更新取 $\gamma_k=1+t_k(t_k-\tau)/2$。在 $t_k=1$ 代入上式，得到
+\[
+ \begin{array}{ccc}
+ \toprule
+ \tau & |\dv\CC^k|\ \text{（光滑轨迹取样）}
+      & |\dv\CC^k|\ \text{（前向更新）}\\
+ \midrule
+ 1/20&9.15914\times10^{-4}&1.78778\times10^{-2}\\
+ 1/40&2.30278\times10^{-4}&8.63531\times10^{-3}\\
+ 1/80&5.77228\times10^{-5}&4.24204\times10^{-3}\\
+ \bottomrule
+ \end{array}
+\]
+这里的差异反映式 (53) 中几何系数的匹配。这个试算未求解两相磁流体方程，不能代替式 (43) 右端的联合估计。
+\end{document}

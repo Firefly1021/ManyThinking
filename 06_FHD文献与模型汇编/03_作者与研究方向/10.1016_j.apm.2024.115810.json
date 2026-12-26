@@ -1,0 +1,845 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        8,
+        19
+      ]
+    ],
+    "date-time": "2026-08-19T19:17:16Z",
+    "timestamp": 1787167036340,
+    "version": "build-2736575974"
+  },
+  "reference-count": 44,
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2025-03-01T00:00:00Z",
+        "timestamp": 1740787200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2025-03-01T00:00:00Z",
+        "timestamp": 1740787200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2025-03-01T00:00:00Z",
+        "timestamp": 1740787200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-017"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2025-03-01T00:00:00Z",
+        "timestamp": 1740787200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2025-03-01T00:00:00Z",
+        "timestamp": 1740787200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-012"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2025-03-01T00:00:00Z",
+        "timestamp": 1740787200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2025-03-01T00:00:00Z",
+        "timestamp": 1740787200000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-004"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100002941",
+      "name": "University of Santiago de Chile Directorate of Scientific and Technological Research",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "NTF23026"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "NTF23026"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100002941",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/100009047",
+      "name": "Shantou University",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/100009047",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    },
+    {
+      "DOI": "10.13039/501100001809",
+      "name": "National Natural Science Foundation of China",
+      "doi-asserted-by": "publisher",
+      "award": [
+        "12172203"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "12172203"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100001809",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "elsevier.com",
+      "sciencedirect.com"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Applied Mathematical Modelling"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2025,
+        3
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.apm.2024.115810",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2024,
+        11,
+        15
+      ]
+    ],
+    "date-time": "2024-11-15T11:50:14Z",
+    "timestamp": 1731671414000
+  },
+  "page": "115810",
+  "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 1,
+  "special_numbering": "C",
+  "title": [
+    "A numerical study of rupture of a ferrofluid interlayer in a sandwiched fluid system"
+  ],
+  "prefix": "10.1016",
+  "volume": "139",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0009-0004-3150-2019",
+      "authenticated-orcid": false,
+      "given": "Yongchao",
+      "family": "Zhang",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Xiangfan",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Weiwei",
+      "family": "She",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-4079-2519",
+      "authenticated-orcid": false,
+      "given": "Adnan",
+      "family": "Khan",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Xiaodong",
+      "family": "Niu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Decai",
+      "family": "Li",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "78",
+  "reference": [
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0001",
+      "series-title": "Ferrohydrodynamics",
+      "author": "Rosensweig",
+      "year": "2013"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0002",
+      "doi-asserted-by": "crossref",
+      "first-page": "A51",
+      "DOI": "10.1017/jfm.2022.504",
+      "article-title": "Magnetofluidic-based controlled droplet breakup: effect of non-uniform force field",
+      "volume": "944",
+      "author": "Shyam",
+      "year": "2022",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0003",
+      "doi-asserted-by": "crossref",
+      "first-page": "455",
+      "DOI": "10.1017/S0022112006003466",
+      "article-title": "The surface topography of a magnetic fluid: a quantitative comparison between experiment and numerical simulation",
+      "volume": "571",
+      "author": "Gollwitzer",
+      "year": "2007",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0004",
+      "doi-asserted-by": "crossref",
+      "first-page": "374",
+      "DOI": "10.1017/jfm.2017.739",
+      "article-title": "Labyrinthine and secondary wave instabilities of a miscible magnetic fluid drop in a Hele-Shaw cell",
+      "volume": "836",
+      "author": "Li",
+      "year": "2017",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0005",
+      "doi-asserted-by": "crossref",
+      "first-page": "389",
+      "DOI": "10.1017/jfm.2019.277",
+      "article-title": "The 2-3-4 spike competition in the Rosensweig instability",
+      "volume": "870",
+      "author": "Spyropoulos",
+      "year": "2019",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0006",
+      "doi-asserted-by": "crossref",
+      "first-page": "671",
+      "DOI": "10.1017/S0022112067001697",
+      "article-title": "The interfacial stability of a ferromagnetic fluid",
+      "volume": "30",
+      "author": "Cowley",
+      "year": "1967",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0007",
+      "unstructured": "R.E. Rosensweig, R. Kaiser, Study of ferromagnetic liquid, 1967, https://doi.org/NASA-CR-1407."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0008",
+      "article-title": "Small-amplitude static periodic patterns at a fluid–ferrofluid interface",
+      "volume": "474",
+      "author": "Groves",
+      "year": "2018",
+      "journal-title": "Proceedings of the Royal Society A: Math., Phys. Eng. Sci."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0009",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.colsurfa.2022.130911",
+      "article-title": "Impact dynamics of ferrofluid droplet on a PDMS substrate under the influence of magnetic field",
+      "author": "Shyam",
+      "year": "2023",
+      "journal-title": "Colloids Surf. A"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0010",
+      "article-title": "Impingement-assisted self-assembly of ferrofluid droplets under magnetic field",
+      "volume": "119",
+      "author": "Wang",
+      "year": "2021",
+      "journal-title": "Appl. Phys. Lett."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0011",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.69.066306",
+      "article-title": "Double Rosensweig instability in a ferrofluid sandwich structure",
+      "volume": "69",
+      "author": "Rannacher",
+      "year": "2004",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0012",
+      "doi-asserted-by": "crossref",
+      "first-page": "205",
+      "DOI": "10.1016/j.phpro.2010.11.046",
+      "article-title": "Deformation of a layer of ferrofluid, lying on a liquid substrate, subjected to the action of the magnetic field",
+      "volume": "9",
+      "author": "Bushueva",
+      "year": "2010",
+      "journal-title": "Phys. Procedia"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0013",
+      "doi-asserted-by": "crossref",
+      "first-page": "1771",
+      "DOI": "10.1007/s40544-022-0676-8",
+      "article-title": "Theory analyses and applications of magnetic fluids in sealing",
+      "volume": "11",
+      "author": "Li",
+      "year": "2023",
+      "journal-title": "Friction"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0014",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1002/advs.202102510",
+      "article-title": "Amphibious transport of fluids and solids by soft magnetic carpets",
+      "volume": "8",
+      "author": "Demirörs",
+      "year": "2021",
+      "journal-title": "Adv. Sci."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0015",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.3390/bios12030156",
+      "article-title": "Droplet manipulation under a magnetic field: a review",
+      "volume": "12",
+      "author": "Zhu",
+      "year": "2022",
+      "journal-title": "Biosensors"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0016",
+      "article-title": "Magnetic fluid bridge between two cones and a cylinder in the magnetic field of a current-carrying wire",
+      "volume": "185",
+      "author": "Perov",
+      "year": "2018",
+      "journal-title": "EPJ Web Conf."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0017",
+      "doi-asserted-by": "crossref",
+      "first-page": "340",
+      "DOI": "10.1134/S0015462809030028",
+      "article-title": "Stability of a steady-state discontinuity of a fluid layer on the surface of an immiscible fluid",
+      "volume": "44",
+      "author": "Bratukhin",
+      "year": "2009",
+      "journal-title": "Fluid Dyn."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0018",
+      "doi-asserted-by": "crossref",
+      "first-page": "707",
+      "DOI": "10.1134/S0015462811050048",
+      "article-title": "Behavior of a ferrofluid layer with stable surface rupture subjected to a tangential magnetic field",
+      "volume": "46",
+      "author": "Bushueva",
+      "year": "2011",
+      "journal-title": "Fluid Dyn."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0019",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1017/jfm.2014.435",
+      "article-title": "Interfacial instability of thin ferrofluid films under a magnetic field",
+      "volume": "755",
+      "author": "Seric",
+      "year": "2014",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0020",
+      "doi-asserted-by": "crossref",
+      "first-page": "401",
+      "DOI": "10.1017/S0022112077000731",
+      "article-title": "Formation of the hexagonal pattern on the surface of a ferromagnetic fluid in an applied magnetic field",
+      "volume": "82",
+      "author": "Gailītis",
+      "year": "1977",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0021",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevLett.94.184503",
+      "article-title": "Two-dimensional solitons on the surface of magnetic fluids",
+      "volume": "94",
+      "author": "Richter",
+      "year": "2005",
+      "journal-title": "Phys. Rev. Lett."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0022",
+      "first-page": "1159",
+      "article-title": "Dispersion relation in a ferrofluid layer of any thickness and viscosity in a normal magnetic field; asymptotic regimes",
+      "volume": "7",
+      "author": "Abou",
+      "year": "1997",
+      "journal-title": "J. Phys. II"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0023",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.93.043106",
+      "article-title": "Retarding the growth of the Rosensweig instability unveils a new scaling regime",
+      "volume": "93",
+      "author": "Lange",
+      "year": "2016",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0024",
+      "doi-asserted-by": "crossref",
+      "first-page": "77",
+      "DOI": "10.1038/s41586-018-0250-8",
+      "article-title": "Multifunctional ferrofluid-infused surfaces with reconfigurable multiscale topography",
+      "volume": "559",
+      "author": "Wang",
+      "year": "2018",
+      "journal-title": "Nature"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0025",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1002/advs.202000359",
+      "article-title": "Ferrofluid microdroplet splitting for population-based microfluidics and interfacial tensiometry",
+      "volume": "7",
+      "author": "Latikka",
+      "year": "2020",
+      "journal-title": "Adv. Sci."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0026",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1017/jfm.2020.1128",
+      "article-title": "Instability of the miscible magnetic/non-magnetic fluid interface",
+      "volume": "913",
+      "author": "Krakov",
+      "year": "2021",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0027",
+      "doi-asserted-by": "crossref",
+      "first-page": "207",
+      "DOI": "10.22364/mhd.47.2.13",
+      "article-title": "Evolution of a ferrofluid floating layer under the influence of an inhomogeneous magnetic field",
+      "volume": "47",
+      "author": "Bushueva",
+      "year": "2011",
+      "journal-title": "Magnetohydrodynamics"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0028",
+      "doi-asserted-by": "crossref",
+      "first-page": "65",
+      "DOI": "10.1007/BF00851365",
+      "article-title": "Instability of a stationary thin layer of a magnetizable liquid",
+      "volume": "19",
+      "author": "Bashtovoi",
+      "year": "1978",
+      "journal-title": "J. Appl. Mech. Tech. Phys."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0029",
+      "doi-asserted-by": "crossref",
+      "first-page": "598",
+      "DOI": "10.22364/mhd.49.3-4.64",
+      "article-title": "Drop structures formed by ferrofluid in the uniform magnetic field",
+      "volume": "49",
+      "author": "Bushueva",
+      "year": "2013",
+      "journal-title": "Magnetohydrodynamics"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0030",
+      "doi-asserted-by": "crossref",
+      "first-page": "6",
+      "DOI": "10.1007/s11595-019-2006-1",
+      "article-title": "Splitting regularities of thin ferrofluid layer manipulated by vertical magnetic field",
+      "volume": "34",
+      "author": "Chen",
+      "year": "2019",
+      "journal-title": "Journal of Wuhan University of Technology-Materials Science Edition"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0031",
+      "article-title": "Waves on a free surface of ferrofluid layer, laying on a liquid substrate",
+      "author": "Khokhryakova",
+      "year": "2021",
+      "journal-title": "Journal of Physics: Conference Series, IOP Publishing"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0032",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0167829",
+      "article-title": "Numerical investigations of activation energy on the peristaltic transport of Carreau nanofluid through a curved asymmetric channel",
+      "volume": "35",
+      "author": "Magesh",
+      "year": "2023",
+      "journal-title": "Phys. Fluids"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0033",
+      "doi-asserted-by": "crossref",
+      "unstructured": "A. Magesh, P. Tamizharasi, J. Kamalakkannan, Analysis of Bejan number and Entropy generation of Non-Newtonian nanofluid through an asymmetric microchannel, Numerical Heat Transfer, Part A: Applications, 1-17, https://doi.org/10.1080/10407782.2023.2240507.",
+      "DOI": "10.1080/10407782.2023.2240507"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0034",
+      "doi-asserted-by": "crossref",
+      "first-page": "13540",
+      "DOI": "10.1002/mma.9270",
+      "article-title": "Electro-osmotic driven flow of Eyring Powell nanofluid in an asymmetric channel",
+      "volume": "46",
+      "author": "Perumal",
+      "year": "2023",
+      "journal-title": "Math. Methods in the Appl. Sci."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0035",
+      "doi-asserted-by": "crossref",
+      "first-page": "316",
+      "DOI": "10.1017/jfm.2014.709",
+      "article-title": "Thermomagnetic convection in a layer of ferrofluid placed in a uniform oblique external magnetic field",
+      "volume": "764",
+      "author": "Rahman",
+      "year": "2015",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0036",
+      "doi-asserted-by": "crossref",
+      "first-page": "318",
+      "DOI": "10.1177/0954408920921697",
+      "article-title": "Magneto-hydrodynamic (MHD) micropump of nanofluids in a rotating microchannel under electrical double-layer effect",
+      "volume": "234",
+      "author": "Kumar Mondal",
+      "year": "2020",
+      "journal-title": "Proc. Inst. Mech. Eng. Part E J. Process Mech. Eng."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0037",
+      "article-title": "Magnetofluidic mixing of a ferrofluid droplet under the influence of a time-dependent external field",
+      "volume": "917",
+      "author": "Shyam",
+      "year": "2020",
+      "journal-title": "J. Fluid Mech."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0038",
+      "doi-asserted-by": "crossref",
+      "first-page": "6619",
+      "DOI": "10.1039/D0SM00345J",
+      "article-title": "Field driven evaporation kinetics of a sessile ferrofluid droplet on a soft substrate",
+      "volume": "16",
+      "author": "Shyam",
+      "year": "2020",
+      "journal-title": "Soft Matter"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0039",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.ijheatmasstransfer.2019.02.050",
+      "article-title": "Investigation into the thermo-hydrodynamics of ferrofluid flow under the influence of constant and alternating magnetic field by InfraRed Thermography",
+      "author": "Shyam",
+      "year": "2019",
+      "journal-title": "Int. J. Heat Mass Transfer"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0040",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1016/j.ijmultiphaseflow.2020.103432",
+      "article-title": "Generalized conservative phase field model and its lattice Boltzmann scheme for multicomponent multiphase flows",
+      "volume": "132",
+      "author": "Hu",
+      "year": "2020",
+      "journal-title": "Int. J. Multiphase Flow"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0041",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.101.063310",
+      "article-title": "Phase-field-based lattice Boltzmann model for immiscible incompressible N-phase flows",
+      "volume": "101",
+      "author": "Yuan",
+      "year": "2020",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0042",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1103/PhysRevE.87.043301",
+      "article-title": "Phase-field-based lattice Boltzmann model for incompressible binary fluid systems with density and viscosity contrasts",
+      "volume": "87",
+      "author": "Zu",
+      "year": "2013",
+      "journal-title": "Phys. Rev. E"
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0043",
+      "doi-asserted-by": "crossref",
+      "first-page": "301",
+      "DOI": "10.1006/jcph.1994.1027",
+      "article-title": "A self-correcting procedure for computational liquid metal magnetohydrodynamics",
+      "volume": "110",
+      "author": "Araseki",
+      "year": "1994",
+      "journal-title": "J. Comput. Phys."
+    },
+    {
+      "key": "10.1016/j.apm.2024.115810_bib0044",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1063/5.0047553",
+      "article-title": "Wetting dynamics of a sessile ferrofluid droplet on solid substrates with different wettabilities",
+      "volume": "33",
+      "author": "Khan",
+      "year": "2021",
+      "journal-title": "Phys. Fluids"
+    }
+  ],
+  "container-title": [
+    "Applied Mathematical Modelling"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0307904X24005638?httpAccept=text/xml",
+      "content-type": "text/xml",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    },
+    {
+      "URL": "https://api.elsevier.com/content/article/PII:S0307904X24005638?httpAccept=text/plain",
+      "content-type": "text/plain",
+      "content-version": "vor",
+      "intended-application": "text-mining"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2024,
+        12,
+        12
+      ]
+    ],
+    "date-time": "2024-12-12T11:35:34Z",
+    "timestamp": 1734003334000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0307904X24005638"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2025,
+        3
+      ]
+    ]
+  },
+  "references-count": 44,
+  "alternative-id": [
+    "S0307904X24005638"
+  ],
+  "URL": "https://doi.org/10.1016/j.apm.2024.115810",
+  "relation": {},
+  "ISSN": [
+    "0307-904X"
+  ],
+  "issn-type": [
+    {
+      "value": "0307-904X",
+      "type": "print"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2025,
+        3
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "Elsevier",
+      "name": "publisher",
+      "label": "This article is maintained by"
+    },
+    {
+      "value": "A numerical study of rupture of a ferrofluid interlayer in a sandwiched fluid system",
+      "name": "articletitle",
+      "label": "Article Title"
+    },
+    {
+      "value": "Applied Mathematical Modelling",
+      "name": "journaltitle",
+      "label": "Journal Title"
+    },
+    {
+      "value": "https://doi.org/10.1016/j.apm.2024.115810",
+      "name": "articlelink",
+      "label": "CrossRef DOI link to publisher maintained version"
+    },
+    {
+      "value": "article",
+      "name": "content_type",
+      "label": "Content Type"
+    },
+    {
+      "value": "© 2024 Elsevier Inc. All rights are reserved, including those for text and data mining, AI training, and similar technologies.",
+      "name": "copyright",
+      "label": "Copyright"
+    }
+  ],
+  "article-number": "115810"
+}

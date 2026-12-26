@@ -1,0 +1,11 @@
+{
+  "mode": "local",
+  "steps": 80,
+  "nx": 8,
+  "dt": 0.1,
+  "amplitude": 0.26,
+  "old_grid_extrapolation": false,
+  "validation": false,
+  "initial_seconds": 0.28414589999010786,
+  "setup_seconds": 0.014215699979104102
+}

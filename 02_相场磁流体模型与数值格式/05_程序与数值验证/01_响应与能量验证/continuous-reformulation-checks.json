@@ -1,0 +1,128 @@
+{
+  "scope": "Fixed-model continuous scalar-baseline reformulation. No extra unknown or eta term. Frozen midpoint endpoint checks and uniform invariant-subcase accuracy; sequential lag power is retained, not called stable full scheme.",
+  "reaction_identity": {
+    "samples": 1000,
+    "max_scaled_reaction_identity_error": 5.469611323097258e-15
+  },
+  "midpoint_constraint_and_power_checks": [
+    {
+      "initial_constraint_perturbed": false,
+      "dt": 0.01,
+      "potential_symmetric_residual": 2.61017088056964e-16,
+      "potential_min_eigenvalue": 202.03547196954884,
+      "pointwise_scalar_coercivity_bound": 201.99110035069253,
+      "constraint_recurrence_factor": 0.983143282102132,
+      "constraint_recurrence_error": 3.769463764069944e-17,
+      "full_endpoint_system_difference": 4.6621871638533824e-17,
+      "endpoint_constraint_residual": 3.769463764069944e-17,
+      "sequential_power_balance_residual": -5.1300947497150725e-18,
+      "sequential_lag_work_signed": 1.9469829642104923e-08
+    },
+    {
+      "initial_constraint_perturbed": false,
+      "dt": 0.2,
+      "potential_symmetric_residual": 3.01289562472303e-16,
+      "potential_min_eigenvalue": 12.06430871463627,
+      "pointwise_scalar_coercivity_bound": 12.024662950930649,
+      "constraint_recurrence_factor": 0.7094017094017095,
+      "constraint_recurrence_error": 3.644343725442763e-17,
+      "full_endpoint_system_difference": 5.139653919723535e-17,
+      "endpoint_constraint_residual": 3.644343725442763e-17,
+      "sequential_power_balance_residual": 8.77399078413367e-18,
+      "sequential_lag_work_signed": 2.380379363937476e-06
+    },
+    {
+      "initial_constraint_perturbed": false,
+      "dt": 1.0,
+      "potential_symmetric_residual": 2.8163170571708836e-16,
+      "potential_min_eigenvalue": 4.093834067320299,
+      "pointwise_scalar_coercivity_bound": 4.038031257307608,
+      "constraint_recurrence_factor": 0.08108108108108109,
+      "constraint_recurrence_error": 4.286195834748185e-17,
+      "full_endpoint_system_difference": 1.793591335774564e-17,
+      "endpoint_constraint_residual": 4.286195834748185e-17,
+      "sequential_power_balance_residual": -4.955142741437657e-18,
+      "sequential_lag_work_signed": 1.2587674765839844e-05
+    },
+    {
+      "initial_constraint_perturbed": false,
+      "dt": 3.0,
+      "potential_symmetric_residual": 1.2793433516225387e-16,
+      "potential_min_eigenvalue": 2.487995587710745,
+      "pointwise_scalar_coercivity_bound": 2.4553765685519786,
+      "constraint_recurrence_factor": -0.4366197183098591,
+      "constraint_recurrence_error": 3.173882651026351e-17,
+      "full_endpoint_system_difference": 4.037114724120216e-17,
+      "endpoint_constraint_residual": 3.173882651026351e-17,
+      "sequential_power_balance_residual": 1.8433025119029677e-17,
+      "sequential_lag_work_signed": -3.1560100940031587e-07
+    },
+    {
+      "initial_constraint_perturbed": true,
+      "dt": 0.01,
+      "potential_symmetric_residual": 2.3701629964215266e-16,
+      "potential_min_eigenvalue": 202.03653934717843,
+      "pointwise_scalar_coercivity_bound": 202.00590963977606,
+      "constraint_recurrence_factor": 0.983143282102132,
+      "constraint_recurrence_error": 7.262319675834133e-17,
+      "full_endpoint_system_difference": 9.138301738452012e-17
+    },
+    {
+      "initial_constraint_perturbed": true,
+      "dt": 0.2,
+      "potential_symmetric_residual": 2.8580374842295335e-16,
+      "potential_min_eigenvalue": 12.063167388777602,
+      "pointwise_scalar_coercivity_bound": 12.043626564147432,
+      "constraint_recurrence_factor": 0.7094017094017095,
+      "constraint_recurrence_error": 7.434712341292697e-17,
+      "full_endpoint_system_difference": 8.888606544755347e-17
+    },
+    {
+      "initial_constraint_perturbed": true,
+      "dt": 1.0,
+      "potential_symmetric_residual": 2.202391195411109e-16,
+      "potential_min_eigenvalue": 4.095121341099901,
+      "pointwise_scalar_coercivity_bound": 4.037884958444132,
+      "constraint_recurrence_factor": 0.08108108108108109,
+      "constraint_recurrence_error": 5.400087946896484e-17,
+      "full_endpoint_system_difference": 6.110113093358829e-17
+    },
+    {
+      "initial_constraint_perturbed": true,
+      "dt": 3.0,
+      "potential_symmetric_residual": 1.5646050979480825e-16,
+      "potential_min_eigenvalue": 2.4906425801777003,
+      "pointwise_scalar_coercivity_bound": 2.452555401445694,
+      "constraint_recurrence_factor": -0.4366197183098591,
+      "constraint_recurrence_error": 1.936037205672837e-17,
+      "full_endpoint_system_difference": 4.896449101344611e-17
+    }
+  ],
+  "uniform_reference_1024_vs_2048_difference": 4.484050470211362e-16,
+  "uniform_temporal_convergence": [
+    {
+      "steps": 8,
+      "magnetization_error": 0.00011408371916243044
+    },
+    {
+      "steps": 16,
+      "magnetization_error": 2.7580760087497757e-05,
+      "observed_order": 2.048358798752166
+    },
+    {
+      "steps": 32,
+      "magnetization_error": 6.779133717025147e-06,
+      "observed_order": 2.024489383027928
+    },
+    {
+      "steps": 64,
+      "magnetization_error": 1.680468130497741e-06,
+      "observed_order": 2.012237745245457
+    },
+    {
+      "steps": 128,
+      "magnetization_error": 4.183424453528668e-07,
+      "observed_order": 2.006106895196175
+    }
+  ]
+}

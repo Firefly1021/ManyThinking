@@ -1,0 +1,394 @@
+% !TEX program = xelatex
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=16pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathrsfs,mathtools,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={式 (43)  移动界面的法向跳跃与切向输运联合估计},pdfauthor={两相 Rosensweig 模型研究笔记}}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{.3em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 两相 Rosensweig 模型\quad 时间半离散误差估计}
+\fancyhead[R]{\small 移动界面上的法向跳跃与切向输运}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\ctexset{section={format=\Large\bfseries,beforeskip=.15em,afterskip=.48em},
+subsection={format=\large\bfseries,beforeskip=.55em,afterskip=.15em}}
+\raggedbottom
+\newcommand{\A}{\bm A}
+\newcommand{\U}{\bm U}
+\newcommand{\M}{\bm M}
+\newcommand{\HH}{\bm H}
+\newcommand{\ha}{\bm h_a}
+\newcommand{\Ss}{\bm S}
+\newcommand{\RR}{\bm R}
+\newcommand{\CC}{\bm C}
+\newcommand{\GG}{\bm G}
+\newcommand{\N}{\bm\nu}
+\newcommand{\Y}{\bm Y}
+\newcommand{\ff}{\bm f}
+\newcommand{\Dh}{\mathcal D_\tau}
+\newcommand{\LL}{\mathcal L_\tau}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\av}[1]{\{#1\}}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\wh}{\widehat}
+\newcommand{\pr}{\mathfrak D_\tau}
+\newcommand{\uu}{\bm u}
+\newcommand{\vv}{\bm v}
+\newcommand{\mm}{\bm m}
+\newcommand{\hh}{\bm h}
+\newcommand{\aaV}{\bm a}
+\newcommand{\ee}{\bm e}
+\newcommand{\xiV}{\bm\xi}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\gv}{\nabla}
+\newcommand{\G}{\Gamma}
+\newcommand{\zz}{\bm z}
+\newcommand{\pp}{\bm p}
+\newcommand{\bd}{\bm d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\nt}{\parallel}
+\newcommand{\dvg}{\operatorname{div}_{\G}}
+\newcommand{\nn}{\bm n}
+\newcommand{\Fa}{\mathcal F}
+\newcommand{\Da}{\mathscr D_{\G}}
+\newcommand{\Do}{\mathscr D_{\Omega}}
+\newcommand{\Sn}[1]{\|#1\|_{H^{-1/2}(\G)}}
+\newcommand{\Sp}[1]{\|#1\|_{H^{1/2}(\G)}}
+\newcommand{\jumpn}[1]{[#1\cdot\N]}
+\newcommand{\dtu}{\mathscr D_{\G,\uu}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tfracp}{\tfrac12}
+\newcommand{\gU}{\bm c}
+\newcommand{\Et}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\TT}{\mathcal T}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries 移动界面的法向跳跃与切向输运联合估计\par}
+\vspace{.36em}
+{\large 从磁化与磁势联合方程 (43) 出发\par}
+\end{center}
+
+\noindent\textbf{结论。}界面方程给出 $A_\nu[q]+\dvg(g\uu_\nt)$ 的恒等式。对两相体方程和界面方程取同一连续检验，$A_\nu[q]$ 可以消去。再对梯度投影做能量估计，切向输运也抵消。这样能控制带符号的耦合项，不能直接推出两个强范数分别二阶。
+
+\section{先用法向导数检验}
+空间连续，时间步长 $\tau$。取 $k\ge4$，以便外推前两层磁化方程时都使用 BDF2。保留半密度传递，$\A=\aaV^{*,k}$ 为二阶外推网格速度。假设在同一光滑分相 ALE 轨迹上比较，$\G=\G^k$ 是与外壁分离的闭界面，$\N$ 从磁相 $+$ 指向非磁相 $-$。取 $[y]=y^+-y^-$，$\av y=(y^++y^-)/2$，$\M^-=0$。略去当前层上标，置
+\[
+ \Ss=\M^*+\HH-\ha,\qquad q=\dv\Ss\ \text{（逐相）},\qquad
+ g=[S_\nu],\qquad b=\A\cdot\N .
+\]
+$\HH=\gv\Phi$。记 $\vv=\uu-\U$、$\xiV=\aaV-\A$，由 $u_\nu=a_\nu$ 有
+\[
+ M=M_\nu^{*,+},\qquad
+ \ff=(U_\nu-b)\M^{*,+}=(\xi_\nu-v_\nu)\M^{*,+}.
+\]
+$\ff$ 对应旧式 (43) 中的界面向量。令 $\lambda=1/\varsigma$，$\LL=\Dh-\A\cdot\gv-\tfrac12\dv\A$，末项表示乘法。对连续、分相光滑的 $\psi$，旧式 (43) 正是
+\begin{equation}
+ ((\LL+\lambda)\Ss-\RR,\gv\psi)
+ +\ip{b[\Ss]+\ff}{\av{\gv\psi}}_\G=0 . \tag{43}
+\end{equation}
+沿用 $E y^k=2y^{k-1}-y^{k-2}$（在参考坐标下），$\delta^2=I-E$，
+$\TT(\bm v,\bm w)y=(\bm v\cdot\gv)y+\tfrac12(\dv\bm v)y-\bm w\times y$。取 $\TT=\TT(\U,\bm W)$，$\TT_*=\TT(\U^*,\bm W^*)$，则
+\[
+ \RR=(\TT-\TT_*)\M^*+[\LL+\TT_*,E]\M
+       -\lambda\chi\,\delta^2\HH+(D_2^x\ha-\LL\ha).
+\]
+$[L,E]=LE-EL$，$D_2^x$ 在固定物理点计算。下标 $\nu$ 表示法向分量，$\nt$ 表示切向投影。
+
+\subsection{第一条关系}
+先取相内紧支撑检验，得 $\dv((\LL+\lambda)\Ss-\RR)=0$。再取支撑在界面附近且 $\psi|_\G=0$ 的检验。分相分部积分后体项为零，切向导数为零，而 $\av{\partial_\nu\psi}$ 可任取，故
+\begin{equation}
+ \boxed{bg=-f_\nu=(v_\nu-\xi_\nu)M.}\tag{57}
+\end{equation}
+所以 $\A g+\ff$ 为切向量。$b=0$ 时仅得 $f_\nu=0$，不能就此令 $g=0$。
+\newpage
+\section{再用任意界面迹检验}
+记 $\wh y^k=y^k\circ\Psi^k$，$F_k=\gv\Psi^k$，$J_k=\det F_k$，$J_{\G,k}$ 为面积 Jacobian。对参考域序列令 $D_2y^k=(3y^k-4y^{k-1}+y^{k-2})/(2\tau)$。定义
+\[
+ \wh{\Do q}^{\,k}=J_k^{-1}D_2(J\wh q)^k,\qquad
+ \wh{\Da g}^{\,k}=J_{\G,k}^{-1}D_2(J_\G\wh g)^k .
+\]
+法向与面积元都随时间变化。连续的 Piola 公式见\href{https://arxiv.org/pdf/2606.28914\#page=5}{Beir\~ao da Veiga 等，引理 2.3--2.4}。若 $P_k=J_kF_k^{-1}$，则
+$(P_k\wh\Ss^k)\cdot\wh\N=J_{\G,k}\wh{S_\nu}^{\,k}$，其中 $\wh\N$ 为参考界面法向。引入仅用于计算的 Piola 差分
+$\wh{\pr\Ss}^{\,k}=P_k^{-1}D_2(P\wh\Ss)^k$，即有
+\[
+ \dv(\pr\Ss)=\Do q,\qquad [(\pr\Ss)\cdot\N]=\Da g .
+\]
+
+\subsection{保留原质量差分的交换项}
+令 $K=\Ss\otimes\A-\A\otimes\Ss$，张量散度按行计算。原质量差分为
+$\wh{\Dh\Ss}^{\,k}=J_k^{-1/2}D_2(\sqrt J\,\wh\Ss)^k$。置
+\[
+ \CC=\Dh\Ss+\left(\tfrac12(\dv\A)I-\gv\A\right)\Ss-\pr\Ss,
+ \qquad \GG=\RR-\CC .
+\]
+展开 $\dv K$，得 $\LL\Ss=\pr\Ss-\dv K-\A q+\CC$。反对称性给出 $K:\gv^2\psi=0$ 及 $\dv\dv K=0$。于是相内方程为
+\begin{equation}
+ \boxed{\Do q+\lambda q=\dv(\A q+\GG).}\tag{51}
+\end{equation}
+
+\subsection{界面通量的符号}
+在界面附近取检验函数。因 $K\N=b\Ss-\A S_\nu$ 为切向量，$-\dv K$ 的边界贡献与式 (43) 原有面项之和为
+\[
+ -\ip{b[\Ss]-\A g}{\gv_\G\psi}_\G+
+ \ip{b[\Ss]+\ff}{\gv_\G\psi}_\G
+ =\ip{g\A_\nt+\ff_\nt}{\gv_\G\psi}_\G .
+\]
+其余体项分部积分后用式 (51) 消去相内部分，记 $\eta=\psi|_\G$，得
+\[
+ \ip{\Da g+\lambda g-b[q]-[G_\nu]}{\eta}_\G
+ +\ip{g\A_\nt+\ff_\nt}{\gv_\G\eta}_\G=0 .
+\]
+对任意 $\eta$ 做曲面分部积分，恢复旧式 (58)
+\begin{equation}
+ \boxed{b[q]=\Da g+\lambda g-\dvg(g\A_\nt+\ff_\nt)-[G_\nu].}\tag{58}
+\end{equation}
+\newpage
+\section{两个目标项怎样进入同一条关系}
+式 (58) 中的速度是 $\A_\nt$。上次误差递推中的速度是 $\uu_\nt$。运动学条件仅约束精确解的法向速度。定义切向相对速度 $\gU=\uu_\nt-\A_\nt$，将式 (58) 中的切向通量写成
+\[
+ g\A_\nt+\ff_\nt=g\uu_\nt-g\gU+\ff_\nt .
+\]
+代入得
+\begin{equation}
+ \boxed{\begin{aligned}
+ b[q]+\dvg(g\uu_\nt)
+  &=\Da g+\dvg(g\gU)+\lambda g\\
+  &\quad-[G_\nu]-\dvg\ff_\nt .
+ \end{aligned}}\label{combo}
+\end{equation}
+简记 $\dtu g=\Da g+\dvg(g\gU)$。此记号表示上式中两项的精确和，保留 $\A$ 的实际取值。若 $\A_\nt=\uu_\nt$，相对输运为零。
+
+\subsection{可直接得到的负范数估计}
+取 $d=2,3$，各相一致光滑，$\|\M^{*,+}\|_{H^2(\Omega_f)}\le C$。由分相法向迹定理及 $H^{3/2}(\G)$ 对 $H^{1/2}(\G)$ 的乘子界，
+\begin{align*}
+ \Sn{[G_\nu]}&\le C(\|\GG\|+\|\dv\GG\|),\\
+ \Sn{\dvg\ff_\nt}&\le C\Sp{\ff_\nt}
+ \le C(\|\vv\|_1+\|\xiV\|_1).
+\end{align*}
+其中 $\|\cdot\|_1$ 表示分相 $H^1$ 范数，$\|\cdot\|$ 为体 $L^2$ 范数。由式 \eqref{combo}，
+\begin{equation}
+ \boxed{\begin{aligned}
+ &\Sn{b[q]+\dvg(g\uu_\nt)-(\dtu+\lambda)g}\\
+ &\qquad\le C(\|\GG\|+\|\dv\GG\|+\|\vv\|_1+\|\xiV\|_1).
+ \end{aligned}}\label{joint}
+\end{equation}
+该界没有控制 $(\dtu+\lambda)g$ 的大小。尤其 $\Da g$ 中含有 $1/\tau$，仅有各层 $g$ 的界不能保证差商同阶。
+
+\subsection{为何不能把组合直接拆成两个平方}
+即便在 $|b|\ge b_0>0$ 的局部开集内，取任意具有紧支撑的光滑 $g$，令 $[q]=-b^{-1}\dvg(g\uu_\nt)$，式 \eqref{combo} 左端仍为零。这只检验该组合的非强制性，并未构造原系统的解。一般闭界面还可能有 $b=0$ 的点。因此要回到旧式 (83) 中的 $\|[q]\|_{L^2(\G_*)}^2$，需另给信息。
+\subsection{原检验仍能得到的加权界}
+令 $H=\dvg(g\uu_\nt)$。由式 (57) 及乘积法则，
+\[
+ bH=\dvg\big((v_\nu-\xi_\nu)M\uu_\nt\big)
+               -g\,\uu_\nt\cdot\gv_\G b .
+\]
+在系数一致光滑时，$\Sn{bH}\le C(\|\vv\|_1+\|\xiV\|_1+\Sn g)$。由于 $g$ 为法向跳跃，$\Sn g\le C(\|\mm-\M^*\|+\|\hh-\HH\|+\|q\|)$，见第 6 页。若截断函数 $\theta$ 支撑在 $|b|\ge b_0>0$ 处，可以乘以 $\theta/b$ 得到 $\theta H$ 的同阶界。
+\newpage
+\section{同一检验下消去整个散度跳跃}
+先取在外壁附近为零的连续、分相光滑函数 $\psi$，记 $\eta=\psi|_\G$。式 (51) 逐相乘 $\psi$ 后积分，得到
+\begin{equation}
+ \begin{aligned}
+ (\Do q+\lambda q,\psi)
+  ={}&-(\A q+\GG,\gv\psi)\\
+     &+\ip{b[q]+[G_\nu]}{\eta}_\G .
+ \end{aligned}\label{bulk}
+\end{equation}
+将式 (58) 改写为
+\begin{equation}
+ \ip{b[q]+[G_\nu]}{\eta}_\G
+  =\ip{\Da g+\lambda g}{\eta}_\G
+      +\ip{g\A_\nt+\ff_\nt}{\gv_\G\eta}_\G .\label{surface}
+\end{equation}
+将式 \eqref{surface} 代入式 \eqref{bulk}，两个通量 $b[q]$ 和 $[G_\nu]$ 同时消失。注意左侧形成的是体作用量减去界面作用量，
+\begin{align*}
+ &(\Do q+\lambda q,\psi)-\ip{\Da g+\lambda g}{\eta}_\G\\
+ &\quad=-(\A q+\GG,\gv\psi)
+         +\ip{g\A_\nt+\ff_\nt}{\gv_\G\eta}_\G .
+\end{align*}
+这一步完全没有用到 $1/b$，也没有用到 $\|[q]\|_{L^2}$。
+
+\subsection{保留外壁并恢复原弱式}
+对一般 $\psi$，定义
+\[
+ \Fa_k(\wh\psi)=(\Ss^k,\gv\psi)
+ =-(q,\psi)+\ip{g}{\eta}_\G+\ip{S_n}{\psi}_{\partial\Omega}.
+\]
+$\nn$ 为外壁法向，$A_n=0$。外壁项不能由 $A_n=0$ 直接删去。将式 (43) 用第 2 页的 $K$ 分解，外壁贡献为
+$-\ip{K\nn}{\gv\psi}_{\partial\Omega}
+ =\ip{S_n}{\A\cdot\gv\psi}_{\partial\Omega}$。
+对固定参考检验有 $(\pr\Ss,\gv\psi)=(D_2\Fa)^k(\wh\psi)$，故
+\begin{equation}
+ \boxed{\begin{aligned}
+ (D_2\Fa)^k(\wh\psi)+\lambda\Fa_k(\wh\psi)
+  ={}&(\GG,\gv\psi)+(q,\A\cdot\gv\psi)\\
+ &-\ip{g\A_\nt+\ff_\nt}{\gv_\G\psi}_\G\\
+ &-\ip{S_n}{\A\cdot\gv\psi}_{\partial\Omega}.
+ \end{aligned}}\label{global}
+\end{equation}
+上式与此前全局弱约束笔记的式 (108) 一致。每个历史泛函使用同一个参考检验。接下来处理右端仍含 $q$ 与 $g$ 的带符号组合。
+\newpage
+\section{切向积分和体积分如何精确抵消}
+记 $\ee=\gv e_\varphi=\hh-\HH$，$\bd=\mm-\M^*$。精确静磁约束给出
+$\Fa_k(\wh\psi)=-(\bd+\ee,\gv\psi)$。令 $\Pi$ 为当前域上到全局梯度空间的 $L^2$ 正交投影，取零均值势 $Z$ 满足
+\[
+ \zz=\gv Z=\Pi\Ss=-\ee-\Pi\bd,\qquad
+ (\zz,\gv\psi)=\Fa_k(\wh\psi).
+\]
+$\zz$ 完全由已有误差给出，仅用于证明中的检验。设分相足够光滑，允许下述分部积分。对任意连续检验逐相积分，得到
+\begin{equation}
+ \dv\zz=q,\quad [z_\nu]=g,\quad [\zz_\nt]=0,\quad
+ z_n=S_n\ \text{于外壁}.\label{pot}
+\end{equation}
+特别是 $\|\zz\|\le\|\ee\|+\|\bd\|$ 以及 $\|\ee\|\le\|\zz\|+\|\bd\|$。
+
+\subsection{先对一般速度推导}
+设 $\Y$ 跨界面连续，在外壁满足 $Y_n=0$。用 $\partial_i z_j=\partial_j z_i$，有
+\begin{align*}
+ (q,\Y\cdot\zz)
+   &=-\big(\zz,(\gv\Y)^T\zz\big)
+      -\tfrac12(\Y,\gv|\zz|^2)
+      +\int_\G[z_\nu\,\Y\cdot\zz]+\ip{S_n}{\Y\cdot\zz}_{\partial\Omega}\\
+   &=V_{\Y}+\ip{S_n}{\Y\cdot\zz}_{\partial\Omega}
+     +\int_\G\left([z_\nu\,\Y\cdot\zz]-\tfrac{Y_\nu}{2}[|\zz|^2]\right),
+\end{align*}
+其中 $V_{\Y}=-(\zz,(\gv\Y)^T\zz)+\tfrac12(\dv\Y,|\zz|^2)$，故
+$|V_{\Y}|\le C\|\gv\Y\|_\infty\|\zz\|^2$。
+令 $x=\av{z_\nu}$，由式 \eqref{pot}，界面被积函数恰为
+\[
+ g\,\Y_\nt\cdot\zz_\nt+\tfrac12Y_\nu[z_\nu^2]
+ = g\,\Y_\nt\cdot\zz_\nt+Y_\nu g x .
+\]
+所以
+\begin{equation}
+ \boxed{\begin{aligned}
+ &(q,\Y\cdot\zz)-\ip{g\Y_\nt}{\zz_\nt}_\G
+          -\ip{S_n}{\Y\cdot\zz}_{\partial\Omega}\\
+ &\qquad= V_{\Y}+\ip{Y_\nu g}{x}_\G .
+ \end{aligned}}\label{Y}
+\end{equation}
+取 $\Y=\uu$ 就得到所问的流体切向速度配对。取 $\Y=\A$ 正好用于式 \eqref{global}。亦可分别取 $\uu$ 和 $\uu-\A$ 后相减。因此整个抵消不需要假设 $\A_\nt=\uu_\nt$。
+\newpage
+\section{上次直接取磁势误差时还差哪一项}
+在四个场的直接递推中，令 $\bm T=\bd+\ee$，$q=-\dv\bm T$，$g=-[T_\nu]$。令 $\widetilde{\uu}$ 为在磁相和界面附近等于 $\uu$、外壁附近为零的光滑截断。上次保留符号的三项为
+\[
+ \mathfrak J_k=-(q,\widetilde{\uu}\cdot\ee)
+ +\ip{v_\nu M}{\av{T_\nu}}_\G
+ +\ip{g\uu_\nt}{\ee_\nt}_\G .
+\]
+本页仍取原来的误差检验，检查能否仅靠式 \eqref{Y} 直接估计它。
+
+\subsection{把外推磁化误差的梯度分量分离出来}
+记 $\pp=\Pi\bd$，$\bm r=\bd-\pp$。则
+\[
+ \ee=-\zz-\pp,\qquad \bm T=\bm r-\zz,\qquad
+ \dv\bm r=0,\quad [r_\nu]=0 .
+\]
+最后两式由 $(\bm r,\gv\psi)=0$ 得到。因此
+$\Sn{r_\nu}\le C\|\bd\|$，$\av{T_\nu}=r_\nu-x$。把 $\ee$ 的两个分量代入 $\mathfrak J_k$，对含 $\zz$ 的一组用式 \eqref{Y}，得
+\begin{align*}
+ \mathfrak J_k
+  ={}&V_{\widetilde{\uu}}+\ip{u_\nu g-v_\nu M}{x}_\G
+     +\ip{v_\nu M}{r_\nu}_\G\\
+     &+(q,\widetilde{\uu}\cdot\pp)-\ip{g\uu_\nt}{\pp_\nt}_\G .
+\end{align*}
+由式 (57) 与 $u_\nu=b+\xi_\nu$，有 $u_\nu g-v_\nu M=\xi_\nu(g-M)$。于是
+\begin{equation}
+ \boxed{\begin{aligned}
+ \mathfrak J_k
+ ={}&V_{\widetilde{\uu}}+\ip{v_\nu M}{r_\nu}_\G
+       +\ip{\xi_\nu(g-M)}{x}_\G\\
+ &+\underbrace{(q,\widetilde{\uu}\cdot\pp)
+          -\ip{g\uu_\nt}{\pp_\nt}_\G}_{\text{含外推磁化误差的混合项}} .
+ \end{aligned}}\label{direct}
+\end{equation}
+
+\subsection{这一分解告诉我们什么}
+前两项至多为 $C\|\zz\|^2+C\|\vv\|_1\|\bd\|$。即使 $\xi_\nu=0$，混合项依然存在。它的第二个因子是 $\pp=\Pi\bd$，而式 \eqref{Y} 使用了同一个梯度场的散度和法向跳跃。一般没有 $\dv\pp=q$ 及 $[p_\nu]=g$。
+
+\subsection{用圆形界面核对混合项的阶}
+仅检验空间不等式。取半径 $2$ 的圆盘，界面 $r=1$，$\uu_\nt=\bm e_\theta$。对整数 $N\ge 2$，置
+\[
+ L^+=r^N,\qquad L^-=\frac{r^{-N}+4^{-N}r^N}{1+4^{-N}},\qquad
+ Z=aL\cos(N\theta),\quad P=-aL\sin(N\theta).
+\]
+令 $c_N=2/(1+4^{-N})$，$\bd^+=c_N\gv P^+$、$\bd^-=0$，$\ee=-\gv Z-\gv P$。由分相调和性、外壁零法向导数和 $[\partial_\nu P]=d_\nu^+$ 得 $\pp=\Pi\bd=\gv P$。此时 $q=0$，$g=c_NNa\cos(N\theta)$，混合项等于 $\pi c_NN^2a^2$，而 $\|\bd\|^2+\|\ee\|^2\le CNa^2$。取 $a=N^{-5/2}$，分相 $H^2$ 场范数仍一致有界。可见仅靠上述 $L^2$ 平方无法估计混合项。此例未求解时间递推。
+\newpage
+\section{将余下的法向项与动量方程合并}
+在式 \eqref{global} 中取 $\wh\psi=\wh Z^k$，将式 \eqref{Y} 用于 $\Y=\A$。外壁与切向项同时消去。再用式 (57)，得到
+\begin{equation}
+ \boxed{\begin{aligned}
+ (D_2\Fa)^k(\wh Z^k)+\lambda\|\zz\|^2
+  ={}&(\GG,\zz)+V_{\A}\\
+   &+\ip{(v_\nu-\xi_\nu)M}{x}_\G
+       -\ip{\ff_\nt}{\zz_\nt}_\G .
+ \end{aligned}}\label{proj}
+\end{equation}
+这一步只用 $\|\GG\|$。余下的 $\zz_\nt=\gv_\G Z$ 在 $H^{-1/2}(\G)$ 中由 $\|\zz\|$ 控制，$x=\av{z_\nu}$ 一般没有这样的界。
+
+\subsection{精确跟踪法向平均的系数}
+暂略公因子 $\mu$。动量误差方程左侧的磁力差记为 $\cI_u$。沿用主稿的界面平均，对 $\bd$ 分部积分，利用 $\dv\vv=0$ 和 $[\hh]=-m\N$，其中 $d=d_\nu^+$、$m=m_\nu^+=M+d$，得到
+\begin{align*}
+ \cI_u={}&-((\vv\cdot\gv)\hh,\bd)+((\vv\cdot\gv)\M^*,\ee)+\int_\G I_u,\\
+ I_u={}&-\tfrac12v_\nu md-v_\nu M\av{e_\nu}
+                   -v_\nu\M_\nt^{*,+}\cdot\ee_\nt .
+\end{align*}
+由 $\bm T=\bm r-\zz$ 得 $\av{e_\nu}=r_\nu-x-d/2$，从而
+\[
+ I_u= v_\nu Mx-\tfrac12v_\nu d^2-v_\nu M r_\nu
+                   -v_\nu\M_\nt^{*,+}\cdot\ee_\nt .
+\]
+动量磁力移到右端后，式 \eqref{proj} 中 $v_\nu Mx$ 精确抵消。置
+\[
+ \mathcal R_k^{\rm mag}
+ =(\GG,\zz)+V_{\A}+\ip{(v_\nu-\xi_\nu)M}{x}_\G
+                  -\ip{\ff_\nt}{\zz_\nt}_\G-\cI_u .
+\]
+在精确场光滑、$\M^*$ 一致分相 $H^2$ 有界、$\A$ 一致 $W^{1,\infty}$ 有界时，
+\begin{equation}
+ \boxed{\begin{aligned}
+ |\mathcal R_k^{\rm mag}+\ip{\xi_\nu M}{x}_\G|
+ &\le\ep\|\vv\|_1^2\\
+ &\quad+C_\ep(\|\bd\|^2+\|\ee\|^2+\|\xiV\|_1^2+\|\GG\|^2).
+ \end{aligned}}\label{bound}
+\end{equation}
+这里用到 $\|d\|_{L^4(\G)}^2\le C\|\bd\|_1^2\le C\|\bd\|\|\bd\|_2$，
+$\Sn{\ee_\nt}+\Sn{\zz_\nt}\le C(\|\ee\|+\|\zz\|)$ 和上页的 $r_\nu$ 界。
+\newpage
+\section{联合估计在 BDF2 递推中控制什么}
+\subsection{时间项是可累加的能量}
+在固定的 $H^1(\wh\Omega)/\mathbb R$ 上记
+\[
+ a_k(X,Y)=(J_kF_k^{-1}F_k^{-T}\gv X,\gv Y)_{\wh\Omega},
+ \qquad \|L\|_{*,k}^2=L(a_k^{-1}L).
+\]
+其中 $a_k^{-1}L$ 是 $a_k$ 对应的 Riesz 代表。于是 $a_k^{-1}\Fa_k=\wh Z^k$，
+$\|\Fa_k\|_{*,k}=\|\zz^k\|$。定义
+\[
+ E_k^\varphi=\|\Fa_k\|_{*,k}^2+
+                  \|2\Fa_k-\Fa_{k-1}\|_{*,k}^2 .
+\]
+若 $a_k$ 一致椭圆且系数的相邻差为 $O_{L^\infty}(\tau)$，则
+$\|L\|_{*,k}^2\le(1+C\tau)\|L\|_{*,k-1}^2$。在同一对偶内积中用 BDF2 恒等式，得
+\[
+ 4\tau(D_2\Fa)^k(\wh Z^k)\ge
+ E_k^\varphi-(1+C\tau)E_{k-1}^\varphi+
+ \|\Fa_k-2\Fa_{k-1}+\Fa_{k-2}\|_{*,k}^2 .
+\]
+磁势的通常误差由 $\|\ee^k\|\le\|\zz^k\|+\|\bd^k\|$ 恢复。因
+$\wh{\bd}^{\,k}=2\wh{\ee}_m^{k-1}-\wh{\ee}_m^{k-2}+\delta^2\wh\mm^k$，后一项只用已有的磁化误差和外推截断误差。
+
+\subsection{原方法中剩下的条件}
+式 \eqref{bound} 表明，通过换检验可以同时绕开旧式 (83) 的 $[q]$ 强迹估计与直接递推中的 $\Sn{\dvg(g\uu_\nt)}$。若 $\xi_\nu=0$，右端没有未控制的法向平均。一般二阶外推仍须处理
+\[
+ -\mu\tau\sum_{k=4}^m\ip{\xi_\nu^k M^k}{\av{z_\nu^k}}_{\G^k}.
+\]
+仅有 $\xi_\nu=O(\tau^2)$ 和 $\|\zz\|$ 不能直接估计此项。若 $\int_\G\xi_\nu=0$ 且有相应时间正则性，可在动量检验中减去法向迹为 $\xi_\nu$ 的无散延拓。这样两处系数同为 $(v_\nu-\xi_\nu)M$。延拓的质量差分及其余项仍要核对。此前全局弱约束笔记式 (114)--(115) 给出另一组充分条件。
+
+\noindent\textbf{范围。}式 \eqref{combo} 和式 \eqref{joint} 是直接跳跃关系与估计。式 \eqref{proj}--\eqref{bound} 属于改变检验后的联合估计，不能据此给原直接递推中的两个平方项分别赋予二阶精度。这里没有证明独立演化几何下的整体二阶或起步估计。若界面有边界，局部跳跃关系仍成立，全局配对另须核对接触线边项。
+\end{document}

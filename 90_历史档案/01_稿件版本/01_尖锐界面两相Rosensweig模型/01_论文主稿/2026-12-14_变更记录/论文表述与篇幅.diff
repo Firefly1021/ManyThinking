@@ -1,0 +1,159 @@
+--- a/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
++++ b/A Fitted ALE Finite Element Method for a Sharp-Interface Two-Phase Rosensweig Model.tex
+@@ -7,7 +7,7 @@
+ \thispagestyle{empty}
+ \maketitle
+ \begin{abstract}
+-    This note records a fitted ALE finite element method for a sharp-interface two-phase Rosensweig model. The magnetization and particle angular velocity are defined in the magnetic phase. We use a continuous piecewise linear magnetic potential on the whole domain and update the fitted mesh locally. We retain the boundary integral in the weak curvature equation and prove unconditional stability of the modified BDF2 energy using a scalar auxiliary variable (SAV).
++    This note records a fitted ALE finite element method for a sharp-interface two-phase Rosensweig model. The magnetization and particle angular velocity are defined in the magnetic phase. We use a continuous piecewise linear magnetic potential on the whole domain and update the fitted mesh locally. We use a scalar auxiliary variable (SAV) and prove unconditional stability of the modified BDF2 energy.
+     
+     \keywords{Ferrofluid, Rosensweig model, Sharp interface, ALE variational formulation, Finite element method}
+ \end{abstract}
+@@ -20,12 +20,12 @@
+ $$
+ \Omega=\Omega_f(t)\cup\Gamma(t)\cup\Omega_n(t)\quad \text{and}\quad \Gamma(t)=\overline{\Omega_f(t)}\cap\overline{\Omega_n(t)}\cap\Omega
+ $$
+-其中$\Omega_f(t)$和$\Omega_n(t)$分别表示磁相和非磁相.设$\bm n$为$\partial\Omega$的单位外法向量,$\bm\nu$为界面$\Gamma(t)$的单位法向量,从$\Omega_f(t)$指向$\Omega_n(t)$.我们假设$\partial\Gamma(t)\subset\partial\Omega$.我们设$\bm\beta$为界面$\Gamma(t)$在其边界$\partial\Gamma(t)$上的外单位余法向量.假设界面没有质量传输.当$\partial\Gamma(t)\ne\varnothing$时,接触点或接触线沿外壁移动,不预设接触角.
++其中$\Omega_f(t)$和$\Omega_n(t)$分别表示磁相和非磁相.设$\bm n$为$\partial\Omega$的单位外法向量,$\bm\nu$为界面$\Gamma(t)$的单位法向量,从$\Omega_f(t)$指向$\Omega_n(t)$.我们假设$\partial\Gamma(t)\subset\partial\Omega$.我们设$\bm\beta$为界面$\Gamma(t)$在其边界$\partial\Gamma(t)$上的外单位余法向量.假设界面没有质量传输.当$\partial\Gamma(t)\ne\varnothing$时,接触点或接触线沿外壁移动.
+ % 我们考虑固定边界的区域$\Omega\subset\mathbb{R}^d,d\in\{2,3\}$,满足
+ % $$
+ % \Omega=\Omega_1\cup\Gamma\cup\Omega_2\quad \text{and}\quad \Gamma=\overline{\Omega_1}\cap\overline{\Omega_2}
+ % $$
+-% 设$\bm\nu$为界面$\Gamma$的单位法向量,从$\Omega_1$指向$\Omega_2$.我们假设$\partial\Gamma\subset\partial\Omega$.为了方便后续研究,我们必须假设界面没有质量传输.
++% 设$\bm\nu$为界面$\Gamma$的单位法向量,从$\Omega_1$指向$\Omega_2$.我们假设$\partial\Gamma\subset\partial\Omega$.
+ \begin{figure}[htbp]
+     \centering
+ 
+@@ -197,7 +197,7 @@
+  =(JF^{-1}F^{-T}\nabla_{\widehat{\bm x}}\widehat\varphi,
+    \nabla_{\widehat{\bm x}}\widehat\psi)_{\widehat\Omega}.
+ $$
+-对右端关于时间求导,只需计算$\nabla_{\widehat{\bm x}}\widehat\varphi$及$\nabla_{\widehat{\bm x}}\partial_t\widehat\varphi$.另一方面,由Reynolds输运公式,
++对上式右端求时间导数后,与磁势有关的因子为$\nabla_{\widehat{\bm x}}\widehat\varphi$及$\nabla_{\widehat{\bm x}}\partial_t\widehat\varphi$.另一方面,由Reynolds输运公式,
+ $$
+  \frac{\mathrm d}{\mathrm dt}(\bm m,\nabla\psi)_{\Omega_f(t)}
+  =\big(\partial_t^\bullet\bm m+(\nabla\cdot\bm a)\bm m
+@@ -328,13 +328,13 @@
+    +\langle\bm\beta,\partial_t\bm X\rangle_{\partial\Gamma(t)} .
+ \end{aligned}
+ $$
+-这里$\bm n$为外壁法向量,$\bm\beta$为界面的外余法向量.由$\partial_t\bm X\cdot\bm n=0$只能得到
++由$\partial_t\bm X\cdot\bm n=0$可得
+ $$
+  \bm\beta\cdot\partial_t\bm X
+  =\big(\bm\beta-(\bm\beta\cdot\bm n)\bm n\big)\cdot\partial_t\bm X
+  \quad\text{on }\partial\Gamma(t).
+ $$
+-因此面积变化率中的边界项一般不能略去.二维时该项为各端点处的求和,三维时为接触线上的积分.若$\partial\Gamma(t)=\varnothing$,约定该项为零.
++面积变化率中的边界项在二维为端点求和,在三维为接触线积分.
+ 在\eqref{eq:weak_momentum}中取$(\bm v,q)=(\bm u,p)$,则我们有
+ $$
+ \begin{aligned}
+@@ -648,12 +648,12 @@
+ $$
+ \Psi^{n,n+1}_h(\bm x)=\bm x+\tau\bm a_h^{n}(\bm x),\quad \forall \bm x\in\Omega,
+ $$
+-因此$\mathcal{T}_h^{n+1}=\Psi^{n,n+1}_h(\mathcal{T}_h^n)$,为了方便我们记$B^{n+1,n}_h=(\Psi^{n,n+1}_h)^{-1}$.
++因此$\mathcal{T}_h^{n+1}=\Psi^{n,n+1}_h(\mathcal{T}_h^n)$,记$B^{n+1,n}_h=(\Psi^{n,n+1}_h)^{-1}$.
+ 设$\bm x_i^n$和$\phi_i^n$分别为$\mathcal T_h^n$的第$i$个顶点及其分片一次基函数.给定第$n$层的界面速度$D_t\bm X_h^n$,在界面上取
+ $$
+  \bm x_i^{n+1}=\bm x_i^n+\tau D_t\bm X_h^n(\bm x_i^n),\qquad \bm x_i^n\in\Gamma_h^n .
+ $$
+-起步时采用给定的初始界面速度.这样确定的是本步积分所用的$\Gamma_h^{n+1}$,而$\bm X_h^{n+1}$是定义在该界面上的待求参数化函数.
++起步时采用给定的初始界面速度.上式确定本步积分所用的界面$\Gamma_h^{n+1}$.在该界面上求参数化函数$\bm X_h^{n+1}$.
+ 
+ 下面确定其余顶点的位置.设$\widehat{\bm x}_i$为参考网格顶点,$\bm s_i=\bm x_i^{n+1}-\widehat{\bm x}_i$.记$\mathcal A$为已给定位置的界面和外壁顶点集,令$\bm s_a=\bm g_a$ $(a\in\mathcal A)$.在每条边$ij$上要求$\|\bm s_i-\bm s_j\|_\infty\leq b_{ij}$,记$D_G(i,j)$为以$b_{ij}$为边权的最短路长.若任意$a,c\in\mathcal A$满足$\|\bm g_a-\bm g_c\|_\infty\leq D_G(a,c)$,则可逐分量取
+ $$
+@@ -661,7 +661,7 @@
+           -\max_{a\in\mathcal A}[-g_a^\ell-D_G(a,i)]_+,\quad
+  [z]_+=\max(z,0).
+ $$
+-事实上,沿各条路径将位移差的限制相加,可知$s_i^\ell$必须属于区间
++沿各条路径将位移差的限制相加,得到$s_i^\ell$的取值区间
+ $$
+  \left[\max_{a\in\mathcal A}\{g_a^\ell-D_G(a,i)\},
+        \min_{a\in\mathcal A}\{g_a^\ell+D_G(a,i)\}\right].
+@@ -769,7 +769,6 @@
+  \bm a_h^{*,n+1}(\bm x_i^{n+1})
+     =\frac{3\bm x_i^{n+1}-4\bm x_i^n+\bm x_i^{n-1}}{2\tau}.
+ $$
+-因此即使某个单元在本步未移动,只要上一步有移动,仍须保留该单元的两层历史.
+ 
+ \paragraph{磁势方程的离散.}
+ 取$j=n,n-1$,设$K^j$和$K^{n+1}$为同一编号的单元.由于磁势的梯度在单元上为常向量,由变量替换直接得到
+@@ -778,7 +777,7 @@
+  =\sqrt{|K^j|\,|K^{n+1}|}\,
+    \nabla\varphi_h^j|_{K^j}\cdot\nabla\psi_h|_{K^{n+1}}.
+ $$
+-这里传递的是旧单元上的梯度.下面说明$\mathcal D_\tau$所对应的网格项如何计算.在每一相内,
++在每一相内,
+ $$
+  \partial_t\bm h
+  =\left(\partial_t^\bullet\bm h+\tfrac12(\nabla\cdot\bm a)\bm h\right)
+@@ -928,9 +927,8 @@
+  &\qquad=\langle\bm\beta_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\partial\Gamma_h^{n+1}} .
+ \end{aligned}
+ $$
+-这里的边界积分用本步未知的界面速度$D_t\bm X_h^{n+1}$计算,不要求其为零.式\eqref{eq:discrete_auxiliary_variable}以\eqref{eq:discrete_momentum}中的外推曲率$\kappa_h^{*,n+1}$定义$r^{n+1}$.它只对连续辅助变量方程中的曲率项作离散.当边界积分非零时,该项与$Q'(t)$并不相等.
+-
+-起步时给定初始界面、速度、角速度、磁化强度及曲率.在第一个时间步,格式中的$\mathcal D_\tau$取$(v_h^1-\mathcal P_h^{0\to1}v_h^0)/\tau$,$D_t$取相应的一阶差分,外推量取初值在新网格上的拉回,网格速度取相邻两层节点坐标的差商.外加磁场的时间差分始终在同一物理点计算.
++
++起步时给定初始界面、速度、角速度、磁化强度及曲率.在第一个时间步,格式中的$\mathcal D_\tau$取$(v_h^1-\mathcal P_h^{0\to1}v_h^0)/\tau$,$D_t$取相应的一阶差分,外推量取初值在新网格上的拉回,网格速度取相邻两层节点坐标的差商.外加磁场的时间差分在同一物理点计算.
+ 
+ 在\eqref{eq:discrete_interface_motion}中取$\xi_h=\kappa_h^{*,n+1}\in\mathcal K_h^{n+1}$,得到
+ $$
+@@ -952,7 +950,7 @@
+ 该项对应的矩阵半正定,秩至多为一.在给定的$\mathcal T_h^{n+1}$上联立求解速度、压力、角速度和磁势后,将所得速度代入$r^{n+1}$的表达式.再由\eqref{eq:discrete_magnetization}求磁化强度,由\eqref{eq:discrete_interface_motion}和\eqref{eq:discrete_curvature}求界面位置与曲率,用$D_t\bm X_h^{n+1}$进行下一步局部ALE更新.
+ 
+ \paragraph{离散能量估计.}
+-以下设各层网格满足上述逐相保向双射条件,历史内积按定义计算,成对的体积分和界面积分取相同的求积公式.
++设各层ALE映射均为逐相保向双射.成对的体积分和界面积分分别采用相同的求积公式.
+ 
+ 在\eqref{eq:discrete_momentum}中取$\bm v_h=\tau\bm u^{n+1}_h,q_h=\tau p^{n+1}_h$,我们得到
+ $$
+@@ -1018,8 +1016,8 @@
+  +\gamma\tau\frac{r^{n+1}}{Q_h^{n+1}}
+    \langle\kappa_h^{*,n+1}\bm\nu_h^{n+1},D_t\bm X_h^{n+1}\rangle_{\Gamma_h^{n+1}}=0.
+ $$
+-将以上两式相加,含$D_t\bm X_h^{n+1}$的两项相消.剩下的曲率项与\eqref{eq:discrete_momentum}中取$\bm v_h=\tau\bm u_h^{n+1}$所得的曲率项相消.这一步只用到了\eqref{eq:discrete_interface_motion}中的法向速度关系,没有令\eqref{eq:discrete_curvature}中的边界积分为零.
+-
++将以上两式相加,含$D_t\bm X_h^{n+1}$的两项相消.剩下的曲率项与\eqref{eq:discrete_momentum}中取$\bm v_h=\tau\bm u_h^{n+1}$所得的曲率项相消.
++\newpage
+ 将四个体方程和上述两式相加,动量和磁势方程中的磁力体积分及界面积分分别相消,角速度方程中的磁矩项与磁势方程中的相应项相消.由$\nabla\times\bm u_h^{n+1}=2\bm\omega_h^{n+1}$,得到
+ $$
+ \begin{aligned}
+@@ -1108,6 +1106,7 @@
+  &\quad+\frac12|r^{n+1}-2r^n+r^{n-1}|^2 .
+ \end{aligned}
+ $$
++\newpage
+ 定义修正离散能量
+ $$
+ \begin{aligned}
+@@ -1181,7 +1180,7 @@
+  \leq \mu\varsigma\|\partial_t\bm h_a(t)\|^2
+      +\frac{\mu}{16\varsigma}\|\nabla\varphi_h^{n+1}\|^2 .
+ $$
+-外磁场的时间差分在同一物理点计算.将相邻两层的外磁场之差写成时间导数的积分,利用上式得到
++将相邻两层的外磁场之差写成时间导数的积分,利用上式得到
+ $$
+ \begin{aligned}
+  &\frac{\mu}{2}\left(3\bm h_a^{n+1}-4\bm h_a^n+\bm h_a^{n-1},\nabla\varphi_h^{n+1}\right)\\
+@@ -1236,8 +1235,6 @@
+ $$
+ 由于$\mathcal D_h^{n+1}\geq0$,故修正离散能量逐步不增.\hfill$\blacksquare$
+ 
+-定理中界面对应的能量为$\frac12\big(|r^n|^2+|2r^n-r^{n-1}|^2\big)$.证明未使用$(r^n)^2=\gamma|\Gamma_h^n|+C_0$,也未对接触角作限制.
+-
+ \newpage
+ \section{Numerical experiments}
+ \subsection{Convergence test}
+@@ -1267,7 +1264,7 @@
+     \end{pmatrix}
+ \end{cases}
+ $$
+-直接求导可验证$\nabla\cdot\bm u=0$.作为制造解使用时,还需将各函数代入方程确定相应的源项.特别地,在$\Omega_2$中$\bm m^-=\bm0$,而$\Delta\varphi^-=2t^3(\cos(2x)\sin^2 y+\sin^2 x\cos(2y))$一般不为零,故磁势方程也需要相应的源项.
++直接求导可验证$\nabla\cdot\bm u=0$.将上述函数代入各方程确定相应的源项.在$\Omega_2$中,$\bm m^-=\bm0$,$\Delta\varphi^-=2t^3(\cos(2x)\sin^2 y+\sin^2 x\cos(2y))$.
+ 
+ 
+ 

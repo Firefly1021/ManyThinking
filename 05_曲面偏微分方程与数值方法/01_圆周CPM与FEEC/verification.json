@@ -1,0 +1,51 @@
+{
+  "scope": "circle, exact geometry, angular/radial product FEEC; not Cartesian-grid implementation",
+  "structure": {
+    "angular_nodes": 24,
+    "radial_nodes": 5,
+    "full_scalar_dofs": 120,
+    "can_dofs": 24,
+    "normal_constraint_rank": 96,
+    "d1_d0_max_abs": 0.0,
+    "normal_extension_max_abs": 0.0,
+    "generator_intertwining_max_abs": 1.0658141036401503e-14,
+    "constraint_intertwining_max_abs": 1.4210854715202004e-14,
+    "cn_full_vs_reduced_max_abs": 7.771561172376096e-16,
+    "cn_normal_constraint_max_abs": 8.881784197001252e-16,
+    "cn_energy_identity_residual": 0.0,
+    "cn_mass_change": -3.2526065174565133e-18,
+    "arbitrary_state_energy_ratio": 0.3252186404811387,
+    "minimum_stiffness_generalized_eigenvalue": 5.342948306008566e-15,
+    "second_stiffness_generalized_eigenvalue": 0.30171736012585537,
+    "euclidean_unweighted_diffusion_multiplier_delta_0_2": 1.0136627702704104
+  },
+  "convergence": [
+    {
+      "n": 24,
+      "steps": 8,
+      "dt": 0.05,
+      "l2_error": 0.014466672680355858
+    },
+    {
+      "n": 48,
+      "steps": 16,
+      "dt": 0.025,
+      "l2_error": 0.0036332995836666085,
+      "observed_order": 1.9933809084962768
+    },
+    {
+      "n": 96,
+      "steps": 31,
+      "dt": 0.012903225806451613,
+      "l2_error": 0.000909475056030889,
+      "observed_order": 1.9981743529999658
+    },
+    {
+      "n": 192,
+      "steps": 62,
+      "dt": 0.0064516129032258064,
+      "l2_error": 0.0002274334632321097,
+      "observed_order": 1.9995895303707314
+    }
+  ]
+}

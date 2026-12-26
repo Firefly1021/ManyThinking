@@ -1,0 +1,98 @@
+[
+  {
+    "dimension": 2,
+    "bulk_elements": 18,
+    "interface_vertices": 5,
+    "full_velocity_dofs_after_wall_conditions": 70,
+    "pressure_dofs_including_phase_indicator": 16,
+    "full_interface_position_dofs_after_wall_conditions": 8,
+    "curvature_dofs_before_after": [
+      5,
+      6
+    ],
+    "pressure_and_wall_constraints_residual": 1.5159668499000012e-16,
+    "base_constraint_rank": 5,
+    "enriched_constraint_rank": 6,
+    "magnetic_trace_residual_basis_L2_norm": 0.01446285310138113,
+    "lumped_base": {
+      "matrix_unknowns": 64,
+      "block_equation_residual": 1.5265566588595902e-16,
+      "magnetic_interface_remainder": -3.779341615207108e-05,
+      "volume_error": 0.0,
+      "geometric_energy_inequality_lhs": -0.03335241510723841,
+      "paired_block_identity_error": -6.938893903907228e-18,
+      "linear_system_condition_number": 639.7679444364097
+    },
+    "consistent_base": {
+      "matrix_unknowns": 64,
+      "block_equation_residual": 1.2576745200831851e-16,
+      "magnetic_interface_remainder": -2.575606390888479e-06,
+      "volume_error": 0.0,
+      "geometric_energy_inequality_lhs": -0.03348686905701781,
+      "paired_block_identity_error": 0.0,
+      "linear_system_condition_number": 4392.218500848941
+    },
+    "consistent_enriched": {
+      "matrix_unknowns": 65,
+      "block_equation_residual": 1.3877787807814457e-16,
+      "magnetic_interface_remainder": -4.363913744254155e-18,
+      "volume_error": 0.0,
+      "geometric_energy_inequality_lhs": -0.0334899487520528,
+      "paired_block_identity_error": 1.3877787807814457e-17,
+      "linear_system_condition_number": 54246.31740079664
+    },
+    "enrichment_changes_velocity_coefficients": 0.004226639090882502,
+    "zero_or_constant_trace_requires_extra_basis": false,
+    "constant_trace_residual_squared": 8.881784197001252e-16,
+    "amplitude_invariance": "The enriched function space depends on the direction, not magnitude, of a nonzero residual trace. This is not a guarantee of smooth reduction to the un-enriched algorithm as field amplitude tends to zero.",
+    "scope": "Actual selected P2/P1+phase-indicator fluid spaces, reduced by exact algebraic nullspace solely for verification; frozen flat interface and magnetic data. One linear unsteady-Stokes/interface block. Not a full ferrofluid time step, moving-interface energy theorem, or mesh-uniform conditioning result."
+  },
+  {
+    "dimension": 3,
+    "bulk_elements": 48,
+    "interface_vertices": 9,
+    "full_velocity_dofs_after_wall_conditions": 225,
+    "pressure_dofs_including_phase_indicator": 27,
+    "full_interface_position_dofs_after_wall_conditions": 15,
+    "curvature_dofs_before_after": [
+      9,
+      10
+    ],
+    "pressure_and_wall_constraints_residual": 2.0163425563906421e-16,
+    "base_constraint_rank": 9,
+    "enriched_constraint_rank": 10,
+    "magnetic_trace_residual_basis_L2_norm": 0.6113425679803106,
+    "lumped_base": {
+      "matrix_unknowns": 216,
+      "block_equation_residual": 9.020562075079397e-17,
+      "magnetic_interface_remainder": -0.00074118397488509,
+      "volume_error": 5.551115123125783e-17,
+      "geometric_energy_inequality_lhs": -0.051370168527796856,
+      "paired_block_identity_error": -4.163336342344337e-17,
+      "linear_system_condition_number": 293.9022235781019
+    },
+    "consistent_base": {
+      "matrix_unknowns": 216,
+      "block_equation_residual": 6.591949208711867e-17,
+      "magnetic_interface_remainder": 0.0002237567978563607,
+      "volume_error": 0.0,
+      "geometric_energy_inequality_lhs": -0.051469472933612814,
+      "paired_block_identity_error": -1.3877787807814457e-17,
+      "linear_system_condition_number": 2237.3696629293554
+    },
+    "consistent_enriched": {
+      "matrix_unknowns": 217,
+      "block_equation_residual": 1.1796119636642288e-16,
+      "magnetic_interface_remainder": -7.589415207398531e-17,
+      "volume_error": 5.551115123125783e-17,
+      "geometric_energy_inequality_lhs": -0.051499320720680974,
+      "paired_block_identity_error": 2.7755575615628914e-17,
+      "linear_system_condition_number": 21501.911536168638
+    },
+    "enrichment_changes_velocity_coefficients": 0.021451467581353682,
+    "zero_or_constant_trace_requires_extra_basis": false,
+    "constant_trace_residual_squared": 0.0,
+    "amplitude_invariance": "The enriched function space depends on the direction, not magnitude, of a nonzero residual trace. This is not a guarantee of smooth reduction to the un-enriched algorithm as field amplitude tends to zero.",
+    "scope": "Actual selected P2/P1+phase-indicator fluid spaces, reduced by exact algebraic nullspace solely for verification; frozen flat interface and magnetic data. One linear unsteady-Stokes/interface block. Not a full ferrofluid time step, moving-interface energy theorem, or mesh-uniform conditioning result."
+  }
+]
